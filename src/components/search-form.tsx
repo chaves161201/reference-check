@@ -1,10 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import type { SearchFormState, ReferenceType } from "@/lib/types";
+import type { SearchFormState, ReferenceType, ReferenceSearchResponse } from "@/lib/types";
 import { validateLinkedInUrl } from "@/lib/validation";
 import { ReferenceTypeSelector } from "./reference-type-selector";
 import { ProcessingState } from "./processing-state";
+import { ResultsList } from "./results-list";
 
 export function SearchForm() {
   const [state, setState] = useState<SearchFormState>({
@@ -19,6 +20,8 @@ export function SearchForm() {
       url: e.target.value,
       status: "idle",
       errorMessage: undefined,
+      results: undefined,
+      profileName: undefined,
     }));
   }
 
@@ -39,7 +42,13 @@ export function SearchForm() {
       return;
     }
 
-    setState((prev) => ({ ...prev, status: "processing", errorMessage: undefined }));
+    setState((prev) => ({
+      ...prev,
+      status: "processing",
+      errorMessage: undefined,
+      results: undefined,
+      profileName: undefined,
+    }));
 
     try {
       const res = await fetch("/api/references", {
@@ -51,7 +60,7 @@ export function SearchForm() {
         }),
       });
 
-      const data = await res.json();
+      const data: ReferenceSearchResponse = await res.json();
 
       if (!res.ok) {
         setState((prev) => ({
@@ -62,7 +71,13 @@ export function SearchForm() {
         return;
       }
 
-      setState((prev) => ({ ...prev, status: "done" }));
+      setState((prev) => ({
+        ...prev,
+        status: "done",
+        profileName: data.profileName,
+        results: data.data ?? [],
+        errorMessage: data.data?.length === 0 ? data.message : undefined,
+      }));
     } catch {
       setState((prev) => ({
         ...prev,
@@ -84,22 +99,20 @@ export function SearchForm() {
           >
             URL do perfil no LinkedIn
           </label>
-          <div className="relative">
-            <input
-              id="linkedin-url"
-              type="url"
-              value={state.url}
-              onChange={handleUrlChange}
-              placeholder="https://linkedin.com/in/nome-do-perfil"
-              disabled={isProcessing}
-              className={`w-full rounded-xl border bg-white px-4 py-3 text-sm text-stone-900 placeholder:text-stone-300 outline-none transition-all disabled:opacity-50 ${
-                state.status === "error"
-                  ? "border-red-300 focus:border-red-400 focus:ring-2 focus:ring-red-100"
-                  : "border-stone-200 focus:border-stone-400 focus:ring-2 focus:ring-stone-100"
-              }`}
-            />
-          </div>
-          {state.errorMessage && (
+          <input
+            id="linkedin-url"
+            type="url"
+            value={state.url}
+            onChange={handleUrlChange}
+            placeholder="https://linkedin.com/in/nome-do-perfil"
+            disabled={isProcessing}
+            className={`w-full rounded-xl border bg-white px-4 py-3 text-sm text-stone-900 placeholder:text-stone-300 outline-none transition-all disabled:opacity-50 ${
+              state.status === "error"
+                ? "border-red-300 focus:border-red-400 focus:ring-2 focus:ring-red-100"
+                : "border-stone-200 focus:border-stone-400 focus:ring-2 focus:ring-stone-100"
+            }`}
+          />
+          {state.errorMessage && state.status === "error" && (
             <p className="mt-1.5 text-sm text-red-500">{state.errorMessage}</p>
           )}
         </div>
@@ -118,8 +131,14 @@ export function SearchForm() {
         </button>
       </form>
 
-      {(state.status === "processing" || state.status === "done") && (
-        <ProcessingState status={state.status} />
+      {state.status === "processing" && <ProcessingState />}
+
+      {state.status === "done" && state.results && (
+        <ResultsList
+          profileName={state.profileName ?? ""}
+          results={state.results}
+          message={state.errorMessage ?? ""}
+        />
       )}
     </div>
   );

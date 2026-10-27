@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import type { ReferenceSearchRequest, ReferenceSearchResponse } from "@/lib/types";
 import { validateLinkedInUrl } from "@/lib/validation";
+import { findReferences } from "@/lib/references";
+import { AnysiteError } from "@/lib/anysite";
 
 export async function POST(request: NextRequest) {
   let body: ReferenceSearchRequest;
@@ -30,15 +32,43 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  // TODO: integrar com HDW/Anysite para busca real de dados do LinkedIn
-  // TODO: integrar com Claude API para análise de relações profissionais
-  // TODO: integrar com banco de dados para cache e histórico
+  try {
+    const { profileName, results } = await findReferences(
+      body.linkedinUrl.trim(),
+      body.referenceType
+    );
 
-  await new Promise((resolve) => setTimeout(resolve, 1500));
+    if (results.length === 0) {
+      return NextResponse.json({
+        success: true,
+        profileName,
+        message:
+          "Nenhuma referência encontrada com evidências suficientes para este perfil. " +
+          "Isso pode acontecer quando o histórico profissional tem poucas informações públicas.",
+        data: [],
+      } satisfies ReferenceSearchResponse);
+    }
 
-  return NextResponse.json({
-    success: true,
-    message: "Pesquisa real ainda não conectada. Integração em desenvolvimento.",
-    data: [],
-  } satisfies ReferenceSearchResponse);
+    return NextResponse.json({
+      success: true,
+      profileName,
+      message: `${results.length} possível(is) referência(s) encontrada(s).`,
+      data: results,
+    } satisfies ReferenceSearchResponse);
+  } catch (err) {
+    if (err instanceof AnysiteError) {
+      return NextResponse.json(
+        { success: false, message: err.message } satisfies ReferenceSearchResponse,
+        { status: err.statusCode }
+      );
+    }
+
+    return NextResponse.json(
+      {
+        success: false,
+        message: "Erro inesperado ao processar a busca. Tente novamente.",
+      } satisfies ReferenceSearchResponse,
+      { status: 500 }
+    );
+  }
 }

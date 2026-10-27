@@ -8,6 +8,7 @@ export interface ReferenceSearchRequest {
 export interface ReferenceSearchResponse {
   success: boolean;
   message: string;
+  profileName?: string;
   data?: ReferenceResult[];
 }
 
@@ -26,4 +27,6 @@ export interface SearchFormState {
   referenceType: ReferenceType;
   status: "idle" | "validating" | "processing" | "done" | "error";
   errorMessage?: string;
+  profileName?: string;
+  results?: ReferenceResult[];
 }
