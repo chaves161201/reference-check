@@ -1,7 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import type { SearchFormState, ReferenceType, ReferenceSearchResponse } from "@/lib/types";
+import type {
+  SearchFormState,
+  ReferenceType,
+  ReferenceSearchResponse,
+} from "@/lib/types";
 import { validateLinkedInUrl } from "@/lib/validation";
 import { ReferenceTypeSelector } from "./reference-type-selector";
 import { ProcessingState } from "./processing-state";
@@ -22,6 +26,7 @@ export function SearchForm() {
       errorMessage: undefined,
       results: undefined,
       profileName: undefined,
+      limitations: undefined,
     }));
   }
 
@@ -48,6 +53,7 @@ export function SearchForm() {
       errorMessage: undefined,
       results: undefined,
       profileName: undefined,
+      limitations: undefined,
     }));
 
     try {
@@ -76,6 +82,7 @@ export function SearchForm() {
         status: "done",
         profileName: data.profileName,
         results: data.data ?? [],
+        limitations: data.limitations ?? [],
         errorMessage: data.data?.length === 0 ? data.message : undefined,
       }));
     } catch {
@@ -138,6 +145,7 @@ export function SearchForm() {
           profileName={state.profileName ?? ""}
           results={state.results}
           message={state.errorMessage ?? ""}
+          limitations={state.limitations ?? []}
         />
       )}
     </div>

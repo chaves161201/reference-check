@@ -33,7 +33,7 @@ export async function POST(request: NextRequest) {
   }
 
   try {
-    const { profileName, results } = await findReferences(
+    const { profileName, results, limitations } = await findReferences(
       body.linkedinUrl.trim(),
       body.referenceType
     );
@@ -46,14 +46,16 @@ export async function POST(request: NextRequest) {
           "Nenhuma referência encontrada com evidências suficientes para este perfil. " +
           "Isso pode acontecer quando o histórico profissional tem poucas informações públicas.",
         data: [],
+        limitations,
       } satisfies ReferenceSearchResponse);
     }
 
     return NextResponse.json({
       success: true,
       profileName,
-      message: `${results.length} possível(is) referência(s) encontrada(s).`,
+      message: `${results.length} pessoa(s) encontrada(s) com vínculo na mesma empresa.`,
       data: results,
+      limitations,
     } satisfies ReferenceSearchResponse);
   } catch (err) {
     if (err instanceof AnysiteError) {

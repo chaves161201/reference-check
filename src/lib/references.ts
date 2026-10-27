@@ -1,4 +1,9 @@
-import type { ReferenceType, ReferenceResult } from "./types";
+import type {
+  ReferenceType,
+  ReferenceResult,
+  RelationshipClassification,
+  Evidence,
+} from "./types";
 import {
   fetchLinkedInProfile,
   searchLinkedInUsers,
@@ -13,9 +18,7 @@ const MAX_COMPANIES = 3;
 const RESULTS_PER_COMPANY = 10;
 
 export function extractAlias(linkedinUrl: string): string {
-  const match = linkedinUrl.match(
-    /linkedin\.com\/in\/([\w-]+)/i
-  );
+  const match = linkedinUrl.match(/linkedin\.com\/in\/([\w-]+)/i);
   if (!match) {
     throw new Error("URL do LinkedIn inválida.");
   }
@@ -47,25 +50,62 @@ function buildJobTitleFilter(referenceType: ReferenceType): string | undefined {
   return undefined;
 }
 
-function inferRelationship(
-  headline: string,
-  referenceType: ReferenceType
-): string {
-  if (referenceType === "ex-leaders") {
-    return "Possível ex-liderança";
-  }
+const leadershipPattern = new RegExp(
+  LEADERSHIP_TITLES.split("|").join("|"),
+  "i"
+);
 
-  const leadershipPattern = new RegExp(
-    LEADERSHIP_TITLES.split("|").join("|"),
-    "i"
-  );
+function classifyRelationship(headline: string): {
+  classification: RelationshipClassification;
+  label: string;
+} {
   if (leadershipPattern.test(headline)) {
-    return "Possível ex-liderança";
+    return {
+      classification: "leadership-title",
+      label: "Cargo de liderança na mesma empresa",
+    };
   }
-  return "Possível colega/par";
+  return {
+    classification: "same-company",
+    label: "Trabalhou na mesma empresa",
+  };
 }
 
-function buildPeriodLabel(exp: LinkedInExperience): string {
+function buildEvidences(
+  candidate: LinkedInSearchResult,
+  company: string,
+  classification: RelationshipClassification
+): Evidence[] {
+  const evidences: Evidence[] = [
+    {
+      fact: `Registro de experiência na empresa ${company}`,
+      type: "verified",
+    },
+  ];
+
+  if (candidate.headline) {
+    evidences.push({
+      fact: `Headline atual: ${candidate.headline}`,
+      type: "verified",
+    });
+  }
+
+  if (classification === "leadership-title") {
+    evidences.push({
+      fact: "Título sugere cargo de liderança, mas relação direta com o candidato não foi confirmada",
+      type: "inferred",
+    });
+  }
+
+  evidences.push({
+    fact: "Sobreposição de período na mesma empresa não verificada",
+    type: "inferred",
+  });
+
+  return evidences;
+}
+
+function buildTargetPeriodLabel(exp: LinkedInExperience): string {
   const parts: string[] = [];
   if (exp.interval) {
     parts.push(exp.interval);
@@ -99,10 +139,21 @@ function filterOutTarget(
   );
 }
 
+const LIMITATIONS = [
+  "A busca identifica pessoas que trabalharam na mesma empresa, mas não confirma relação direta de liderança.",
+  "O período exibido é do perfil pesquisado. O período da pessoa encontrada não está disponível nesta busca.",
+  "Sobreposição de períodos na mesma empresa não foi verificada.",
+  "Valide as informações diretamente antes de usar como referência profissional.",
+];
+
 export async function findReferences(
   linkedinUrl: string,
   referenceType: ReferenceType
-): Promise<{ profileName: string; results: ReferenceResult[] }> {
+): Promise<{
+  profileName: string;
+  results: ReferenceResult[];
+  limitations: string[];
+}> {
   const alias = extractAlias(linkedinUrl);
   const profile = await fetchLinkedInProfile(alias);
 
@@ -110,6 +161,7 @@ export async function findReferences(
     return {
       profileName: profile.name,
       results: [],
+      limitations: LIMITATIONS,
     };
   }
 
@@ -129,16 +181,19 @@ export async function findReferences(
     const filtered = filterOutTarget(candidates, alias);
 
     for (const candidate of filtered) {
+      const { classification, label } = classifyRelationship(
+        candidate.headline ?? ""
+      );
+
       allResults.push({
         id: candidate.internal_id ?? candidate.urn ?? candidate.alias,
         name: candidate.name,
-        role: candidate.headline ?? "Cargo não informado",
+        headline: candidate.headline ?? "Cargo não informado",
         company: exp.company,
-        relationship: inferRelationship(
-          candidate.headline ?? "",
-          referenceType
-        ),
-        period: buildPeriodLabel(exp),
+        classification,
+        classificationLabel: label,
+        targetPeriod: buildTargetPeriodLabel(exp),
+        evidences: buildEvidences(candidate, exp.company, classification),
         linkedinUrl: candidate.url,
       });
     }
@@ -147,5 +202,6 @@ export async function findReferences(
   return {
     profileName: profile.name,
     results: deduplicateResults(allResults),
+    limitations: LIMITATIONS,
   };
 }
