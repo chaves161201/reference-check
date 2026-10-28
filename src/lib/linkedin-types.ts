@@ -35,7 +35,8 @@ export interface ReferenceCandidate {
 
 export type ExclusionReason =
   | "current_coworker"
-  | "ambiguous_current_company";
+  | "ambiguous_current_company"
+  | "self_excluded";
 
 export interface ExcludedReference {
   candidate: ReferenceCandidate;

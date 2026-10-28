@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { excludeCurrentCoworkers } from "../filters";
+import { excludeCurrentCoworkers, excludeSelf } from "../filters";
 import { extractCurrentCompany } from "../linkedin-types";
 import type {
   CompanyIdentifier,
@@ -226,6 +226,81 @@ describe("excludeCurrentCoworkers", () => {
       "current_coworker",
       "ambiguous_current_company",
     ]);
+  });
+});
+
+describe("excludeSelf", () => {
+  it("excludes the candidate by URN match", () => {
+    const ref = makeCandidate({
+      urn: "urn:li:fsd_profile:CANDIDATE",
+      name: "Arthur Chaves",
+      currentCompany: contaSimples,
+    });
+
+    const result = excludeSelf("urn:li:fsd_profile:CANDIDATE", [ref]);
+
+    expect(result.excluded).toHaveLength(1);
+    expect(result.excluded[0].reason).toBe("self_excluded");
+    expect(result.accepted).toHaveLength(0);
+  });
+
+  it("does not exclude when URNs differ", () => {
+    const ref = makeCandidate({
+      urn: "urn:li:fsd_profile:OTHER",
+      name: "Arthur Chaves",
+      currentCompany: contaSimples,
+    });
+
+    const result = excludeSelf("urn:li:fsd_profile:CANDIDATE", [ref]);
+
+    expect(result.accepted).toHaveLength(1);
+    expect(result.excluded).toHaveLength(0);
+  });
+
+  it("does not exclude when candidate URN is empty", () => {
+    const ref = makeCandidate({
+      urn: "urn:li:fsd_profile:OTHER",
+      name: "Someone",
+      currentCompany: null,
+    });
+
+    const result = excludeSelf("", [ref]);
+
+    expect(result.accepted).toHaveLength(1);
+    expect(result.excluded).toHaveLength(0);
+  });
+
+  it("does not exclude when reference URN is empty", () => {
+    const ref = makeCandidate({
+      urn: "",
+      name: "No URN Person",
+      currentCompany: null,
+    });
+
+    const result = excludeSelf("urn:li:fsd_profile:CANDIDATE", [ref]);
+
+    expect(result.accepted).toHaveLength(1);
+    expect(result.excluded).toHaveLength(0);
+  });
+
+  it("handles mixed list: excludes only self", () => {
+    const self = makeCandidate({
+      urn: "urn:li:fsd_profile:SELF",
+      name: "Self",
+      currentCompany: contaSimples,
+    });
+    const other = makeCandidate({
+      urn: "urn:li:fsd_profile:OTHER",
+      name: "Other",
+      currentCompany: nubank,
+    });
+
+    const result = excludeSelf("urn:li:fsd_profile:SELF", [self, other]);
+
+    expect(result.accepted).toHaveLength(1);
+    expect(result.accepted[0].name).toBe("Other");
+    expect(result.excluded).toHaveLength(1);
+    expect(result.excluded[0].candidate.name).toBe("Self");
   });
 });
 

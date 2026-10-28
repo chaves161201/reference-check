@@ -5,16 +5,24 @@ import type {
 } from "./linkedin-types";
 import { isSameCompany } from "./company-match";
 
-/**
- * Mandatory exclusion filter: removes anyone currently working at the
- * candidate's current company. Must run BEFORE scoring, ranking or
- * relationship classification.
- *
- * Rules:
- * - Confirmed current coworker -> excluded always, no exceptions.
- * - Ambiguous (cannot determine current company) -> excluded.
- * - Confirmed ex-employee (has endDate) -> eligible.
- */
+export function excludeSelf(
+  candidateUrn: string,
+  references: ReferenceCandidate[],
+): FilterResult {
+  const accepted: FilterResult["accepted"] = [];
+  const excluded: FilterResult["excluded"] = [];
+
+  for (const ref of references) {
+    if (candidateUrn && ref.urn && ref.urn === candidateUrn) {
+      excluded.push({ candidate: ref, reason: "self_excluded" });
+    } else {
+      accepted.push(ref);
+    }
+  }
+
+  return { accepted, excluded };
+}
+
 export function excludeCurrentCoworkers(
   candidateCurrentCompany: CompanyIdentifier | null,
   references: ReferenceCandidate[],

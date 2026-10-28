@@ -2,7 +2,10 @@ import { NextRequest, NextResponse } from "next/server";
 import type { ReferenceSearchRequest, ReferenceSearchResponse } from "@/lib/types";
 import { validateLinkedInUrl } from "@/lib/validation";
 import { excludeCurrentCoworkers } from "@/lib/filters";
-import type { CompanyIdentifier, ReferenceCandidate } from "@/lib/linkedin-types";
+import { excludeSelf } from "@/lib/filters";
+import { runPipeline } from "@/lib/pipeline";
+import { buildSearchParams, apiResponseToReferenceCandidate } from "@/lib/discovery";
+import type { CompanyIdentifier, ReferenceCandidate, CandidateProfile } from "@/lib/linkedin-types";
 import { extractCurrentCompany } from "@/lib/linkedin-types";
 
 export async function POST(request: NextRequest) {
@@ -33,24 +36,27 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  // TODO: buscar perfil do candidato via HDW /linkedin/user
-  // TODO: buscar candidatos a referencia via HDW /linkedin/search
-  // TODO: enriquecer candidatos com /linkedin/user individual
-  // TODO: classificar relacao via Claude API
-
-  // Stub: quando a integracao estiver pronta, o fluxo sera:
+  // Pipeline completo (HDW nao conectado ainda):
   // 1. fetchCandidateProfile(body.linkedinUrl) -> CandidateProfile
-  // 2. candidateCurrentCompany = extractCurrentCompany(profile.experience)
-  // 3. rawReferences = searchReferences(profile, body.referenceType)
-  // 4. { accepted } = excludeCurrentCoworkers(candidateCurrentCompany, rawReferences)  <-- OBRIGATORIO
-  // 5. scored = scoreAndRank(accepted)
-  // 6. return mapped ReferenceResult[]
+  // 2. Para cada empresa anterior do candidato:
+  //    a. searchParams = buildSearchParams([companyId])  <-- usa any_company_id
+  //    b. hdwResults = executeSearch(searchParams)
+  //    c. references = hdwResults.map(apiResponseToReferenceCandidate)
+  // 3. result = runPipeline(candidate, references, targetCompanyUrn)
+  //    Internamente: excludeSelf -> excludeCurrentCoworkers (RN-001) -> overlap >= 3m -> relationship -> score
+  // 4. return result.scored mapped to ReferenceResult[]
 
-  const stubCandidateCompany: CompanyIdentifier | null = null;
+  const stubCandidate: CandidateProfile = {
+    urn: "",
+    name: "",
+    url: body.linkedinUrl,
+    currentCompany: null,
+    experience: [],
+  };
   const stubReferences: ReferenceCandidate[] = [];
-  const { accepted } = excludeCurrentCoworkers(stubCandidateCompany, stubReferences);
+  const pipelineResult = runPipeline(stubCandidate, stubReferences, "");
 
-  void accepted;
+  void pipelineResult;
 
   await new Promise((resolve) => setTimeout(resolve, 1500));
 
