@@ -1,5 +1,5 @@
 import type { ExperienceEntry } from "./linkedin-types";
-import { bestOverlapAtCompany } from "./overlap";
+import { findSharedCompanyOverlaps } from "./overlap";
 
 export type RelationshipType =
   | "operational_overlap"
@@ -108,76 +108,86 @@ export function assessRelationship(
     };
   }
 
-  const refRole = refAtCompany[0].position;
-
-  if (isNonOperationalRole(refRole)) {
-    const overlap = bestOverlapAtCompany(
-      candidateExperience,
-      referenceExperience,
-      targetCompanyUrn,
-    );
-    return {
-      type: "non_operational",
-      seniorityLevel: classifySeniority(refRole),
-      overlapMonths: overlap?.overlapMonths ?? 0,
-      sharedCompany: refAtCompany[0].company.name,
-      candidateRole: overlap?.candidateRole ?? null,
-      referenceRole: refRole,
-      confirmed: true,
-      reasoning: `Cargo "${refRole}" indica vinculo nao operacional (investidor/advisor/mentor).`,
-    };
-  }
-
-  const overlap = bestOverlapAtCompany(
+  const allOverlaps = findSharedCompanyOverlaps(
     candidateExperience,
     referenceExperience,
-    targetCompanyUrn,
+  ).filter((o) => o.companyId === targetCompanyUrn);
+
+  const operationalOverlaps = allOverlaps.filter(
+    (o) => !isNonOperationalRole(o.referenceRole),
   );
 
-  if (!overlap || overlap.overlapMonths === 0) {
+  if (operationalOverlaps.length > 0) {
+    const best = operationalOverlaps[0];
+    const seniority = classifySeniority(best.referenceRole);
+    const candidateSeniority = classifySeniority(best.candidateRole);
+
+    const isSeniorToCandidate =
+      (seniority === "executive" || seniority === "senior") &&
+      (candidateSeniority === "mid" ||
+        candidateSeniority === "junior" ||
+        candidateSeniority === "unknown");
+
+    if (isSeniorToCandidate) {
+      return {
+        type: "possible_leadership",
+        seniorityLevel: seniority,
+        overlapMonths: best.overlapMonths,
+        sharedCompany: best.companyName,
+        candidateRole: best.candidateRole,
+        referenceRole: best.referenceRole,
+        confirmed: false,
+        reasoning: `Cargo senior ("${best.referenceRole}") com sobreposicao de ${best.overlapMonths} meses. Possivel lideranca, nao confirmada.`,
+      };
+    }
+
     return {
-      type: "no_overlap",
-      seniorityLevel: classifySeniority(refRole),
-      overlapMonths: 0,
-      sharedCompany: refAtCompany[0].company.name,
-      candidateRole: null,
-      referenceRole: refRole,
-      confirmed: false,
-      reasoning:
-        "Trabalharam na mesma empresa mas em periodos diferentes. Sem evidencia de convivencia.",
-    };
-  }
-
-  const seniority = classifySeniority(overlap.referenceRole);
-  const candidateSeniority = classifySeniority(overlap.candidateRole);
-
-  const isSeniorToCandidate =
-    (seniority === "executive" || seniority === "senior") &&
-    (candidateSeniority === "mid" ||
-      candidateSeniority === "junior" ||
-      candidateSeniority === "unknown");
-
-  if (isSeniorToCandidate) {
-    return {
-      type: "possible_leadership",
+      type: "operational_overlap",
       seniorityLevel: seniority,
-      overlapMonths: overlap.overlapMonths,
-      sharedCompany: overlap.companyName,
-      candidateRole: overlap.candidateRole,
-      referenceRole: overlap.referenceRole,
+      overlapMonths: best.overlapMonths,
+      sharedCompany: best.companyName,
+      candidateRole: best.candidateRole,
+      referenceRole: best.referenceRole,
       confirmed: false,
-      reasoning: `Cargo senior ("${overlap.referenceRole}") com sobreposicao de ${overlap.overlapMonths} meses. Possivel lideranca, nao confirmada.`,
+      reasoning: `Sobreposicao de ${best.overlapMonths} meses na mesma empresa. Relacao profissional inferida, nao confirmada.`,
     };
   }
 
+  const hasNonOperational = refAtCompany.some((e) =>
+    isNonOperationalRole(e.position),
+  );
+
+  if (hasNonOperational) {
+    const nonOpRole = refAtCompany.find((e) =>
+      isNonOperationalRole(e.position),
+    )!;
+    const nonOpOverlaps = allOverlaps.filter((o) =>
+      isNonOperationalRole(o.referenceRole),
+    );
+    const bestNonOp = nonOpOverlaps[0] ?? null;
+
+    return {
+      type: "non_operational",
+      seniorityLevel: classifySeniority(nonOpRole.position),
+      overlapMonths: bestNonOp?.overlapMonths ?? 0,
+      sharedCompany: nonOpRole.company.name,
+      candidateRole: bestNonOp?.candidateRole ?? null,
+      referenceRole: nonOpRole.position,
+      confirmed: true,
+      reasoning: `Cargo "${nonOpRole.position}" indica vinculo nao operacional (investidor/advisor/mentor).`,
+    };
+  }
+
+  const refRole = refAtCompany[0].position;
   return {
-    type: "operational_overlap",
-    seniorityLevel: seniority,
-    overlapMonths: overlap.overlapMonths,
-    sharedCompany: overlap.companyName,
-    candidateRole: overlap.candidateRole,
-    referenceRole: overlap.referenceRole,
+    type: "no_overlap",
+    seniorityLevel: classifySeniority(refRole),
+    overlapMonths: 0,
+    sharedCompany: refAtCompany[0].company.name,
+    candidateRole: null,
+    referenceRole: refRole,
     confirmed: false,
-    reasoning: `Sobreposicao de ${overlap.overlapMonths} meses na mesma empresa. Relacao profissional inferida, nao confirmada.`,
+    reasoning:
+      "Trabalharam na mesma empresa mas em periodos diferentes. Sem evidencia de convivencia.",
   };
 }

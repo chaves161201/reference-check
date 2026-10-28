@@ -238,4 +238,55 @@ describe("assessRelationship", () => {
     expect(result.type).toBe("operational_overlap");
     expect(result.seniorityLevel).toBe("mid");
   });
+
+  describe("role changes at same company", () => {
+    it("operational then non-operational: classifies by operational overlap", () => {
+      const refExp = [
+        exp(pushMatcha, "Gerente Comercial", "2022-01", "2022-12"),
+        exp(pushMatcha, "Advisor", "2023-01", "2025-01"),
+      ];
+      const result = assessRelationship(arthurExp, refExp, "company:69919019");
+
+      expect(result.type).toBe("possible_leadership");
+      expect(result.referenceRole).toBe("Gerente Comercial");
+      expect(result.overlapMonths).toBe(8);
+      expect(result.seniorityLevel).toBe("senior");
+    });
+
+    it("non-operational then operational: classifies by operational overlap", () => {
+      const refExp = [
+        exp(pushMatcha, "Advisor", "2021-01", "2022-06"),
+        exp(pushMatcha, "Growth Analyst", "2022-06", "2023-06"),
+      ];
+      const result = assessRelationship(arthurExp, refExp, "company:69919019");
+
+      expect(result.type).toBe("operational_overlap");
+      expect(result.referenceRole).toBe("Growth Analyst");
+      expect(result.overlapMonths).toBe(13);
+    });
+
+    it("operational before candidate + non-operational during: classifies as non_operational", () => {
+      const refExp = [
+        exp(pushMatcha, "Gerente Comercial", "2020-01", "2022-04"),
+        exp(pushMatcha, "Advisor", "2022-05", "2024-01"),
+      ];
+      const result = assessRelationship(arthurExp, refExp, "company:69919019");
+
+      expect(result.type).toBe("non_operational");
+      expect(result.referenceRole).toBe("Advisor");
+      expect(result.overlapMonths).toBe(15);
+    });
+
+    it("non-operational during candidate + operational after: classifies as non_operational", () => {
+      const refExp = [
+        exp(pushMatcha, "Consultor de negócios", "2022-01", "2023-06"),
+        exp(pushMatcha, "Gerente de Vendas", "2023-08", "2024-01"),
+      ];
+      const result = assessRelationship(arthurExp, refExp, "company:69919019");
+
+      expect(result.type).toBe("non_operational");
+      expect(result.referenceRole).toBe("Consultor de negócios");
+      expect(result.overlapMonths).toBe(14);
+    });
+  });
 });

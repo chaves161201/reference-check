@@ -12,20 +12,18 @@ Encontrar referencias profissionais relevantes a partir de um perfil do LinkedIn
 - Tipos internos mapeados para a API HDW real (`src/lib/linkedin-types.ts`)
 - Matching de empresa em 3 niveis: URN > alias > nome normalizado (`src/lib/company-match.ts`)
 - Filtro eliminatorio RN-001: exclusao de funcionarios da empresa atual do candidato (`src/lib/filters.ts`)
+- Auto-exclusao do candidato por URN (`src/lib/filters.ts`)
 - Extracao de empresa atual com cross-validacao endDate + interval (`src/lib/linkedin-types.ts`)
 - Calculo de sobreposicao temporal em meses inclusivos (`src/lib/overlap.ts`)
-- Classificacao de relacionamento em 5 tipos (`src/lib/relationship.ts`)
-- 75 testes automatizados passando (vitest)
+- Classificacao de relacionamento em 5 tipos, com avaliacao de todos os cargos na empresa-alvo (`src/lib/relationship.ts`)
+- Pipeline completo: excludeSelf -> RN-001 -> overlap >= 3m -> relationship -> score -> rank (`src/lib/pipeline.ts`)
+- Mapeamento de resposta HDW para tipos internos com `any_company_id` (`src/lib/discovery.ts`)
+- 107 testes automatizados passando (vitest)
 - API route stub com pipeline documentado (`src/app/api/references/route.ts`)
 
 ### Pendente
 
-- Substituir `past_company_id` por `any_company_id` na logica de busca
-- Adicionar auto-exclusao do candidato por URN
-- Criar funcao `apiResponseToReferenceCandidate()` para mapear resposta HDW para tipos internos
-- Implementar scoring/ranking usando overlap + relationship
-- Integrar overlap e relationship no pipeline da API route
-- Validar integracao real end-to-end no fluxo do produto
+- Validar integracao real end-to-end no fluxo do produto (HDW conectado ao pipeline)
 - Frontend (inalterado desde o inicio, nao faz parte do escopo atual)
 
 ## 3. Regras de Negocio Aprovadas
@@ -42,13 +40,13 @@ Detalhes completos em `docs/business-rules.md` e `CLAUDE.md`.
 - Matching de empresa: URN (definitivo) > alias > nome normalizado (min 8 caracteres)
 - Quando ambos URNs existem e diferem -> empresas diferentes (sem fallback para nome)
 
-### RN-002: Auto-exclusao do candidato (aprovada, nao implementada)
+### RN-002: Auto-exclusao do candidato (implementada)
 
-O proprio candidato deve ser removido dos resultados por URN.
+O proprio candidato e removido dos resultados por URN via `excludeSelf()` em `src/lib/filters.ts`.
 
-### RN-003: Sobreposicao minima de 3 meses (aprovada, nao implementada no pipeline)
+### RN-003: Sobreposicao minima de 3 meses (implementada)
 
-Logica de calculo implementada em `src/lib/overlap.ts`, mas ainda nao integrada como filtro no pipeline.
+Filtro integrado no pipeline (`src/lib/pipeline.ts`). Cargos nao operacionais (investor/advisor/mentor) bypasses o minimo.
 
 ### Classificacao de relacionamento (implementada em `src/lib/relationship.ts`)
 
@@ -62,9 +60,13 @@ Logica de calculo implementada em `src/lib/overlap.ts`, mas ainda nao integrada 
 
 Regra: lideranca nao e inferida apenas pelo titulo (founder/CEO/VP). Requer overlap temporal + diferenca de senioridade.
 
-### Scoring (ainda nao implementado)
+**Mudanca de cargo:** quando uma pessoa teve multiplos cargos na mesma empresa (ex: Manager -> Advisor), a classificacao considera TODOS os cargos com sobreposicao temporal. Cargos operacionais tem prioridade sobre nao operacionais. Se a pessoa teve overlap operacional em qualquer cargo, esse define a classificacao. Apenas quando todos os overlaps sao nao operacionais e que o tipo `non_operational` e atribuido.
 
-Criterios previstos: overlap em meses, tipo de relacionamento, senioridade relativa. Logica ainda nao definida.
+### Scoring (implementado em `src/lib/pipeline.ts`)
+
+- Base por tipo: possible_leadership (100), operational_overlap (80), non_operational (40), no_overlap (10), insufficient_data (0)
+- Bonus por overlap: min(overlapMonths, 24)
+- Bonus por senioridade: executive (15), senior (10), mid (5), junior (2), unknown (0)
 
 ## 4. Integracao HDW (Anysite API)
 
@@ -126,24 +128,19 @@ A API route (`src/app/api/references/route.ts`) tem o pipeline documentado em co
 ## 7. Git e Deploy
 
 - **Branch:** `claude/sweet-faraday-b9zmdx`
-- **Ultimo commit:** `7028078` - Document any_company_id test results
 - **Commits relevantes:**
   - Tipos internos, validacao, company-match, filtro RN-001, testes
   - Auditoria e hardening de RN-001 (cross-validacao endDate, URN short-circuit, MIN_NAME_LENGTH)
   - Modulos overlap.ts e relationship.ts com 43 testes usando dados reais
   - Documentacao de resultados any_company_id
-- **Mudancas pendentes:** nenhuma (working tree limpa)
+  - Motor: any_company_id, auto-exclusao por URN, pipeline completo com scoring
+  - Fix: assessRelationship avalia todos os cargos na empresa-alvo (mudanca de funcao)
 - **Deploy:** nenhum realizado. Nao fazer merge nem deploy sem autorizacao.
 
 ## 8. Proximo Passo
 
-Implementar tres alteracoes no motor:
-
-1. Substituir `past_company_id` por `any_company_id` na busca de empresas anteriores
-2. Adicionar auto-exclusao do candidato por URN nos resultados
-3. Integrar overlap (minimo 3 meses) e relationship no pipeline de scoring
-
-Adicionar testes automatizados para as tres alteracoes.
+- Validar integracao real end-to-end (HDW conectado ao pipeline na API route)
+- Frontend
 
 **Aguardar autorizacao antes de qualquer chamada paga, merge ou deploy.**
 
