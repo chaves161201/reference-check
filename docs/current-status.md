@@ -139,7 +139,11 @@ A API route (`src/app/api/references/route.ts`) esta conectada ao HDW client (`s
 | 5 | Perfil (validacao formato real) | `/linkedin/user` | 1 | 5/8 |
 | 6 | Busca (validacao formato real) | `search_sql_users` | 1 | 6/8 |
 
-**Saldo: 2 creditos restantes de 8. Nenhuma chamada paga sem autorizacao explicita.**
+| 7 | Busca formato search (validacao) | `search_sql_users` | 1 | 7 |
+| 8 | Busca confirmacao enrichment | `search_sql_users` | 1 | 8 |
+| 9 | Busca count=2 (confirmar formato) | `search_sql_users` | 1 | 9 |
+
+**Total: 9 creditos consumidos. Cap removido pelo usuario.**
 
 ## 7. Git e Deploy
 
@@ -151,7 +155,7 @@ A API route (`src/app/api/references/route.ts`) esta conectada ao HDW client (`s
   - Documentacao de resultados any_company_id
   - Motor: any_company_id, auto-exclusao por URN, pipeline completo com scoring
   - Fix: assessRelationship avalia todos os cargos na empresa-alvo (mudanca de funcao)
-- **Testes:** 136 passando (8 arquivos)
+- **Testes:** 153 passando (9 arquivos)
 - **Deploy:** nenhum realizado. Nao fazer merge nem deploy sem autorizacao.
 
 ## 8. Validacao do Formato Real da API (2026-10-28)
@@ -183,25 +187,57 @@ A API route (`src/app/api/references/route.ts`) esta conectada ao HDW client (`s
 
 A URL `linkedin.com/in/arthurchaves` retorna um Designer Grafico de Santa Catarina, nao o Arthur da Conta Simples/Push Matcha. Isso nao afeta a validacao de formato (confirmamos a estrutura), mas um teste end-to-end real precisara da URL correta do candidato.
 
-## 9. Questao Aberta: Search via REST
+## 9. Search via REST: Confirmado e Resolvido
 
-O MCP `execute` retorna resultados achatados (sem `experience[]`). O `get_page` retorna registros completos. Se a REST API em `api.anysite.io` se comportar como o MCP execute, `searchByCompany` retornara perfis sem historico de experiencia, e o pipeline nao conseguira avaliar sobreposicao temporal.
+**Confirmado (2026-10-28):** `execute` retorna itens achatados sem `experience[]`. `get_page` retorna registros completos com `experience[]` (gratuito, 7 dias de cache).
 
-**Opcoes se confirmado:**
-1. Fazer fetch individual de cada perfil retornado na busca (custo: N creditos)
-2. Verificar se a REST API tem equivalente ao `get_page` do MCP
-3. Verificar se parametros adicionais forcem o retorno de `experience[]`
+**Impacto no produto:** A REST API em `api.anysite.io` provavelmente se comporta como `execute` (mesma API por baixo). O `searchByCompany` em `hdw-client.ts` retornaria perfis sem historico.
 
-**Status:** nao testado. Requer 1 chamada real para confirmar. Nao foi feita para economizar creditos.
+**Solucao implementada:** Enrichment automatico em `searchByCompany`:
+- Se os resultados da busca vierem sem `experience[]`, faz `fetchProfile` individual para cada perfil
+- Custo: N creditos adicionais (1 por perfil). Para Push Matcha (45 resultados), custo total = 1 (busca) + 45 (enrich) = 46 creditos
+- Fallback gracioso: se um enrich falhar, usa o perfil original (sem experiencia, classificado como `insufficient_data`)
 
-## 10. Proximo Passo Recomendado
+**Alternativa futura:** Verificar se a REST API aceita `response_fields` ou parametro equivalente para incluir `experience[]` direto na busca.
 
-1. **Testar chamada REST real** (1 credito): confirmar se `searchByCompany` via REST retorna `experience[]` ou dados achatados
-2. Se achatados: implementar enriquecimento individual ou get_page equivalente
-3. **Teste end-to-end** com URL correta do candidato (1 credito restante)
-4. Frontend
+## 10. Bug Corrigido: extractTargetCompanyUrn
 
-**Aguardar autorizacao antes de qualquer chamada paga, merge ou deploy.**
+`extractTargetCompanyUrn` buscava a primeira experiencia com `endDate !== null`. Para Arthur, com 6 cargos encerrados na Conta Simples antes da Push Matcha, retornava Conta Simples (a propria empresa atual) em vez de Push Matcha.
+
+**Correcao:** Agora recebe `currentCompanyUrn` e pula experiencias da empresa atual do candidato.
+
+## 11. Validacao Pipeline com Dados Reais (2026-10-28)
+
+15 testes usando dados reais de 6 perfis da API HDW (Arthur, Bruno Rohlfs, Alice Machado, Stephanie Garcia, Frederico Starling, Gabriel Wanderley).
+
+| Pessoa | Cargo na Push Matcha | Overlap com Arthur | Classificacao | Score |
+|---|---|---|---|---|
+| Bruno Rohlfs | Founder & Rainmaker | 15 meses | possible_leadership | 130 |
+| Gabriel Wanderley | Co-Founder & Creative Art Director | 15 meses | possible_leadership | 130 |
+| Alice Machado | Intern / Influencer Marketing Manager | 15+ meses | operational_overlap | ~97 |
+| Frederico Starling | Growth Analyst | 3 meses | operational_overlap | ~88 |
+| Stephanie Garcia | Community Manager | 0 meses | no_overlap / filtered | - |
+| Arthur Chaves | Sales (self) | - | self_excluded | - |
+
+Todos os resultados corretos. Bruno e Gabriel aparecem como ex-lideres. Alice e Frederico como pares. Stephanie sem overlap. Arthur auto-excluido.
+
+## 12. Limitacoes Conhecidas para Descoberta de Ex-Lideres
+
+1. **Sem dados de organograma:** LinkedIn nao expoe relacao hierarquica. Lideranca e inferida por titulo + overlap temporal, nao confirmada.
+2. **Busca por empresa, nao por equipe:** Retorna todos da empresa, sem filtro por departamento/area. Em empresa grande, o candidato pode nunca ter interagido com a "possivel lideranca".
+3. **Limite de 1000 resultados:** `search_sql_users` retorna no maximo 1000 perfis. Para empresas com milhares de funcionarios, a busca pode nao incluir o lider relevante.
+4. **Heuristica de titulo:** Classificacao de seniority depende de patterns em regex. Titulos ambiguos ou em idiomas nao cobertos podem ser classificados errado.
+5. **Custo de enrichment:** Se a busca retornar perfis sem `experience[]`, enriquecer N perfis custa N creditos. Para empresas grandes com 1000 resultados, isso e caro.
+6. **Dados desatualizados:** Perfis no cache HDW podem ter ate 7 dias. Um funcionario que saiu recentemente pode ainda aparecer como atual.
+
+## 13. Proximo Passo
+
+1. **ANYSITE_API_KEY como env secret:** Para o hdw-client funcionar via REST, a API key precisa ser configurada como environment secret no deploy. O proxy do ambiente de desenvolvimento injeta a key apenas para chamadas MCP, nao para HTTP direto.
+2. **Frontend:** Conectar o formulario ao endpoint POST `/api/references`.
+3. **Otimizacao de enrichment:** Investigar se a REST API aceita parametros para incluir `experience[]` na busca, evitando N+1 chamadas.
+4. **Empresa grande:** Testar com empresa de >100 funcionarios para validar a escalabilidade do enrichment.
+
+**Nao fazer merge nem deploy sem autorizacao.**
 
 ## Referencia
 

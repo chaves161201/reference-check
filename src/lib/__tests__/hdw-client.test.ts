@@ -44,7 +44,7 @@ const realProfile = {
 };
 
 describe("fetchProfile", () => {
-  it("sends correct URL and params to /linkedin/user", async () => {
+  it("sends correct URL, auth header, and params to /api/linkedin/user", async () => {
     mockFetch.mockResolvedValueOnce(
       jsonResponse({ items: [realProfile], total: 1 }),
     );
@@ -55,7 +55,8 @@ describe("fetchProfile", () => {
 
     expect(mockFetch).toHaveBeenCalledOnce();
     const [url, opts] = mockFetch.mock.calls[0];
-    expect(url).toContain("/linkedin/user");
+    expect(url).toContain("/api/linkedin/user");
+    expect(opts.headers["access-token"]).toBeDefined();
     const body = JSON.parse(opts.body);
     expect(body.user).toBe("https://www.linkedin.com/in/arthurchaves");
     expect(body.with_experience).toBe(true);
@@ -132,7 +133,7 @@ describe("searchByCompany", () => {
     await searchByCompany("69919019");
 
     const [url, opts] = mockFetch.mock.calls[0];
-    expect(url).toContain("/linkedin/search/sql/users");
+    expect(url).toContain("/api/linkedin/search/sql/users");
     const body = JSON.parse(opts.body);
     expect(body.any_company_id).toEqual(["69919019"]);
     expect(body.count).toBe(100);
@@ -176,6 +177,32 @@ describe("searchByCompany", () => {
     mockFetch.mockResolvedValueOnce(jsonResponse({ items: [], total: 0 }));
     const result = await searchByCompany("99999");
     expect(result).toEqual([]);
+  });
+
+  it("enriches profiles individually when search returns no experience", async () => {
+    const shortProfile = { ...realProfile, experience: [] };
+    mockFetch.mockResolvedValueOnce(
+      jsonResponse({ items: [shortProfile], total: 1 }),
+    );
+    mockFetch.mockResolvedValueOnce(
+      jsonResponse({ items: [realProfile], total: 1 }),
+    );
+
+    const result = await searchByCompany("69919019");
+    expect(mockFetch).toHaveBeenCalledTimes(2);
+    expect(result[0].experience).toHaveLength(1);
+    const secondUrl = mockFetch.mock.calls[1][0];
+    expect(secondUrl).toContain("/api/linkedin/user");
+  });
+
+  it("skips enrichment when search results already have experience", async () => {
+    mockFetch.mockResolvedValueOnce(
+      jsonResponse({ items: [realProfile], total: 1 }),
+    );
+
+    const result = await searchByCompany("69919019");
+    expect(mockFetch).toHaveBeenCalledTimes(1);
+    expect(result[0].experience).toHaveLength(1);
   });
 });
 

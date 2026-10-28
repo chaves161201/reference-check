@@ -13,9 +13,15 @@ import {
 import { fetchProfile, searchByCompany, HdwError } from "@/lib/hdw-client";
 import type { ExperienceEntry } from "@/lib/linkedin-types";
 
-function extractTargetCompanyUrn(experience: ExperienceEntry[]): string | null {
+function extractTargetCompanyUrn(
+  experience: ExperienceEntry[],
+  currentCompanyUrn: string | null,
+): string | null {
   const previous = experience.find(
-    (e) => e.endDate !== null && e.company.urn,
+    (e) =>
+      e.endDate !== null &&
+      e.company.urn !== "" &&
+      e.company.urn !== currentCompanyUrn,
   );
   return previous?.company.urn ?? null;
 }
@@ -80,7 +86,10 @@ export async function POST(request: NextRequest) {
     const hdwProfile = await fetchProfile(body.linkedinUrl);
     const candidate = hdwProfileToCandidateProfile(hdwProfile);
 
-    const targetCompanyUrn = extractTargetCompanyUrn(candidate.experience);
+    const targetCompanyUrn = extractTargetCompanyUrn(
+      candidate.experience,
+      candidate.currentCompany?.urn ?? null,
+    );
     if (!targetCompanyUrn) {
       return NextResponse.json(
         {

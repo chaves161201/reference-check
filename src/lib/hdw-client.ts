@@ -14,9 +14,14 @@ export class HdwError extends Error {
 }
 
 async function hdwPost<T>(path: string, body: Record<string, unknown>): Promise<T> {
-  const res = await fetch(`${HDW_BASE_URL}${path}`, {
+  const headers: Record<string, string> = {
+    "Content-Type": "application/json",
+    "access-token": process.env.ANYSITE_API_KEY || "",
+  };
+
+  const res = await fetch(`${HDW_BASE_URL}/api${path}`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers,
     body: JSON.stringify(body),
   });
 
@@ -77,5 +82,26 @@ export async function searchByCompany(
     count,
   });
 
-  return extractItems(data);
+  const items = extractItems(data);
+
+  const needsEnrichment = items.length > 0 && items.every(
+    (item) => !item.experience || item.experience.length === 0,
+  );
+
+  if (!needsEnrichment) return items;
+
+  const enriched: HdwProfileResponse[] = [];
+  for (const item of items) {
+    if (!item.url) {
+      enriched.push(item);
+      continue;
+    }
+    try {
+      const full = await fetchProfile(item.url);
+      enriched.push(full);
+    } catch {
+      enriched.push(item);
+    }
+  }
+  return enriched;
 }
