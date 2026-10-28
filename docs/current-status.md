@@ -56,23 +56,132 @@ Campos de historico (quando habilitados via params `with_*`):
 
 ---
 
-## Incompatibilidades: API Real vs Tipos do Motor
+## Teste Real: `/linkedin/search/users`
 
-Ver secao abaixo.
+**Data:** 2026-10-28
+**Status:** Falha parcial (auto-resolve incorreto)
+**Creditos consumidos:** 1
+
+### Endpoint testado
+
+- **Source:** linkedin
+- **Category:** search
+- **Endpoint:** search_users
+- **Parametros usados:** `{"current_company": "Conta Simples", "count": 10}`
+
+### Resultado
+
+O auto-resolve de `current_company: "Conta Simples"` **nao resolveu corretamente**. Retornou 10 pessoas em Brussels/EU (European Commission, NATO, Doctolib, Bloomberg) sem nenhuma conexao com a fintech brasileira Conta Simples.
+
+### Campos retornados (search_users)
+
+Resposta mais leve que `/linkedin/user`:
+- `internal_id`, `urn` (como `fsd_profile`), `name`, `alias`, `url`
+- `image`, `headline`, `location`, `open_to_work`
+
+Campos **ausentes** vs `/linkedin/user`:
+- Sem `experience[]`, `education[]`, `description`, `top_skills[]`
+- Sem `follower_count`, `connection_count`
+- Sem `country_code`, `country`, `city` separados
+
+### Parametros disponíveis (via discover)
+
+| Parametro | Tipo | Uso |
+|---|---|---|
+| `keywords` | string | Busca em todo o perfil |
+| `first_name` | string | Nome exato |
+| `last_name` | string | Sobrenome exato |
+| `job_title` | string | Palavra exata no titulo |
+| `company_keywords` | string | Palavra exata no nome da empresa |
+| `school_keywords` | string | Palavra exata na escola |
+| `current_company` | URN[] ou string | Empresa atual (auto-resolve por texto) |
+| `past_company` | URN[] ou string | Empresa anterior (auto-resolve por texto) |
+| `location` | URN[] ou string | Localizacao (auto-resolve) |
+| `industry` | URN[] ou string | Industria (auto-resolve) |
+| `education` | URN[] ou string | Instituicao (auto-resolve) |
+| `profile_language` | string[] | Idioma do perfil (ISO 639-1) |
+| `count` | int (max 500) | Maximo de resultados |
+
+### Descoberta critica: auto-resolve e unreliable
+
+O parametro `current_company` aceita texto e "auto-resolve" para URN. Mas para "Conta Simples", resolveu para outra empresa (provavelmente europeia).
+
+**Solucao recomendada para o motor:**
+1. Usar o URN da empresa obtido via `/linkedin/user` (campo `experience[].company.urn`)
+2. Exemplo: a Conta Simples tem URN `company:12999304`
+3. Passar como `current_company: [{"type": "company", "value": "12999304"}]`
+4. Alternativa: usar `company_keywords: "Conta Simples"` (busca textual, sem resolve)
+
+### Existe tambem: `search_sql_users`
+
+Endpoint alternativo com filtros muito mais granulares:
+- `current_company_id` (aceita ID numerico direto)
+- `any_company_id` (qualquer empresa, atual ou passada)
+- `past_company_id` (so empresas anteriores)
+- `current_title`, `any_title`, `seniority`, `function`
+- `country`, `location`, filtros de tenure, promotions, etc.
+- `dry_run: true` para contar resultados sem consumir dados
+- Max 1000 resultados
+
+**Este endpoint e mais adequado para o fluxo de referencias** porque permite filtrar por empresa especifica via ID numerico (sem depender de auto-resolve).
 
 ---
 
-## Proximos Testes Planejados
+## Incompatibilidades: API Real vs Tipos do Motor
 
-- `/linkedin/search/users` com filtro por empresa (Conta Simples)
-- Custo estimado: 1 credito
-- Objetivo: validar busca de colegas/ex-colegas para o fluxo de referencias
+### `ReferenceResult` vs resposta da API
+
+| Campo do motor | Fonte na API | Status |
+|---|---|---|
+| `id: string` | `internal_id` ou `urn` | OK |
+| `name: string` | `name` | OK |
+| `role: string` | `experience[].position` | OK (requer `/linkedin/user`, nao vem no search) |
+| `company: string` | `experience[].company.name` | OK (requer `/linkedin/user`) |
+| `relationship: string` | NAO EXISTE | Precisa ser inferido por logica propria |
+| `period: string` | `experience[].period` ou `interval` | OK (requer `/linkedin/user`) |
+| `linkedinUrl?: string` | `url` | OK |
+
+### Problemas identificados
+
+1. **`relationship` nao existe na API.** Determinar "ex-lider", "par", "subordinado" exige cruzamento de datas, cargos e empresa. Requer Claude API ou heuristica.
+2. **Search nao retorna historico.** O `/linkedin/search/users` retorna apenas headline e location. Para obter cargo, empresa e periodo, cada candidato precisa de uma chamada individual a `/linkedin/user` (1 credito cada).
+3. **Auto-resolve de empresa e unreliable.** Nomes ambiguos ou em portugues podem resolver para empresas erradas. Usar URN numerico e obrigatorio para confiabilidade.
+4. **Tipo `ReferenceResult` e insuficiente.** Falta: `headline`, `image`, `company.urn`, `follower_count`. Cards ricos de referencia precisam de mais campos.
+
+---
+
+## Fluxo recomendado para o motor (baseado nos testes)
+
+```
+1. Usuario envia URL do perfil
+2. /linkedin/user (1 credito) -> extrai experience[].company.urn de cada empresa
+3. Para cada empresa relevante:
+   /linkedin/search/users com current_company URN (1 credito)
+   OU /linkedin/search/sql/users com current_company_id (1 credito)
+4. Filtrar resultados (remover o proprio usuario)
+5. Para cada candidato a referencia:
+   /linkedin/user (1 credito) -> obter cargo, periodo, descricao
+6. Claude API -> inferir tipo de relacao (lider/par/subordinado)
+7. Retornar ReferenceResult[]
+```
+
+**Custo estimado por busca completa:** 1 + N_empresas + N_candidatos creditos
+
+---
+
+## Proximos Testes Sugeridos
+
+1. `/linkedin/search/users` com `current_company` via URN `company:12999304` (1 credito)
+   Objetivo: validar que o URN resolve corretamente onde o texto falhou
+2. Alternativamente: `search_sql_users` com `current_company_id: ["12999304"]` (1 credito)
+   Objetivo: testar endpoint mais granular, sem depender de auto-resolve
 
 ---
 
 ## Controle de Creditos
 
-| Chamada | Endpoint | Creditos | Acumulado |
-|---|---|---|---|
-| 1 | `/linkedin/user` (perfil completo) | 1 | 1/8 |
-| - | Proximo: `/linkedin/search/users` | ~1 (estimado) | 2/8 |
+| # | Chamada | Endpoint | Creditos | Acumulado |
+|---|---|---|---|---|
+| 1 | Perfil completo | `/linkedin/user` | 1 | 1/8 |
+| 2 | Busca por empresa (auto-resolve falhou) | `/linkedin/search/users` | 1 | 2/8 |
+| - | Proximo: busca com URN | `/linkedin/search/users` ou `search_sql_users` | ~1 (estimado) | 3/8 |
