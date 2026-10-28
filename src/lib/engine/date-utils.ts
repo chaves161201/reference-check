@@ -70,6 +70,17 @@ function currentDateMonths(): number {
   return now.getFullYear() * 12 + (now.getMonth() + 1);
 }
 
+const MONTH_NAMES_SHORT = [
+  "Jan", "Fev", "Mar", "Abr", "Mai", "Jun",
+  "Jul", "Ago", "Set", "Out", "Nov", "Dez",
+];
+
+function monthsToLabel(m: number): string {
+  const month = m % 12 || 12;
+  const year = (m - month) / 12;
+  return `${MONTH_NAMES_SHORT[month - 1]} ${year}`;
+}
+
 export function calculateOverlap(
   targetExp: WorkExperience,
   candidateExp: WorkExperience
@@ -136,18 +147,24 @@ export function calculateOverlap(
     };
   }
 
+  const periodStart = monthsToLabel(overlapStart);
+  const periodEnd = overlapEnd === now ? "atual" : monthsToLabel(overlapEnd);
+  const periodDescription = `${periodStart} - ${periodEnd}`;
+
   if (months < 3) {
     return {
       months,
       confirmed: true,
       reason: `Sobreposição de ${months} mês(es), abaixo do mínimo de 3 meses.`,
+      periodDescription,
     };
   }
 
   return {
     months,
     confirmed: true,
-    reason: `Sobreposição confirmada de ${months} meses.`,
+    reason: `Sobreposição confirmada de ${months} meses (${periodDescription}).`,
+    periodDescription,
   };
 }
 

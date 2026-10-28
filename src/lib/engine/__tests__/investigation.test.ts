@@ -17,17 +17,15 @@ describe("InvestigationEngine", () => {
         (c) => c.profile.name === "Ricardo Ferreira"
       );
       expect(ricardo).toBeDefined();
-      expect(ricardo!.classification).not.toBe("same-company");
-      expect(ricardo!.classification).not.toBe("insufficient-data");
+      expect(ricardo!.classification).toBe("confirmed-leader");
 
-      const ricardoInteraction = ricardo!.evidences.some(
+      const ricardoClue = ricardo!.evidences.some(
         (e) => e.category === "explicit-clue"
       );
-      expect(ricardoInteraction).toBe(true);
+      expect(ricardoClue).toBe(true);
 
       expect(result.budget.spent).toBeGreaterThan(0);
       expect(result.budget.spent).toBeLessThanOrEqual(36);
-
       expect(result.limitations.length).toBeGreaterThan(0);
     });
 
@@ -40,7 +38,6 @@ describe("InvestigationEngine", () => {
       const ricardo = result.candidates.find(
         (c) => c.profile.name === "Ricardo Ferreira"
       );
-
       expect(ricardo).toBeDefined();
 
       const clueEvidence = ricardo!.evidences.find(
@@ -76,10 +73,43 @@ describe("InvestigationEngine", () => {
         }
       }
     });
+
+    it("overlap period for Ana/Ricardo starts at March 2022, not January 2021", async () => {
+      const engine = new InvestigationEngine(new MockDataProvider(), 36);
+      const result = await engine.investigate(
+        "https://linkedin.com/in/ana-silva"
+      );
+
+      const ricardo = result.candidates.find(
+        (c) => c.profile.name === "Ricardo Ferreira"
+      );
+      expect(ricardo).toBeDefined();
+      expect(ricardo!.overlap.confirmed).toBe(true);
+      expect(ricardo!.overlap.periodDescription).toContain("Mar 2022");
+      expect(ricardo!.overlap.periodDescription).not.toContain("Jan 2021");
+    });
+
+    it("clue-resolved candidates are validated before company search", async () => {
+      const engine = new InvestigationEngine(new MockDataProvider(), 36);
+      const result = await engine.investigate(
+        "https://linkedin.com/in/ana-silva"
+      );
+
+      const ricardo = result.candidates.find(
+        (c) => c.profile.name === "Ricardo Ferreira"
+      );
+      expect(ricardo).toBeDefined();
+      expect(ricardo!.classification).toBe("confirmed-leader");
+
+      const hasPistaEvidence = ricardo!.evidences.some(
+        (e) => e.fact.includes("pista")
+      );
+      expect(hasPistaEvidence).toBe(true);
+    });
   });
 
   describe("Scenario 2: Large company (MegaCorp, ~52k employees)", () => {
-    it("prioritizes interaction-first strategy for large companies", async () => {
+    it("classifies Juliana as confirmed-leader via explicit clue", async () => {
       const engine = new InvestigationEngine(new MockDataProvider(), 36);
       const result = await engine.investigate(
         "https://linkedin.com/in/carlos-mendes"
@@ -91,11 +121,28 @@ describe("InvestigationEngine", () => {
         (c) => c.profile.name === "Juliana Costa"
       );
       expect(juliana).toBeDefined();
+      expect(juliana!.classification).toBe("confirmed-leader");
 
-      const julInteractions = juliana!.evidences.filter(
+      const julClue = juliana!.evidences.filter(
         (e) => e.category === "explicit-clue"
       );
-      expect(julInteractions.length).toBeGreaterThan(0);
+      expect(julClue.length).toBeGreaterThan(0);
+    });
+
+    it("Fernando (VP + reaction only) classified as same-company, NOT same-team", async () => {
+      const engine = new InvestigationEngine(new MockDataProvider(), 36);
+      const result = await engine.investigate(
+        "https://linkedin.com/in/carlos-mendes"
+      );
+
+      const fernando = result.candidates.find(
+        (c) => c.profile.name === "Fernando Alves"
+      );
+      if (fernando) {
+        expect(fernando.classification).not.toBe("same-team");
+        expect(fernando.classification).not.toBe("likely-leader");
+        expect(fernando.classification).toBe("same-company");
+      }
     });
 
     it("logs all queries in budget", async () => {
@@ -153,6 +200,8 @@ describe("InvestigationEngine", () => {
 
       if (lucia) {
         expect(lucia.classification).not.toBe("confirmed-leader");
+        expect(lucia.classification).not.toBe("likely-leader");
+        expect(lucia.classification).toBe("same-company");
 
         const inferredLeadership = lucia.evidences.find(
           (e) =>
@@ -160,6 +209,21 @@ describe("InvestigationEngine", () => {
             e.fact.includes("liderança")
         );
         expect(inferredLeadership).toBeDefined();
+      }
+    });
+
+    it("reaction alone does NOT prove same-team participation", async () => {
+      const engine = new InvestigationEngine(new MockDataProvider(), 36);
+      const result = await engine.investigate(
+        "https://linkedin.com/in/carlos-mendes"
+      );
+
+      const fernando = result.candidates.find(
+        (c) => c.profile.name === "Fernando Alves"
+      );
+
+      if (fernando) {
+        expect(fernando.classification).not.toBe("same-team");
       }
     });
 
@@ -178,6 +242,19 @@ describe("InvestigationEngine", () => {
 
       expect(categories.has("verified")).toBe(true);
       expect(categories.has("inferred")).toBe(true);
+    });
+
+    it("relationship=0 keeps score low (max 7.5) regardless of professional score", async () => {
+      const engine = new InvestigationEngine(new MockDataProvider(), 36);
+      const result = await engine.investigate(
+        "https://linkedin.com/in/ana-silva"
+      );
+
+      for (const c of result.candidates) {
+        if (c.scores.relationship === 0) {
+          expect(c.scores.total).toBeLessThanOrEqual(7.5);
+        }
+      }
     });
 
     it("deduplicates candidates across companies", async () => {
@@ -201,6 +278,40 @@ describe("InvestigationEngine", () => {
         (c) => c.profile.name === "Ana Silva"
       );
       expect(selfRef).toBeUndefined();
+    });
+
+    it("confirmed-leader always ranks higher than same-company", async () => {
+      const engine = new InvestigationEngine(new MockDataProvider(), 36);
+      const result = await engine.investigate(
+        "https://linkedin.com/in/ana-silva"
+      );
+
+      const confirmed = result.candidates.filter(
+        (c) => c.classification === "confirmed-leader"
+      );
+      const sameCompany = result.candidates.filter(
+        (c) => c.classification === "same-company"
+      );
+
+      if (confirmed.length > 0 && sameCompany.length > 0) {
+        const minConfirmed = Math.min(...confirmed.map((c) => c.scores.total));
+        const maxSameCompany = Math.max(
+          ...sameCompany.map((c) => c.scores.total)
+        );
+        expect(minConfirmed).toBeGreaterThan(maxSameCompany);
+      }
+    });
+
+    it("limitations include warning about reactions not proving team membership", async () => {
+      const engine = new InvestigationEngine(new MockDataProvider(), 36);
+      const result = await engine.investigate(
+        "https://linkedin.com/in/ana-silva"
+      );
+
+      const reactionWarning = result.limitations.some(
+        (l) => l.toLowerCase().includes("reação")
+      );
+      expect(reactionWarning).toBe(true);
     });
   });
 });

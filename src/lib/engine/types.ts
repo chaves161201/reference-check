@@ -85,6 +85,8 @@ export type InteractionType =
   | "mention"
   | "post-interaction";
 
+export type InteractionStrength = "strong" | "moderate" | "weak";
+
 export interface InteractionEvidence {
   type: InteractionType;
   sourceId: string;
@@ -138,6 +140,7 @@ export interface OverlapResult {
   months: number | null;
   confirmed: boolean;
   reason: string;
+  periodDescription?: string;
 }
 
 export interface ValidationResult {

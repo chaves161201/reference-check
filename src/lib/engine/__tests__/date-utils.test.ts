@@ -115,4 +115,52 @@ describe("calculateOverlap", () => {
     expect(result.months).toBe(0);
     expect(result.reason).toContain("Sem sobreposição de anos");
   });
+
+  it("Ana/Ricardo scenario: overlap starts at Ana's start (March 2022), not Ricardo's (Jan 2021)", () => {
+    const ana = makeExp("TechStartup", "March 2022");
+    const ricardo = makeExp("TechStartup", "January 2021");
+
+    const result = calculateOverlap(ana, ricardo);
+    expect(result.confirmed).toBe(true);
+    expect(result.months).toBeGreaterThan(0);
+    expect(result.periodDescription).toBeDefined();
+    expect(result.periodDescription).toContain("Mar 2022");
+    expect(result.periodDescription).not.toContain("Jan 2021");
+  });
+
+  it("returns periodDescription with correct intersection dates", () => {
+    const target = makeExp("Co", "January 2020", "December 2022");
+    const candidate = makeExp("Co", "June 2021", "June 2023");
+
+    const result = calculateOverlap(target, candidate);
+    expect(result.periodDescription).toBeDefined();
+    expect(result.periodDescription).toContain("Jun 2021");
+    expect(result.periodDescription).toContain("Dez 2022");
+  });
+
+  it("shows 'atual' when both positions are current", () => {
+    const target = makeExp("Co", "January 2022");
+    const candidate = makeExp("Co", "June 2022");
+
+    const result = calculateOverlap(target, candidate);
+    expect(result.periodDescription).toContain("atual");
+    expect(result.periodDescription).toContain("Jun 2022");
+  });
+
+  it("does not return periodDescription for year-only dates", () => {
+    const target = makeExp("Co", "2020", "2022");
+    const candidate = makeExp("Co", "2021", "2023");
+
+    const result = calculateOverlap(target, candidate);
+    expect(result.periodDescription).toBeUndefined();
+  });
+
+  it("does not return periodDescription when no overlap", () => {
+    const target = makeExp("Co", "January 2020", "December 2020");
+    const candidate = makeExp("Co", "January 2022", "December 2022");
+
+    const result = calculateOverlap(target, candidate);
+    expect(result.months).toBe(0);
+    expect(result.periodDescription).toBeUndefined();
+  });
 });

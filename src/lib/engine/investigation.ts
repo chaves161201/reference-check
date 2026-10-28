@@ -19,6 +19,7 @@ const LIMITATIONS = [
   "Sobreposição de período requer datas completas (mês + ano). Datas só com ano não são tratadas como sobreposição confirmada.",
   "O mínimo de 3 meses de sobreposição é exigido para considerar relação relevante.",
   "Interações em posts e endorsements indicam proximidade, mas não provam hierarquia.",
+  "Uma reação isolada não comprova participação na mesma equipe.",
   "Valide as informações diretamente antes de usar como referência profissional.",
 ];
 
@@ -32,9 +33,11 @@ export class InvestigationEngine {
   }
 
   async investigate(linkedinUrl: string): Promise<InvestigationResult> {
+    // Stage 1: Profile analysis (extract clues, identify companies)
     const analyzer = new DefaultProfileAnalyzer(this.provider, this.budget);
     const analysis = await analyzer.analyze(linkedinUrl);
 
+    // Stage 2: Collect interactions (endorsements, posts)
     const collector = new DefaultEvidenceCollector(this.provider, this.budget);
     const allInteractions: InteractionEvidence[] = [];
 
@@ -50,6 +53,7 @@ export class InvestigationEngine {
       allInteractions.push(...interactions);
     }
 
+    // Stage 3: Resolve name clues to specific people
     const resolver = new DefaultClueResolver(this.provider, this.budget);
     const resolvedClues = await resolver.resolve(
       analysis.clues,
@@ -72,6 +76,54 @@ export class InvestigationEngine {
     const seenIds = new Set<string>();
     const expander = new DefaultAdaptiveExpander();
 
+    // Stage 4: Validate clue-resolved candidates FIRST
+    // Specific evidence (name mentions, relationship hints) takes priority
+    // over broad company search results.
+    for (const rc of resolvedClues) {
+      if (!rc.resolvedPerson) continue;
+      if (seenIds.has(rc.resolvedPerson.id)) continue;
+      if (rc.resolvedPerson.id === analysis.profile.id) continue;
+      if (
+        rc.resolvedPerson.name.toLowerCase() ===
+        analysis.profile.name.toLowerCase()
+      )
+        continue;
+      seenIds.add(rc.resolvedPerson.id);
+
+      const matchCompany =
+        analysis.companies.find((c) =>
+          rc.resolvedPerson!.experiences.some(
+            (e) =>
+              e.company.toLowerCase() === c.company.name.toLowerCase()
+          )
+        ) ?? analysis.companies[0];
+
+      if (!matchCompany) continue;
+
+      const validation = validator.validate(
+        rc.resolvedPerson,
+        analysis.profile,
+        matchCompany
+      );
+
+      candidates.push({
+        profile: rc.resolvedPerson,
+        company: matchCompany.company.name,
+        evidences: [
+          ...validation.evidences,
+          {
+            fact: `Identificado via pista: "${rc.originalClue.text}"`,
+            category: "explicit-clue",
+            source: rc.method,
+          },
+        ],
+        scores: validation.scores,
+        classification: validation.classification,
+        overlap: validation.overlap,
+      });
+    }
+
+    // Stage 5: Expand with company search if more candidates needed
     for (const priority of analysis.priorities) {
       const company = analysis.companies.find(
         (c) => c.company.name === priority.companyName
@@ -83,7 +135,11 @@ export class InvestigationEngine {
       for (const candidate of results) {
         if (seenIds.has(candidate.id)) continue;
         if (candidate.id === analysis.profile.id) continue;
-        if (candidate.name.toLowerCase() === analysis.profile.name.toLowerCase()) continue;
+        if (
+          candidate.name.toLowerCase() ===
+          analysis.profile.name.toLowerCase()
+        )
+          continue;
         seenIds.add(candidate.id);
 
         const validation = validator.validate(
@@ -115,39 +171,6 @@ export class InvestigationEngine {
       );
 
       if (strategy.type === "stop") break;
-    }
-
-    for (const rc of resolvedClues) {
-      if (!rc.resolvedPerson) continue;
-      if (seenIds.has(rc.resolvedPerson.id)) continue;
-      seenIds.add(rc.resolvedPerson.id);
-
-      const matchCompany = analysis.companies[0];
-      if (!matchCompany) continue;
-
-      const validation = validator.validate(
-        rc.resolvedPerson,
-        analysis.profile,
-        matchCompany
-      );
-
-      if (validation.classification !== "insufficient-data") {
-        candidates.push({
-          profile: rc.resolvedPerson,
-          company: matchCompany.company.name,
-          evidences: [
-            ...validation.evidences,
-            {
-              fact: `Identificado via pista: "${rc.originalClue.text}"`,
-              category: "explicit-clue",
-              source: rc.method,
-            },
-          ],
-          scores: validation.scores,
-          classification: validation.classification,
-          overlap: validation.overlap,
-        });
-      }
     }
 
     candidates.sort((a, b) => b.scores.total - a.scores.total);
