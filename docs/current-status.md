@@ -159,13 +159,27 @@ Endpoint alternativo com filtros muito mais granulares:
    /linkedin/search/users com current_company URN (1 credito)
    OU /linkedin/search/sql/users com current_company_id (1 credito)
 4. Filtrar resultados (remover o proprio usuario)
-5. Para cada candidato a referencia:
+5. >>> excludeCurrentCoworkers() <<<  OBRIGATORIO (RN-001)
+6. Para cada candidato aceito:
    /linkedin/user (1 credito) -> obter cargo, periodo, descricao
-6. Claude API -> inferir tipo de relacao (lider/par/subordinado)
-7. Retornar ReferenceResult[]
+7. Claude API -> inferir tipo de relacao (lider/par/subordinado)
+8. Retornar ReferenceResult[]
 ```
 
 **Custo estimado por busca completa:** 1 + N_empresas + N_candidatos creditos
+
+---
+
+## Regra de Negocio Implementada: RN-001
+
+**Exclusao de funcionarios da empresa atual** - implementada em `src/lib/filters.ts`
+
+- Filtro obrigatorio em todos os caminhos, antes de scoring/ranking
+- Vinculo atual confirmado -> excluido
+- Vinculo ambiguo -> excluido
+- Ex-funcionario com saida confirmada -> elegivel
+- 9 testes automatizados cobrindo todos os cenarios
+- Ver `docs/business-rules.md` para detalhes completos
 
 ---
 

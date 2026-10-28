@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import type { ReferenceSearchRequest, ReferenceSearchResponse } from "@/lib/types";
 import { validateLinkedInUrl } from "@/lib/validation";
+import { excludeCurrentCoworkers } from "@/lib/filters";
+import type { CompanyIdentifier, ReferenceCandidate } from "@/lib/linkedin-types";
+import { extractCurrentCompany } from "@/lib/linkedin-types";
 
 export async function POST(request: NextRequest) {
   let body: ReferenceSearchRequest;
@@ -30,9 +33,24 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  // TODO: integrar com HDW/Anysite para busca real de dados do LinkedIn
-  // TODO: integrar com Claude API para análise de relações profissionais
-  // TODO: integrar com banco de dados para cache e histórico
+  // TODO: buscar perfil do candidato via HDW /linkedin/user
+  // TODO: buscar candidatos a referencia via HDW /linkedin/search
+  // TODO: enriquecer candidatos com /linkedin/user individual
+  // TODO: classificar relacao via Claude API
+
+  // Stub: quando a integracao estiver pronta, o fluxo sera:
+  // 1. fetchCandidateProfile(body.linkedinUrl) -> CandidateProfile
+  // 2. candidateCurrentCompany = extractCurrentCompany(profile.experience)
+  // 3. rawReferences = searchReferences(profile, body.referenceType)
+  // 4. { accepted } = excludeCurrentCoworkers(candidateCurrentCompany, rawReferences)  <-- OBRIGATORIO
+  // 5. scored = scoreAndRank(accepted)
+  // 6. return mapped ReferenceResult[]
+
+  const stubCandidateCompany: CompanyIdentifier | null = null;
+  const stubReferences: ReferenceCandidate[] = [];
+  const { accepted } = excludeCurrentCoworkers(stubCandidateCompany, stubReferences);
+
+  void accepted;
 
   await new Promise((resolve) => setTimeout(resolve, 1500));
 
