@@ -127,7 +127,9 @@ A API route (`src/app/api/references/route.ts`) tem o pipeline documentado em co
 
 ## 7. Git e Deploy
 
-- **Branch:** `claude/sweet-faraday-b9zmdx`
+- **Branch atual:** `claude/friendly-goldberg-wumyv7`
+- **Branch anterior:** `claude/sweet-faraday-b9zmdx` (merged via fast-forward em 2026-10-28)
+- **Recuperacao:** estado completo da sessao anterior recuperado por fast-forward merge. 9 commits, +3.327 linhas, 0 conflitos. 107 testes confirmados passando apos merge.
 - **Commits relevantes:**
   - Tipos internos, validacao, company-match, filtro RN-001, testes
   - Auditoria e hardening de RN-001 (cross-validacao endDate, URN short-circuit, MIN_NAME_LENGTH)
@@ -139,8 +141,9 @@ A API route (`src/app/api/references/route.ts`) tem o pipeline documentado em co
 
 ## 8. Proximo Passo
 
-- Validar integracao real end-to-end (HDW conectado ao pipeline na API route)
-- Frontend
+1. **Corrigir classificacao de cargos em `src/lib/relationship.ts`** (proximo ajuste aprovado)
+2. Validar integracao real end-to-end (HDW conectado ao pipeline na API route)
+3. Frontend
 
 **Aguardar autorizacao antes de qualquer chamada paga, merge ou deploy.**
 
