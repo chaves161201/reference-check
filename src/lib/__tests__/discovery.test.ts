@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import {
   buildSearchParams,
   apiResponseToReferenceCandidate,
+  hdwProfileToCandidateProfile,
   type HdwProfileResponse,
 } from "../discovery";
 
@@ -156,5 +157,94 @@ describe("apiResponseToReferenceCandidate", () => {
     const candidate = apiResponseToReferenceCandidate(hdwResponse);
     expect(candidate.experience[0].company.urn).toBe("");
     expect(candidate.experience[0].company.name).toBe("Unknown Corp");
+  });
+});
+
+describe("hdwProfileToCandidateProfile", () => {
+  it("maps Arthur profile with current and previous companies", () => {
+    const hdwResponse: HdwProfileResponse = {
+      name: "Arthur Chaves",
+      title: "SDR at Conta Simples",
+      url: "https://www.linkedin.com/in/arthurchaves",
+      alias: "arthurchaves",
+      urn: "urn:li:fsd_profile:ARTHUR",
+      company_name: "Conta Simples",
+      company_id: 12999304,
+      experience: [
+        {
+          company: "Conta Simples",
+          company_id: 12999304,
+          company_url: "https://www.linkedin.com/company/conta-simples/",
+          title: "SDR",
+          date_range: { start_date: "2023-08", end_date: null },
+          interval: "Aug 2023 - Present",
+          period: "3 yrs 3 mos",
+        },
+        {
+          company: "Push Matcha",
+          company_id: 69919019,
+          company_url: "https://www.linkedin.com/company/69919019",
+          title: "Sales",
+          date_range: { start_date: "2022-05", end_date: "2023-07" },
+          interval: "May 2022 - Jul 2023",
+          period: "1 yr 3 mos",
+        },
+      ],
+    };
+
+    const candidate = hdwProfileToCandidateProfile(hdwResponse);
+
+    expect(candidate.urn).toBe("urn:li:fsd_profile:ARTHUR");
+    expect(candidate.name).toBe("Arthur Chaves");
+    expect(candidate.url).toBe("https://www.linkedin.com/in/arthurchaves");
+    expect(candidate.headline).toBe("SDR at Conta Simples");
+    expect(candidate.currentCompany).not.toBeNull();
+    expect(candidate.currentCompany!.urn).toBe("company:12999304");
+    expect(candidate.currentCompany!.name).toBe("Conta Simples");
+    expect(candidate.experience).toHaveLength(2);
+  });
+
+  it("sets currentCompany to null when all jobs ended", () => {
+    const hdwResponse: HdwProfileResponse = {
+      name: "Past Worker",
+      title: "Unemployed",
+      url: "https://www.linkedin.com/in/pastworker",
+      alias: null,
+      urn: "urn:past",
+      company_name: null,
+      company_id: null,
+      experience: [
+        {
+          company: "Old Corp",
+          company_id: 111,
+          company_url: null,
+          title: "Dev",
+          date_range: { start_date: "2020-01", end_date: "2022-06" },
+          interval: "Jan 2020 - Jun 2022",
+          period: "2 yrs 6 mos",
+        },
+      ],
+    };
+
+    const candidate = hdwProfileToCandidateProfile(hdwResponse);
+    expect(candidate.currentCompany).toBeNull();
+  });
+
+  it("handles empty experience", () => {
+    const hdwResponse: HdwProfileResponse = {
+      name: "Empty",
+      title: "",
+      url: "",
+      alias: null,
+      urn: null,
+      company_name: null,
+      company_id: null,
+      experience: [],
+    };
+
+    const candidate = hdwProfileToCandidateProfile(hdwResponse);
+    expect(candidate.experience).toHaveLength(0);
+    expect(candidate.currentCompany).toBeNull();
+    expect(candidate.urn).toBe("");
   });
 });

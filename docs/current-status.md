@@ -21,9 +21,18 @@ Encontrar referencias profissionais relevantes a partir de um perfil do LinkedIn
 - 107 testes automatizados passando (vitest)
 - API route stub com pipeline documentado (`src/app/api/references/route.ts`)
 
+### Integrado (aguardando validacao real)
+
+- API route (`src/app/api/references/route.ts`) conectada ao pipeline real via HDW client
+- HDW client HTTP (`src/lib/hdw-client.ts`): fetchProfile + searchByCompany via proxy
+- Mapeamento HDW -> CandidateProfile (`hdwProfileToCandidateProfile` em `src/lib/discovery.ts`)
+- Fluxo completo: fetchProfile -> extractTargetCompanyUrn -> searchByCompany -> pipeline -> response
+- 135 testes automatizados passando (vitest), incluindo testes de integracao com mock
+- Vitest config com alias `@/` -> `src/` (`vitest.config.ts`)
+
 ### Pendente
 
-- Validar integracao real end-to-end no fluxo do produto (HDW conectado ao pipeline)
+- Validar integracao real end-to-end com chamada paga a HDW (2 creditos: 1 profile + 1 search)
 - Frontend (inalterado desde o inicio, nao faz parte do escopo atual)
 
 ## 3. Regras de Negocio Aprovadas
@@ -95,9 +104,9 @@ Regra: lideranca nao e inferida apenas pelo titulo (founder/CEO/VP). Requer over
 - `get_page` e gratuito (paginacao do cache, 7 dias).
 - `discover` e gratuito.
 
-### Integracao real no produto: ainda nao validada
+### Integracao no produto: implementada, aguardando validacao real
 
-A API route (`src/app/api/references/route.ts`) tem o pipeline documentado em comentarios mas a integracao com HDW ainda nao esta conectada. Os testes reais foram feitos via chamadas diretas ao MCP.
+A API route (`src/app/api/references/route.ts`) esta conectada ao HDW client (`src/lib/hdw-client.ts`) que faz chamadas REST via proxy. O fluxo completo (profile -> search -> pipeline -> response) esta implementado e testado com mocks (13 testes de integracao). Falta uma chamada real para validar o formato da resposta end-to-end (custo: 2 creditos).
 
 ## 5. Ultimo Teste: `any_company_id` vs `past_company_id`
 
@@ -135,6 +144,7 @@ A API route (`src/app/api/references/route.ts`) tem o pipeline documentado em co
   - Documentacao de resultados any_company_id
   - Motor: any_company_id, auto-exclusao por URN, pipeline completo com scoring
   - Fix: assessRelationship avalia todos os cargos na empresa-alvo (mudanca de funcao)
+- **Testes:** 135 passando (8 arquivos)
 - **Deploy:** nenhum realizado. Nao fazer merge nem deploy sem autorizacao.
 
 ## 8. Proximo Passo

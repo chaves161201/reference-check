@@ -1,6 +1,7 @@
 import type {
   CompanyIdentifier,
   ExperienceEntry,
+  CandidateProfile,
   ReferenceCandidate,
 } from "./linkedin-types";
 import { extractCurrentCompany } from "./linkedin-types";
@@ -59,6 +60,22 @@ function mapExperience(hdwExp: HdwExperienceEntry): ExperienceEntry {
     period: hdwExp.period || "",
     location: hdwExp.location,
     description: hdwExp.description,
+  };
+}
+
+export function hdwProfileToCandidateProfile(
+  profile: HdwProfileResponse,
+): CandidateProfile {
+  const experience = (profile.experience || []).map(mapExperience);
+  const currentCompany = extractCurrentCompany(experience);
+
+  return {
+    urn: profile.urn || "",
+    name: profile.name || "",
+    url: profile.url || "",
+    headline: profile.title || "",
+    currentCompany,
+    experience,
   };
 }
 

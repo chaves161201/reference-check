@@ -1,0 +1,391 @@
+import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+import type { HdwProfileResponse } from "../discovery";
+
+const mockFetchProfile = vi.fn();
+const mockSearchByCompany = vi.fn();
+
+vi.mock("../hdw-client", () => ({
+  fetchProfile: (...args: unknown[]) => mockFetchProfile(...args),
+  searchByCompany: (...args: unknown[]) => mockSearchByCompany(...args),
+  HdwError: class HdwError extends Error {
+    status: number;
+    endpoint: string;
+    constructor(message: string, status: number, endpoint: string) {
+      super(message);
+      this.name = "HdwError";
+      this.status = status;
+      this.endpoint = endpoint;
+    }
+  },
+}));
+
+function makeProfile(overrides: Partial<HdwProfileResponse>): HdwProfileResponse {
+  return {
+    name: "Test",
+    title: "",
+    url: "",
+    alias: null,
+    urn: null,
+    company_name: null,
+    company_id: null,
+    experience: [],
+    ...overrides,
+  };
+}
+
+const arthurProfile = makeProfile({
+  name: "Arthur Chaves",
+  title: "Sales at Conta Simples",
+  url: "https://www.linkedin.com/in/arthurchaves",
+  urn: "urn:li:fsd_profile:ARTHUR",
+  company_name: "Conta Simples",
+  company_id: 12999304,
+  experience: [
+    {
+      company: "Conta Simples",
+      company_id: 12999304,
+      company_url: "https://www.linkedin.com/company/conta-simples/",
+      title: "SDR",
+      date_range: { start_date: "2023-08", end_date: null },
+      interval: "Aug 2023 - Present",
+      period: "3 yrs 3 mos",
+    },
+    {
+      company: "Push Matcha",
+      company_id: 69919019,
+      company_url: "https://www.linkedin.com/company/69919019",
+      title: "Sales",
+      date_range: { start_date: "2022-05", end_date: "2023-07" },
+      interval: "May 2022 - Jul 2023",
+      period: "1 yr 3 mos",
+    },
+  ],
+});
+
+const brunoProfile = makeProfile({
+  name: "Bruno Rohlfs",
+  title: "Founder & Rainmaker at Push Matcha",
+  url: "https://www.linkedin.com/in/brohlfs",
+  urn: "urn:li:fsd_profile:BRUNO",
+  company_name: "Push Matcha",
+  company_id: 69919019,
+  experience: [
+    {
+      company: "Push Matcha",
+      company_id: 69919019,
+      company_url: "https://www.linkedin.com/company/69919019",
+      title: "Founder & Rainmaker",
+      date_range: { start_date: "2021-02", end_date: null },
+      interval: "Feb 2021 - Present",
+      period: "5 yrs 9 mos",
+    },
+  ],
+});
+
+const gabrielProfile = makeProfile({
+  name: "Gabriel Mecchi",
+  title: "Finance & Operations Analyst",
+  url: "https://www.linkedin.com/in/gabrielmecchi",
+  urn: "urn:li:fsd_profile:MECCHI",
+  company_name: null,
+  company_id: null,
+  experience: [
+    {
+      company: "Push Matcha",
+      company_id: 69919019,
+      company_url: "https://www.linkedin.com/company/69919019",
+      title: "Finance & Operations Analyst",
+      date_range: { start_date: "2022-01", end_date: "2023-01" },
+      interval: "Jan 2022 - Jan 2023",
+      period: "1 yr 1 mo",
+    },
+  ],
+});
+
+const contaSimplesEmployee = makeProfile({
+  name: "Coworker at Conta Simples",
+  title: "Developer at Conta Simples",
+  url: "https://www.linkedin.com/in/csemployee",
+  urn: "urn:li:fsd_profile:CS_EMPLOYEE",
+  company_name: "Conta Simples",
+  company_id: 12999304,
+  experience: [
+    {
+      company: "Conta Simples",
+      company_id: 12999304,
+      company_url: "https://www.linkedin.com/company/conta-simples/",
+      title: "Developer",
+      date_range: { start_date: "2021-01", end_date: null },
+      interval: "Jan 2021 - Present",
+      period: "5 yrs 10 mos",
+    },
+    {
+      company: "Push Matcha",
+      company_id: 69919019,
+      company_url: "https://www.linkedin.com/company/69919019",
+      title: "Intern",
+      date_range: { start_date: "2020-06", end_date: "2021-01" },
+      interval: "Jun 2020 - Jan 2021",
+      period: "8 mos",
+    },
+  ],
+});
+
+async function callRoute(body: Record<string, unknown>) {
+  const { POST } = await import("../../app/api/references/route");
+  const req = new Request("http://localhost/api/references", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+
+  // NextRequest wraps Request; the route only uses .json()
+  return POST(req as any);
+}
+
+beforeEach(() => {
+  vi.clearAllMocks();
+});
+
+afterEach(() => {
+  vi.restoreAllMocks();
+});
+
+describe("POST /api/references - integration with mocked HDW", () => {
+  it("returns references with correct structure", async () => {
+    mockFetchProfile.mockResolvedValueOnce(arthurProfile);
+    mockSearchByCompany.mockResolvedValueOnce([
+      brunoProfile,
+      gabrielProfile,
+    ]);
+
+    const res = await callRoute({
+      linkedinUrl: "https://www.linkedin.com/in/arthurchaves",
+      referenceType: "all",
+    });
+
+    const json = await res.json();
+    expect(json.success).toBe(true);
+    expect(json.data).toBeDefined();
+    expect(json.meta).toBeDefined();
+    expect(json.meta.candidateName).toBe("Arthur Chaves");
+    expect(json.meta.targetCompany).toBe("Push Matcha");
+  });
+
+  it("RN-001: excludes Conta Simples employees from results", async () => {
+    mockFetchProfile.mockResolvedValueOnce(arthurProfile);
+    mockSearchByCompany.mockResolvedValueOnce([
+      brunoProfile,
+      gabrielProfile,
+      contaSimplesEmployee,
+    ]);
+
+    const res = await callRoute({
+      linkedinUrl: "https://www.linkedin.com/in/arthurchaves",
+      referenceType: "all",
+    });
+
+    const json = await res.json();
+    expect(json.success).toBe(true);
+
+    const names = json.data.map((r: { name: string }) => r.name);
+    expect(names).not.toContain("Coworker at Conta Simples");
+    expect(json.meta.excluded).toBeGreaterThan(0);
+  });
+
+  it("does NOT exclude Bruno Rohlfs (Push Matcha employee, not Conta Simples)", async () => {
+    mockFetchProfile.mockResolvedValueOnce(arthurProfile);
+    mockSearchByCompany.mockResolvedValueOnce([brunoProfile, gabrielProfile]);
+
+    const res = await callRoute({
+      linkedinUrl: "https://www.linkedin.com/in/arthurchaves",
+      referenceType: "all",
+    });
+
+    const json = await res.json();
+    const names = json.data.map((r: { name: string }) => r.name);
+    expect(names).toContain("Bruno Rohlfs");
+  });
+
+  it("excludes self (Arthur) from results", async () => {
+    const arthurAsResult = makeProfile({
+      ...arthurProfile,
+    });
+
+    mockFetchProfile.mockResolvedValueOnce(arthurProfile);
+    mockSearchByCompany.mockResolvedValueOnce([
+      arthurAsResult,
+      brunoProfile,
+      gabrielProfile,
+    ]);
+
+    const res = await callRoute({
+      linkedinUrl: "https://www.linkedin.com/in/arthurchaves",
+      referenceType: "all",
+    });
+
+    const json = await res.json();
+    const names = json.data.map((r: { name: string }) => r.name);
+    expect(names).not.toContain("Arthur Chaves");
+  });
+
+  it("uses most recent previous employer (Push Matcha) as target", async () => {
+    mockFetchProfile.mockResolvedValueOnce(arthurProfile);
+    mockSearchByCompany.mockResolvedValueOnce([brunoProfile]);
+
+    await callRoute({
+      linkedinUrl: "https://www.linkedin.com/in/arthurchaves",
+      referenceType: "all",
+    });
+
+    expect(mockSearchByCompany).toHaveBeenCalledWith("69919019");
+  });
+
+  it("filters by referenceType 'ex-leaders'", async () => {
+    mockFetchProfile.mockResolvedValueOnce(arthurProfile);
+    mockSearchByCompany.mockResolvedValueOnce([brunoProfile, gabrielProfile]);
+
+    const res = await callRoute({
+      linkedinUrl: "https://www.linkedin.com/in/arthurchaves",
+      referenceType: "ex-leaders",
+    });
+
+    const json = await res.json();
+    if (json.data && json.data.length > 0) {
+      for (const ref of json.data) {
+        expect(ref.relationship).toBe("possible_leadership");
+      }
+    }
+  });
+
+  it("filters by referenceType 'peers'", async () => {
+    mockFetchProfile.mockResolvedValueOnce(arthurProfile);
+    mockSearchByCompany.mockResolvedValueOnce([brunoProfile, gabrielProfile]);
+
+    const res = await callRoute({
+      linkedinUrl: "https://www.linkedin.com/in/arthurchaves",
+      referenceType: "peers",
+    });
+
+    const json = await res.json();
+    if (json.data && json.data.length > 0) {
+      for (const ref of json.data) {
+        expect(ref.relationship).toBe("operational_overlap");
+      }
+    }
+  });
+
+  it("returns 422 for invalid LinkedIn URL", async () => {
+    const res = await callRoute({
+      linkedinUrl: "not-a-url",
+      referenceType: "all",
+    });
+
+    expect(res.status).toBe(422);
+    const json = await res.json();
+    expect(json.success).toBe(false);
+  });
+
+  it("returns 422 for invalid referenceType", async () => {
+    const res = await callRoute({
+      linkedinUrl: "https://www.linkedin.com/in/test",
+      referenceType: "invalid",
+    });
+
+    expect(res.status).toBe(422);
+  });
+
+  it("returns 422 when no previous employer has URN", async () => {
+    const noUrnProfile = makeProfile({
+      name: "No URN",
+      title: "",
+      url: "https://www.linkedin.com/in/nourn",
+      urn: "urn:nourn",
+      experience: [
+        {
+          company: "Current Co",
+          company_id: 12999304,
+          company_url: null,
+          title: "Dev",
+          date_range: { start_date: "2023-01", end_date: null },
+          interval: "Jan 2023 - Present",
+          period: "3 yrs",
+        },
+        {
+          company: "No URN Corp",
+          company_id: null,
+          company_url: null,
+          title: "Intern",
+          date_range: { start_date: "2022-01", end_date: "2023-01" },
+          interval: "Jan 2022 - Jan 2023",
+          period: "1 yr",
+        },
+      ],
+    });
+
+    mockFetchProfile.mockResolvedValueOnce(noUrnProfile);
+
+    const res = await callRoute({
+      linkedinUrl: "https://www.linkedin.com/in/nourn",
+      referenceType: "all",
+    });
+
+    expect(res.status).toBe(422);
+    const json = await res.json();
+    expect(json.message).toContain("empresa anterior");
+  });
+
+  it("handles HDW API error gracefully", async () => {
+    const { HdwError } = await import("../hdw-client");
+    mockFetchProfile.mockRejectedValueOnce(
+      new HdwError("Rate limited", 429, "/linkedin/user"),
+    );
+
+    const res = await callRoute({
+      linkedinUrl: "https://www.linkedin.com/in/test",
+      referenceType: "all",
+    });
+
+    expect(res.status).toBe(429);
+    const json = await res.json();
+    expect(json.success).toBe(false);
+    expect(json.message).toContain("Erro na API de dados");
+  });
+
+  it("returns results sorted by score (highest first)", async () => {
+    mockFetchProfile.mockResolvedValueOnce(arthurProfile);
+    mockSearchByCompany.mockResolvedValueOnce([brunoProfile, gabrielProfile]);
+
+    const res = await callRoute({
+      linkedinUrl: "https://www.linkedin.com/in/arthurchaves",
+      referenceType: "all",
+    });
+
+    const json = await res.json();
+    if (json.data && json.data.length > 1) {
+      for (let i = 1; i < json.data.length; i++) {
+        expect(json.data[i - 1].score).toBeGreaterThanOrEqual(
+          json.data[i].score,
+        );
+      }
+    }
+  });
+
+  it("includes score, overlapMonths, and reasoning in results", async () => {
+    mockFetchProfile.mockResolvedValueOnce(arthurProfile);
+    mockSearchByCompany.mockResolvedValueOnce([gabrielProfile]);
+
+    const res = await callRoute({
+      linkedinUrl: "https://www.linkedin.com/in/arthurchaves",
+      referenceType: "all",
+    });
+
+    const json = await res.json();
+    if (json.data && json.data.length > 0) {
+      const first = json.data[0];
+      expect(first.score).toBeTypeOf("number");
+      expect(first.overlapMonths).toBeTypeOf("number");
+      expect(first.reasoning).toBeTypeOf("string");
+    }
+  });
+});
