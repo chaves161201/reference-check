@@ -198,4 +198,37 @@ Endpoint alternativo com filtros muito mais granulares:
 |---|---|---|---|---|
 | 1 | Perfil completo | `/linkedin/user` | 1 | 1/8 |
 | 2 | Busca por empresa (auto-resolve falhou) | `/linkedin/search/users` | 1 | 2/8 |
-| - | Proximo: busca com URN | `/linkedin/search/users` ou `search_sql_users` | ~1 (estimado) | 3/8 |
+| 3 | Busca Push Matcha (past_company_id) | `search_sql_users` | 1 | 3/8 |
+| 4 | Busca Push Matcha (any_company_id) | `search_sql_users` | 1 | 4/8 |
+| - | Restam 4 creditos | | | 4/8 |
+
+---
+
+## Teste Real: `any_company_id` vs `past_company_id`
+
+**Data:** 2026-10-28
+**Status:** Sucesso. Hipotese confirmada.
+
+### Comparacao direta
+
+| Metrica | `past_company_id` | `any_company_id` |
+|---|---|---|
+| Total de resultados | 10 | 45 |
+| Bruno Rohlfs (fundador) | Ausente | Presente |
+| Funcionarios atuais da Push Matcha | Nenhum | Sim (Gabriel Wanderley, Sarah Sant'Anna, Julia Loyola, Bruno Rohlfs, Luca Renofio) |
+| Candidato (Arthur Chaves) | Ausente | Presente (requer auto-exclusao) |
+| Novos candidatos alem dos 10 originais | - | ~30 pessoas adicionais |
+
+### Conclusao
+
+`any_company_id` e o parametro correto para o motor de referencias. `past_company_id` filtrava indevidamente:
+1. Fundadores e funcionarios atuais que conheceram o candidato
+2. O proprio candidato (util para validacao, precisa ser excluido)
+
+A seguranca continua garantida por RN-001: o filtro `excludeCurrentCoworkers()` exclui quem trabalha na empresa **atual do candidato** (Conta Simples), nao na empresa pesquisada.
+
+### Acoes necessarias no motor
+
+1. Substituir `past_company_id` por `any_company_id` em toda busca de empresa anterior
+2. Adicionar auto-exclusao: remover o proprio candidato dos resultados (por URN)
+3. Manter RN-001 inalterado
