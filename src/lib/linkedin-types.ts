@@ -50,6 +50,12 @@ export interface FilterResult {
 export function extractCurrentCompany(
   experience: ExperienceEntry[],
 ): CompanyIdentifier | null {
-  const current = experience.find((e) => e.endDate === null);
+  const current = experience.find((e) => {
+    if (e.endDate !== null) return false;
+    if (e.interval) {
+      return /present/i.test(e.interval);
+    }
+    return true;
+  });
   return current?.company ?? null;
 }

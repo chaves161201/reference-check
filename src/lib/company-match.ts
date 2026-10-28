@@ -1,5 +1,7 @@
 import type { CompanyIdentifier } from "./linkedin-types";
 
+const MIN_NAME_LENGTH_FOR_MATCH = 8;
+
 function normalizeCompanyName(name: string): string {
   return name
     .normalize("NFD")
@@ -18,21 +20,32 @@ export function isSameCompany(
 ): boolean | null {
   if (a === null || b === null) return null;
 
-  if (a.urn && b.urn && a.urn === b.urn) return true;
+  const bothUrns = Boolean(a.urn) && Boolean(b.urn);
+  if (bothUrns) {
+    return a.urn === b.urn;
+  }
 
-  if (a.alias && b.alias && a.alias === b.alias) return true;
+  if (a.alias && b.alias) {
+    if (a.alias === b.alias) return true;
+  }
 
   const nameA = normalizeCompanyName(a.name);
   const nameB = normalizeCompanyName(b.name);
 
   if (!nameA || !nameB) return null;
 
+  const hasAnyUrn = Boolean(a.urn) || Boolean(b.urn);
+  const shorterLen = Math.min(nameA.length, nameB.length);
+
+  if (!hasAnyUrn && shorterLen < MIN_NAME_LENGTH_FOR_MATCH) {
+    return null;
+  }
+
   if (nameA === nameB) return true;
 
   if (nameA.includes(nameB) || nameB.includes(nameA)) {
-    const shorter = Math.min(nameA.length, nameB.length);
-    const longer = Math.max(nameA.length, nameB.length);
-    if (shorter / longer >= 0.6) return true;
+    const longerLen = Math.max(nameA.length, nameB.length);
+    if (shorterLen / longerLen >= 0.6) return true;
   }
 
   return false;

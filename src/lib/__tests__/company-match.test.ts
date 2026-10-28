@@ -31,9 +31,15 @@ describe("isSameCompany", () => {
     expect(isSameCompany(a, b)).toBe(true);
   });
 
-  it("returns false when companies are clearly different", () => {
+  it("returns false when both URNs exist but differ", () => {
     const a = company({ urn: "company:1", name: "Conta Simples" });
     const b = company({ urn: "company:2", name: "Nubank" });
+    expect(isSameCompany(a, b)).toBe(false);
+  });
+
+  it("returns false when both URNs differ even if names match", () => {
+    const a = company({ urn: "company:1", name: "Digital Services" });
+    const b = company({ urn: "company:2", name: "Digital Services" });
     expect(isSameCompany(a, b)).toBe(false);
   });
 
@@ -57,8 +63,20 @@ describe("isSameCompany", () => {
   });
 
   it("rejects substring match when names are too different in length", () => {
-    const a = company({ urn: "", name: "AB" });
-    const b = company({ urn: "", name: "AB Technologies International Corp" });
+    const a = company({ urn: "", name: "ABContaCerta" });
+    const b = company({ urn: "", name: "ABContaCerta Technologies International Corp" });
     expect(isSameCompany(a, b)).toBe(false);
+  });
+
+  it("returns null for short generic names without URN", () => {
+    const a = company({ urn: "", name: "Digital" });
+    const b = company({ urn: "", name: "Digital" });
+    expect(isSameCompany(a, b)).toBeNull();
+  });
+
+  it("matches by name when one side has URN and the other does not", () => {
+    const a = company({ urn: "company:123", name: "Conta Simples" });
+    const b = company({ urn: "", name: "Conta Simples" });
+    expect(isSameCompany(a, b)).toBe(true);
   });
 });

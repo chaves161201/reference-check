@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { excludeCurrentCoworkers } from "../filters";
+import { extractCurrentCompany } from "../linkedin-types";
 import type {
   CompanyIdentifier,
   ReferenceCandidate,
@@ -225,5 +226,49 @@ describe("excludeCurrentCoworkers", () => {
       "current_coworker",
       "ambiguous_current_company",
     ]);
+  });
+});
+
+describe("extractCurrentCompany", () => {
+  it("extracts company when endDate is null and interval says Present", () => {
+    const exp: ExperienceEntry[] = [
+      {
+        company: contaSimples,
+        position: "Analista",
+        startDate: "2023-01",
+        endDate: null,
+        interval: "Jan 2023 - Present",
+        period: "1 yr",
+      },
+    ];
+    expect(extractCurrentCompany(exp)).toEqual(contaSimples);
+  });
+
+  it("returns null when endDate is null but interval has a past date (data inconsistency)", () => {
+    const exp: ExperienceEntry[] = [
+      {
+        company: contaSimples,
+        position: "Analista",
+        startDate: "2022-01",
+        endDate: null,
+        interval: "Jan 2022 - Dec 2022",
+        period: "1 yr",
+      },
+    ];
+    expect(extractCurrentCompany(exp)).toBeNull();
+  });
+
+  it("returns company when endDate is null and interval is empty (no cross-validation possible)", () => {
+    const exp: ExperienceEntry[] = [
+      {
+        company: contaSimples,
+        position: "Analista",
+        startDate: "2023-01",
+        endDate: null,
+        interval: "",
+        period: "1 yr",
+      },
+    ];
+    expect(extractCurrentCompany(exp)).toEqual(contaSimples);
   });
 });
