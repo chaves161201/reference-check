@@ -18,21 +18,23 @@ Encontrar referencias profissionais relevantes a partir de um perfil do LinkedIn
 - Classificacao de relacionamento em 5 tipos, com avaliacao de todos os cargos na empresa-alvo (`src/lib/relationship.ts`)
 - Pipeline completo: excludeSelf -> RN-001 -> overlap >= 3m -> relationship -> score -> rank (`src/lib/pipeline.ts`)
 - Mapeamento de resposta HDW para tipos internos com `any_company_id` (`src/lib/discovery.ts`)
-- 107 testes automatizados passando (vitest)
-- API route stub com pipeline documentado (`src/app/api/references/route.ts`)
+- 136 testes automatizados passando (vitest)
+- API route com pipeline documentado (`src/app/api/references/route.ts`)
 
-### Integrado (aguardando validacao real)
+### Integrado e validado com API real
 
 - API route (`src/app/api/references/route.ts`) conectada ao pipeline real via HDW client
 - HDW client HTTP (`src/lib/hdw-client.ts`): fetchProfile + searchByCompany via proxy
 - Mapeamento HDW -> CandidateProfile (`hdwProfileToCandidateProfile` em `src/lib/discovery.ts`)
 - Fluxo completo: fetchProfile -> extractTargetCompanyUrn -> searchByCompany -> pipeline -> response
-- 135 testes automatizados passando (vitest), incluindo testes de integracao com mock
+- **Tipos corrigidos para formato real da API** (validacao em 2026-10-28, 2 creditos)
+- 136 testes automatizados passando (vitest), incluindo testes de integracao com mock
 - Vitest config com alias `@/` -> `src/` (`vitest.config.ts`)
 
 ### Pendente
 
-- Validar integracao real end-to-end com chamada paga a HDW (2 creditos: 1 profile + 1 search)
+- Validacao end-to-end com URL do candidato correto (ver nota sobre Arthur Chaves abaixo)
+- Investigar se REST API retorna search results com experience[] ou flattened (ver secao 9)
 - Frontend (inalterado desde o inicio, nao faz parte do escopo atual)
 
 ## 3. Regras de Negocio Aprovadas
@@ -104,9 +106,11 @@ Regra: lideranca nao e inferida apenas pelo titulo (founder/CEO/VP). Requer over
 - `get_page` e gratuito (paginacao do cache, 7 dias).
 - `discover` e gratuito.
 
-### Integracao no produto: implementada, aguardando validacao real
+### Integracao no produto: validada com API real
 
-A API route (`src/app/api/references/route.ts`) esta conectada ao HDW client (`src/lib/hdw-client.ts`) que faz chamadas REST via proxy. O fluxo completo (profile -> search -> pipeline -> response) esta implementado e testado com mocks (13 testes de integracao). Falta uma chamada real para validar o formato da resposta end-to-end (custo: 2 creditos).
+A API route (`src/app/api/references/route.ts`) esta conectada ao HDW client (`src/lib/hdw-client.ts`) que faz chamadas REST via proxy. O fluxo completo (profile -> search -> pipeline -> response) esta implementado e testado com mocks (13 testes de integracao).
+
+**Validacao real (2026-10-28):** 2 chamadas pagas (profile + search) + 1 get_page gratuita confirmaram o formato real da API. Tipos em `discovery.ts` foram corrigidos para o formato real. Todos os fixtures dos 3 arquivos de teste foram atualizados. 136 testes passando.
 
 ## 5. Ultimo Teste: `any_company_id` vs `past_company_id`
 
@@ -132,7 +136,10 @@ A API route (`src/app/api/references/route.ts`) esta conectada ao HDW client (`s
 | 3 | Busca Push Matcha (past_company_id) | `search_sql_users` | 1 | 3/8 |
 | 4 | Busca Push Matcha (any_company_id) | `search_sql_users` | 1 | 4/8 |
 
-**Saldo: 4 creditos restantes de 8. Nenhuma chamada paga sem autorizacao explicita.**
+| 5 | Perfil (validacao formato real) | `/linkedin/user` | 1 | 5/8 |
+| 6 | Busca (validacao formato real) | `search_sql_users` | 1 | 6/8 |
+
+**Saldo: 2 creditos restantes de 8. Nenhuma chamada paga sem autorizacao explicita.**
 
 ## 7. Git e Deploy
 
@@ -144,13 +151,55 @@ A API route (`src/app/api/references/route.ts`) esta conectada ao HDW client (`s
   - Documentacao de resultados any_company_id
   - Motor: any_company_id, auto-exclusao por URN, pipeline completo com scoring
   - Fix: assessRelationship avalia todos os cargos na empresa-alvo (mudanca de funcao)
-- **Testes:** 135 passando (8 arquivos)
+- **Testes:** 136 passando (8 arquivos)
 - **Deploy:** nenhum realizado. Nao fazer merge nem deploy sem autorizacao.
 
-## 8. Proximo Passo
+## 8. Validacao do Formato Real da API (2026-10-28)
 
-- Validar integracao real end-to-end (HDW conectado ao pipeline na API route)
-- Frontend
+### O que foi feito
+
+2 chamadas pagas + 1 get_page gratuita para confirmar a estrutura real da resposta HDW.
+
+### Diferencas encontradas (tipos antigos vs API real)
+
+| Campo | Tipo antigo (errado) | API real (corrigido) |
+|---|---|---|
+| Titulo do perfil | `title` | `headline` |
+| URN (perfil/empresa) | `string` ("urn:li:...") | `{type, value}` objeto |
+| Empresa na experiencia | `string` (nome) | `{name, urn, url, alias}` objeto |
+| Cargo na experiencia | `title` | `position` |
+| Datas na experiencia | `date_range.start_date` (nested) | `start_date` (flat) |
+| company_id na experiencia | `number` no topo | `company.urn.value` string |
+
+### Correcoes aplicadas
+
+- `src/lib/discovery.ts`: tipos `HdwUrn`, `HdwCompanyObject`, `HdwExperienceEntry`, `HdwProfileResponse` reescritos. Helpers `urnToString()`, `mapCompany()`, `mapExperience()` atualizados.
+- `src/lib/__tests__/discovery.test.ts`: 10 testes com fixtures no formato real
+- `src/lib/__tests__/hdw-client.test.ts`: 12 testes com fixtures no formato real
+- `src/lib/__tests__/route-integration.test.ts`: 13 testes de integracao com fixtures atualizados
+- Nenhuma alteracao em `route.ts`, `pipeline.ts`, `filters.ts` (operam em tipos internos pos-mapeamento)
+
+### Nota sobre o perfil de teste
+
+A URL `linkedin.com/in/arthurchaves` retorna um Designer Grafico de Santa Catarina, nao o Arthur da Conta Simples/Push Matcha. Isso nao afeta a validacao de formato (confirmamos a estrutura), mas um teste end-to-end real precisara da URL correta do candidato.
+
+## 9. Questao Aberta: Search via REST
+
+O MCP `execute` retorna resultados achatados (sem `experience[]`). O `get_page` retorna registros completos. Se a REST API em `api.anysite.io` se comportar como o MCP execute, `searchByCompany` retornara perfis sem historico de experiencia, e o pipeline nao conseguira avaliar sobreposicao temporal.
+
+**Opcoes se confirmado:**
+1. Fazer fetch individual de cada perfil retornado na busca (custo: N creditos)
+2. Verificar se a REST API tem equivalente ao `get_page` do MCP
+3. Verificar se parametros adicionais forcem o retorno de `experience[]`
+
+**Status:** nao testado. Requer 1 chamada real para confirmar. Nao foi feita para economizar creditos.
+
+## 10. Proximo Passo Recomendado
+
+1. **Testar chamada REST real** (1 credito): confirmar se `searchByCompany` via REST retorna `experience[]` ou dados achatados
+2. Se achatados: implementar enriquecimento individual ou get_page equivalente
+3. **Teste end-to-end** com URL correta do candidato (1 credito restante)
+4. Frontend
 
 **Aguardar autorizacao antes de qualquer chamada paga, merge ou deploy.**
 

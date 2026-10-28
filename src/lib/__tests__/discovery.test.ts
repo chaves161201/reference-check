@@ -24,19 +24,21 @@ describe("apiResponseToReferenceCandidate", () => {
   it("maps Bruno Rohlfs (current Push Matcha employee) correctly", () => {
     const hdwResponse: HdwProfileResponse = {
       name: "Bruno Rohlfs",
-      title: "Founder & Rainmaker at Push Matcha",
+      headline: "Founder & Rainmaker at Push Matcha",
       url: "https://www.linkedin.com/in/brohlfs",
       alias: "brohlfs",
-      urn: "urn:li:fsd_profile:BRUNO123",
-      company_name: "Push Matcha",
-      company_id: 69919019,
+      urn: { type: "fsd_profile", value: "BRUNO123" },
       experience: [
         {
-          company: "Push Matcha",
-          company_id: 69919019,
-          company_url: "https://www.linkedin.com/company/69919019",
-          title: "Founder & Rainmaker",
-          date_range: { start_date: "2021-02", end_date: null },
+          company: {
+            name: "Push Matcha",
+            urn: { type: "company", value: "69919019" },
+            url: "https://www.linkedin.com/company/69919019",
+            alias: "push-matcha",
+          },
+          position: "Founder & Rainmaker",
+          start_date: "2021-02",
+          end_date: null,
           interval: "Feb 2021 - Present",
           period: "5 yrs 9 mos",
         },
@@ -45,7 +47,7 @@ describe("apiResponseToReferenceCandidate", () => {
 
     const candidate = apiResponseToReferenceCandidate(hdwResponse);
 
-    expect(candidate.urn).toBe("urn:li:fsd_profile:BRUNO123");
+    expect(candidate.urn).toBe("fsd_profile:BRUNO123");
     expect(candidate.name).toBe("Bruno Rohlfs");
     expect(candidate.url).toBe("https://www.linkedin.com/in/brohlfs");
     expect(candidate.headline).toBe("Founder & Rainmaker at Push Matcha");
@@ -62,19 +64,21 @@ describe("apiResponseToReferenceCandidate", () => {
   it("maps Gabriel Mecchi (left Push Matcha) correctly", () => {
     const hdwResponse: HdwProfileResponse = {
       name: "Gabriel Mecchi",
-      title: "Finance & Operations Analyst",
+      headline: "Finance & Operations Analyst",
       url: "https://www.linkedin.com/in/gabrielmecchi",
       alias: "gabrielmecchi",
-      urn: "urn:li:fsd_profile:MECCHI456",
-      company_name: null,
-      company_id: null,
+      urn: { type: "fsd_profile", value: "MECCHI456" },
       experience: [
         {
-          company: "Push Matcha",
-          company_id: 69919019,
-          company_url: "https://www.linkedin.com/company/69919019",
-          title: "Finance & Operations Analyst",
-          date_range: { start_date: "2022-01", end_date: "2023-01" },
+          company: {
+            name: "Push Matcha",
+            urn: { type: "company", value: "69919019" },
+            url: "https://www.linkedin.com/company/69919019",
+            alias: null,
+          },
+          position: "Finance & Operations Analyst",
+          start_date: "2022-01",
+          end_date: "2023-01",
           interval: "Jan 2022 - Jan 2023",
           period: "1 yr 1 mo",
         },
@@ -90,12 +94,10 @@ describe("apiResponseToReferenceCandidate", () => {
   it("handles profile with no experience", () => {
     const hdwResponse: HdwProfileResponse = {
       name: "No Experience Person",
-      title: "",
+      headline: "",
       url: "https://www.linkedin.com/in/noexp",
       alias: null,
       urn: null,
-      company_name: null,
-      company_id: null,
       experience: [],
     };
 
@@ -106,22 +108,24 @@ describe("apiResponseToReferenceCandidate", () => {
     expect(candidate.currentCompany).toBeNull();
   });
 
-  it("maps company alias from company_url", () => {
+  it("maps company alias from company object", () => {
     const hdwResponse: HdwProfileResponse = {
       name: "Test User",
-      title: "Engineer",
+      headline: "Engineer",
       url: "https://www.linkedin.com/in/testuser",
       alias: "testuser",
-      urn: "urn:test",
-      company_name: "Conta Simples",
-      company_id: 12999304,
+      urn: { type: "fsd_profile", value: "TEST" },
       experience: [
         {
-          company: "Conta Simples",
-          company_id: 12999304,
-          company_url: "https://www.linkedin.com/company/conta-simples/",
-          title: "Engineer",
-          date_range: { start_date: "2023-01", end_date: null },
+          company: {
+            name: "Conta Simples",
+            urn: { type: "company", value: "12999304" },
+            url: "https://www.linkedin.com/company/conta-simples/",
+            alias: "conta-simples",
+          },
+          position: "Engineer",
+          start_date: "2023-01",
+          end_date: null,
           interval: "Jan 2023 - Present",
           period: "3 yrs 10 mos",
         },
@@ -132,22 +136,24 @@ describe("apiResponseToReferenceCandidate", () => {
     expect(candidate.experience[0].company.alias).toBe("conta-simples");
   });
 
-  it("handles null company_id in experience", () => {
+  it("handles null company urn in experience", () => {
     const hdwResponse: HdwProfileResponse = {
       name: "Test",
-      title: "",
+      headline: "",
       url: "",
       alias: null,
       urn: null,
-      company_name: null,
-      company_id: null,
       experience: [
         {
-          company: "Unknown Corp",
-          company_id: null,
-          company_url: null,
-          title: "Analyst",
-          date_range: { start_date: "2022-01", end_date: "2023-01" },
+          company: {
+            name: "Unknown Corp",
+            urn: null,
+            url: null,
+            alias: null,
+          },
+          position: "Analyst",
+          start_date: "2022-01",
+          end_date: "2023-01",
           interval: "",
           period: "",
         },
@@ -164,28 +170,34 @@ describe("hdwProfileToCandidateProfile", () => {
   it("maps Arthur profile with current and previous companies", () => {
     const hdwResponse: HdwProfileResponse = {
       name: "Arthur Chaves",
-      title: "SDR at Conta Simples",
+      headline: "SDR at Conta Simples",
       url: "https://www.linkedin.com/in/arthurchaves",
       alias: "arthurchaves",
-      urn: "urn:li:fsd_profile:ARTHUR",
-      company_name: "Conta Simples",
-      company_id: 12999304,
+      urn: { type: "fsd_profile", value: "ARTHUR" },
       experience: [
         {
-          company: "Conta Simples",
-          company_id: 12999304,
-          company_url: "https://www.linkedin.com/company/conta-simples/",
-          title: "SDR",
-          date_range: { start_date: "2023-08", end_date: null },
+          company: {
+            name: "Conta Simples",
+            urn: { type: "company", value: "12999304" },
+            url: "https://www.linkedin.com/company/conta-simples/",
+            alias: "conta-simples",
+          },
+          position: "SDR",
+          start_date: "2023-08",
+          end_date: null,
           interval: "Aug 2023 - Present",
           period: "3 yrs 3 mos",
         },
         {
-          company: "Push Matcha",
-          company_id: 69919019,
-          company_url: "https://www.linkedin.com/company/69919019",
-          title: "Sales",
-          date_range: { start_date: "2022-05", end_date: "2023-07" },
+          company: {
+            name: "Push Matcha",
+            urn: { type: "company", value: "69919019" },
+            url: "https://www.linkedin.com/company/69919019",
+            alias: null,
+          },
+          position: "Sales",
+          start_date: "2022-05",
+          end_date: "2023-07",
           interval: "May 2022 - Jul 2023",
           period: "1 yr 3 mos",
         },
@@ -194,7 +206,7 @@ describe("hdwProfileToCandidateProfile", () => {
 
     const candidate = hdwProfileToCandidateProfile(hdwResponse);
 
-    expect(candidate.urn).toBe("urn:li:fsd_profile:ARTHUR");
+    expect(candidate.urn).toBe("fsd_profile:ARTHUR");
     expect(candidate.name).toBe("Arthur Chaves");
     expect(candidate.url).toBe("https://www.linkedin.com/in/arthurchaves");
     expect(candidate.headline).toBe("SDR at Conta Simples");
@@ -207,19 +219,21 @@ describe("hdwProfileToCandidateProfile", () => {
   it("sets currentCompany to null when all jobs ended", () => {
     const hdwResponse: HdwProfileResponse = {
       name: "Past Worker",
-      title: "Unemployed",
+      headline: "Unemployed",
       url: "https://www.linkedin.com/in/pastworker",
       alias: null,
-      urn: "urn:past",
-      company_name: null,
-      company_id: null,
+      urn: { type: "fsd_profile", value: "PAST" },
       experience: [
         {
-          company: "Old Corp",
-          company_id: 111,
-          company_url: null,
-          title: "Dev",
-          date_range: { start_date: "2020-01", end_date: "2022-06" },
+          company: {
+            name: "Old Corp",
+            urn: { type: "company", value: "111" },
+            url: null,
+            alias: null,
+          },
+          position: "Dev",
+          start_date: "2020-01",
+          end_date: "2022-06",
           interval: "Jan 2020 - Jun 2022",
           period: "2 yrs 6 mos",
         },
@@ -233,12 +247,10 @@ describe("hdwProfileToCandidateProfile", () => {
   it("handles empty experience", () => {
     const hdwResponse: HdwProfileResponse = {
       name: "Empty",
-      title: "",
+      headline: "",
       url: "",
       alias: null,
       urn: null,
-      company_name: null,
-      company_id: null,
       experience: [],
     };
 

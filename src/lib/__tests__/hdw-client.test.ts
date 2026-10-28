@@ -20,19 +20,34 @@ function jsonResponse(data: unknown, status = 200) {
   };
 }
 
+const realProfile = {
+  name: "Arthur Chaves",
+  headline: "Graphic Designer",
+  url: "https://www.linkedin.com/in/arthurchaves",
+  alias: "arthurchaves",
+  urn: { type: "fsd_profile", value: "ACoAAAbHjqcB" },
+  experience: [
+    {
+      company: {
+        name: "Franq Open Banking",
+        urn: { type: "company", value: "14008310" },
+        url: "https://www.linkedin.com/company/franq-oficial",
+        alias: "franq-oficial",
+      },
+      position: "Graphic Designer",
+      start_date: "2022-10",
+      end_date: "2023-09",
+      interval: "Oct 2022 - Sep 2023",
+      period: null,
+    },
+  ],
+};
+
 describe("fetchProfile", () => {
   it("sends correct URL and params to /linkedin/user", async () => {
-    const profile = {
-      name: "Arthur Chaves",
-      title: "Sales",
-      url: "https://www.linkedin.com/in/arthurchaves",
-      alias: "arthurchaves",
-      urn: "urn:li:fsd_profile:ABC",
-      company_name: "Conta Simples",
-      company_id: 12999304,
-      experience: [],
-    };
-    mockFetch.mockResolvedValueOnce(jsonResponse([profile]));
+    mockFetch.mockResolvedValueOnce(
+      jsonResponse({ items: [realProfile], total: 1 }),
+    );
 
     const result = await fetchProfile(
       "https://www.linkedin.com/in/arthurchaves",
@@ -48,40 +63,28 @@ describe("fetchProfile", () => {
     expect(result.name).toBe("Arthur Chaves");
   });
 
-  it("handles object-wrapped response (items array)", async () => {
-    const profile = {
-      name: "Test User",
-      title: "Dev",
-      url: "https://linkedin.com/in/test",
-      alias: null,
-      urn: "urn:test",
-      company_name: null,
-      company_id: null,
-      experience: [],
-    };
+  it("handles items-wrapped response", async () => {
     mockFetch.mockResolvedValueOnce(
-      jsonResponse({ items: [profile], total: 1 }),
+      jsonResponse({ items: [realProfile], total: 1 }),
     );
 
     const result = await fetchProfile("https://linkedin.com/in/test");
-    expect(result.name).toBe("Test User");
+    expect(result.name).toBe("Arthur Chaves");
+    expect(result.urn).toEqual({ type: "fsd_profile", value: "ACoAAAbHjqcB" });
+  });
+
+  it("handles array response", async () => {
+    mockFetch.mockResolvedValueOnce(jsonResponse([realProfile]));
+
+    const result = await fetchProfile("https://linkedin.com/in/direct");
+    expect(result.name).toBe("Arthur Chaves");
   });
 
   it("handles direct object response (not wrapped)", async () => {
-    const profile = {
-      name: "Direct",
-      title: "PM",
-      url: "https://linkedin.com/in/direct",
-      alias: null,
-      urn: "urn:direct",
-      company_name: null,
-      company_id: null,
-      experience: [],
-    };
-    mockFetch.mockResolvedValueOnce(jsonResponse(profile));
+    mockFetch.mockResolvedValueOnce(jsonResponse(realProfile));
 
     const result = await fetchProfile("https://linkedin.com/in/direct");
-    expect(result.name).toBe("Direct");
+    expect(result.name).toBe("Arthur Chaves");
   });
 
   it("throws HdwError on 404", async () => {
@@ -124,7 +127,7 @@ describe("fetchProfile", () => {
 
 describe("searchByCompany", () => {
   it("sends correct params to search endpoint", async () => {
-    mockFetch.mockResolvedValueOnce(jsonResponse([]));
+    mockFetch.mockResolvedValueOnce(jsonResponse({ items: [], total: 0 }));
 
     await searchByCompany("69919019");
 
@@ -135,49 +138,22 @@ describe("searchByCompany", () => {
     expect(body.count).toBe(100);
   });
 
-  it("returns array of profiles", async () => {
+  it("returns array of profiles from items wrapper", async () => {
     const profiles = [
-      {
-        name: "Bruno Rohlfs",
-        title: "Founder",
-        url: "https://linkedin.com/in/brohlfs",
-        alias: "brohlfs",
-        urn: "urn:bruno",
-        company_name: "Push Matcha",
-        company_id: 69919019,
-        experience: [],
-      },
-      {
-        name: "Gabriel Mecchi",
-        title: "Analyst",
-        url: "https://linkedin.com/in/gmecchi",
-        alias: "gmecchi",
-        urn: "urn:gmecchi",
-        company_name: null,
-        company_id: null,
-        experience: [],
-      },
+      { ...realProfile, name: "Bruno Rohlfs" },
+      { ...realProfile, name: "Gabriel Mecchi" },
     ];
-    mockFetch.mockResolvedValueOnce(jsonResponse(profiles));
+    mockFetch.mockResolvedValueOnce(
+      jsonResponse({ items: profiles, total: 2 }),
+    );
 
     const result = await searchByCompany("69919019");
     expect(result).toHaveLength(2);
     expect(result[0].name).toBe("Bruno Rohlfs");
   });
 
-  it("handles object-wrapped response with data key", async () => {
-    const profiles = [
-      {
-        name: "Wrapped",
-        title: "",
-        url: "",
-        alias: null,
-        urn: null,
-        company_name: null,
-        company_id: null,
-        experience: [],
-      },
-    ];
+  it("handles data-wrapped response", async () => {
+    const profiles = [{ ...realProfile, name: "Wrapped" }];
     mockFetch.mockResolvedValueOnce(
       jsonResponse({ data: profiles, next_offset: 10 }),
     );
@@ -188,7 +164,7 @@ describe("searchByCompany", () => {
   });
 
   it("accepts custom count parameter", async () => {
-    mockFetch.mockResolvedValueOnce(jsonResponse([]));
+    mockFetch.mockResolvedValueOnce(jsonResponse({ items: [], total: 0 }));
 
     await searchByCompany("12345", 50);
 
@@ -197,7 +173,7 @@ describe("searchByCompany", () => {
   });
 
   it("returns empty array on empty response", async () => {
-    mockFetch.mockResolvedValueOnce(jsonResponse([]));
+    mockFetch.mockResolvedValueOnce(jsonResponse({ items: [], total: 0 }));
     const result = await searchByCompany("99999");
     expect(result).toEqual([]);
   });

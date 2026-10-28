@@ -22,12 +22,10 @@ vi.mock("../hdw-client", () => ({
 function makeProfile(overrides: Partial<HdwProfileResponse>): HdwProfileResponse {
   return {
     name: "Test",
-    title: "",
+    headline: "",
     url: "",
     alias: null,
     urn: null,
-    company_name: null,
-    company_id: null,
     experience: [],
     ...overrides,
   };
@@ -35,27 +33,33 @@ function makeProfile(overrides: Partial<HdwProfileResponse>): HdwProfileResponse
 
 const arthurProfile = makeProfile({
   name: "Arthur Chaves",
-  title: "Sales at Conta Simples",
+  headline: "Sales at Conta Simples",
   url: "https://www.linkedin.com/in/arthurchaves",
-  urn: "urn:li:fsd_profile:ARTHUR",
-  company_name: "Conta Simples",
-  company_id: 12999304,
+  urn: { type: "fsd_profile", value: "ARTHUR" },
   experience: [
     {
-      company: "Conta Simples",
-      company_id: 12999304,
-      company_url: "https://www.linkedin.com/company/conta-simples/",
-      title: "SDR",
-      date_range: { start_date: "2023-08", end_date: null },
+      company: {
+        name: "Conta Simples",
+        urn: { type: "company", value: "12999304" },
+        url: "https://www.linkedin.com/company/conta-simples/",
+        alias: "conta-simples",
+      },
+      position: "SDR",
+      start_date: "2023-08",
+      end_date: null,
       interval: "Aug 2023 - Present",
       period: "3 yrs 3 mos",
     },
     {
-      company: "Push Matcha",
-      company_id: 69919019,
-      company_url: "https://www.linkedin.com/company/69919019",
-      title: "Sales",
-      date_range: { start_date: "2022-05", end_date: "2023-07" },
+      company: {
+        name: "Push Matcha",
+        urn: { type: "company", value: "69919019" },
+        url: "https://www.linkedin.com/company/69919019",
+        alias: null,
+      },
+      position: "Sales",
+      start_date: "2022-05",
+      end_date: "2023-07",
       interval: "May 2022 - Jul 2023",
       period: "1 yr 3 mos",
     },
@@ -64,18 +68,20 @@ const arthurProfile = makeProfile({
 
 const brunoProfile = makeProfile({
   name: "Bruno Rohlfs",
-  title: "Founder & Rainmaker at Push Matcha",
+  headline: "Founder & Rainmaker at Push Matcha",
   url: "https://www.linkedin.com/in/brohlfs",
-  urn: "urn:li:fsd_profile:BRUNO",
-  company_name: "Push Matcha",
-  company_id: 69919019,
+  urn: { type: "fsd_profile", value: "BRUNO" },
   experience: [
     {
-      company: "Push Matcha",
-      company_id: 69919019,
-      company_url: "https://www.linkedin.com/company/69919019",
-      title: "Founder & Rainmaker",
-      date_range: { start_date: "2021-02", end_date: null },
+      company: {
+        name: "Push Matcha",
+        urn: { type: "company", value: "69919019" },
+        url: "https://www.linkedin.com/company/69919019",
+        alias: null,
+      },
+      position: "Founder & Rainmaker",
+      start_date: "2021-02",
+      end_date: null,
       interval: "Feb 2021 - Present",
       period: "5 yrs 9 mos",
     },
@@ -84,18 +90,20 @@ const brunoProfile = makeProfile({
 
 const gabrielProfile = makeProfile({
   name: "Gabriel Mecchi",
-  title: "Finance & Operations Analyst",
+  headline: "Finance & Operations Analyst",
   url: "https://www.linkedin.com/in/gabrielmecchi",
-  urn: "urn:li:fsd_profile:MECCHI",
-  company_name: null,
-  company_id: null,
+  urn: { type: "fsd_profile", value: "MECCHI" },
   experience: [
     {
-      company: "Push Matcha",
-      company_id: 69919019,
-      company_url: "https://www.linkedin.com/company/69919019",
-      title: "Finance & Operations Analyst",
-      date_range: { start_date: "2022-01", end_date: "2023-01" },
+      company: {
+        name: "Push Matcha",
+        urn: { type: "company", value: "69919019" },
+        url: "https://www.linkedin.com/company/69919019",
+        alias: null,
+      },
+      position: "Finance & Operations Analyst",
+      start_date: "2022-01",
+      end_date: "2023-01",
       interval: "Jan 2022 - Jan 2023",
       period: "1 yr 1 mo",
     },
@@ -104,27 +112,33 @@ const gabrielProfile = makeProfile({
 
 const contaSimplesEmployee = makeProfile({
   name: "Coworker at Conta Simples",
-  title: "Developer at Conta Simples",
+  headline: "Developer at Conta Simples",
   url: "https://www.linkedin.com/in/csemployee",
-  urn: "urn:li:fsd_profile:CS_EMPLOYEE",
-  company_name: "Conta Simples",
-  company_id: 12999304,
+  urn: { type: "fsd_profile", value: "CS_EMPLOYEE" },
   experience: [
     {
-      company: "Conta Simples",
-      company_id: 12999304,
-      company_url: "https://www.linkedin.com/company/conta-simples/",
-      title: "Developer",
-      date_range: { start_date: "2021-01", end_date: null },
+      company: {
+        name: "Conta Simples",
+        urn: { type: "company", value: "12999304" },
+        url: "https://www.linkedin.com/company/conta-simples/",
+        alias: "conta-simples",
+      },
+      position: "Developer",
+      start_date: "2021-01",
+      end_date: null,
       interval: "Jan 2021 - Present",
       period: "5 yrs 10 mos",
     },
     {
-      company: "Push Matcha",
-      company_id: 69919019,
-      company_url: "https://www.linkedin.com/company/69919019",
-      title: "Intern",
-      date_range: { start_date: "2020-06", end_date: "2021-01" },
+      company: {
+        name: "Push Matcha",
+        urn: { type: "company", value: "69919019" },
+        url: "https://www.linkedin.com/company/69919019",
+        alias: null,
+      },
+      position: "Intern",
+      start_date: "2020-06",
+      end_date: "2021-01",
       interval: "Jun 2020 - Jan 2021",
       period: "8 mos",
     },
@@ -139,7 +153,6 @@ async function callRoute(body: Record<string, unknown>) {
     body: JSON.stringify(body),
   });
 
-  // NextRequest wraps Request; the route only uses .json()
   return POST(req as any);
 }
 
@@ -298,25 +311,33 @@ describe("POST /api/references - integration with mocked HDW", () => {
   it("returns 422 when no previous employer has URN", async () => {
     const noUrnProfile = makeProfile({
       name: "No URN",
-      title: "",
+      headline: "",
       url: "https://www.linkedin.com/in/nourn",
-      urn: "urn:nourn",
+      urn: { type: "fsd_profile", value: "NOURN" },
       experience: [
         {
-          company: "Current Co",
-          company_id: 12999304,
-          company_url: null,
-          title: "Dev",
-          date_range: { start_date: "2023-01", end_date: null },
+          company: {
+            name: "Current Co",
+            urn: { type: "company", value: "12999304" },
+            url: null,
+            alias: null,
+          },
+          position: "Dev",
+          start_date: "2023-01",
+          end_date: null,
           interval: "Jan 2023 - Present",
           period: "3 yrs",
         },
         {
-          company: "No URN Corp",
-          company_id: null,
-          company_url: null,
-          title: "Intern",
-          date_range: { start_date: "2022-01", end_date: "2023-01" },
+          company: {
+            name: "No URN Corp",
+            urn: null,
+            url: null,
+            alias: null,
+          },
+          position: "Intern",
+          start_date: "2022-01",
+          end_date: "2023-01",
           interval: "Jan 2022 - Jan 2023",
           period: "1 yr",
         },
