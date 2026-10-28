@@ -1,0 +1,241 @@
+import { describe, it, expect } from "vitest";
+import {
+  isNonOperationalRole,
+  classifySeniority,
+  assessRelationship,
+} from "../relationship";
+import type { ExperienceEntry, CompanyIdentifier } from "../linkedin-types";
+
+const pushMatcha: CompanyIdentifier = {
+  urn: "company:69919019",
+  name: "Push Matcha",
+};
+
+function exp(
+  company: CompanyIdentifier,
+  position: string,
+  startDate: string | null,
+  endDate: string | null,
+): ExperienceEntry {
+  return {
+    company,
+    position,
+    startDate,
+    endDate,
+    interval: "",
+    period: "",
+  };
+}
+
+const arthurExp = [exp(pushMatcha, "Sales", "2022-05", "2023-07")];
+
+describe("isNonOperationalRole", () => {
+  it("detects Angel Investor", () => {
+    expect(isNonOperationalRole("Angel Investor")).toBe(true);
+  });
+
+  it("detects Investidor Anjo", () => {
+    expect(isNonOperationalRole("Investidor Anjo")).toBe(true);
+  });
+
+  it("detects Advisor", () => {
+    expect(isNonOperationalRole("Advisory Board Member")).toBe(true);
+  });
+
+  it("detects Mentor", () => {
+    expect(isNonOperationalRole("Mentor de Startups")).toBe(true);
+  });
+
+  it("detects Consultant", () => {
+    expect(isNonOperationalRole("Consultant")).toBe(true);
+  });
+
+  it("detects Consultor", () => {
+    expect(isNonOperationalRole("Consultor de negócios")).toBe(true);
+  });
+
+  it("does not flag operational roles", () => {
+    expect(isNonOperationalRole("Finance & Operations Analyst")).toBe(false);
+    expect(isNonOperationalRole("Sales Manager")).toBe(false);
+    expect(isNonOperationalRole("Intern")).toBe(false);
+    expect(isNonOperationalRole("CEO")).toBe(false);
+    expect(isNonOperationalRole("Estagiário")).toBe(false);
+  });
+});
+
+describe("classifySeniority", () => {
+  it("classifies CEO as executive", () => {
+    expect(classifySeniority("CEO")).toBe("executive");
+  });
+
+  it("classifies Founder as executive", () => {
+    expect(classifySeniority("Co-Founder & CEO")).toBe("executive");
+  });
+
+  it("classifies Diretor as executive", () => {
+    expect(classifySeniority("Diretor Comercial")).toBe("executive");
+  });
+
+  it("classifies VP as executive", () => {
+    expect(classifySeniority("VP of Sales")).toBe("executive");
+  });
+
+  it("classifies Manager as senior", () => {
+    expect(classifySeniority("Sales Manager")).toBe("senior");
+  });
+
+  it("classifies Gerente as senior", () => {
+    expect(classifySeniority("Gerente Comercial")).toBe("senior");
+  });
+
+  it("classifies Head as senior", () => {
+    expect(classifySeniority("Head of Growth")).toBe("senior");
+  });
+
+  it("classifies Coordenador as senior", () => {
+    expect(classifySeniority("Coordenador de Vendas")).toBe("senior");
+  });
+
+  it("classifies Intern as junior", () => {
+    expect(classifySeniority("Intern")).toBe("junior");
+  });
+
+  it("classifies Estagiário as junior", () => {
+    expect(classifySeniority("Estagiário de Marketing")).toBe("junior");
+  });
+
+  it("classifies Trainee as junior", () => {
+    expect(classifySeniority("Trainee")).toBe("junior");
+  });
+
+  it("classifies generic roles as mid", () => {
+    expect(classifySeniority("Sales")).toBe("mid");
+    expect(classifySeniority("Finance & Operations Analyst")).toBe("mid");
+    expect(classifySeniority("Growth Analyst")).toBe("mid");
+  });
+
+  it("returns unknown for empty string", () => {
+    expect(classifySeniority("")).toBe("unknown");
+  });
+});
+
+describe("assessRelationship", () => {
+  it("Gabriel Mecchi: operational_overlap (Finance Analyst, 9 months)", () => {
+    const refExp = [exp(pushMatcha, "Finance & Operations Analyst", "2022-01", "2023-01")];
+    const result = assessRelationship(arthurExp, refExp, "company:69919019");
+
+    expect(result.type).toBe("operational_overlap");
+    expect(result.overlapMonths).toBe(9);
+    expect(result.referenceRole).toBe("Finance & Operations Analyst");
+    expect(result.seniorityLevel).toBe("mid");
+  });
+
+  it("Alice Machado: operational_overlap (best overlap is as Intern, 15 months)", () => {
+    const refExp = [
+      exp(pushMatcha, "Intern", "2022-05", "2023-07"),
+      exp(pushMatcha, "Manager", "2023-07", "2023-09"),
+    ];
+    const result = assessRelationship(arthurExp, refExp, "company:69919019");
+
+    expect(result.type).toBe("operational_overlap");
+    expect(result.overlapMonths).toBe(15);
+    expect(result.seniorityLevel).toBe("junior");
+  });
+
+  it("Joao Pedro Perpetuo: non_operational (Angel Investor)", () => {
+    const refExp = [exp(pushMatcha, "Angel Investor", "2021-01", "2026-05")];
+    const result = assessRelationship(arthurExp, refExp, "company:69919019");
+
+    expect(result.type).toBe("non_operational");
+    expect(result.overlapMonths).toBe(15);
+    expect(result.confirmed).toBe(true);
+    expect(result.reasoning).toContain("nao operacional");
+  });
+
+  it("Stephanie Garcia: no_overlap (entered after Arthur left)", () => {
+    const refExp = [exp(pushMatcha, "Community Manager", "2023-08", "2024-01")];
+    const result = assessRelationship(arthurExp, refExp, "company:69919019");
+
+    expect(result.type).toBe("no_overlap");
+    expect(result.overlapMonths).toBe(0);
+  });
+
+  it("Catharina P.: no_overlap (entered 9 months after Arthur left)", () => {
+    const refExp = [exp(pushMatcha, "Gerente Comercial", "2024-04", "2025-04")];
+    const result = assessRelationship(arthurExp, refExp, "company:69919019");
+
+    expect(result.type).toBe("no_overlap");
+    expect(result.overlapMonths).toBe(0);
+    expect(result.seniorityLevel).toBe("senior");
+  });
+
+  it("Victória Codecco: operational_overlap (Intern, 6 months)", () => {
+    const refExp = [exp(pushMatcha, "Intern", "2022-11", "2023-05")];
+    const result = assessRelationship(arthurExp, refExp, "company:69919019");
+
+    expect(result.type).toBe("operational_overlap");
+    expect(result.overlapMonths).toBe(7);
+    expect(result.seniorityLevel).toBe("junior");
+  });
+
+  it("Gustavo Romeo: operational_overlap (Comercial, 1 month)", () => {
+    const refExp = [exp(pushMatcha, "Departamento comercial", "2023-07", "2023-10")];
+    const result = assessRelationship(arthurExp, refExp, "company:69919019");
+
+    expect(result.type).toBe("operational_overlap");
+    expect(result.overlapMonths).toBe(1);
+  });
+
+  it("Frederico Starling: operational_overlap (Growth Analyst, 3 months)", () => {
+    const refExp = [exp(pushMatcha, "Growth Analyst", "2021-02", "2022-07")];
+    const result = assessRelationship(arthurExp, refExp, "company:69919019");
+
+    expect(result.type).toBe("operational_overlap");
+    expect(result.overlapMonths).toBe(3);
+  });
+
+  it("Isabella Hasbani: operational_overlap (Estagiário, 1 month)", () => {
+    const refExp = [exp(pushMatcha, "Estagiário marketing eventos", "2023-07", "2024-01")];
+    const result = assessRelationship(arthurExp, refExp, "company:69919019");
+
+    expect(result.type).toBe("operational_overlap");
+    expect(result.overlapMonths).toBe(1);
+    expect(result.seniorityLevel).toBe("junior");
+  });
+
+  it("Gabriela Tavares: operational_overlap (Publicidade, 2 months)", () => {
+    const refExp = [exp(pushMatcha, "Publicidade", "2022-06", "2022-07")];
+    const result = assessRelationship(arthurExp, refExp, "company:69919019");
+
+    expect(result.type).toBe("operational_overlap");
+    expect(result.overlapMonths).toBe(2);
+  });
+
+  it("reference with no experience at target company: insufficient_data", () => {
+    const otherCompany: CompanyIdentifier = {
+      urn: "company:99999",
+      name: "Other Corp",
+    };
+    const refExp = [exp(otherCompany, "Analyst", "2022-01", "2023-01")];
+    const result = assessRelationship(arthurExp, refExp, "company:69919019");
+
+    expect(result.type).toBe("insufficient_data");
+  });
+
+  it("possible_leadership: Gerente with overlap vs mid-level candidate", () => {
+    const refExp = [exp(pushMatcha, "Gerente de Vendas", "2022-01", "2023-12")];
+    const result = assessRelationship(arthurExp, refExp, "company:69919019");
+
+    expect(result.type).toBe("possible_leadership");
+    expect(result.seniorityLevel).toBe("senior");
+    expect(result.confirmed).toBe(false);
+  });
+
+  it("does NOT classify leadership for same-level peers", () => {
+    const refExp = [exp(pushMatcha, "Marketing Analyst", "2022-01", "2023-12")];
+    const result = assessRelationship(arthurExp, refExp, "company:69919019");
+
+    expect(result.type).toBe("operational_overlap");
+    expect(result.seniorityLevel).toBe("mid");
+  });
+});
