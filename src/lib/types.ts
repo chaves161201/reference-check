@@ -37,4 +37,6 @@ export interface SearchFormState {
   referenceType: ReferenceType;
   status: "idle" | "validating" | "processing" | "done" | "error";
   errorMessage?: string;
+  results?: ReferenceResult[];
+  meta?: ReferenceSearchResponse["meta"];
 }

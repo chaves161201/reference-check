@@ -230,12 +230,50 @@ Todos os resultados corretos. Bruno e Gabriel aparecem como ex-lideres. Alice e 
 5. **Custo de enrichment:** Se a busca retornar perfis sem `experience[]`, enriquecer N perfis custa N creditos. Para empresas grandes com 1000 resultados, isso e caro.
 6. **Dados desatualizados:** Perfis no cache HDW podem ter ate 7 dias. Um funcionario que saiu recentemente pode ainda aparecer como atual.
 
-## 13. Proximo Passo
+## 13. Frontend Conectado ao Backend (2026-10-29)
 
-1. **ANYSITE_API_KEY como env secret:** Para o hdw-client funcionar via REST, a API key precisa ser configurada como environment secret no deploy. O proxy do ambiente de desenvolvimento injeta a key apenas para chamadas MCP, nao para HTTP direto.
-2. **Frontend:** Conectar o formulario ao endpoint POST `/api/references`.
-3. **Otimizacao de enrichment:** Investigar se a REST API aceita parametros para incluir `experience[]` na busca, evitando N+1 chamadas.
-4. **Empresa grande:** Testar com empresa de >100 funcionarios para validar a escalabilidade do enrichment.
+### O que foi feito
+
+O formulario existente foi conectado ao endpoint real `POST /api/references`. Nenhuma chamada paga adicional a HDW foi feita.
+
+**Arquivos alterados:**
+
+- `src/lib/types.ts`: Adicionado `results` e `meta` ao `SearchFormState` para armazenar resposta da API
+- `src/components/search-form.tsx`: Formulario envia `linkedinUrl` + `referenceType` via fetch, trata loading/erro/resultados
+- `src/components/processing-state.tsx`: Simplificado para spinner de carregamento puro
+- `src/components/results-list.tsx` (novo): Exibe cards de referencia com nome, cargo, empresa, overlap, tipo de relacao, score e justificativa
+
+**Funcionalidades:**
+
+| Feature | Status |
+|---|---|
+| Envio de linkedinUrl + referenceType ao backend | Funcionando |
+| Exibicao de candidatos com todos os campos | Funcionando |
+| Badge de tipo de relacao (lideranca/colega) | Funcionando |
+| Score com cores por faixa (verde/amarelo/cinza) | Funcionando |
+| Link para perfil no LinkedIn | Funcionando |
+| Meta header (candidato, empresa, totais) | Funcionando |
+| Estado de carregamento (spinner) | Funcionando |
+| Estado de lista vazia com detalhes | Funcionando |
+| Erro de validacao client-side | Funcionando |
+| Erro de API (422, 500) | Funcionando |
+| ANYSITE_API_KEY exclusiva no backend | Confirmado |
+| RN-001 (exclusao empresa atual) preservada | Confirmado |
+| 153 testes automatizados passando | Confirmado |
+
+**Validacao visual:** Testado via Playwright (headless Chromium) com mock de API. Screenshot confirma layout correto dos 4 cards de referencia, badges, scores e meta header.
+
+### Configuracao pendente para deploy
+
+1. **ANYSITE_API_KEY como env secret:** A key precisa ser configurada como variavel de ambiente no servidor de deploy. No ambiente de desenvolvimento, o proxy injeta automaticamente.
+2. **Otimizacao de enrichment:** Se a busca HDW retornar perfis sem `experience[]` (confirmado no formato execute), o enrichment faz N+1 chamadas. Investigar `response_fields` na REST API.
+3. **Empresa grande:** Testar com empresa de >100 funcionarios para validar escalabilidade.
+
+## 14. Proximo Passo
+
+1. **Deploy:** Configurar ANYSITE_API_KEY e publicar (requer autorizacao)
+2. **Otimizacao de enrichment:** Investigar parametros REST para incluir `experience[]` na busca
+3. **Empresa grande:** Testar com empresa de >100 funcionarios
 
 **Nao fazer merge nem deploy sem autorizacao.**
 
