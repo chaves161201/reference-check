@@ -9,6 +9,13 @@ export interface ReferenceSearchResponse {
   success: boolean;
   message: string;
   data?: ReferenceResult[];
+  meta?: {
+    candidateName: string;
+    targetCompany: string;
+    totalFound: number;
+    excluded: number;
+    filteredByOverlap: number;
+  };
 }
 
 export interface ReferenceResult {
@@ -19,6 +26,10 @@ export interface ReferenceResult {
   relationship: string;
   period: string;
   linkedinUrl?: string;
+  score?: number;
+  overlapMonths?: number;
+  seniorityLevel?: string;
+  reasoning?: string;
 }
 
 export interface SearchFormState {
@@ -26,4 +37,6 @@ export interface SearchFormState {
   referenceType: ReferenceType;
   status: "idle" | "validating" | "processing" | "done" | "error";
   errorMessage?: string;
+  results?: ReferenceResult[];
+  meta?: ReferenceSearchResponse["meta"];
 }

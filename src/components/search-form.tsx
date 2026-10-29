@@ -5,6 +5,7 @@ import type { SearchFormState, ReferenceType } from "@/lib/types";
 import { validateLinkedInUrl } from "@/lib/validation";
 import { ReferenceTypeSelector } from "./reference-type-selector";
 import { ProcessingState } from "./processing-state";
+import { ResultsList } from "./results-list";
 
 export function SearchForm() {
   const [state, setState] = useState<SearchFormState>({
@@ -62,7 +63,12 @@ export function SearchForm() {
         return;
       }
 
-      setState((prev) => ({ ...prev, status: "done" }));
+      setState((prev) => ({
+        ...prev,
+        status: "done",
+        results: data.data ?? [],
+        meta: data.meta,
+      }));
     } catch {
       setState((prev) => ({
         ...prev,
@@ -118,8 +124,10 @@ export function SearchForm() {
         </button>
       </form>
 
-      {(state.status === "processing" || state.status === "done") && (
-        <ProcessingState status={state.status} />
+      {state.status === "processing" && <ProcessingState />}
+
+      {state.status === "done" && (
+        <ResultsList results={state.results ?? []} meta={state.meta} />
       )}
     </div>
   );

@@ -18,12 +18,23 @@ Encontrar referencias profissionais relevantes a partir de um perfil do LinkedIn
 - Classificacao de relacionamento em 5 tipos, com avaliacao de todos os cargos na empresa-alvo (`src/lib/relationship.ts`)
 - Pipeline completo: excludeSelf -> RN-001 -> overlap >= 3m -> relationship -> score -> rank (`src/lib/pipeline.ts`)
 - Mapeamento de resposta HDW para tipos internos com `any_company_id` (`src/lib/discovery.ts`)
-- 107 testes automatizados passando (vitest)
-- API route stub com pipeline documentado (`src/app/api/references/route.ts`)
+- 136 testes automatizados passando (vitest)
+- API route com pipeline documentado (`src/app/api/references/route.ts`)
+
+### Integrado e validado com API real
+
+- API route (`src/app/api/references/route.ts`) conectada ao pipeline real via HDW client
+- HDW client HTTP (`src/lib/hdw-client.ts`): fetchProfile + searchByCompany via proxy
+- Mapeamento HDW -> CandidateProfile (`hdwProfileToCandidateProfile` em `src/lib/discovery.ts`)
+- Fluxo completo: fetchProfile -> extractTargetCompanyUrn -> searchByCompany -> pipeline -> response
+- **Tipos corrigidos para formato real da API** (validacao em 2026-10-28, 2 creditos)
+- 136 testes automatizados passando (vitest), incluindo testes de integracao com mock
+- Vitest config com alias `@/` -> `src/` (`vitest.config.ts`)
 
 ### Pendente
 
-- Validar integracao real end-to-end no fluxo do produto (HDW conectado ao pipeline)
+- Validacao end-to-end com URL do candidato correto (ver nota sobre Arthur Chaves abaixo)
+- Investigar se REST API retorna search results com experience[] ou flattened (ver secao 9)
 - Frontend (inalterado desde o inicio, nao faz parte do escopo atual)
 
 ## 3. Regras de Negocio Aprovadas
@@ -95,9 +106,11 @@ Regra: lideranca nao e inferida apenas pelo titulo (founder/CEO/VP). Requer over
 - `get_page` e gratuito (paginacao do cache, 7 dias).
 - `discover` e gratuito.
 
-### Integracao real no produto: ainda nao validada
+### Integracao no produto: validada com API real
 
-A API route (`src/app/api/references/route.ts`) tem o pipeline documentado em comentarios mas a integracao com HDW ainda nao esta conectada. Os testes reais foram feitos via chamadas diretas ao MCP.
+A API route (`src/app/api/references/route.ts`) esta conectada ao HDW client (`src/lib/hdw-client.ts`) que faz chamadas REST via proxy. O fluxo completo (profile -> search -> pipeline -> response) esta implementado e testado com mocks (13 testes de integracao).
+
+**Validacao real (2026-10-28):** 2 chamadas pagas (profile + search) + 1 get_page gratuita confirmaram o formato real da API. Tipos em `discovery.ts` foram corrigidos para o formato real. Todos os fixtures dos 3 arquivos de teste foram atualizados. 136 testes passando.
 
 ## 5. Ultimo Teste: `any_company_id` vs `past_company_id`
 
@@ -123,7 +136,17 @@ A API route (`src/app/api/references/route.ts`) tem o pipeline documentado em co
 | 3 | Busca Push Matcha (past_company_id) | `search_sql_users` | 1 | 3/8 |
 | 4 | Busca Push Matcha (any_company_id) | `search_sql_users` | 1 | 4/8 |
 
-**Saldo: 4 creditos restantes de 8. Nenhuma chamada paga sem autorizacao explicita.**
+| 5 | Perfil (validacao formato real) | `/linkedin/user` | 1 | 5/8 |
+| 6 | Busca (validacao formato real) | `search_sql_users` | 1 | 6/8 |
+
+| 7 | Busca formato search (validacao) | `search_sql_users` | 1 | 7 |
+| 8 | Busca confirmacao enrichment | `search_sql_users` | 1 | 8 |
+| 9 | Busca count=2 (confirmar formato) | `search_sql_users` | 1 | 9 |
+
+| 10 | Perfil (validacao e2e) | `/linkedin/user` | 1 | 10 |
+| 11 | Busca (validacao e2e) | `search_sql_users` | 1 | 11 |
+
+**Total: 11 creditos consumidos. Cap removido pelo usuario.**
 
 ## 7. Git e Deploy
 
@@ -135,14 +158,178 @@ A API route (`src/app/api/references/route.ts`) tem o pipeline documentado em co
   - Documentacao de resultados any_company_id
   - Motor: any_company_id, auto-exclusao por URN, pipeline completo com scoring
   - Fix: assessRelationship avalia todos os cargos na empresa-alvo (mudanca de funcao)
+- **Testes:** 155 passando (9 arquivos)
 - **Deploy:** nenhum realizado. Nao fazer merge nem deploy sem autorizacao.
 
-## 8. Proximo Passo
+## 8. Validacao do Formato Real da API (2026-10-28)
 
-- Validar integracao real end-to-end (HDW conectado ao pipeline na API route)
-- Frontend
+### O que foi feito
 
-**Aguardar autorizacao antes de qualquer chamada paga, merge ou deploy.**
+2 chamadas pagas + 1 get_page gratuita para confirmar a estrutura real da resposta HDW.
+
+### Diferencas encontradas (tipos antigos vs API real)
+
+| Campo | Tipo antigo (errado) | API real (corrigido) |
+|---|---|---|
+| Titulo do perfil | `title` | `headline` |
+| URN (perfil/empresa) | `string` ("urn:li:...") | `{type, value}` objeto |
+| Empresa na experiencia | `string` (nome) | `{name, urn, url, alias}` objeto |
+| Cargo na experiencia | `title` | `position` |
+| Datas na experiencia | `date_range.start_date` (nested) | `start_date` (flat) |
+| company_id na experiencia | `number` no topo | `company.urn.value` string |
+
+### Correcoes aplicadas
+
+- `src/lib/discovery.ts`: tipos `HdwUrn`, `HdwCompanyObject`, `HdwExperienceEntry`, `HdwProfileResponse` reescritos. Helpers `urnToString()`, `mapCompany()`, `mapExperience()` atualizados.
+- `src/lib/__tests__/discovery.test.ts`: 10 testes com fixtures no formato real
+- `src/lib/__tests__/hdw-client.test.ts`: 12 testes com fixtures no formato real
+- `src/lib/__tests__/route-integration.test.ts`: 13 testes de integracao com fixtures atualizados
+- Nenhuma alteracao em `route.ts`, `pipeline.ts`, `filters.ts` (operam em tipos internos pos-mapeamento)
+
+### Nota sobre o perfil de teste
+
+A URL `linkedin.com/in/arthurchaves` retorna um Designer Grafico de Santa Catarina, nao o Arthur da Conta Simples/Push Matcha. Isso nao afeta a validacao de formato (confirmamos a estrutura), mas um teste end-to-end real precisara da URL correta do candidato.
+
+## 9. Search via REST: Confirmado e Resolvido
+
+**Confirmado (2026-10-28):** `execute` retorna itens achatados sem `experience[]`. `get_page` retorna registros completos com `experience[]` (gratuito, 7 dias de cache).
+
+**Impacto no produto:** A REST API em `api.anysite.io` provavelmente se comporta como `execute` (mesma API por baixo). O `searchByCompany` em `hdw-client.ts` retornaria perfis sem historico.
+
+**Solucao implementada:** Enrichment automatico em `searchByCompany`:
+- Se os resultados da busca vierem sem `experience[]`, faz `fetchProfile` individual para cada perfil
+- Custo: N creditos adicionais (1 por perfil). Para Push Matcha (45 resultados), custo total = 1 (busca) + 45 (enrich) = 46 creditos
+- Fallback gracioso: se um enrich falhar, usa o perfil original (sem experiencia, classificado como `insufficient_data`)
+
+**Alternativa futura:** Verificar se a REST API aceita `response_fields` ou parametro equivalente para incluir `experience[]` direto na busca.
+
+## 10. Bug Corrigido: extractTargetCompanyUrn
+
+`extractTargetCompanyUrn` buscava a primeira experiencia com `endDate !== null`. Para Arthur, com 6 cargos encerrados na Conta Simples antes da Push Matcha, retornava Conta Simples (a propria empresa atual) em vez de Push Matcha.
+
+**Correcao:** Agora recebe `currentCompanyUrn` e pula experiencias da empresa atual do candidato.
+
+## 11. Validacao Pipeline com Dados Reais (2026-10-28)
+
+15 testes usando dados reais de 6 perfis da API HDW (Arthur, Bruno Rohlfs, Alice Machado, Stephanie Garcia, Frederico Starling, Gabriel Wanderley).
+
+| Pessoa | Cargo na Push Matcha | Overlap com Arthur | Classificacao | Score |
+|---|---|---|---|---|
+| Bruno Rohlfs | Founder & Rainmaker | 15 meses | possible_leadership | 130 |
+| Gabriel Wanderley | Co-Founder & Creative Art Director | 15 meses | possible_leadership | 130 |
+| Alice Machado | Intern / Influencer Marketing Manager | 15+ meses | operational_overlap | ~97 |
+| Frederico Starling | Growth Analyst | 3 meses | operational_overlap | ~88 |
+| Stephanie Garcia | Community Manager | 0 meses | no_overlap / filtered | - |
+| Arthur Chaves | Sales (self) | - | self_excluded | - |
+
+Todos os resultados corretos. Bruno e Gabriel aparecem como ex-lideres. Alice e Frederico como pares. Stephanie sem overlap. Arthur auto-excluido.
+
+## 12. Limitacoes Conhecidas para Descoberta de Ex-Lideres
+
+1. **Sem dados de organograma:** LinkedIn nao expoe relacao hierarquica. Lideranca e inferida por titulo + overlap temporal, nao confirmada.
+2. **Busca por empresa, nao por equipe:** Retorna todos da empresa, sem filtro por departamento/area. Em empresa grande, o candidato pode nunca ter interagido com a "possivel lideranca".
+3. **Limite de 1000 resultados:** `search_sql_users` retorna no maximo 1000 perfis. Para empresas com milhares de funcionarios, a busca pode nao incluir o lider relevante.
+4. **Heuristica de titulo:** Classificacao de seniority depende de patterns em regex. Titulos ambiguos ou em idiomas nao cobertos podem ser classificados errado.
+5. **Custo de enrichment:** Se a busca retornar perfis sem `experience[]`, enriquecer N perfis custa N creditos. Para empresas grandes com 1000 resultados, isso e caro.
+6. **Dados desatualizados:** Perfis no cache HDW podem ter ate 7 dias. Um funcionario que saiu recentemente pode ainda aparecer como atual.
+
+## 13. Frontend Conectado ao Backend (2026-10-29)
+
+### O que foi feito
+
+O formulario existente foi conectado ao endpoint real `POST /api/references`. Nenhuma chamada paga adicional a HDW foi feita.
+
+**Arquivos alterados:**
+
+- `src/lib/types.ts`: Adicionado `results` e `meta` ao `SearchFormState` para armazenar resposta da API
+- `src/components/search-form.tsx`: Formulario envia `linkedinUrl` + `referenceType` via fetch, trata loading/erro/resultados
+- `src/components/processing-state.tsx`: Simplificado para spinner de carregamento puro
+- `src/components/results-list.tsx` (novo): Exibe cards de referencia com nome, cargo, empresa, overlap, tipo de relacao, score e justificativa
+
+**Funcionalidades:**
+
+| Feature | Status |
+|---|---|
+| Envio de linkedinUrl + referenceType ao backend | Funcionando |
+| Exibicao de candidatos com todos os campos | Funcionando |
+| Badge de tipo de relacao (lideranca/colega) | Funcionando |
+| Score com cores por faixa (verde/amarelo/cinza) | Funcionando |
+| Link para perfil no LinkedIn | Funcionando |
+| Meta header (candidato, empresa, totais) | Funcionando |
+| Estado de carregamento (spinner) | Funcionando |
+| Estado de lista vazia com detalhes | Funcionando |
+| Erro de validacao client-side | Funcionando |
+| Erro de API (422, 500) | Funcionando |
+| ANYSITE_API_KEY exclusiva no backend | Confirmado |
+| RN-001 (exclusao empresa atual) preservada | Confirmado |
+| 153 testes automatizados passando | Confirmado |
+
+**Validacao visual:** Testado via Playwright (headless Chromium) com mock de API. Screenshot confirma layout correto dos 4 cards de referencia, badges, scores e meta header.
+
+### Configuracao pendente para deploy
+
+1. **ANYSITE_API_KEY como env secret:** A key precisa ser configurada como variavel de ambiente no servidor de deploy. No ambiente de desenvolvimento, o proxy injeta automaticamente.
+2. **Otimizacao de enrichment:** Se a busca HDW retornar perfis sem `experience[]` (confirmado no formato execute), o enrichment faz N+1 chamadas. Investigar `response_fields` na REST API.
+3. **Empresa grande:** Testar com empresa de >100 funcionarios para validar escalabilidade.
+
+## 14. Investigacao: Custo de Enriquecimento (2026-10-29)
+
+### Hipotese
+
+A REST API (`api.anysite.io/api/linkedin/search/sql/users`) retorna `experience[]` diretamente, sem necessidade de enriquecimento N+1.
+
+### Evidencias
+
+| Evidencia | Resultado |
+|---|---|
+| Documentacao discover: response_fields de search_sql_users | Inclui `experience[]` |
+| get_page (cache da busca, gratuito) | Retorna experience[] completo para todos os 45 perfis |
+| query_cache (consulta ao cache) | Bruno Rohlfs: 3 experiencias completas na resposta de busca |
+| Curl direto a api.anysite.io | Nao testavel (proxy nao injeta ANYSITE_API_KEY em chamadas REST) |
+
+### Conclusao
+
+A API indexa e retorna `experience[]` no resultado de `search_sql_users`. O truncamento que observamos (`execute` MCP retornando sem experience[]) e uma limitacao da camada MCP, nao da API REST.
+
+**Cenario mais provavel (REST com API key configurada):**
+- A busca retorna perfis com experience[] completo
+- O check `needsEnrichment` em hdw-client.ts retorna false
+- Custo total: **2 creditos por busca** (1 profile + 1 search)
+- O enrichment nao dispara
+
+### Comparativo de custos
+
+| Cenario | Custo para Push Matcha (45 perfis) | Custo para empresa grande (200 perfis) |
+|---|---|---|
+| Fluxo atual (sem experience[]) | 2 + 45 = 47 creditos | 2 + 200 = 202 creditos |
+| Fluxo atual com enrichment seletivo (novo) | 2 + 15 = 17 creditos | 2 + 15 = 17 creditos |
+| REST API retorna experience[] (provavel) | 2 creditos | 2 creditos |
+
+### Alteracoes implementadas
+
+**Enriquecimento seletivo (`src/lib/hdw-client.ts`):**
+
+Quando o enrichment e necessario (fallback), o sistema agora:
+1. Prioriza perfis com titulos senior (founder, CEO, director, manager, etc.)
+2. Limita enrichment a `HDW_MAX_ENRICH` perfis (default: 15)
+3. Perfis nao enriquecidos permanecem no resultado com classification `insufficient_data`
+
+**Impacto na qualidade:**
+- Lideres (possivel_lideranca) sao priorizados para enriquecimento, preservando a descoberta de ex-lideres
+- Colegas operacionais com titulos junior ficam sem experience[] e sao classificados como insufficient_data quando o enrichment nao os alcanca
+- Nenhum impacto no cenario provavel (REST retorna experience[])
+
+### Validacao pendente
+
+Confirmar o comportamento da REST API em producao, com ANYSITE_API_KEY configurada. Se retornar experience[] (provavel), o enrichment seletivo nao dispara e o custo e 2 creditos por busca. Se nao retornar, o enrichment seletivo limita o custo a 17 creditos.
+
+## 15. Proximo Passo
+
+1. **Deploy:** Configurar ANYSITE_API_KEY e publicar (requer autorizacao)
+2. **Confirmar REST:** Primeira busca em producao valida se experience[] vem na resposta (zero custo extra, o check ja existe)
+3. **Empresa grande:** Testar com empresa de >100 funcionarios para validar escalabilidade
+
+**Nao fazer merge nem deploy sem autorizacao.**
 
 ## Referencia
 

@@ -1,34 +1,43 @@
 import type {
   CompanyIdentifier,
   ExperienceEntry,
+  CandidateProfile,
   ReferenceCandidate,
 } from "./linkedin-types";
 import { extractCurrentCompany } from "./linkedin-types";
 
+export interface HdwUrn {
+  type: string;
+  value: string;
+}
+
+export interface HdwCompanyObject {
+  name: string;
+  urn: HdwUrn | null;
+  url: string | null;
+  alias: string | null;
+}
+
 export interface HdwExperienceEntry {
-  company: string;
-  company_id: number | null;
-  company_url: string | null;
-  title: string;
-  date_range: {
-    start_date: string | null;
-    end_date: string | null;
-  };
+  company: HdwCompanyObject;
+  position: string;
+  start_date: string | null;
+  end_date: string | null;
   interval: string;
-  period: string;
+  period: string | null;
   location?: string;
   description?: string;
 }
 
 export interface HdwProfileResponse {
   name: string;
-  title: string;
+  headline: string;
   url: string;
   alias: string | null;
-  urn: string | null;
-  company_name: string | null;
-  company_id: number | null;
+  urn: HdwUrn | null;
   experience: HdwExperienceEntry[];
+  follower_count?: number | null;
+  connection_count?: number | null;
 }
 
 export interface SearchParams {
@@ -39,26 +48,45 @@ export function buildSearchParams(companyIds: string[]): SearchParams {
   return { any_company_id: companyIds };
 }
 
+function urnToString(urn: HdwUrn | null): string {
+  if (!urn) return "";
+  return `${urn.type}:${urn.value}`;
+}
+
 function mapCompany(exp: HdwExperienceEntry): CompanyIdentifier {
   return {
-    urn: exp.company_id ? `company:${exp.company_id}` : "",
-    name: exp.company || "",
-    alias: exp.company_url
-      ? exp.company_url.replace(/.*\/company\//, "").replace(/\/$/, "")
-      : undefined,
+    urn: urnToString(exp.company.urn),
+    name: exp.company.name || "",
+    alias: exp.company.alias || undefined,
   };
 }
 
 function mapExperience(hdwExp: HdwExperienceEntry): ExperienceEntry {
   return {
     company: mapCompany(hdwExp),
-    position: hdwExp.title || "",
-    startDate: hdwExp.date_range?.start_date ?? null,
-    endDate: hdwExp.date_range?.end_date ?? null,
+    position: hdwExp.position || "",
+    startDate: hdwExp.start_date ?? null,
+    endDate: hdwExp.end_date ?? null,
     interval: hdwExp.interval || "",
     period: hdwExp.period || "",
     location: hdwExp.location,
     description: hdwExp.description,
+  };
+}
+
+export function hdwProfileToCandidateProfile(
+  profile: HdwProfileResponse,
+): CandidateProfile {
+  const experience = (profile.experience || []).map(mapExperience);
+  const currentCompany = extractCurrentCompany(experience);
+
+  return {
+    urn: urnToString(profile.urn),
+    name: profile.name || "",
+    url: profile.url || "",
+    headline: profile.headline || "",
+    currentCompany,
+    experience,
   };
 }
 
@@ -69,10 +97,10 @@ export function apiResponseToReferenceCandidate(
   const currentCompany = extractCurrentCompany(experience);
 
   return {
-    urn: profile.urn || "",
+    urn: urnToString(profile.urn),
     name: profile.name || "",
     url: profile.url || "",
-    headline: profile.title,
+    headline: profile.headline,
     currentCompany,
     experience,
   };
