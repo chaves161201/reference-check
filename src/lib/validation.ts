@@ -1,5 +1,5 @@
 const LINKEDIN_URL_PATTERN =
-  /^https?:\/\/(www\.)?linkedin\.com\/in\/[\w-]{3,100}\/?(\?.*)?$/i;
+  /^https?:\/\/(www\.)?linkedin\.com\/in\/[\w%.~-]{3,300}\/?(\?.*)?$/i;
 
 export function validateLinkedInUrl(url: string): {
   valid: boolean;

@@ -11,10 +11,12 @@ export interface ReferenceSearchResponse {
   data?: ReferenceResult[];
   meta?: {
     candidateName: string;
-    targetCompany: string;
+    targetCompanies: string[];
     totalFound: number;
     excluded: number;
     filteredByOverlap: number;
+    companiesSearched: number;
+    creditsUsed: number;
   };
 }
 
@@ -23,6 +25,7 @@ export interface ReferenceResult {
   name: string;
   role: string;
   company: string;
+  sourceCompany?: string;
   relationship: string;
   period: string;
   linkedinUrl?: string;

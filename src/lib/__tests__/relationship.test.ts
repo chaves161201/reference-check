@@ -16,6 +16,7 @@ function exp(
   position: string,
   startDate: string | null,
   endDate: string | null,
+  description?: string,
 ): ExperienceEntry {
   return {
     company,
@@ -24,6 +25,7 @@ function exp(
     endDate,
     interval: "",
     period: "",
+    ...(description !== undefined && { description }),
   };
 }
 
@@ -287,6 +289,125 @@ describe("assessRelationship", () => {
       expect(result.type).toBe("non_operational");
       expect(result.referenceRole).toBe("Consultor de negócios");
       expect(result.overlapMonths).toBe(14);
+    });
+  });
+
+  describe("direct evidence from candidate description (Fix 3)", () => {
+    const arthurWithDescription = [
+      exp(
+        pushMatcha,
+        "Sales",
+        "2022-05",
+        "2023-07",
+        "Empresa de bens de consumo com foco em bebidas energéticas e bem-estar.\n\nTrabalhei diretamente com o fundador, auxiliando na tomada de decisões relacionadas a estratégias de go to market, novos produtos, estratégia de vendas e contratações.",
+      ),
+    ];
+
+    it("Bruno Rohlfs: confirmed leadership via candidate description mentioning fundador", () => {
+      const refExp = [exp(pushMatcha, "Founder & Rainmaker", "2021-02", null)];
+      const result = assessRelationship(
+        arthurWithDescription,
+        refExp,
+        "company:69919019",
+        "Bruno Rohlfs",
+      );
+
+      expect(result.type).toBe("possible_leadership");
+      expect(result.confirmed).toBe(true);
+      expect(result.reasoning).toContain("confirmada");
+      expect(result.reasoning).toContain("Evidencia");
+    });
+
+    it("no confirmation when description has no direct work pattern", () => {
+      const arthurNoPattern = [
+        exp(
+          pushMatcha,
+          "Sales",
+          "2022-05",
+          "2023-07",
+          "Atuei na área de vendas B2B, focando em prospecção e fechamento.",
+        ),
+      ];
+      const refExp = [exp(pushMatcha, "Founder & Rainmaker", "2021-02", null)];
+      const result = assessRelationship(
+        arthurNoPattern,
+        refExp,
+        "company:69919019",
+        "Bruno Rohlfs",
+      );
+
+      expect(result.type).toBe("possible_leadership");
+      expect(result.confirmed).toBe(false);
+    });
+
+    it("no confirmation when description is absent", () => {
+      const refExp = [exp(pushMatcha, "Founder & Rainmaker", "2021-02", null)];
+      const result = assessRelationship(
+        arthurExp,
+        refExp,
+        "company:69919019",
+        "Bruno Rohlfs",
+      );
+
+      expect(result.type).toBe("possible_leadership");
+      expect(result.confirmed).toBe(false);
+    });
+
+    it("confirmed when description mentions reference name directly", () => {
+      const arthurNameMention = [
+        exp(
+          pushMatcha,
+          "Sales",
+          "2022-05",
+          "2023-07",
+          "Trabalhei diretamente com Bruno na definição de estratégias comerciais.",
+        ),
+      ];
+      const refExp = [exp(pushMatcha, "Founder & Rainmaker", "2021-02", null)];
+      const result = assessRelationship(
+        arthurNameMention,
+        refExp,
+        "company:69919019",
+        "Bruno Rohlfs",
+      );
+
+      expect(result.type).toBe("possible_leadership");
+      expect(result.confirmed).toBe(true);
+    });
+
+    it("confirmed for operational_overlap with evidence (peer with direct pattern)", () => {
+      const arthurEvidence = [
+        exp(
+          pushMatcha,
+          "Sales",
+          "2022-05",
+          "2023-07",
+          "Worked closely with Gabriel on financial planning and operations.",
+        ),
+      ];
+      const refExp = [exp(pushMatcha, "Finance & Operations Analyst", "2022-01", "2023-01")];
+      const result = assessRelationship(
+        arthurEvidence,
+        refExp,
+        "company:69919019",
+        "Gabriel Mecchi",
+      );
+
+      expect(result.type).toBe("operational_overlap");
+      expect(result.confirmed).toBe(true);
+      expect(result.reasoning).toContain("confirmada");
+    });
+
+    it("no confirmation without referenceName param (backward compat)", () => {
+      const refExp = [exp(pushMatcha, "Founder & Rainmaker", "2021-02", null)];
+      const result = assessRelationship(
+        arthurWithDescription,
+        refExp,
+        "company:69919019",
+      );
+
+      expect(result.type).toBe("possible_leadership");
+      expect(result.confirmed).toBe(false);
     });
   });
 });

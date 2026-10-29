@@ -11,7 +11,10 @@ import {
   apiResponseToReferenceCandidate,
 } from "@/lib/discovery";
 import { fetchProfile, searchByCompany, HdwError } from "@/lib/hdw-client";
-import type { ExperienceEntry } from "@/lib/linkedin-types";
+import type {
+  ExperienceEntry,
+  ReferenceCandidate,
+} from "@/lib/linkedin-types";
 
 const RATE_WINDOW_MS = 60_000;
 const RATE_MAX_REQUESTS = Number(process.env.RATE_LIMIT) || 5;
@@ -28,25 +31,39 @@ function isRateLimited(ip: string): boolean {
   return bucket.count > RATE_MAX_REQUESTS;
 }
 
-function extractTargetCompanyUrn(
-  experience: ExperienceEntry[],
-  currentCompanyUrn: string | null,
-): string | null {
-  const previous = experience.find(
-    (e) =>
-      e.endDate !== null &&
-      e.company.urn !== "" &&
-      e.company.urn !== currentCompanyUrn,
-  );
-  return previous?.company.urn ?? null;
+interface PreviousCompany {
+  urn: string;
+  name: string;
 }
 
-function scoredToResult(sr: ScoredReference): ReferenceResult {
+function extractAllPreviousCompanies(
+  experience: ExperienceEntry[],
+  currentCompanyUrn: string | null,
+): PreviousCompany[] {
+  const seen = new Set<string>();
+  const companies: PreviousCompany[] = [];
+
+  for (const e of experience) {
+    if (e.endDate === null) continue;
+    if (!e.company.urn || e.company.urn === currentCompanyUrn) continue;
+    if (seen.has(e.company.urn)) continue;
+    seen.add(e.company.urn);
+    companies.push({ urn: e.company.urn, name: e.company.name });
+  }
+
+  return companies;
+}
+
+function scoredToResult(
+  sr: ScoredReference,
+  sourceCompany?: string,
+): ReferenceResult {
   return {
     id: sr.candidate.urn || sr.candidate.url,
     name: sr.candidate.name,
     role: sr.relationship.referenceRole || "",
     company: sr.relationship.sharedCompany || "",
+    sourceCompany,
     relationship: sr.relationship.type,
     period:
       sr.relationship.overlapMonths > 0
@@ -58,6 +75,18 @@ function scoredToResult(sr: ScoredReference): ReferenceResult {
     seniorityLevel: sr.relationship.seniorityLevel,
     reasoning: sr.relationship.reasoning,
   };
+}
+
+function deduplicateReferences(
+  refs: ReferenceCandidate[],
+): ReferenceCandidate[] {
+  const seen = new Set<string>();
+  return refs.filter((r) => {
+    const key = r.urn || r.url;
+    if (!key || seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
 }
 
 export async function POST(request: NextRequest) {
@@ -116,11 +145,12 @@ export async function POST(request: NextRequest) {
     const hdwProfile = await fetchProfile(body.linkedinUrl);
     const candidate = hdwProfileToCandidateProfile(hdwProfile);
 
-    const targetCompanyUrn = extractTargetCompanyUrn(
+    const previousCompanies = extractAllPreviousCompanies(
       candidate.experience,
       candidate.currentCompany?.urn ?? null,
     );
-    if (!targetCompanyUrn) {
+
+    if (previousCompanies.length === 0) {
       return NextResponse.json(
         {
           success: false,
@@ -131,48 +161,76 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const companyIdNumeric = targetCompanyUrn.replace("company:", "");
-    const hdwResults = await searchByCompany(companyIdNumeric);
-    const references = hdwResults.map(apiResponseToReferenceCandidate);
+    let allResults: ReferenceResult[] = [];
+    let totalFound = 0;
+    let totalExcluded = 0;
+    let totalFilteredByOverlap = 0;
+    const companyNames: string[] = [];
+    // 1 credit for fetchProfile + 1 per company search
+    let creditsUsed = 1;
 
-    const pipelineResult = runPipeline(
-      candidate,
-      references,
-      targetCompanyUrn,
-    );
+    for (const company of previousCompanies) {
+      const companyIdNumeric = company.urn.replace("company:", "");
+      const hdwResults = await searchByCompany(companyIdNumeric);
+      creditsUsed += 1;
+      totalFound += hdwResults.length;
+      companyNames.push(company.name);
 
-    let scored = pipelineResult.scored;
-    if (body.referenceType === "ex-leaders") {
-      scored = scored.filter(
-        (s) => s.relationship.type === "possible_leadership",
+      const references = hdwResults.map(apiResponseToReferenceCandidate);
+
+      const pipelineResult = runPipeline(
+        candidate,
+        references,
+        company.urn,
       );
-    } else if (body.referenceType === "peers") {
-      scored = scored.filter(
-        (s) => s.relationship.type === "operational_overlap",
-      );
+
+      totalExcluded += pipelineResult.excluded.length;
+      totalFilteredByOverlap += pipelineResult.filteredByOverlap.length;
+
+      let scored = pipelineResult.scored;
+      if (body.referenceType === "ex-leaders") {
+        scored = scored.filter(
+          (s) => s.relationship.type === "possible_leadership",
+        );
+      } else if (body.referenceType === "peers") {
+        scored = scored.filter(
+          (s) => s.relationship.type === "operational_overlap",
+        );
+      }
+
+      const results = scored.map((sr) => scoredToResult(sr, company.name));
+      allResults.push(...results);
     }
 
-    const targetCompanyName =
-      candidate.experience.find((e) => e.company.urn === targetCompanyUrn)
-        ?.company.name ?? companyIdNumeric;
-
-    const results = scored.map(scoredToResult);
+    // Deduplicate by id (same person found at multiple companies), keep highest score
+    const byId = new Map<string, ReferenceResult>();
+    for (const r of allResults) {
+      const existing = byId.get(r.id);
+      if (!existing || (r.score ?? 0) > (existing.score ?? 0)) {
+        byId.set(r.id, r);
+      }
+    }
+    allResults = Array.from(byId.values());
+    allResults.sort((a, b) => (b.score ?? 0) - (a.score ?? 0));
 
     return NextResponse.json({
       success: true,
-      message: `${results.length} referência(s) encontrada(s).`,
-      data: results,
+      message: `${allResults.length} referência(s) encontrada(s) em ${previousCompanies.length} empresa(s).`,
+      data: allResults,
       meta: {
         candidateName: candidate.name,
-        targetCompany: targetCompanyName,
-        totalFound: hdwResults.length,
-        excluded: pipelineResult.excluded.length,
-        filteredByOverlap: pipelineResult.filteredByOverlap.length,
+        targetCompanies: companyNames,
+        totalFound,
+        excluded: totalExcluded,
+        filteredByOverlap: totalFilteredByOverlap,
+        companiesSearched: previousCompanies.length,
+        creditsUsed,
       },
     } satisfies ReferenceSearchResponse);
   } catch (error) {
     if (error instanceof HdwError) {
-      const status = error.status >= 400 && error.status < 600 ? error.status : 502;
+      const status =
+        error.status >= 400 && error.status < 600 ? error.status : 502;
       return NextResponse.json(
         {
           success: false,
