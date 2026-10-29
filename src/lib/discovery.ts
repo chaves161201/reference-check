@@ -36,6 +36,8 @@ export interface HdwProfileResponse {
   alias: string | null;
   urn: HdwUrn | null;
   experience: HdwExperienceEntry[];
+  follower_count?: number | null;
+  connection_count?: number | null;
 }
 
 export interface SearchParams {

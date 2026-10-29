@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import type { HdwProfileResponse } from "../discovery";
+import { ipBuckets } from "../../app/api/references/route";
 
 const mockFetchProfile = vi.fn();
 const mockSearchByCompany = vi.fn();
@@ -158,6 +159,7 @@ async function callRoute(body: Record<string, unknown>) {
 
 beforeEach(() => {
   vi.clearAllMocks();
+  ipBuckets.clear();
 });
 
 afterEach(() => {

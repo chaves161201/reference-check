@@ -13,6 +13,21 @@ import {
 import { fetchProfile, searchByCompany, HdwError } from "@/lib/hdw-client";
 import type { ExperienceEntry } from "@/lib/linkedin-types";
 
+const RATE_WINDOW_MS = 60_000;
+const RATE_MAX_REQUESTS = Number(process.env.RATE_LIMIT) || 5;
+export const ipBuckets = new Map<string, { count: number; resetAt: number }>();
+
+function isRateLimited(ip: string): boolean {
+  const now = Date.now();
+  const bucket = ipBuckets.get(ip);
+  if (!bucket || now > bucket.resetAt) {
+    ipBuckets.set(ip, { count: 1, resetAt: now + RATE_WINDOW_MS });
+    return false;
+  }
+  bucket.count++;
+  return bucket.count > RATE_MAX_REQUESTS;
+}
+
 function extractTargetCompanyUrn(
   experience: ExperienceEntry[],
   currentCompanyUrn: string | null,
@@ -46,6 +61,21 @@ function scoredToResult(sr: ScoredReference): ReferenceResult {
 }
 
 export async function POST(request: NextRequest) {
+  const clientIp =
+    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+    request.headers.get("x-real-ip") ||
+    "unknown";
+
+  if (isRateLimited(clientIp)) {
+    return NextResponse.json(
+      {
+        success: false,
+        message: "Muitas requisições. Tente novamente em 1 minuto.",
+      } satisfies ReferenceSearchResponse,
+      { status: 429 },
+    );
+  }
+
   let body: ReferenceSearchRequest;
 
   try {
