@@ -68,6 +68,7 @@ export function runPipeline(
       candidate.experience,
       ref.experience,
       targetCompanyUrn,
+      ref.name,
     );
 
     if (relationship.type === "non_operational") {

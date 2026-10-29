@@ -76,6 +76,9 @@ function ReferenceCard({ result }: { result: ReferenceResult }) {
             <p className="mt-1 text-sm text-stone-600">
               {result.role}
               {result.company ? ` na ${result.company}` : ""}
+              {result.sourceCompany && result.sourceCompany !== result.company
+                ? ` (via ${result.sourceCompany})`
+                : ""}
             </p>
           )}
 
@@ -126,7 +129,7 @@ export function ResultsList({ results, meta }: Props) {
             {results.length} referencia{results.length !== 1 ? "s" : ""} para{" "}
             <span className="text-stone-900">{meta.candidateName}</span>
           </span>
-          <span>Empresa: {meta.targetCompany}</span>
+          <span>Empresa{meta.targetCompanies.length > 1 ? "s" : ""}: {meta.targetCompanies.join(", ")}</span>
           <span>{meta.totalFound} perfis analisados</span>
           <span>{meta.excluded} excluidos</span>
         </div>

@@ -1,6 +1,64 @@
 import type { ExperienceEntry } from "./linkedin-types";
 import { findSharedCompanyOverlaps } from "./overlap";
 
+interface DirectEvidenceResult {
+  found: boolean;
+  source: "candidate_description" | "reference_description" | null;
+  excerpt: string | null;
+}
+
+const DIRECT_WORK_PATTERNS = [
+  /trabalh(?:ei|ou|amos)\s+(?:diretamente|junto)\s+(?:com|ao)/i,
+  /report(?:ed|ing)\s+(?:to|directly)/i,
+  /worked\s+(?:directly|closely)\s+with/i,
+  /under\s+(?:the\s+)?(?:leadership|supervision|direction)\s+of/i,
+  /subordinado\s+(?:a|ao|à)/i,
+  /liderado\s+por/i,
+  /gestor\s+direto/i,
+  /meu\s+(?:gestor|líder|chefe|supervisor)/i,
+];
+
+function findDirectWorkEvidence(
+  candidateExperience: ExperienceEntry[],
+  referenceExperience: ExperienceEntry[],
+  targetCompanyUrn: string,
+  referenceName: string,
+  referenceRole: string,
+): DirectEvidenceResult {
+  const candAtCompany = candidateExperience.filter(
+    (e) => e.company.urn === targetCompanyUrn,
+  );
+
+  for (const exp of candAtCompany) {
+    if (!exp.description) continue;
+    const desc = exp.description;
+
+    const nameWords = referenceName.split(/\s+/).filter((w) => w.length > 2);
+    const mentionsName = nameWords.some((w) =>
+      desc.toLowerCase().includes(w.toLowerCase()),
+    );
+
+    const roleLower = referenceRole.toLowerCase();
+    const mentionsRole =
+      (roleLower.includes("founder") && /fundador|founder/i.test(desc)) ||
+      (roleLower.includes("ceo") && /\bceo\b/i.test(desc)) ||
+      (roleLower.includes("cto") && /\bcto\b/i.test(desc)) ||
+      (roleLower.includes("director") && /\b(diretor|director)\b/i.test(desc)) ||
+      (roleLower.includes("head") && /\bhead\b/i.test(desc)) ||
+      (roleLower.includes("manager") && /\b(gerente|manager)\b/i.test(desc));
+
+    const hasDirectPattern = DIRECT_WORK_PATTERNS.some((p) => p.test(desc));
+
+    if (hasDirectPattern && (mentionsName || mentionsRole)) {
+      const excerpt =
+        desc.length > 120 ? desc.slice(0, 120) + "..." : desc;
+      return { found: true, source: "candidate_description", excerpt };
+    }
+  }
+
+  return { found: false, source: null, excerpt: null };
+}
+
 export type RelationshipType =
   | "operational_overlap"
   | "possible_leadership"
@@ -90,6 +148,7 @@ export function assessRelationship(
   candidateExperience: ExperienceEntry[],
   referenceExperience: ExperienceEntry[],
   targetCompanyUrn: string,
+  referenceName?: string,
 ): RelationshipAssessment {
   const refAtCompany = referenceExperience.filter(
     (e) => e.company.urn === targetCompanyUrn,
@@ -128,7 +187,30 @@ export function assessRelationship(
         candidateSeniority === "junior" ||
         candidateSeniority === "unknown");
 
+    const evidence = referenceName
+      ? findDirectWorkEvidence(
+          candidateExperience,
+          referenceExperience,
+          targetCompanyUrn,
+          referenceName,
+          best.referenceRole,
+        )
+      : { found: false, source: null, excerpt: null } as DirectEvidenceResult;
+
     if (isSeniorToCandidate) {
+      if (evidence.found) {
+        return {
+          type: "possible_leadership",
+          seniorityLevel: seniority,
+          overlapMonths: best.overlapMonths,
+          sharedCompany: best.companyName,
+          candidateRole: best.candidateRole,
+          referenceRole: best.referenceRole,
+          confirmed: true,
+          reasoning: `Relacao direta confirmada por declaracao do candidato. Cargo "${best.referenceRole}" com sobreposicao de ${best.overlapMonths} meses. Evidencia: "${evidence.excerpt}"`,
+        };
+      }
+
       return {
         type: "possible_leadership",
         seniorityLevel: seniority,
@@ -148,8 +230,10 @@ export function assessRelationship(
       sharedCompany: best.companyName,
       candidateRole: best.candidateRole,
       referenceRole: best.referenceRole,
-      confirmed: false,
-      reasoning: `Sobreposicao de ${best.overlapMonths} meses na mesma empresa. Relacao profissional inferida, nao confirmada.`,
+      confirmed: evidence.found,
+      reasoning: evidence.found
+        ? `Relacao direta confirmada por declaracao do candidato. Sobreposicao de ${best.overlapMonths} meses. Evidencia: "${evidence.excerpt}"`
+        : `Sobreposicao de ${best.overlapMonths} meses na mesma empresa. Relacao profissional inferida, nao confirmada.`,
     };
   }
 

@@ -184,7 +184,7 @@ describe("POST /api/references - integration with mocked HDW", () => {
     expect(json.data).toBeDefined();
     expect(json.meta).toBeDefined();
     expect(json.meta.candidateName).toBe("Arthur Chaves");
-    expect(json.meta.targetCompany).toBe("Push Matcha");
+    expect(json.meta.targetCompanies).toContain("Push Matcha");
   });
 
   it("RN-001: excludes Conta Simples employees from results", async () => {

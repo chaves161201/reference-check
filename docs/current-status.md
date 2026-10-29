@@ -18,17 +18,19 @@ Encontrar referencias profissionais relevantes a partir de um perfil do LinkedIn
 - Classificacao de relacionamento em 5 tipos, com avaliacao de todos os cargos na empresa-alvo (`src/lib/relationship.ts`)
 - Pipeline completo: excludeSelf -> RN-001 -> overlap >= 3m -> relationship -> score -> rank (`src/lib/pipeline.ts`)
 - Mapeamento de resposta HDW para tipos internos com `any_company_id` (`src/lib/discovery.ts`)
-- 136 testes automatizados passando (vitest)
+- 173 testes automatizados passando (vitest)
 - API route com pipeline documentado (`src/app/api/references/route.ts`)
+- Busca em multiplas empresas anteriores (nao apenas a primeira)
+- Evidencia direta de relacionamento extraida de descricoes de experiencia (`src/lib/relationship.ts`)
 
 ### Integrado e validado com API real
 
 - API route (`src/app/api/references/route.ts`) conectada ao pipeline real via HDW client
 - HDW client HTTP (`src/lib/hdw-client.ts`): fetchProfile + searchByCompany via proxy
 - Mapeamento HDW -> CandidateProfile (`hdwProfileToCandidateProfile` em `src/lib/discovery.ts`)
-- Fluxo completo: fetchProfile -> extractTargetCompanyUrn -> searchByCompany -> pipeline -> response
+- Fluxo completo: fetchProfile -> extractAllPreviousCompanies -> searchByCompany (cada) -> dedup -> pipeline -> response
 - **Tipos corrigidos para formato real da API** (validacao em 2026-10-28, 2 creditos)
-- 136 testes automatizados passando (vitest), incluindo testes de integracao com mock
+- 173 testes automatizados passando (vitest), incluindo testes de integracao com mock
 - Vitest config com alias `@/` -> `src/` (`vitest.config.ts`)
 
 ### Pendente
@@ -70,6 +72,8 @@ Filtro integrado no pipeline (`src/lib/pipeline.ts`). Cargos nao operacionais (i
 | `insufficient_data` | Sem experiencia registrada na empresa-alvo |
 
 Regra: lideranca nao e inferida apenas pelo titulo (founder/CEO/VP). Requer overlap temporal + diferenca de senioridade.
+
+**Evidencia direta (Fix 3):** Quando o campo `description` da experiencia do candidato contem padroes de relacao direta (ex: "trabalhei diretamente com o fundador") e menciona o nome ou cargo da referencia, o campo `confirmed` e marcado como `true` e a evidencia e citada no `reasoning`.
 
 **Mudanca de cargo:** quando uma pessoa teve multiplos cargos na mesma empresa (ex: Manager -> Advisor), a classificacao considera TODOS os cargos com sobreposicao temporal. Cargos operacionais tem prioridade sobre nao operacionais. Se a pessoa teve overlap operacional em qualquer cargo, esse define a classificacao. Apenas quando todos os overlaps sao nao operacionais e que o tipo `non_operational` e atribuido.
 
@@ -158,7 +162,7 @@ A API route (`src/app/api/references/route.ts`) esta conectada ao HDW client (`s
   - Documentacao de resultados any_company_id
   - Motor: any_company_id, auto-exclusao por URN, pipeline completo com scoring
   - Fix: assessRelationship avalia todos os cargos na empresa-alvo (mudanca de funcao)
-- **Testes:** 155 passando (9 arquivos)
+- **Testes:** 173 passando (10 arquivos)
 - **Deploy:** nenhum realizado. Nao fazer merge nem deploy sem autorizacao.
 
 ## 8. Validacao do Formato Real da API (2026-10-28)
@@ -322,6 +326,59 @@ Quando o enrichment e necessario (fallback), o sistema agora:
 ### Validacao pendente
 
 Confirmar o comportamento da REST API em producao, com ANYSITE_API_KEY configurada. Se retornar experience[] (provavel), o enrichment seletivo nao dispara e o custo e 2 creditos por busca. Se nao retornar, o enrichment seletivo limita o custo a 17 creditos.
+
+## 16. Tres Correcoes Funcionais (2026-10-29)
+
+### Fix 1: Validacao de URLs com Unicode percent-encoded
+
+**Problema:** URLs como `linkedin.com/in/maria-lu%C3%ADsa-costa-3a0814191/` eram rejeitadas porque o regex so aceitava `[\w-]`.
+
+**Correcao:** Regex expandido para `[\w%.~-]{3,300}` em `src/lib/validation.ts`.
+
+**Testes:** 12 novos em `src/lib/__tests__/validation.test.ts` (URL padrao, trailing slash, sem www, query params, Unicode percent-encoded, tilde/dot, multiplos percent-encoded, rejeicoes).
+
+### Fix 2: Busca em multiplas empresas anteriores
+
+**Problema:** `extractTargetCompanyUrn` retornava apenas a primeira empresa anterior. Candidatos com historico rico perdiam referencias de outras empresas.
+
+**Correcao:** 
+- `extractTargetCompanyUrn` substituido por `extractAllPreviousCompanies` em `route.ts`
+- POST handler itera sobre todas as empresas anteriores, busca cada uma, consolida resultados
+- Deduplicacao por URN/URL (mantém maior score)
+- `meta.targetCompany` (string) -> `meta.targetCompanies` (string[]) + `companiesSearched` + `creditsUsed`
+- `ReferenceResult` ganhou campo opcional `sourceCompany`
+- Frontend atualizado para exibir multiplas empresas e origem da referencia
+
+**Arquivos:** `route.ts` (reescrito), `types.ts`, `results-list.tsx`, `route-integration.test.ts`
+
+### Fix 3: Classificacao por evidencia direta (Bruno Rohlfs)
+
+**Problema:** Bruno Rohlfs era classificado como `possible_leadership` com `confirmed: false` apesar de Arthur ter escrito "Trabalhei diretamente com o fundador" na descricao da Push Matcha.
+
+**Correcao:**
+- `findDirectWorkEvidence()` em `relationship.ts` busca padroes de relacao direta (PT/EN) no campo `description` de experiencias do candidato
+- Match requer: (1) padrao de relacao direta E (2) mencao ao nome ou cargo da referencia
+- `assessRelationship` recebe `referenceName` opcional e invoca a verificacao
+- `pipeline.ts` passa `ref.name` para `assessRelationship`
+- Quando encontrado + cargo senior: `confirmed: true` com evidencia no reasoning
+
+**Padroes detectados:**
+- PT: "trabalhei diretamente com", "liderado por", "gestor direto", "meu gestor/lider/chefe"
+- EN: "worked directly/closely with", "reporting to", "under the leadership/supervision of"
+
+**Testes:** 6 novos em `relationship.test.ts` (confirmacao via cargo "fundador", sem pattern, sem descricao, por nome, peer com evidencia, backward compat sem referenceName)
+
+### Resumo de impacto
+
+| Metrica | Antes | Depois |
+|---|---|---|
+| URLs Unicode | Rejeitadas | Aceitas |
+| Empresas pesquisadas | 1 (primeira anterior) | Todas anteriores |
+| Bruno Rohlfs confirmed | false | true (com evidencia) |
+| Testes | 155 | 173 |
+| Build | Passando | Passando |
+
+**Creditos HDW consumidos nesta sessao: 0** (zero chamadas pagas, todas as correcoes foram baseadas em dados ja em cache e analise de codigo)
 
 ## 15. Proximo Passo
 
