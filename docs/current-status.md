@@ -143,7 +143,10 @@ A API route (`src/app/api/references/route.ts`) esta conectada ao HDW client (`s
 | 8 | Busca confirmacao enrichment | `search_sql_users` | 1 | 8 |
 | 9 | Busca count=2 (confirmar formato) | `search_sql_users` | 1 | 9 |
 
-**Total: 9 creditos consumidos. Cap removido pelo usuario.**
+| 10 | Perfil (validacao e2e) | `/linkedin/user` | 1 | 10 |
+| 11 | Busca (validacao e2e) | `search_sql_users` | 1 | 11 |
+
+**Total: 11 creditos consumidos. Cap removido pelo usuario.**
 
 ## 7. Git e Deploy
 
@@ -155,7 +158,7 @@ A API route (`src/app/api/references/route.ts`) esta conectada ao HDW client (`s
   - Documentacao de resultados any_company_id
   - Motor: any_company_id, auto-exclusao por URN, pipeline completo com scoring
   - Fix: assessRelationship avalia todos os cargos na empresa-alvo (mudanca de funcao)
-- **Testes:** 153 passando (9 arquivos)
+- **Testes:** 155 passando (9 arquivos)
 - **Deploy:** nenhum realizado. Nao fazer merge nem deploy sem autorizacao.
 
 ## 8. Validacao do Formato Real da API (2026-10-28)
@@ -269,11 +272,62 @@ O formulario existente foi conectado ao endpoint real `POST /api/references`. Ne
 2. **Otimizacao de enrichment:** Se a busca HDW retornar perfis sem `experience[]` (confirmado no formato execute), o enrichment faz N+1 chamadas. Investigar `response_fields` na REST API.
 3. **Empresa grande:** Testar com empresa de >100 funcionarios para validar escalabilidade.
 
-## 14. Proximo Passo
+## 14. Investigacao: Custo de Enriquecimento (2026-10-29)
+
+### Hipotese
+
+A REST API (`api.anysite.io/api/linkedin/search/sql/users`) retorna `experience[]` diretamente, sem necessidade de enriquecimento N+1.
+
+### Evidencias
+
+| Evidencia | Resultado |
+|---|---|
+| Documentacao discover: response_fields de search_sql_users | Inclui `experience[]` |
+| get_page (cache da busca, gratuito) | Retorna experience[] completo para todos os 45 perfis |
+| query_cache (consulta ao cache) | Bruno Rohlfs: 3 experiencias completas na resposta de busca |
+| Curl direto a api.anysite.io | Nao testavel (proxy nao injeta ANYSITE_API_KEY em chamadas REST) |
+
+### Conclusao
+
+A API indexa e retorna `experience[]` no resultado de `search_sql_users`. O truncamento que observamos (`execute` MCP retornando sem experience[]) e uma limitacao da camada MCP, nao da API REST.
+
+**Cenario mais provavel (REST com API key configurada):**
+- A busca retorna perfis com experience[] completo
+- O check `needsEnrichment` em hdw-client.ts retorna false
+- Custo total: **2 creditos por busca** (1 profile + 1 search)
+- O enrichment nao dispara
+
+### Comparativo de custos
+
+| Cenario | Custo para Push Matcha (45 perfis) | Custo para empresa grande (200 perfis) |
+|---|---|---|
+| Fluxo atual (sem experience[]) | 2 + 45 = 47 creditos | 2 + 200 = 202 creditos |
+| Fluxo atual com enrichment seletivo (novo) | 2 + 15 = 17 creditos | 2 + 15 = 17 creditos |
+| REST API retorna experience[] (provavel) | 2 creditos | 2 creditos |
+
+### Alteracoes implementadas
+
+**Enriquecimento seletivo (`src/lib/hdw-client.ts`):**
+
+Quando o enrichment e necessario (fallback), o sistema agora:
+1. Prioriza perfis com titulos senior (founder, CEO, director, manager, etc.)
+2. Limita enrichment a `HDW_MAX_ENRICH` perfis (default: 15)
+3. Perfis nao enriquecidos permanecem no resultado com classification `insufficient_data`
+
+**Impacto na qualidade:**
+- Lideres (possivel_lideranca) sao priorizados para enriquecimento, preservando a descoberta de ex-lideres
+- Colegas operacionais com titulos junior ficam sem experience[] e sao classificados como insufficient_data quando o enrichment nao os alcanca
+- Nenhum impacto no cenario provavel (REST retorna experience[])
+
+### Validacao pendente
+
+Confirmar o comportamento da REST API em producao, com ANYSITE_API_KEY configurada. Se retornar experience[] (provavel), o enrichment seletivo nao dispara e o custo e 2 creditos por busca. Se nao retornar, o enrichment seletivo limita o custo a 17 creditos.
+
+## 15. Proximo Passo
 
 1. **Deploy:** Configurar ANYSITE_API_KEY e publicar (requer autorizacao)
-2. **Otimizacao de enrichment:** Investigar parametros REST para incluir `experience[]` na busca
-3. **Empresa grande:** Testar com empresa de >100 funcionarios
+2. **Confirmar REST:** Primeira busca em producao valida se experience[] vem na resposta (zero custo extra, o check ja existe)
+3. **Empresa grande:** Testar com empresa de >100 funcionarios para validar escalabilidade
 
 **Nao fazer merge nem deploy sem autorizacao.**
 

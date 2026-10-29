@@ -195,6 +195,40 @@ describe("searchByCompany", () => {
     expect(secondUrl).toContain("/api/linkedin/user");
   });
 
+  it("keeps all profiles when enrichment is needed (enriches with URL, keeps without)", async () => {
+    const withUrl = { ...realProfile, name: "Has URL", experience: [], url: "https://linkedin.com/in/has-url" };
+    const noUrl = { ...realProfile, name: "No URL", experience: [], url: undefined };
+
+    mockFetch.mockResolvedValueOnce(
+      jsonResponse({ items: [withUrl, noUrl], total: 2 }),
+    );
+    mockFetch.mockResolvedValueOnce(
+      jsonResponse({ items: [{ ...realProfile, name: "Enriched" }] }),
+    );
+
+    const result = await searchByCompany("69919019");
+    expect(result).toHaveLength(2);
+    expect(result.find((r) => r.name === "Enriched")).toBeDefined();
+    expect(result.find((r) => r.name === "No URL")).toBeDefined();
+  });
+
+  it("falls back to original profile when enrichment fails", async () => {
+    const stub = { ...realProfile, name: "Fallback", experience: [], url: "https://linkedin.com/in/fail" };
+
+    mockFetch.mockResolvedValueOnce(
+      jsonResponse({ items: [stub], total: 1 }),
+    );
+    mockFetch.mockResolvedValueOnce({
+      ok: false,
+      status: 500,
+      text: () => Promise.resolve("server error"),
+    });
+
+    const result = await searchByCompany("69919019");
+    expect(result).toHaveLength(1);
+    expect(result[0].name).toBe("Fallback");
+  });
+
   it("skips enrichment when search results already have experience", async () => {
     mockFetch.mockResolvedValueOnce(
       jsonResponse({ items: [realProfile], total: 1 }),

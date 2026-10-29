@@ -73,6 +73,24 @@ export async function fetchProfile(
   return profile;
 }
 
+const SENIOR_PATTERNS =
+  /\b(founder|co-founder|ceo|cto|coo|cfo|cmo|cpo|cro|vp|vice.president|head|director|partner|principal|lead|manager|gerente|diretor|s[eê]nior|sr\.)\b/i;
+
+const MAX_ENRICHMENT = Number(process.env.HDW_MAX_ENRICH) || 15;
+
+function rankForEnrichment(items: HdwProfileResponse[]): HdwProfileResponse[] {
+  const scored = items.map((item) => {
+    let priority = 0;
+    const h = item.headline ?? "";
+    if (SENIOR_PATTERNS.test(h)) priority += 10;
+    if (item.follower_count && item.follower_count > 500) priority += 3;
+    if (item.connection_count && item.connection_count > 500) priority += 2;
+    return { item, priority };
+  });
+  scored.sort((a, b) => b.priority - a.priority);
+  return scored.map((s) => s.item);
+}
+
 export async function searchByCompany(
   companyId: string,
   count = 100,
@@ -90,9 +108,13 @@ export async function searchByCompany(
 
   if (!needsEnrichment) return items;
 
+  const ranked = rankForEnrichment(items);
+  const toEnrich = ranked.slice(0, MAX_ENRICHMENT);
+  const skipped = new Set(ranked.slice(MAX_ENRICHMENT).map((i) => i.url));
+
   const enriched: HdwProfileResponse[] = [];
-  for (const item of items) {
-    if (!item.url) {
+  for (const item of ranked) {
+    if (!item.url || skipped.has(item.url)) {
       enriched.push(item);
       continue;
     }
