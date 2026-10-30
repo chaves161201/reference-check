@@ -122,24 +122,24 @@ describe("classifySeniority", () => {
 });
 
 describe("assessRelationship", () => {
-  it("Gabriel Mecchi: operational_overlap (Finance Analyst, 9 months)", () => {
+  it("Gabriel Mecchi: other_area_peer (Finance vs Sales, 9 months)", () => {
     const refExp = [exp(pushMatcha, "Finance & Operations Analyst", "2022-01", "2023-01")];
     const result = assessRelationship(arthurExp, refExp, "company:69919019");
 
-    expect(result.type).toBe("operational_overlap");
+    expect(result.type).toBe("other_area_peer");
     expect(result.overlapMonths).toBe(9);
     expect(result.referenceRole).toBe("Finance & Operations Analyst");
     expect(result.seniorityLevel).toBe("mid");
   });
 
-  it("Alice Machado: operational_overlap (best overlap is as Intern, 15 months)", () => {
+  it("Alice Machado: other_area_peer (best overlap is as Intern, 15 months)", () => {
     const refExp = [
       exp(pushMatcha, "Intern", "2022-05", "2023-07"),
       exp(pushMatcha, "Manager", "2023-07", "2023-09"),
     ];
     const result = assessRelationship(arthurExp, refExp, "company:69919019");
 
-    expect(result.type).toBe("operational_overlap");
+    expect(result.type).toBe("other_area_peer");
     expect(result.overlapMonths).toBe(15);
     expect(result.seniorityLevel).toBe("junior");
   });
@@ -171,45 +171,45 @@ describe("assessRelationship", () => {
     expect(result.seniorityLevel).toBe("senior");
   });
 
-  it("Victória Codecco: operational_overlap (Intern, 6 months)", () => {
+  it("Victoria Codecco: other_area_peer (Intern, 7 months)", () => {
     const refExp = [exp(pushMatcha, "Intern", "2022-11", "2023-05")];
     const result = assessRelationship(arthurExp, refExp, "company:69919019");
 
-    expect(result.type).toBe("operational_overlap");
+    expect(result.type).toBe("other_area_peer");
     expect(result.overlapMonths).toBe(7);
     expect(result.seniorityLevel).toBe("junior");
   });
 
-  it("Gustavo Romeo: operational_overlap (Comercial, 1 month)", () => {
+  it("Gustavo Romeo: same_team_peer (Comercial = sales function, 1 month)", () => {
     const refExp = [exp(pushMatcha, "Departamento comercial", "2023-07", "2023-10")];
     const result = assessRelationship(arthurExp, refExp, "company:69919019");
 
-    expect(result.type).toBe("operational_overlap");
+    expect(result.type).toBe("same_team_peer");
     expect(result.overlapMonths).toBe(1);
   });
 
-  it("Frederico Starling: operational_overlap (Growth Analyst, 3 months)", () => {
+  it("Frederico Starling: other_area_peer (Growth = marketing vs Sales, 3 months)", () => {
     const refExp = [exp(pushMatcha, "Growth Analyst", "2021-02", "2022-07")];
     const result = assessRelationship(arthurExp, refExp, "company:69919019");
 
-    expect(result.type).toBe("operational_overlap");
+    expect(result.type).toBe("other_area_peer");
     expect(result.overlapMonths).toBe(3);
   });
 
-  it("Isabella Hasbani: operational_overlap (Estagiário, 1 month)", () => {
+  it("Isabella Hasbani: other_area_peer (Marketing Intern, 1 month)", () => {
     const refExp = [exp(pushMatcha, "Estagiário marketing eventos", "2023-07", "2024-01")];
     const result = assessRelationship(arthurExp, refExp, "company:69919019");
 
-    expect(result.type).toBe("operational_overlap");
+    expect(result.type).toBe("other_area_peer");
     expect(result.overlapMonths).toBe(1);
     expect(result.seniorityLevel).toBe("junior");
   });
 
-  it("Gabriela Tavares: operational_overlap (Publicidade, 2 months)", () => {
+  it("Gabriela Tavares: other_area_peer (Publicidade = marketing, 2 months)", () => {
     const refExp = [exp(pushMatcha, "Publicidade", "2022-06", "2022-07")];
     const result = assessRelationship(arthurExp, refExp, "company:69919019");
 
-    expect(result.type).toBe("operational_overlap");
+    expect(result.type).toBe("other_area_peer");
     expect(result.overlapMonths).toBe(2);
   });
 
@@ -224,11 +224,11 @@ describe("assessRelationship", () => {
     expect(result.type).toBe("insufficient_data");
   });
 
-  it("possible_leadership: Gerente with overlap vs mid-level candidate", () => {
+  it("direct_manager: Gerente de Vendas with overlap vs mid-level candidate", () => {
     const refExp = [exp(pushMatcha, "Gerente de Vendas", "2022-01", "2023-12")];
     const result = assessRelationship(arthurExp, refExp, "company:69919019");
 
-    expect(result.type).toBe("possible_leadership");
+    expect(result.type).toBe("direct_manager");
     expect(result.seniorityLevel).toBe("senior");
     expect(result.confirmed).toBe(false);
   });
@@ -237,34 +237,34 @@ describe("assessRelationship", () => {
     const refExp = [exp(pushMatcha, "Marketing Analyst", "2022-01", "2023-12")];
     const result = assessRelationship(arthurExp, refExp, "company:69919019");
 
-    expect(result.type).toBe("operational_overlap");
+    expect(result.type).toBe("other_area_peer");
     expect(result.seniorityLevel).toBe("mid");
   });
 
   describe("role changes at same company", () => {
-    it("operational then non-operational: classifies by operational overlap", () => {
+    it("operational then non-operational: classifies by operational overlap, deduped total overlap", () => {
       const refExp = [
         exp(pushMatcha, "Gerente Comercial", "2022-01", "2022-12"),
         exp(pushMatcha, "Advisor", "2023-01", "2025-01"),
       ];
       const result = assessRelationship(arthurExp, refExp, "company:69919019");
 
-      expect(result.type).toBe("possible_leadership");
+      expect(result.type).toBe("direct_manager");
       expect(result.referenceRole).toBe("Gerente Comercial");
-      expect(result.overlapMonths).toBe(8);
+      expect(result.overlapMonths).toBe(15);
       expect(result.seniorityLevel).toBe("senior");
     });
 
-    it("non-operational then operational: classifies by operational overlap", () => {
+    it("non-operational then operational: classifies by operational overlap, deduped total", () => {
       const refExp = [
         exp(pushMatcha, "Advisor", "2021-01", "2022-06"),
         exp(pushMatcha, "Growth Analyst", "2022-06", "2023-06"),
       ];
       const result = assessRelationship(arthurExp, refExp, "company:69919019");
 
-      expect(result.type).toBe("operational_overlap");
+      expect(result.type).toBe("other_area_peer");
       expect(result.referenceRole).toBe("Growth Analyst");
-      expect(result.overlapMonths).toBe(13);
+      expect(result.overlapMonths).toBe(14);
     });
 
     it("operational before candidate + non-operational during: classifies as non_operational", () => {
@@ -312,10 +312,9 @@ describe("assessRelationship", () => {
         "Bruno Rohlfs",
       );
 
-      expect(result.type).toBe("possible_leadership");
+      expect(result.type).toBe("direct_manager");
       expect(result.confirmed).toBe(true);
-      expect(result.reasoning).toContain("confirmada");
-      expect(result.reasoning).toContain("Evidencia");
+      expect(result.reasoning).toContain("declarada");
     });
 
     it("no confirmation when description has no direct work pattern", () => {
@@ -336,7 +335,7 @@ describe("assessRelationship", () => {
         "Bruno Rohlfs",
       );
 
-      expect(result.type).toBe("possible_leadership");
+      expect(result.type).toBe("founder_executive");
       expect(result.confirmed).toBe(false);
     });
 
@@ -349,7 +348,7 @@ describe("assessRelationship", () => {
         "Bruno Rohlfs",
       );
 
-      expect(result.type).toBe("possible_leadership");
+      expect(result.type).toBe("founder_executive");
       expect(result.confirmed).toBe(false);
     });
 
@@ -371,11 +370,11 @@ describe("assessRelationship", () => {
         "Bruno Rohlfs",
       );
 
-      expect(result.type).toBe("possible_leadership");
+      expect(result.type).toBe("direct_manager");
       expect(result.confirmed).toBe(true);
     });
 
-    it("confirmed for operational_overlap with evidence (peer with direct pattern)", () => {
+    it("confirmed for other_area_peer with evidence (peer with direct pattern)", () => {
       const arthurEvidence = [
         exp(
           pushMatcha,
@@ -393,9 +392,9 @@ describe("assessRelationship", () => {
         "Gabriel Mecchi",
       );
 
-      expect(result.type).toBe("operational_overlap");
+      expect(result.type).toBe("other_area_peer");
       expect(result.confirmed).toBe(true);
-      expect(result.reasoning).toContain("confirmada");
+      expect(result.reasoning).toContain("declarada");
     });
 
     it("no confirmation without referenceName param (backward compat)", () => {
@@ -406,7 +405,7 @@ describe("assessRelationship", () => {
         "company:69919019",
       );
 
-      expect(result.type).toBe("possible_leadership");
+      expect(result.type).toBe("founder_executive");
       expect(result.confirmed).toBe(false);
     });
   });

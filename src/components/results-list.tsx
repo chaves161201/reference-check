@@ -1,60 +1,90 @@
-import type { ReferenceResult, ReferenceSearchResponse } from "@/lib/types";
+import type {
+  ReferenceResult,
+  ReferenceSearchResponse,
+  CompanyGroup,
+} from "@/lib/types";
 
 interface Props {
-  results: ReferenceResult[];
+  results: CompanyGroup[];
   meta?: ReferenceSearchResponse["meta"];
 }
 
-const relationshipLabels: Record<string, string> = {
-  possible_leadership: "Possivel lideranca",
-  operational_overlap: "Colega de trabalho",
-  non_operational: "Relacao nao operacional",
-  no_overlap: "Sem sobreposicao",
-  insufficient_data: "Dados insuficientes",
+const confidenceLevelLabels: Record<string, string> = {
+  candidate_declared: "Declarado pelo candidato",
+  profile_inferred: "Inferido do perfil",
+  corroborated: "Corroborado",
+  not_confirmed: "Nao confirmado",
 };
 
-const seniorityLabels: Record<string, string> = {
-  executive: "Executivo",
-  senior: "Senior",
-  mid: "Pleno",
-  junior: "Junior",
-  unknown: "",
-};
-
-function RelationshipBadge({ type }: { type: string }) {
-  const isLeadership = type === "possible_leadership";
+function ScoreBar({
+  label,
+  value,
+  color,
+}: {
+  label: string;
+  value: number;
+  color: string;
+}) {
   return (
-    <span
-      className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ${
-        isLeadership
-          ? "bg-violet-100 text-violet-700"
-          : "bg-stone-100 text-stone-600"
-      }`}
-    >
-      {relationshipLabels[type] ?? type}
-    </span>
+    <div className="flex items-center gap-2 text-xs">
+      <span className="w-20 shrink-0 text-stone-400">{label}</span>
+      <div className="flex-1 h-1.5 rounded-full bg-stone-100 overflow-hidden">
+        <div
+          className={`h-full rounded-full ${color}`}
+          style={{ width: `${Math.min(value, 100)}%` }}
+        />
+      </div>
+      <span className="w-6 text-right tabular-nums text-stone-500">
+        {value}
+      </span>
+    </div>
   );
 }
 
 function ScoreBadge({ score }: { score: number }) {
-  let color = "text-stone-400";
-  if (score >= 120) color = "text-emerald-600";
-  else if (score >= 90) color = "text-amber-600";
-  else if (score >= 70) color = "text-stone-500";
+  let color = "text-stone-400 bg-stone-50 border-stone-200";
+  if (score >= 75)
+    color = "text-emerald-700 bg-emerald-50 border-emerald-200";
+  else if (score >= 55)
+    color = "text-amber-700 bg-amber-50 border-amber-200";
+  else if (score >= 35) color = "text-stone-600 bg-stone-50 border-stone-200";
 
-  return <span className={`text-lg font-semibold tabular-nums ${color}`}>{score}</span>;
+  return (
+    <div
+      className={`flex flex-col items-center rounded-lg border px-3 py-1.5 ${color}`}
+    >
+      <span className="text-lg font-bold tabular-nums">{score}</span>
+      <span className="text-[9px] uppercase tracking-wider opacity-70">
+        aderencia
+      </span>
+    </div>
+  );
+}
+
+function ConfidencePill({
+  level,
+  score,
+}: {
+  level: string;
+  score: number;
+}) {
+  let bg = "bg-stone-100 text-stone-500";
+  if (score >= 60) bg = "bg-emerald-100 text-emerald-700";
+  else if (score >= 35) bg = "bg-amber-100 text-amber-700";
+
+  return (
+    <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-medium ${bg}`}>
+      {confidenceLevelLabels[level] ?? level} ({score}%)
+    </span>
+  );
 }
 
 function ReferenceCard({ result }: { result: ReferenceResult }) {
-  const seniority = result.seniorityLevel
-    ? seniorityLabels[result.seniorityLevel] || result.seniorityLevel
-    : null;
-
   return (
     <div className="rounded-xl border border-stone-200 bg-white p-5 transition-colors hover:border-stone-300">
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0 flex-1">
-          <div className="flex items-center gap-2.5 flex-wrap">
+          <div className="flex items-center gap-2 flex-wrap">
             {result.linkedinUrl ? (
               <a
                 href={result.linkedinUrl}
@@ -69,44 +99,109 @@ function ReferenceCard({ result }: { result: ReferenceResult }) {
                 {result.name}
               </span>
             )}
-            <RelationshipBadge type={result.relationship} />
+            <span className="inline-flex items-center rounded-full bg-stone-100 px-2 py-0.5 text-[10px] font-medium text-stone-600">
+              {result.relationshipLabel}
+            </span>
           </div>
 
-          {result.role && (
-            <p className="mt-1 text-sm text-stone-600">
-              {result.role}
-              {result.company ? ` na ${result.company}` : ""}
-              {result.sourceCompany && result.sourceCompany !== result.company
-                ? ` (via ${result.sourceCompany})`
-                : ""}
-            </p>
-          )}
+          <p className="mt-1 text-sm text-stone-600">
+            {result.role}
+            {result.period ? ` · ${result.period}` : ""}
+          </p>
 
-          <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-stone-400">
-            {result.period && <span>{result.period}</span>}
-            {seniority && <span>Nivel: {seniority}</span>}
+          <div className="mt-2 flex flex-wrap items-center gap-2">
+            <ConfidencePill
+              level={result.confidenceLevel}
+              score={result.confidence}
+            />
+          </div>
+
+          <div className="mt-3 space-y-1">
+            <ScoreBar
+              label="Cargo"
+              value={result.scoreDimensions.roleCompatibility}
+              color="bg-violet-400"
+            />
+            <ScoreBar
+              label="Relacao"
+              value={result.scoreDimensions.relationshipStrength}
+              color="bg-blue-400"
+            />
+            <ScoreBar
+              label="Overlap"
+              value={result.scoreDimensions.temporalOverlap}
+              color="bg-emerald-400"
+            />
+            <ScoreBar
+              label="Hierarquia"
+              value={result.scoreDimensions.hierarchicalProximity}
+              color="bg-amber-400"
+            />
+            <ScoreBar
+              label="Recencia"
+              value={result.scoreDimensions.recency}
+              color="bg-stone-400"
+            />
           </div>
 
           {result.reasoning && (
-            <p className="mt-2 text-xs text-stone-500 leading-relaxed">
+            <p className="mt-3 text-xs text-stone-500 leading-relaxed">
               {result.reasoning}
             </p>
           )}
+
+          {result.confidenceFactors.length > 0 && (
+            <ul className="mt-2 space-y-0.5">
+              {result.confidenceFactors.map((f, i) => (
+                <li
+                  key={i}
+                  className="text-[11px] text-stone-400 before:content-['·'] before:mr-1.5"
+                >
+                  {f}
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
 
-        {result.score != null && (
-          <div className="flex flex-col items-center shrink-0">
-            <ScoreBadge score={result.score} />
-            <span className="text-[10px] text-stone-400 mt-0.5">score</span>
-          </div>
-        )}
+        <ScoreBadge score={result.score} />
+      </div>
+    </div>
+  );
+}
+
+function CompanySection({ group }: { group: CompanyGroup }) {
+  return (
+    <div className="space-y-3">
+      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+        <h3 className="text-sm font-semibold text-stone-800">
+          {group.companyName}
+        </h3>
+        <span className="text-xs text-stone-400">
+          {group.candidateRole}
+          {group.candidatePeriod ? ` · ${group.candidatePeriod}` : ""}
+        </span>
+        <span className="text-xs text-stone-400">
+          {group.references.length} referencia
+          {group.references.length !== 1 ? "s" : ""}
+        </span>
+      </div>
+      <div className="space-y-3">
+        {group.references.map((result) => (
+          <ReferenceCard key={result.id} result={result} />
+        ))}
       </div>
     </div>
   );
 }
 
 export function ResultsList({ results, meta }: Props) {
-  if (results.length === 0) {
+  const totalRefs = results.reduce(
+    (sum, g) => sum + g.references.length,
+    0,
+  );
+
+  if (totalRefs === 0) {
     return (
       <div className="mt-10 rounded-2xl border border-stone-200 bg-stone-50 p-6 text-center">
         <p className="text-sm font-medium text-stone-700">
@@ -122,24 +217,26 @@ export function ResultsList({ results, meta }: Props) {
   }
 
   return (
-    <div className="mt-10 space-y-4">
+    <div className="mt-10 space-y-8">
       {meta && (
         <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 text-xs text-stone-400">
           <span className="text-sm font-medium text-stone-700">
-            {results.length} referencia{results.length !== 1 ? "s" : ""} para{" "}
+            {totalRefs} referencia{totalRefs !== 1 ? "s" : ""} para{" "}
             <span className="text-stone-900">{meta.candidateName}</span>
           </span>
-          <span>Empresa{meta.targetCompanies.length > 1 ? "s" : ""}: {meta.targetCompanies.join(", ")}</span>
+          <span>
+            {meta.companiesSearched} empresa
+            {meta.companiesSearched !== 1 ? "s" : ""} pesquisada
+            {meta.companiesSearched !== 1 ? "s" : ""}
+          </span>
           <span>{meta.totalFound} perfis analisados</span>
           <span>{meta.excluded} excluidos</span>
         </div>
       )}
 
-      <div className="space-y-3">
-        {results.map((result) => (
-          <ReferenceCard key={result.id} result={result} />
-        ))}
-      </div>
+      {results.map((group) => (
+        <CompanySection key={group.companyUrn} group={group} />
+      ))}
     </div>
   );
 }

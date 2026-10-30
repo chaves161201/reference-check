@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import type { HdwProfileResponse } from "../discovery";
+import type { CompanyGroup, ReferenceResult } from "../types";
 import { ipBuckets } from "../../app/api/references/route";
 
 const mockFetchProfile = vi.fn();
@@ -30,6 +31,14 @@ function makeProfile(overrides: Partial<HdwProfileResponse>): HdwProfileResponse
     experience: [],
     ...overrides,
   };
+}
+
+function flattenNames(groups: CompanyGroup[]): string[] {
+  return groups.flatMap((g) => g.references.map((r) => r.name));
+}
+
+function flattenRefs(groups: CompanyGroup[]): ReferenceResult[] {
+  return groups.flatMap((g) => g.references);
 }
 
 const arthurProfile = makeProfile({
@@ -167,7 +176,7 @@ afterEach(() => {
 });
 
 describe("POST /api/references - integration with mocked HDW", () => {
-  it("returns references with correct structure", async () => {
+  it("returns references grouped by company with correct structure", async () => {
     mockFetchProfile.mockResolvedValueOnce(arthurProfile);
     mockSearchByCompany.mockResolvedValueOnce([
       brunoProfile,
@@ -182,9 +191,18 @@ describe("POST /api/references - integration with mocked HDW", () => {
     const json = await res.json();
     expect(json.success).toBe(true);
     expect(json.data).toBeDefined();
+    expect(Array.isArray(json.data)).toBe(true);
     expect(json.meta).toBeDefined();
     expect(json.meta.candidateName).toBe("Arthur Chaves");
     expect(json.meta.targetCompanies).toContain("Push Matcha");
+
+    if (json.data.length > 0) {
+      const group = json.data[0] as CompanyGroup;
+      expect(group.companyName).toBeDefined();
+      expect(group.companyUrn).toBeDefined();
+      expect(group.references).toBeDefined();
+      expect(Array.isArray(group.references)).toBe(true);
+    }
   });
 
   it("RN-001: excludes Conta Simples employees from results", async () => {
@@ -203,7 +221,7 @@ describe("POST /api/references - integration with mocked HDW", () => {
     const json = await res.json();
     expect(json.success).toBe(true);
 
-    const names = json.data.map((r: { name: string }) => r.name);
+    const names = flattenNames(json.data);
     expect(names).not.toContain("Coworker at Conta Simples");
     expect(json.meta.excluded).toBeGreaterThan(0);
   });
@@ -218,7 +236,7 @@ describe("POST /api/references - integration with mocked HDW", () => {
     });
 
     const json = await res.json();
-    const names = json.data.map((r: { name: string }) => r.name);
+    const names = flattenNames(json.data);
     expect(names).toContain("Bruno Rohlfs");
   });
 
@@ -240,7 +258,7 @@ describe("POST /api/references - integration with mocked HDW", () => {
     });
 
     const json = await res.json();
-    const names = json.data.map((r: { name: string }) => r.name);
+    const names = flattenNames(json.data);
     expect(names).not.toContain("Arthur Chaves");
   });
 
@@ -266,10 +284,9 @@ describe("POST /api/references - integration with mocked HDW", () => {
     });
 
     const json = await res.json();
-    if (json.data && json.data.length > 0) {
-      for (const ref of json.data) {
-        expect(ref.relationship).toBe("possible_leadership");
-      }
+    const refs = flattenRefs(json.data);
+    for (const ref of refs) {
+      expect(["direct_manager", "indirect_manager", "founder_executive"]).toContain(ref.relationship);
     }
   });
 
@@ -283,10 +300,9 @@ describe("POST /api/references - integration with mocked HDW", () => {
     });
 
     const json = await res.json();
-    if (json.data && json.data.length > 0) {
-      for (const ref of json.data) {
-        expect(ref.relationship).toBe("operational_overlap");
-      }
+    const refs = flattenRefs(json.data);
+    for (const ref of refs) {
+      expect(["same_team_peer", "other_area_peer"]).toContain(ref.relationship);
     }
   });
 
@@ -375,7 +391,7 @@ describe("POST /api/references - integration with mocked HDW", () => {
     expect(json.message).toContain("Erro na API de dados");
   });
 
-  it("returns results sorted by score (highest first)", async () => {
+  it("returns results sorted by score within each company group", async () => {
     mockFetchProfile.mockResolvedValueOnce(arthurProfile);
     mockSearchByCompany.mockResolvedValueOnce([brunoProfile, gabrielProfile]);
 
@@ -385,16 +401,16 @@ describe("POST /api/references - integration with mocked HDW", () => {
     });
 
     const json = await res.json();
-    if (json.data && json.data.length > 1) {
-      for (let i = 1; i < json.data.length; i++) {
-        expect(json.data[i - 1].score).toBeGreaterThanOrEqual(
-          json.data[i].score,
+    for (const group of json.data as CompanyGroup[]) {
+      for (let i = 1; i < group.references.length; i++) {
+        expect(group.references[i - 1].score).toBeGreaterThanOrEqual(
+          group.references[i].score,
         );
       }
     }
   });
 
-  it("includes score, overlapMonths, and reasoning in results", async () => {
+  it("includes score, scoreDimensions, confidence, and reasoning in results", async () => {
     mockFetchProfile.mockResolvedValueOnce(arthurProfile);
     mockSearchByCompany.mockResolvedValueOnce([gabrielProfile]);
 
@@ -404,11 +420,18 @@ describe("POST /api/references - integration with mocked HDW", () => {
     });
 
     const json = await res.json();
-    if (json.data && json.data.length > 0) {
-      const first = json.data[0];
+    const refs = flattenRefs(json.data);
+    if (refs.length > 0) {
+      const first = refs[0];
       expect(first.score).toBeTypeOf("number");
+      expect(first.score).toBeGreaterThanOrEqual(0);
+      expect(first.score).toBeLessThanOrEqual(100);
       expect(first.overlapMonths).toBeTypeOf("number");
       expect(first.reasoning).toBeTypeOf("string");
+      expect(first.scoreDimensions).toBeDefined();
+      expect(first.confidence).toBeTypeOf("number");
+      expect(first.confidenceLevel).toBeTypeOf("string");
+      expect(first.confidenceFactors).toBeDefined();
     }
   });
 });

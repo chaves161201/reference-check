@@ -15,10 +15,14 @@ Encontrar referencias profissionais relevantes a partir de um perfil do LinkedIn
 - Auto-exclusao do candidato por URN (`src/lib/filters.ts`)
 - Extracao de empresa atual com cross-validacao endDate + interval (`src/lib/linkedin-types.ts`)
 - Calculo de sobreposicao temporal em meses inclusivos (`src/lib/overlap.ts`)
-- Classificacao de relacionamento em 5 tipos, com avaliacao de todos os cargos na empresa-alvo (`src/lib/relationship.ts`)
+- Classificacao de relacionamento em 9 tipos granulares, com avaliacao de todos os cargos na empresa-alvo (`src/lib/relationship.ts`)
+- Scoring v2: 5 dimensoes ponderadas com score 0-100 (`src/lib/scoring.ts`)
+- Sobreposicao temporal deduplicada entre cargos na mesma empresa (`src/lib/overlap.ts`)
+- Confianca separada do score de aderencia, com 4 niveis de evidencia (`src/lib/scoring.ts`)
+- Frontend agrupado por empresa com barras de dimensao e badge de confianca (`src/components/results-list.tsx`)
 - Pipeline completo: excludeSelf -> RN-001 -> overlap >= 3m -> relationship -> score -> rank (`src/lib/pipeline.ts`)
 - Mapeamento de resposta HDW para tipos internos com `any_company_id` (`src/lib/discovery.ts`)
-- 173 testes automatizados passando (vitest)
+- 208 testes automatizados passando (vitest)
 - API route com pipeline documentado (`src/app/api/references/route.ts`)
 - Busca em multiplas empresas anteriores (nao apenas a primeira)
 - Evidencia direta de relacionamento extraida de descricoes de experiencia (`src/lib/relationship.ts`)
@@ -65,23 +69,47 @@ Filtro integrado no pipeline (`src/lib/pipeline.ts`). Cargos nao operacionais (i
 
 | Tipo | Descricao |
 |---|---|
-| `operational_overlap` | Trabalharam juntos na mesma empresa no mesmo periodo |
-| `possible_leadership` | Referencia com cargo senior/executive e candidato mid/junior, com overlap |
+| `direct_manager` | Gestor direto: lideranca da mesma funcao com evidencia ou roleCompat=direct_leadership |
+| `indirect_manager` | Gestor indireto: senior/executive de area correlata com overlap |
+| `subordinate` | Subordinado: referencia junior vs candidato senior/executive |
+| `same_team_peer` | Par da mesma equipe: mesma funcao (sales/sales) sem diferenca hierarquica |
+| `other_area_peer` | Colega de outra area: funcao diferente no mesmo nivel |
+| `founder_executive` | Founder/Executivo: cargo executive sem evidencia direta de gestao |
 | `non_operational` | Cargo nao operacional: investidor, angel, advisor, mentor, consultor |
 | `no_overlap` | Mesma empresa mas periodos diferentes |
 | `insufficient_data` | Sem experiencia registrada na empresa-alvo |
 
-Regra: lideranca nao e inferida apenas pelo titulo (founder/CEO/VP). Requer overlap temporal + diferenca de senioridade.
+Regra: lideranca nao e inferida apenas pelo titulo (founder/CEO/VP). Requer overlap temporal + diferenca de senioridade + compatibilidade de funcao.
 
-**Evidencia direta (Fix 3):** Quando o campo `description` da experiencia do candidato contem padroes de relacao direta (ex: "trabalhei diretamente com o fundador") e menciona o nome ou cargo da referencia, o campo `confirmed` e marcado como `true` e a evidencia e citada no `reasoning`.
+**Compatibilidade de funcao (role compatibility):** Classificacao em 6 niveis via `classifyRoleCompatibility()` em `scoring.ts`:
+- `direct_leadership`: referencia e lideranca direta da funcao do candidato (ex: Gerente de Vendas para SDR)
+- `area_leadership`: lideranca da mesma area funcional
+- `same_function`: mesma familia funcional (ex: Sales e SDR, Marketing e Growth)
+- `related_area`: areas correlatas (ex: Sales e Marketing, Finance e Operations)
+- `unrelated_area`: funcoes sem relacao clara
+- `unknown`: funcao nao identificavel
 
-**Mudanca de cargo:** quando uma pessoa teve multiplos cargos na mesma empresa (ex: Manager -> Advisor), a classificacao considera TODOS os cargos com sobreposicao temporal. Cargos operacionais tem prioridade sobre nao operacionais. Se a pessoa teve overlap operacional em qualquer cargo, esse define a classificacao. Apenas quando todos os overlaps sao nao operacionais e que o tipo `non_operational` e atribuido.
+**Evidencia direta (Fix 3):** Quando o campo `description` da experiencia do candidato contem padroes de relacao direta (ex: "trabalhei diretamente com o fundador") e menciona o nome ou cargo da referencia, o campo `confirmed` e marcado como `true` e a evidencia e citada no `reasoning`. Com evidencia, founder_executive e promovido a direct_manager.
 
-### Scoring (implementado em `src/lib/pipeline.ts`)
+**Mudanca de cargo:** quando uma pessoa teve multiplos cargos na mesma empresa (ex: Manager -> Advisor), a classificacao considera TODOS os cargos com sobreposicao temporal. Cargos operacionais tem prioridade sobre nao operacionais. O overlap total e calculado por `calculateTotalOverlapAtCompany()` que deduplica meses de calendario entre cargos.
 
-- Base por tipo: possible_leadership (100), operational_overlap (80), non_operational (40), no_overlap (10), insufficient_data (0)
-- Bonus por overlap: min(overlapMonths, 24)
-- Bonus por senioridade: executive (15), senior (10), mid (5), junior (2), unknown (0)
+### Scoring v2 (implementado em `src/lib/scoring.ts`)
+
+Score de aderencia 0-100 composto por 5 dimensoes ponderadas:
+
+| Dimensao | Peso | Descricao |
+|---|---|---|
+| Compatibilidade de cargo | 30% | Quanto a funcao da referencia e relevante para o candidato |
+| Forca da relacao | 25% | Tipo de relacao + confirmacao por evidencia |
+| Sobreposicao temporal | 20% | Curva de retornos decrescentes: <3m=0, 3-6m=30-55, 6-12m=55-80, 12-24m=80-95, >24m=95-100 |
+| Proximidade hierarquica | 15% | Distancia no organograma inferido |
+| Recencia | 10% | Quao recente e a experiencia compartilhada |
+
+**Confianca (separada do score):** Avaliacao independente da qualidade da evidencia:
+- `candidate_declared`: candidato declarou relacao na descricao
+- `corroborated`: corroborado por fonte independente
+- `profile_inferred`: inferido do perfil profissional
+- `not_confirmed`: sem evidencia disponivel
 
 ## 4. Integracao HDW (Anysite API)
 
@@ -162,7 +190,7 @@ A API route (`src/app/api/references/route.ts`) esta conectada ao HDW client (`s
   - Documentacao de resultados any_company_id
   - Motor: any_company_id, auto-exclusao por URN, pipeline completo com scoring
   - Fix: assessRelationship avalia todos os cargos na empresa-alvo (mudanca de funcao)
-- **Testes:** 173 passando (10 arquivos)
+- **Testes:** 208 passando (11 arquivos)
 - **Deploy:** nenhum realizado. Nao fazer merge nem deploy sem autorizacao.
 
 ## 8. Validacao do Formato Real da API (2026-10-28)
@@ -219,10 +247,10 @@ A URL `linkedin.com/in/arthurchaves` retorna um Designer Grafico de Santa Catari
 
 | Pessoa | Cargo na Push Matcha | Overlap com Arthur | Classificacao | Score |
 |---|---|---|---|---|
-| Bruno Rohlfs | Founder & Rainmaker | 15 meses | possible_leadership | 130 |
-| Gabriel Wanderley | Co-Founder & Creative Art Director | 15 meses | possible_leadership | 130 |
-| Alice Machado | Intern / Influencer Marketing Manager | 15+ meses | operational_overlap | ~97 |
-| Frederico Starling | Growth Analyst | 3 meses | operational_overlap | ~88 |
+| Bruno Rohlfs | Founder & Rainmaker | 15 meses | founder_executive | 0-100 |
+| Gabriel Wanderley | Co-Founder & Creative Art Director | 15 meses | founder_executive | 0-100 |
+| Alice Machado | Intern / Influencer Marketing Manager | 15 meses | other_area_peer | 0-100 |
+| Frederico Starling | Growth Analyst | 3 meses | other_area_peer | 0-100 |
 | Stephanie Garcia | Community Manager | 0 meses | no_overlap / filtered | - |
 | Arthur Chaves | Sales (self) | - | self_excluded | - |
 
@@ -405,3 +433,57 @@ Confirmar o comportamento da REST API em producao, com ANYSITE_API_KEY configura
 | IESB | 1105867 | Educacao |
 
 Arthur na Push Matcha: Sales, maio 2022 a julho 2023.
+
+## 17. Evolucao v2: Motor de Avaliacao Inteligente (2026-10-30)
+
+### O que mudou
+
+O Reference Check deixou de ser um motor de descoberta e passou a ser um motor de avaliacao inteligente. Todas as 9 melhorias solicitadas foram implementadas em uma unica rodada.
+
+### Modulos novos e reescritos
+
+| Arquivo | Acao | Descricao |
+|---|---|---|
+| `src/lib/scoring.ts` | NOVO | Motor de scoring v2 com 5 dimensoes ponderadas |
+| `src/lib/overlap.ts` | ESTENDIDO | `calculateTotalOverlapAtCompany()` para deduplicacao de meses |
+| `src/lib/relationship.ts` | REESCRITO | 9 tipos granulares, roleCompatibility, evidenceSource |
+| `src/lib/types.ts` | REESCRITO | CompanyGroup[], ScoreDimensions, confianca separada |
+| `src/lib/pipeline.ts` | REESCRITO | Integra scoring v2 + confidence |
+| `src/app/api/references/route.ts` | REESCRITO | Agrupamento por empresa, dedup cross-company |
+| `src/components/results-list.tsx` | REESCRITO | CompanySection, ScoreBar, ScoreBadge, ConfidencePill |
+| `src/lib/__tests__/scoring.test.ts` | NOVO | 33 testes para scoring, overlap curve, role compat |
+
+### Melhorias implementadas
+
+1. **Fix temporal overlap (37 meses):** `calculateTotalOverlapAtCompany()` cria conjuntos de meses-indice e calcula intersecao. Deduplicacao entre multiplos cargos na mesma empresa.
+
+2. **Score 0-100 com 5 dimensoes:** roleCompatibility (30%), relationshipStrength (25%), temporalOverlap (20%), hierarchicalProximity (15%), recency (10%). Cap em 100.
+
+3. **Role compatibility intelligence:** 10 familias funcionais (sales, marketing, finance, etc.), mapa de lideranca por funcao, 6 classificacoes de compatibilidade.
+
+4. **Confianca separada:** EvidenceLevel (candidate_declared, profile_inferred, corroborated, not_confirmed) com score 0-100 e fatores explicativos.
+
+5. **9 tipos de relacao granulares:** direct_manager, indirect_manager, subordinate, same_team_peer, other_area_peer, founder_executive, non_operational, no_overlap, insufficient_data.
+
+6. **Frontend agrupado por empresa:** CompanySection com candidateRole e periodo, barras de dimensao coloridas, badge de confianca, cards de referencia com reasoning.
+
+7. **Explainabilidade:** Todo score e rastreavel pelas 5 dimensoes. Reasoning textual explicando classificacao, evidencia e compatibilidade.
+
+8. **Testes abrangentes:** 208 testes passando. Suite inclui scoring, overlap dedup, role compat ranking, SDR supervisor > Head of Growth, confidence breakdown.
+
+9. **Execucao:** Zero chamadas pagas a HDW. Build limpo. Commit e push em branch unico.
+
+### Resultados
+
+| Metrica | Antes (v1) | Depois (v2) |
+|---|---|---|
+| Tipos de relacao | 5 | 9 |
+| Score range | 0-139 (overflow) | 0-100 (normalizado) |
+| Dimensoes de score | 0 | 5 (ponderadas) |
+| Confianca | booleano (confirmed) | 4 niveis + score 0-100 + fatores |
+| Overlap dedup | Nenhuma | Union de meses por empresa |
+| Role compat | Nenhuma | 10 familias, 6 classificacoes |
+| Frontend | Lista plana | Agrupado por empresa com dimensoes |
+| Testes | 173 | 208 |
+
+**Creditos HDW consumidos: 0**

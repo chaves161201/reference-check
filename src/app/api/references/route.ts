@@ -3,6 +3,7 @@ import type {
   ReferenceSearchRequest,
   ReferenceSearchResponse,
   ReferenceResult,
+  CompanyGroup,
 } from "@/lib/types";
 import { validateLinkedInUrl } from "@/lib/validation";
 import { runPipeline, type ScoredReference } from "@/lib/pipeline";
@@ -34,7 +35,21 @@ function isRateLimited(ip: string): boolean {
 interface PreviousCompany {
   urn: string;
   name: string;
+  candidateRole: string;
+  candidatePeriod: string;
 }
+
+const RELATIONSHIP_LABELS: Record<string, string> = {
+  direct_manager: "Gestor direto",
+  indirect_manager: "Gestor indireto",
+  subordinate: "Subordinado",
+  same_team_peer: "Par da mesma equipe",
+  other_area_peer: "Colega de outra area",
+  founder_executive: "Founder/Executivo",
+  non_operational: "Vinculo nao operacional",
+  no_overlap: "Sem sobreposicao",
+  insufficient_data: "Dados insuficientes",
+};
 
 function extractAllPreviousCompanies(
   experience: ExperienceEntry[],
@@ -48,7 +63,27 @@ function extractAllPreviousCompanies(
     if (!e.company.urn || e.company.urn === currentCompanyUrn) continue;
     if (seen.has(e.company.urn)) continue;
     seen.add(e.company.urn);
-    companies.push({ urn: e.company.urn, name: e.company.name });
+
+    const rolesAtCompany = experience.filter(
+      (x) => x.company.urn === e.company.urn,
+    );
+    const earliest = rolesAtCompany
+      .map((x) => x.startDate)
+      .filter(Boolean)
+      .sort()[0];
+    const latest = rolesAtCompany
+      .map((x) => x.endDate)
+      .filter(Boolean)
+      .sort()
+      .reverse()[0];
+
+    companies.push({
+      urn: e.company.urn,
+      name: e.company.name,
+      candidateRole: rolesAtCompany[0]?.position ?? "",
+      candidatePeriod:
+        earliest && latest ? `${earliest} a ${latest}` : "",
+    });
   }
 
   return companies;
@@ -65,14 +100,21 @@ function scoredToResult(
     company: sr.relationship.sharedCompany || "",
     sourceCompany,
     relationship: sr.relationship.type,
+    relationshipLabel:
+      RELATIONSHIP_LABELS[sr.relationship.type] ?? sr.relationship.type,
     period:
       sr.relationship.overlapMonths > 0
-        ? `${sr.relationship.overlapMonths} meses de sobreposição`
+        ? `${sr.relationship.overlapMonths} meses de sobreposicao`
         : "",
     linkedinUrl: sr.candidate.url || undefined,
     score: sr.score,
+    scoreDimensions: sr.scoreBreakdown.dimensions,
+    confidence: sr.confidence.score,
+    confidenceLevel: sr.confidence.level,
+    confidenceFactors: sr.confidence.factors,
     overlapMonths: sr.relationship.overlapMonths,
     seniorityLevel: sr.relationship.seniorityLevel,
+    roleCompatibility: sr.relationship.roleCompatibility,
     reasoning: sr.relationship.reasoning,
   };
 }
@@ -99,7 +141,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(
       {
         success: false,
-        message: "Muitas requisições. Tente novamente em 1 minuto.",
+        message: "Muitas requisicoes. Tente novamente em 1 minuto.",
       } satisfies ReferenceSearchResponse,
       { status: 429 },
     );
@@ -113,7 +155,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(
       {
         success: false,
-        message: "Requisição inválida.",
+        message: "Requisicao invalida.",
       } satisfies ReferenceSearchResponse,
       { status: 400 },
     );
@@ -135,7 +177,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(
       {
         success: false,
-        message: "Tipo de referência inválido.",
+        message: "Tipo de referencia invalido.",
       } satisfies ReferenceSearchResponse,
       { status: 422 },
     );
@@ -155,18 +197,17 @@ export async function POST(request: NextRequest) {
         {
           success: false,
           message:
-            "Nenhuma empresa anterior encontrada no perfil. Necessário pelo menos uma experiência encerrada com URN.",
+            "Nenhuma empresa anterior encontrada no perfil. Necessario pelo menos uma experiencia encerrada com URN.",
         } satisfies ReferenceSearchResponse,
         { status: 422 },
       );
     }
 
-    let allResults: ReferenceResult[] = [];
+    const companyGroups: CompanyGroup[] = [];
     let totalFound = 0;
     let totalExcluded = 0;
     let totalFilteredByOverlap = 0;
     const companyNames: string[] = [];
-    // 1 credit for fetchProfile + 1 per company search
     let creditsUsed = 1;
 
     for (const company of previousCompanies) {
@@ -178,11 +219,7 @@ export async function POST(request: NextRequest) {
 
       const references = hdwResults.map(apiResponseToReferenceCandidate);
 
-      const pipelineResult = runPipeline(
-        candidate,
-        references,
-        company.urn,
-      );
+      const pipelineResult = runPipeline(candidate, references, company.urn);
 
       totalExcluded += pipelineResult.excluded.length;
       totalFilteredByOverlap += pipelineResult.filteredByOverlap.length;
@@ -190,33 +227,60 @@ export async function POST(request: NextRequest) {
       let scored = pipelineResult.scored;
       if (body.referenceType === "ex-leaders") {
         scored = scored.filter(
-          (s) => s.relationship.type === "possible_leadership",
+          (s) =>
+            s.relationship.type === "direct_manager" ||
+            s.relationship.type === "indirect_manager" ||
+            s.relationship.type === "founder_executive",
         );
       } else if (body.referenceType === "peers") {
         scored = scored.filter(
-          (s) => s.relationship.type === "operational_overlap",
+          (s) =>
+            s.relationship.type === "same_team_peer" ||
+            s.relationship.type === "other_area_peer",
         );
       }
 
       const results = scored.map((sr) => scoredToResult(sr, company.name));
-      allResults.push(...results);
-    }
 
-    // Deduplicate by id (same person found at multiple companies), keep highest score
-    const byId = new Map<string, ReferenceResult>();
-    for (const r of allResults) {
-      const existing = byId.get(r.id);
-      if (!existing || (r.score ?? 0) > (existing.score ?? 0)) {
-        byId.set(r.id, r);
+      if (results.length > 0) {
+        results.sort((a, b) => b.score - a.score);
+        companyGroups.push({
+          companyName: company.name,
+          companyUrn: company.urn,
+          candidateRole: company.candidateRole,
+          candidatePeriod: company.candidatePeriod,
+          references: results,
+        });
       }
     }
-    allResults = Array.from(byId.values());
-    allResults.sort((a, b) => (b.score ?? 0) - (a.score ?? 0));
+
+    // Deduplicate across companies: keep best score per person
+    const seenIds = new Set<string>();
+    for (const group of companyGroups) {
+      group.references = group.references.filter((r) => {
+        if (seenIds.has(r.id)) return false;
+        seenIds.add(r.id);
+        return true;
+      });
+    }
+    const filtered = companyGroups.filter((g) => g.references.length > 0);
+
+    // Sort companies by best reference score
+    filtered.sort((a, b) => {
+      const aMax = Math.max(...a.references.map((r) => r.score));
+      const bMax = Math.max(...b.references.map((r) => r.score));
+      return bMax - aMax;
+    });
+
+    const totalRefs = filtered.reduce(
+      (sum, g) => sum + g.references.length,
+      0,
+    );
 
     return NextResponse.json({
       success: true,
-      message: `${allResults.length} referência(s) encontrada(s) em ${previousCompanies.length} empresa(s).`,
-      data: allResults,
+      message: `${totalRefs} referencia(s) encontrada(s) em ${previousCompanies.length} empresa(s).`,
+      data: filtered,
       meta: {
         candidateName: candidate.name,
         targetCompanies: companyNames,
