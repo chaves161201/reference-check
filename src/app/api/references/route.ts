@@ -44,10 +44,10 @@ const RELATIONSHIP_LABELS: Record<string, string> = {
   indirect_manager: "Gestor indireto",
   subordinate: "Subordinado",
   same_team_peer: "Par da mesma equipe",
-  other_area_peer: "Colega de outra area",
+  other_area_peer: "Colega de outra área",
   founder_executive: "Founder/Executivo",
-  non_operational: "Vinculo nao operacional",
-  no_overlap: "Sem sobreposicao",
+  non_operational: "Vínculo não operacional",
+  no_overlap: "Sem sobreposição",
   insufficient_data: "Dados insuficientes",
 };
 
@@ -104,7 +104,7 @@ function scoredToResult(
       RELATIONSHIP_LABELS[sr.relationship.type] ?? sr.relationship.type,
     period:
       sr.relationship.overlapMonths > 0
-        ? `${sr.relationship.overlapMonths} meses de sobreposicao`
+        ? `${sr.relationship.overlapMonths} meses de sobreposição`
         : "",
     linkedinUrl: sr.candidate.url || undefined,
     score: sr.score,
@@ -141,7 +141,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(
       {
         success: false,
-        message: "Muitas requisicoes. Tente novamente em 1 minuto.",
+        message: "Muitas requisições. Tente novamente em 1 minuto.",
       } satisfies ReferenceSearchResponse,
       { status: 429 },
     );
@@ -155,7 +155,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(
       {
         success: false,
-        message: "Requisicao invalida.",
+        message: "Requisição inválida.",
       } satisfies ReferenceSearchResponse,
       { status: 400 },
     );
@@ -177,7 +177,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(
       {
         success: false,
-        message: "Tipo de referencia invalido.",
+        message: "Tipo de referência inválido.",
       } satisfies ReferenceSearchResponse,
       { status: 422 },
     );
@@ -197,7 +197,7 @@ export async function POST(request: NextRequest) {
         {
           success: false,
           message:
-            "Nenhuma empresa anterior encontrada no perfil. Necessario pelo menos uma experiencia encerrada com URN.",
+            "Nenhuma empresa anterior encontrada no perfil. Necessário pelo menos uma experiência encerrada com URN.",
         } satisfies ReferenceSearchResponse,
         { status: 422 },
       );
@@ -279,7 +279,7 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json({
       success: true,
-      message: `${totalRefs} referencia(s) encontrada(s) em ${previousCompanies.length} empresa(s).`,
+      message: `${totalRefs} referência(s) encontrada(s) em ${previousCompanies.length} empresa(s).`,
       data: filtered,
       meta: {
         candidateName: candidate.name,

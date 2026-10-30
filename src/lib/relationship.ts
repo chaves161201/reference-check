@@ -228,35 +228,35 @@ function buildReasoning(
     indirect_manager: "Gestor indireto",
     subordinate: "Subordinado",
     same_team_peer: "Par da mesma equipe",
-    other_area_peer: "Colega de outra area",
+    other_area_peer: "Colega de outra área",
     founder_executive: "Founder/Executivo",
-    non_operational: "Vinculo nao operacional",
-    no_overlap: "Sem sobreposicao temporal",
+    non_operational: "Vínculo não operacional",
+    no_overlap: "Sem sobreposição temporal",
     insufficient_data: "Dados insuficientes",
   };
 
   parts.push(`${typeLabels[type]}: "${referenceRole}".`);
 
   if (overlapMonths > 0) {
-    parts.push(`Sobreposicao de ${overlapMonths} meses.`);
+    parts.push(`Sobreposição de ${overlapMonths} meses.`);
   }
 
   if (roleCompat !== "unknown" && roleCompat !== "unrelated_area") {
     const compatLabels: Record<RoleCompatibility, string> = {
-      same_function: "Mesma funcao",
-      direct_leadership: "Lideranca direta da funcao",
-      area_leadership: "Lideranca da area",
-      related_area: "Area correlata",
-      unrelated_area: "Area sem relacao clara",
+      same_function: "Mesma função",
+      direct_leadership: "Liderança direta da função",
+      area_leadership: "Liderança da área",
+      related_area: "Área correlata",
+      unrelated_area: "Área sem relação clara",
       unknown: "",
     };
     parts.push(`Compatibilidade: ${compatLabels[roleCompat]}.`);
   }
 
   if (confirmed && evidence.found) {
-    parts.push(`Evidencia declarada pelo candidato: "${evidence.excerpt}"`);
+    parts.push(`Evidência declarada pelo candidato: "${evidence.excerpt}"`);
   } else if (!confirmed && type !== "non_operational" && type !== "no_overlap" && type !== "insufficient_data") {
-    parts.push("Relacao inferida, nao confirmada por evidencia direta.");
+    parts.push("Relação inferida, não confirmada por evidência direta.");
   }
 
   return parts.join(" ");
@@ -377,7 +377,7 @@ export function assessRelationship(
       roleCompatibility: "unknown",
       confirmed: true,
       evidenceSource: null,
-      reasoning: `Vinculo nao operacional: "${nonOpRole.position}" (investidor/advisor/mentor).`,
+      reasoning: `Vínculo não operacional: "${nonOpRole.position}" (investidor/advisor/mentor).`,
     };
   }
 

@@ -151,7 +151,7 @@ describe("assessRelationship", () => {
     expect(result.type).toBe("non_operational");
     expect(result.overlapMonths).toBe(15);
     expect(result.confirmed).toBe(true);
-    expect(result.reasoning).toContain("nao operacional");
+    expect(result.reasoning).toContain("não operacional");
   });
 
   it("Stephanie Garcia: no_overlap (entered after Arthur left)", () => {
