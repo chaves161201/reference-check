@@ -3,7 +3,7 @@ import type { RelationshipTypeForScoring, RoleCompatibility } from "../scoring";
 import type { CollectedSignals } from "../signals/signal-types";
 
 export type OverlapClassification = "insufficient" | "minimal" | "moderate" | "substantial" | "extensive";
-export type FunctionalFitClassification = "high" | "good" | "partial" | "low" | "unknown";
+export type FunctionalFitClassification = "high" | "good" | "partial" | "low" | "unknown" | "insufficient_data";
 export type CollaborationClassification = "confirmed" | "strong" | "probable" | "possible" | "not_found";
 export type HierarchyClassification = "direct" | "close" | "peer" | "distant";
 export type IntensityClassification = "intense" | "regular" | "occasional" | "sporadic";
@@ -20,7 +20,7 @@ export interface OverlapInterpretation {
 
 export interface FunctionalFitInterpretation {
   classification: FunctionalFitClassification;
-  matrixScore: number;
+  matrixScore: number | null;
   matchLevel: string;
   reasoning: string;
 }

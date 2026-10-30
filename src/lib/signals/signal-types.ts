@@ -21,8 +21,8 @@ export interface HistorySignals {
 export interface FunctionalFitSignals {
   candidateArea: string | null;
   referenceArea: string | null;
-  matrixScore: number;
-  matchLevel: "exact" | "leadership" | "same_area" | "related" | "unrelated" | "unknown";
+  matrixScore: number | null;
+  matchLevel: "exact" | "leadership" | "same_area" | "related" | "unrelated" | "unknown" | "insufficient_data";
   roleCompatibility: RoleCompatibility;
 }
 

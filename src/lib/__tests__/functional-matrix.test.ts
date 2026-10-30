@@ -422,7 +422,9 @@ describe("directionality via leadership", () => {
   it("C-suite cross-area: leadership bonus when both are leaders", () => {
     const icToIc = lookupCompatibility("SDR", "Marketing Analyst");
     const cToC = lookupCompatibility("VP of Sales", "CMO");
-    expect(cToC.score).toBeGreaterThan(icToIc.score);
+    expect(cToC.score).not.toBeNull();
+    expect(icToIc.score).not.toBeNull();
+    expect(cToC.score!).toBeGreaterThan(icToIc.score!);
     expect(cToC.matchLevel).toBe("leadership");
   });
 
@@ -473,35 +475,40 @@ describe("founder handling", () => {
 // ==========================================
 
 describe("absence of specific combination is NOT incompatibility", () => {
-  it("unknown role pair -> score 35, not 0", () => {
+  it("unknown role pair -> score null, insufficient_data", () => {
     const result = lookupCompatibility("Astronaut", "Pilot");
-    expect(result.score).toBe(35);
+    expect(result.score).toBeNull();
     expect(result.roleCompatibility).toBe("unknown");
-    expect(result.matchLevel).toBe("fallback");
-    expect(result.confidence).toBe("very_low");
+    expect(result.matchLevel).toBe("insufficient_data");
+    expect(result.confidence).toBe("none");
   });
 
-  it("one known area + unknown role -> score 35", () => {
+  it("one known area + unknown role -> score null, insufficient_data", () => {
     const result = lookupCompatibility("SDR", "Astronaut");
-    expect(result.score).toBe(35);
+    expect(result.score).toBeNull();
     expect(result.roleCompatibility).toBe("unknown");
+    expect(result.matchLevel).toBe("insufficient_data");
   });
 
-  it("unknown + known -> score 35", () => {
+  it("unknown + known -> score null, insufficient_data", () => {
     const result = lookupCompatibility("Pilot", "Software Developer");
-    expect(result.score).toBe(35);
+    expect(result.score).toBeNull();
     expect(result.roleCompatibility).toBe("unknown");
+    expect(result.matchLevel).toBe("insufficient_data");
   });
 
-  it("empty roles -> score 35 (not penalized)", () => {
+  it("empty roles -> score null (no false measurement)", () => {
     const result = lookupCompatibility("", "");
-    expect(result.score).toBe(35);
+    expect(result.score).toBeNull();
     expect(result.roleCompatibility).toBe("unknown");
+    expect(result.matchLevel).toBe("insufficient_data");
   });
 
-  it("one empty role -> unknown, not unrelated", () => {
+  it("one empty role -> insufficient_data, not low", () => {
     const result = lookupCompatibility("SDR", "");
+    expect(result.score).toBeNull();
     expect(result.roleCompatibility).toBe("unknown");
+    expect(result.matchLevel).toBe("insufficient_data");
   });
 
   it("lowest known cross-area pair is 10, not 0", () => {
@@ -512,10 +519,20 @@ describe("absence of specific combination is NOT incompatibility", () => {
         const candKw = AREAS[areas[i]][0];
         const refKw = AREAS[areas[j]][0];
         const result = lookupCompatibility(candKw, refKw);
-        allScores.push(result.score);
+        expect(result.score).not.toBeNull();
+        allScores.push(result.score!);
       }
     }
     expect(Math.min(...allScores)).toBeGreaterThanOrEqual(10);
+  });
+
+  it("insufficient_data is a distinct state, not a low score", () => {
+    const unknown = lookupCompatibility("Astronaut", "Pilot");
+    const low = lookupCompatibility("UX Designer", "Finance Analyst");
+    expect(unknown.matchLevel).toBe("insufficient_data");
+    expect(unknown.score).toBeNull();
+    expect(low.matchLevel).not.toBe("insufficient_data");
+    expect(low.score).not.toBeNull();
   });
 });
 
@@ -546,24 +563,34 @@ describe("functional compatibility is independent of evidence", () => {
 describe("score-to-classification mapping", () => {
   it("score >= 80 -> 'high' classification potential", () => {
     const result = lookupCompatibility("Product Manager", "UX Designer");
-    expect(result.score).toBeGreaterThanOrEqual(80);
+    expect(result.score).not.toBeNull();
+    expect(result.score!).toBeGreaterThanOrEqual(80);
   });
 
   it("score 60-79 -> 'good' classification potential", () => {
     const result = lookupCompatibility("SDR", "Marketing Analyst");
-    expect(result.score).toBeGreaterThanOrEqual(60);
-    expect(result.score).toBeLessThan(80);
+    expect(result.score).not.toBeNull();
+    expect(result.score!).toBeGreaterThanOrEqual(60);
+    expect(result.score!).toBeLessThan(80);
   });
 
   it("score 40-59 -> 'partial' classification potential", () => {
     const result = lookupCompatibility("SDR", "Operations Manager");
-    expect(result.score).toBeGreaterThanOrEqual(40);
-    expect(result.score).toBeLessThan(60);
+    expect(result.score).not.toBeNull();
+    expect(result.score!).toBeGreaterThanOrEqual(40);
+    expect(result.score!).toBeLessThan(60);
   });
 
   it("score < 40 -> 'low' classification potential", () => {
     const result = lookupCompatibility("UX Designer", "Finance Analyst");
-    expect(result.score).toBeLessThan(40);
+    expect(result.score).not.toBeNull();
+    expect(result.score!).toBeLessThan(40);
+  });
+
+  it("null score -> 'insufficient_data' classification", () => {
+    const result = lookupCompatibility("Astronaut", "Pilot");
+    expect(result.score).toBeNull();
+    expect(result.matchLevel).toBe("insufficient_data");
   });
 });
 
@@ -595,7 +622,9 @@ describe("leadership cross-area bonus", () => {
   it("two leaders in covered pair get higher score", () => {
     const icPair = lookupCompatibility("SDR", "Marketing Analyst");
     const leaderPair = lookupCompatibility("VP of Sales", "CMO");
-    expect(leaderPair.score).toBeGreaterThan(icPair.score);
+    expect(leaderPair.score).not.toBeNull();
+    expect(icPair.score).not.toBeNull();
+    expect(leaderPair.score!).toBeGreaterThan(icPair.score!);
   });
 
   it("only one leader: no bonus", () => {
@@ -683,8 +712,9 @@ describe("all 17x17 area combinations produce valid results", () => {
     for (const refArea of areas) {
       it(`${candArea} -> ${refArea}: valid result`, () => {
         const result = lookupCompatibility(areaRoles[candArea], areaRoles[refArea]);
-        expect(result.score).toBeGreaterThanOrEqual(10);
-        expect(result.score).toBeLessThanOrEqual(100);
+        expect(result.score).not.toBeNull();
+        expect(result.score!).toBeGreaterThanOrEqual(10);
+        expect(result.score!).toBeLessThanOrEqual(100);
         expect(result.candidateArea).toBe(candArea);
         expect(result.referenceArea).toBe(refArea);
         expect(["same_area", "cross_area", "related", "leadership", "fallback"]).toContain(result.matchLevel);

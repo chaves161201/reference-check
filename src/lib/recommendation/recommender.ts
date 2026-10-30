@@ -208,6 +208,9 @@ function buildJustification(profile: InterpretedProfile): Justification {
   if (i.functionalFit.classification === "low") {
     limitations.push(`${s.functionalFit.candidateArea ?? "?"} e ${s.functionalFit.referenceArea ?? "?"} sao areas sem relacao funcional direta`);
   }
+  if (i.functionalFit.classification === "insufficient_data") {
+    limitations.push("Cargos nao reconhecidos: compatibilidade funcional nao pode ser avaliada");
+  }
   if (s.companyContext.companySize === null) {
     limitations.push("Tamanho da empresa desconhecido");
   }

@@ -51,7 +51,9 @@ function interpretFunctionalFit(signals: CollectedSignals): FunctionalFitInterpr
   const { matrixScore, matchLevel, roleCompatibility } = signals.functionalFit;
 
   let classification: FunctionalFitClassification;
-  if (roleCompatibility === "direct_leadership") {
+  if (matrixScore === null) {
+    classification = "insufficient_data";
+  } else if (roleCompatibility === "direct_leadership") {
     classification = "high";
   } else if (matrixScore >= 80) {
     classification = "high";
@@ -59,8 +61,6 @@ function interpretFunctionalFit(signals: CollectedSignals): FunctionalFitInterpr
     classification = "good";
   } else if (matrixScore >= 40) {
     classification = "partial";
-  } else if (roleCompatibility === "unknown" && matrixScore <= 35) {
-    classification = "unknown";
   } else {
     classification = "low";
   }
@@ -71,6 +71,7 @@ function interpretFunctionalFit(signals: CollectedSignals): FunctionalFitInterpr
     partial: "Compatibilidade parcial: perspectiva complementar de area relacionada",
     low: "Baixa compatibilidade funcional: perspectiva limitada ao comportamental",
     unknown: "Compatibilidade funcional nao determinada",
+    insufficient_data: "Informacao insuficiente para avaliar compatibilidade funcional",
   };
 
   return { classification, matrixScore, matchLevel, reasoning: labels[classification] };

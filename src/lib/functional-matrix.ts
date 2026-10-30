@@ -415,12 +415,12 @@ export function getCSuiteArea(position: string): string | null {
 // ==========================================
 
 export interface CompatibilityResult {
-  score: number;
+  score: number | null;
   roleCompatibility: RoleCompatibility;
   candidateArea: string | null;
   referenceArea: string | null;
-  matchLevel: "same_area" | "cross_area" | "related" | "leadership" | "fallback";
-  confidence: "high" | "medium" | "low" | "very_low";
+  matchLevel: "same_area" | "cross_area" | "related" | "leadership" | "fallback" | "insufficient_data";
+  confidence: "high" | "medium" | "low" | "very_low" | "none";
 }
 
 function isDirectLeadershipOf(refPosition: string, candidateArea: string): boolean {
@@ -481,14 +481,23 @@ export function lookupCompatibility(
   }
 
   if (!candidateArea && !referenceArea) {
-    const compat = isFounder ? "area_leadership" as RoleCompatibility : "unknown" as RoleCompatibility;
+    if (isFounder) {
+      return {
+        score: 80,
+        roleCompatibility: "area_leadership",
+        candidateArea: null,
+        referenceArea: null,
+        matchLevel: "fallback",
+        confidence: "very_low",
+      };
+    }
     return {
-      score: isFounder ? 80 : 35,
-      roleCompatibility: compat,
+      score: null,
+      roleCompatibility: "unknown",
       candidateArea: null,
       referenceArea: null,
-      matchLevel: "fallback",
-      confidence: "very_low",
+      matchLevel: "insufficient_data",
+      confidence: "none",
     };
   }
 
@@ -554,14 +563,13 @@ export function lookupCompatibility(
     };
   }
 
-  const knownArea = candidateArea ?? referenceArea;
   return {
-    score: 35,
+    score: null,
     roleCompatibility: "unknown",
     candidateArea,
     referenceArea,
-    matchLevel: "fallback",
-    confidence: "very_low",
+    matchLevel: "insufficient_data",
+    confidence: "none",
   };
 }
 
@@ -577,7 +585,7 @@ export function scoreFunctionalCompatibilityV2(
   candidateRole: string,
   referenceRole: string,
 ): number {
-  return lookupCompatibility(candidateRole, referenceRole).score;
+  return lookupCompatibility(candidateRole, referenceRole).score ?? 50;
 }
 
 // Stats for diagnostics

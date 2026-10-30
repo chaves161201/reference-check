@@ -49,7 +49,7 @@ export interface RecommendedReference {
     evidenceScore: number;
     overlapMonths: number;
     densityModifier: number;
-    functionalCompatibility: number;
+    functionalCompatibility: number | null;
     isDirectRelationship: boolean;
   };
 }

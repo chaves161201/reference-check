@@ -6,7 +6,8 @@ import { classifySeniority, isNonOperationalRole } from "../relationship";
 import { calculateTotalOverlapAtCompany } from "../overlap";
 import { detectArea, lookupCompatibility } from "../functional-matrix";
 
-function classifyMatchLevel(compat: RoleCompatibility): CollectedSignals["functionalFit"]["matchLevel"] {
+function classifyMatchLevel(compat: RoleCompatibility, compatMatchLevel: string): CollectedSignals["functionalFit"]["matchLevel"] {
+  if (compatMatchLevel === "insufficient_data") return "insufficient_data";
   switch (compat) {
     case "same_function": return "same_area";
     case "direct_leadership": return "leadership";
@@ -79,7 +80,7 @@ export function collectSignals(
       candidateArea: compat.candidateArea,
       referenceArea: compat.referenceArea,
       matrixScore: compat.score,
-      matchLevel: classifyMatchLevel(roleCompat),
+      matchLevel: classifyMatchLevel(roleCompat, compat.matchLevel),
       roleCompatibility: roleCompat,
     },
     relationEvidence: {
