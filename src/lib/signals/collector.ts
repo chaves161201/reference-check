@@ -4,27 +4,7 @@ import { collectEvidence, noEvidence } from "../evidence";
 import { classifyRoleCompatibility, scoreFunctionalCompatibility, type RoleCompatibility } from "../scoring";
 import { classifySeniority, isNonOperationalRole } from "../relationship";
 import { calculateTotalOverlapAtCompany } from "../overlap";
-
-function detectFunctionFamily(position: string): string | null {
-  const lower = position.toLowerCase();
-  const families: Record<string, string[]> = {
-    sales: ["sales", "vendas", "sdr", "bdr", "closer", "account executive", "ae", "comercial", "business development", "inside sales", "pre-sales", "pre-vendas", "customer success", "cs"],
-    marketing: ["marketing", "growth", "content", "social media", "brand", "comunicacao", "publicidade", "community", "pr", "demand gen", "performance", "seo"],
-    finance: ["finance", "financeiro", "contabilidade", "accounting", "controller", "tesouraria", "fp&a", "fiscal"],
-    operations: ["operations", "operacoes", "supply chain", "logistica", "procurement", "qualidade"],
-    engineering: ["engineering", "engenharia", "developer", "dev", "software", "backend", "frontend", "fullstack", "sre", "devops", "infra", "platform", "mobile", "qa", "security"],
-    product: ["product", "produto", "product manager", "pm", "product owner", "po"],
-    design: ["design", "ux", "ui", "creative", "art director", "visual"],
-    hr: ["hr", "rh", "people", "talent", "recruiting", "recrutamento", "gente", "dho"],
-    legal: ["legal", "juridico", "compliance", "regulatorio"],
-    data: ["data", "dados", "analytics", "bi", "data science", "machine learning", "ai"],
-    support: ["support", "suporte", "atendimento", "helpdesk", "service desk", "customer service"],
-  };
-  for (const [family, keywords] of Object.entries(families)) {
-    if (keywords.some((kw) => lower.includes(kw))) return family;
-  }
-  return null;
-}
+import { detectArea, lookupCompatibility } from "../functional-matrix";
 
 function classifyMatchLevel(compat: RoleCompatibility): CollectedSignals["functionalFit"]["matchLevel"] {
   switch (compat) {
@@ -69,7 +49,8 @@ export function collectSignals(
       )
     : noEvidence();
 
-  const roleCompat = classifyRoleCompatibility(candidateRole, referenceRole);
+  const compat = lookupCompatibility(candidateRole, referenceRole);
+  const roleCompat = compat.roleCompatibility;
   const candSeniority = classifySeniority(candidateRole);
   const refSeniority = classifySeniority(referenceRole);
 
@@ -95,9 +76,9 @@ export function collectSignals(
       roleProgression: refAtTarget.map((e) => e.position),
     },
     functionalFit: {
-      candidateArea: detectFunctionFamily(candidateRole),
-      referenceArea: detectFunctionFamily(referenceRole),
-      matrixScore: scoreFunctionalCompatibility(roleCompat),
+      candidateArea: compat.candidateArea,
+      referenceArea: compat.referenceArea,
+      matrixScore: compat.score,
       matchLevel: classifyMatchLevel(roleCompat),
       roleCompatibility: roleCompat,
     },

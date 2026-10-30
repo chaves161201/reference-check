@@ -1,5 +1,6 @@
 import type { SeniorityLevel } from "./relationship";
 import type { DensityInfo } from "./density";
+import { classifyRoleCompatibilityV2, scoreFunctionalCompatibilityV2 } from "./functional-matrix";
 
 export interface ScoreDimensions {
   functionalCompatibility: number;
@@ -172,54 +173,17 @@ export function classifyRoleCompatibility(
   candidateRole: string,
   referenceRole: string,
 ): RoleCompatibility {
-  if (!candidateRole || !referenceRole) return "unknown";
-
-  const candFamily = detectFunctionFamily(candidateRole);
-  const refFamily = detectFunctionFamily(referenceRole);
-
-  if (candFamily && isDirectLeadershipOf(referenceRole, candFamily)) {
-    return "direct_leadership";
-  }
-
-  if (!candFamily && !refFamily) {
-    if (isFounderRole(referenceRole)) return "area_leadership";
-    return "unknown";
-  }
-
-  if (candFamily && refFamily && candFamily === refFamily) {
-    if (isAreaLeadership(referenceRole, candFamily)) {
-      return "area_leadership";
-    }
-    return "same_function";
-  }
-
-  if (candFamily && refFamily && candFamily !== refFamily) {
-    const relatedPairs: [string, string][] = [
-      ["sales", "marketing"],
-      ["product", "design"],
-      ["product", "engineering"],
-      ["data", "engineering"],
-      ["finance", "operations"],
-      ["hr", "operations"],
-      ["sales", "support"],
-      ["marketing", "design"],
-    ];
-    const isRelated = relatedPairs.some(
-      ([a, b]) =>
-        (candFamily === a && refFamily === b) ||
-        (candFamily === b && refFamily === a),
-    );
-    return isRelated ? "related_area" : "unrelated_area";
-  }
-
-  if (isFounderRole(referenceRole)) return "area_leadership";
-
-  return "unknown";
+  return classifyRoleCompatibilityV2(candidateRole, referenceRole);
 }
 
 export function scoreFunctionalCompatibility(
   compat: RoleCompatibility,
+  candidateRole?: string,
+  referenceRole?: string,
 ): number {
+  if (candidateRole && referenceRole) {
+    return scoreFunctionalCompatibilityV2(candidateRole, referenceRole);
+  }
   const map: Record<RoleCompatibility, number> = {
     same_function: 90,
     direct_leadership: 100,

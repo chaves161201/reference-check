@@ -51,16 +51,18 @@ function interpretFunctionalFit(signals: CollectedSignals): FunctionalFitInterpr
   const { matrixScore, matchLevel, roleCompatibility } = signals.functionalFit;
 
   let classification: FunctionalFitClassification;
-  if (roleCompatibility === "direct_leadership" || roleCompatibility === "same_function") {
-    classification = matrixScore >= 80 ? "high" : "good";
-  } else if (roleCompatibility === "area_leadership") {
+  if (roleCompatibility === "direct_leadership") {
+    classification = "high";
+  } else if (matrixScore >= 80) {
+    classification = "high";
+  } else if (matrixScore >= 60) {
     classification = "good";
-  } else if (roleCompatibility === "related_area") {
+  } else if (matrixScore >= 40) {
     classification = "partial";
-  } else if (roleCompatibility === "unrelated_area") {
-    classification = "low";
-  } else {
+  } else if (roleCompatibility === "unknown" && matrixScore <= 35) {
     classification = "unknown";
+  } else {
+    classification = "low";
   }
 
   const labels: Record<FunctionalFitClassification, string> = {
