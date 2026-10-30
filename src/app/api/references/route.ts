@@ -2,20 +2,17 @@ import { NextRequest, NextResponse } from "next/server";
 import type {
   ReferenceSearchRequest,
   ReferenceSearchResponse,
-  ReferenceResult,
-  CompanyGroup,
+  CompanyGroupV2,
 } from "@/lib/types";
+import type { RecommendedReference } from "@/lib/recommendation/recommendation-types";
 import { validateLinkedInUrl } from "@/lib/validation";
-import { runPipeline, type ScoredReference } from "@/lib/pipeline";
+import { runPipelineV2 } from "@/lib/pipeline-v2";
 import {
   hdwProfileToCandidateProfile,
   apiResponseToReferenceCandidate,
 } from "@/lib/discovery";
+import type { ExperienceEntry } from "@/lib/linkedin-types";
 import { fetchProfile, searchByCompany, HdwError } from "@/lib/hdw-client";
-import type {
-  ExperienceEntry,
-  ReferenceCandidate,
-} from "@/lib/linkedin-types";
 
 const RATE_WINDOW_MS = 60_000;
 const RATE_MAX_REQUESTS = Number(process.env.RATE_LIMIT) || 5;
@@ -38,18 +35,6 @@ interface PreviousCompany {
   candidateRole: string;
   candidatePeriod: string;
 }
-
-const RELATIONSHIP_LABELS: Record<string, string> = {
-  direct_manager: "Gestor direto",
-  indirect_manager: "Gestor indireto",
-  subordinate: "Subordinado",
-  same_team_peer: "Par da mesma equipe",
-  other_area_peer: "Colega de outra área",
-  founder_executive: "Founder/Executivo",
-  non_operational: "Vínculo não operacional",
-  no_overlap: "Sem sobreposição",
-  insufficient_data: "Dados insuficientes",
-};
 
 function extractAllPreviousCompanies(
   experience: ExperienceEntry[],
@@ -89,46 +74,26 @@ function extractAllPreviousCompanies(
   return companies;
 }
 
-function scoredToResult(
-  sr: ScoredReference,
-  sourceCompany?: string,
-): ReferenceResult {
-  return {
-    id: sr.candidate.urn || sr.candidate.url,
-    name: sr.candidate.name,
-    role: sr.relationship.referenceRole || "",
-    company: sr.relationship.sharedCompany || "",
-    sourceCompany,
-    relationship: sr.relationship.type,
-    relationshipLabel:
-      RELATIONSHIP_LABELS[sr.relationship.type] ?? sr.relationship.type,
-    period:
-      sr.relationship.overlapMonths > 0
-        ? `${sr.relationship.overlapMonths} meses de sobreposição`
-        : "",
-    linkedinUrl: sr.candidate.url || undefined,
-    score: sr.score,
-    scoreDimensions: sr.scoreBreakdown.dimensions,
-    confidence: sr.confidence.score,
-    confidenceLevel: sr.confidence.level,
-    confidenceFactors: sr.confidence.factors,
-    overlapMonths: sr.relationship.overlapMonths,
-    seniorityLevel: sr.relationship.seniorityLevel,
-    roleCompatibility: sr.relationship.roleCompatibility,
-    reasoning: sr.relationship.reasoning,
-  };
-}
-
-function deduplicateReferences(
-  refs: ReferenceCandidate[],
-): ReferenceCandidate[] {
-  const seen = new Set<string>();
-  return refs.filter((r) => {
-    const key = r.urn || r.url;
-    if (!key || seen.has(key)) return false;
-    seen.add(key);
-    return true;
-  });
+function filterByReferenceType(
+  refs: RecommendedReference[],
+  referenceType: string,
+): RecommendedReference[] {
+  if (referenceType === "ex-leaders") {
+    return refs.filter(
+      (r) =>
+        r.relationshipType === "direct_manager" ||
+        r.relationshipType === "indirect_manager" ||
+        r.relationshipType === "founder_executive",
+    );
+  }
+  if (referenceType === "peers") {
+    return refs.filter(
+      (r) =>
+        r.relationshipType === "same_team_peer" ||
+        r.relationshipType === "other_area_peer",
+    );
+  }
+  return refs;
 }
 
 export async function POST(request: NextRequest) {
@@ -203,7 +168,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const companyGroups: CompanyGroup[] = [];
+    const companyGroups: CompanyGroupV2[] = [];
     let totalFound = 0;
     let totalExcluded = 0;
     let totalFilteredByOverlap = 0;
@@ -219,61 +184,61 @@ export async function POST(request: NextRequest) {
 
       const references = hdwResults.map(apiResponseToReferenceCandidate);
 
-      const pipelineResult = runPipeline(candidate, references, company.urn);
+      const result = runPipelineV2(candidate, references, company.urn);
 
-      totalExcluded += pipelineResult.excluded.length;
-      totalFilteredByOverlap += pipelineResult.filteredByOverlap.length;
+      totalExcluded += result.recommendation.excluded.length;
+      totalFilteredByOverlap += result.recommendation.filteredByOverlap.length;
 
-      let scored = pipelineResult.scored;
-      if (body.referenceType === "ex-leaders") {
-        scored = scored.filter(
-          (s) =>
-            s.relationship.type === "direct_manager" ||
-            s.relationship.type === "indirect_manager" ||
-            s.relationship.type === "founder_executive",
-        );
-      } else if (body.referenceType === "peers") {
-        scored = scored.filter(
-          (s) =>
-            s.relationship.type === "same_team_peer" ||
-            s.relationship.type === "other_area_peer",
-        );
-      }
+      const recommended = filterByReferenceType(result.recommendation.groups.recommended, body.referenceType);
+      const possible = filterByReferenceType(result.recommendation.groups.possible, body.referenceType);
+      const other = filterByReferenceType(result.recommendation.groups.other, body.referenceType);
 
-      const results = scored.map((sr) => scoredToResult(sr, company.name));
-
-      if (results.length > 0) {
-        results.sort((a, b) => b.score - a.score);
+      if (recommended.length > 0 || possible.length > 0 || other.length > 0) {
         companyGroups.push({
           companyName: company.name,
           companyUrn: company.urn,
           candidateRole: company.candidateRole,
           candidatePeriod: company.candidatePeriod,
-          references: results,
+          recommended,
+          possible,
+          other,
         });
       }
     }
 
-    // Deduplicate across companies: keep best score per person
     const seenIds = new Set<string>();
     for (const group of companyGroups) {
-      group.references = group.references.filter((r) => {
-        if (seenIds.has(r.id)) return false;
-        seenIds.add(r.id);
-        return true;
-      });
+      const dedup = (refs: RecommendedReference[]) =>
+        refs.filter((r) => {
+          if (seenIds.has(r.id)) return false;
+          seenIds.add(r.id);
+          return true;
+        });
+      group.recommended = dedup(group.recommended);
+      group.possible = dedup(group.possible);
+      group.other = dedup(group.other);
     }
-    const filtered = companyGroups.filter((g) => g.references.length > 0);
 
-    // Sort companies by best reference score
+    const filtered = companyGroups.filter(
+      (g) => g.recommended.length > 0 || g.possible.length > 0 || g.other.length > 0,
+    );
+
     filtered.sort((a, b) => {
-      const aMax = Math.max(...a.references.map((r) => r.score));
-      const bMax = Math.max(...b.references.map((r) => r.score));
+      const aMax = Math.max(
+        ...a.recommended.map((r) => r._internal.sortKey),
+        ...a.possible.map((r) => r._internal.sortKey),
+        0,
+      );
+      const bMax = Math.max(
+        ...b.recommended.map((r) => r._internal.sortKey),
+        ...b.possible.map((r) => r._internal.sortKey),
+        0,
+      );
       return bMax - aMax;
     });
 
     const totalRefs = filtered.reduce(
-      (sum, g) => sum + g.references.length,
+      (sum, g) => sum + g.recommended.length + g.possible.length + g.other.length,
       0,
     );
 

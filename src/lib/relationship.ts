@@ -4,65 +4,8 @@ import {
   classifyRoleCompatibility,
   type RoleCompatibility,
   type RelationshipTypeForScoring,
-  type EvidenceLevel,
 } from "./scoring";
-
-export interface DirectEvidenceResult {
-  found: boolean;
-  source: "candidate_description" | "reference_description" | null;
-  excerpt: string | null;
-}
-
-const DIRECT_WORK_PATTERNS = [
-  /trabalh(?:ei|ou|amos)\s+(?:diretamente|junto)\s+(?:com|ao)/i,
-  /report(?:ed|ing)\s+(?:to|directly)/i,
-  /worked\s+(?:directly|closely)\s+with/i,
-  /under\s+(?:the\s+)?(?:leadership|supervision|direction)\s+of/i,
-  /subordinado\s+(?:a|ao|à)/i,
-  /liderado\s+por/i,
-  /gestor\s+direto/i,
-  /meu\s+(?:gestor|líder|chefe|supervisor)/i,
-];
-
-export function findDirectWorkEvidence(
-  candidateExperience: ExperienceEntry[],
-  _referenceExperience: ExperienceEntry[],
-  targetCompanyUrn: string,
-  referenceName: string,
-  referenceRole: string,
-): DirectEvidenceResult {
-  const candAtCompany = candidateExperience.filter(
-    (e) => e.company.urn === targetCompanyUrn,
-  );
-
-  for (const exp of candAtCompany) {
-    if (!exp.description) continue;
-    const desc = exp.description;
-
-    const nameWords = referenceName.split(/\s+/).filter((w) => w.length > 2);
-    const mentionsName = nameWords.some((w) =>
-      desc.toLowerCase().includes(w.toLowerCase()),
-    );
-
-    const roleLower = referenceRole.toLowerCase();
-    const mentionsRole =
-      (roleLower.includes("founder") && /fundador|founder/i.test(desc)) ||
-      (roleLower.includes("ceo") && /\bceo\b/i.test(desc)) ||
-      (roleLower.includes("cto") && /\bcto\b/i.test(desc)) ||
-      (roleLower.includes("director") && /\b(diretor|director)\b/i.test(desc)) ||
-      (roleLower.includes("head") && /\bhead\b/i.test(desc)) ||
-      (roleLower.includes("manager") && /\b(gerente|manager)\b/i.test(desc));
-
-    const hasDirectPattern = DIRECT_WORK_PATTERNS.some((p) => p.test(desc));
-
-    if (hasDirectPattern && (mentionsName || mentionsRole)) {
-      const excerpt = desc.length > 120 ? desc.slice(0, 120) + "..." : desc;
-      return { found: true, source: "candidate_description", excerpt };
-    }
-  }
-
-  return { found: false, source: null, excerpt: null };
-}
+import type { EvidenceResult } from "./evidence";
 
 export type RelationshipType =
   | "direct_manager"
@@ -159,48 +102,76 @@ export function classifySeniority(position: string): SeniorityLevel {
 }
 
 function determineRelationshipType(
-  candidateRole: string,
+  _candidateRole: string,
   referenceRole: string,
   candSeniority: SeniorityLevel,
   refSeniority: SeniorityLevel,
   roleCompat: RoleCompatibility,
-  evidence: DirectEvidenceResult,
+  hasEvidence: boolean,
   isFounderOrExec: boolean,
 ): { type: RelationshipType; scoringType: RelationshipTypeForScoring } {
   if (isNonOperationalRole(referenceRole)) {
     return { type: "non_operational", scoringType: "non_operational" };
   }
 
-  if (isFounderOrExec && (refSeniority === "executive")) {
-    if (evidence.found || roleCompat === "direct_leadership") {
+  if (isFounderOrExec && refSeniority === "executive") {
+    const isActualFounder =
+      /\b(co-?)?found(er|ador)\b|\bsocio[- ]?fundador\b/i.test(referenceRole);
+
+    if (isActualFounder) {
+      if (hasEvidence) {
+        return { type: "direct_manager", scoringType: "direct_manager" };
+      }
+      return { type: "founder_executive", scoringType: "founder_executive" };
+    }
+
+    if (hasEvidence || roleCompat === "direct_leadership") {
       return { type: "direct_manager", scoringType: "direct_manager" };
     }
-    return { type: "founder_executive", scoringType: "founder_executive" };
   }
 
   const isSenior =
     (refSeniority === "executive" || refSeniority === "senior") &&
-    (candSeniority === "mid" || candSeniority === "junior" || candSeniority === "unknown");
+    (candSeniority === "mid" ||
+      candSeniority === "junior" ||
+      candSeniority === "unknown");
 
   if (isSenior) {
-    if (evidence.found && roleCompat === "direct_leadership") {
+    if (roleCompat === "direct_leadership") {
       return { type: "direct_manager", scoringType: "direct_manager" };
     }
-    if (evidence.found || roleCompat === "direct_leadership") {
+
+    if (
+      hasEvidence &&
+      (roleCompat === "same_function" || roleCompat === "area_leadership")
+    ) {
       return { type: "direct_manager", scoringType: "direct_manager" };
     }
+
     if (roleCompat === "area_leadership") {
       return { type: "indirect_manager", scoringType: "indirect_manager" };
     }
-    if (roleCompat === "same_function" || roleCompat === "related_area") {
+
+    if (roleCompat === "same_function") {
       return { type: "indirect_manager", scoringType: "indirect_manager" };
     }
+
+    if (roleCompat === "related_area") {
+      return { type: "other_area_peer", scoringType: "other_area_peer" };
+    }
+
+    if (roleCompat === "unrelated_area" || roleCompat === "unknown") {
+      return { type: "other_area_peer", scoringType: "other_area_peer" };
+    }
+
     return { type: "indirect_manager", scoringType: "indirect_manager" };
   }
 
   const isJunior =
     (candSeniority === "executive" || candSeniority === "senior") &&
-    (refSeniority === "mid" || refSeniority === "junior" || refSeniority === "unknown");
+    (refSeniority === "mid" ||
+      refSeniority === "junior" ||
+      refSeniority === "unknown");
 
   if (isJunior) {
     return { type: "subordinate", scoringType: "subordinate" };
@@ -217,8 +188,7 @@ function buildReasoning(
   type: RelationshipType,
   referenceRole: string,
   overlapMonths: number,
-  confirmed: boolean,
-  evidence: DirectEvidenceResult,
+  evidence: EvidenceResult | null,
   roleCompat: RoleCompatibility,
 ): string {
   const parts: string[] = [];
@@ -253,9 +223,13 @@ function buildReasoning(
     parts.push(`Compatibilidade: ${compatLabels[roleCompat]}.`);
   }
 
-  if (confirmed && evidence.found) {
-    parts.push(`Evidência declarada pelo candidato: "${evidence.excerpt}"`);
-  } else if (!confirmed && type !== "non_operational" && type !== "no_overlap" && type !== "insufficient_data") {
+  if (evidence && evidence.tier <= 2) {
+    parts.push(`Evidência (Tier ${evidence.tier}): ${evidence.reasoning}`);
+  } else if (
+    type !== "non_operational" &&
+    type !== "no_overlap" &&
+    type !== "insufficient_data"
+  ) {
     parts.push("Relação inferida, não confirmada por evidência direta.");
   }
 
@@ -266,7 +240,7 @@ export function assessRelationship(
   candidateExperience: ExperienceEntry[],
   referenceExperience: ExperienceEntry[],
   targetCompanyUrn: string,
-  referenceName?: string,
+  evidence?: EvidenceResult,
 ): RelationshipAssessment {
   const refAtCompany = referenceExperience.filter(
     (e) => e.company.urn === targetCompanyUrn,
@@ -286,7 +260,8 @@ export function assessRelationship(
       roleCompatibility: "unknown",
       confirmed: false,
       evidenceSource: null,
-      reasoning: "Referencia nao tem experiencia registrada na empresa-alvo.",
+      reasoning:
+        "Referencia nao tem experiencia registrada na empresa-alvo.",
     };
   }
 
@@ -305,23 +280,24 @@ export function assessRelationship(
     (o) => !isNonOperationalRole(o.referenceRole),
   );
 
+  const hasEvidence = evidence ? evidence.tier <= 2 : false;
+  const evidenceSource =
+    evidence && evidence.items.length > 0
+      ? evidence.items[0].source
+      : null;
+
   if (operationalOverlaps.length > 0) {
     const best = operationalOverlaps[0];
     const refSeniority = classifySeniority(best.referenceRole);
     const candSeniority = classifySeniority(best.candidateRole);
-    const roleCompat = classifyRoleCompatibility(best.candidateRole, best.referenceRole);
+    const roleCompat = classifyRoleCompatibility(
+      best.candidateRole,
+      best.referenceRole,
+    );
 
-    const isFounderOrExec = EXECUTIVE_PATTERNS.some((p) => p.test(best.referenceRole));
-
-    const evidence = referenceName
-      ? findDirectWorkEvidence(
-          candidateExperience,
-          referenceExperience,
-          targetCompanyUrn,
-          referenceName,
-          best.referenceRole,
-        )
-      : ({ found: false, source: null, excerpt: null } as DirectEvidenceResult);
+    const isFounderOrExec = EXECUTIVE_PATTERNS.some((p) =>
+      p.test(best.referenceRole),
+    );
 
     const { type, scoringType } = determineRelationshipType(
       best.candidateRole,
@@ -329,15 +305,16 @@ export function assessRelationship(
       candSeniority,
       refSeniority,
       roleCompat,
-      evidence,
+      hasEvidence,
       isFounderOrExec,
     );
 
-    const latestEnd = refAtCompany
-      .map((e) => e.endDate)
-      .filter((d): d is string => d !== null)
-      .sort()
-      .reverse()[0] ?? null;
+    const latestEnd =
+      refAtCompany
+        .map((e) => e.endDate)
+        .filter((d): d is string => d !== null)
+        .sort()
+        .reverse()[0] ?? null;
 
     return {
       type,
@@ -350,19 +327,33 @@ export function assessRelationship(
       referenceRole: best.referenceRole,
       referenceEndDate: latestEnd,
       roleCompatibility: roleCompat,
-      confirmed: evidence.found,
-      evidenceSource: evidence.found ? evidence.source : null,
-      reasoning: buildReasoning(type, best.referenceRole, totalOverlap, evidence.found, evidence, roleCompat),
+      confirmed: hasEvidence,
+      evidenceSource,
+      reasoning: buildReasoning(
+        type,
+        best.referenceRole,
+        totalOverlap,
+        evidence ?? null,
+        roleCompat,
+      ),
     };
   }
 
-  const hasNonOperational = refAtCompany.some((e) => isNonOperationalRole(e.position));
+  const hasNonOperational = refAtCompany.some((e) =>
+    isNonOperationalRole(e.position),
+  );
 
   if (hasNonOperational) {
-    const nonOpRole = refAtCompany.find((e) => isNonOperationalRole(e.position))!;
-    const candAtCompany = candidateExperience.filter((e) => e.company.urn === targetCompanyUrn);
+    const nonOpRole = refAtCompany.find((e) =>
+      isNonOperationalRole(e.position),
+    )!;
+    const candAtCompany = candidateExperience.filter(
+      (e) => e.company.urn === targetCompanyUrn,
+    );
     const candRole = candAtCompany[0]?.position ?? null;
-    const candSeniority = candRole ? classifySeniority(candRole) : "unknown" as SeniorityLevel;
+    const candSeniority = candRole
+      ? classifySeniority(candRole)
+      : ("unknown" as SeniorityLevel);
 
     return {
       type: "non_operational",
@@ -382,9 +373,13 @@ export function assessRelationship(
   }
 
   const refRole = refAtCompany[0].position;
-  const candAtCompany = candidateExperience.filter((e) => e.company.urn === targetCompanyUrn);
+  const candAtCompany = candidateExperience.filter(
+    (e) => e.company.urn === targetCompanyUrn,
+  );
   const candRole = candAtCompany[0]?.position ?? null;
-  const candSeniority = candRole ? classifySeniority(candRole) : "unknown" as SeniorityLevel;
+  const candSeniority = candRole
+    ? classifySeniority(candRole)
+    : ("unknown" as SeniorityLevel);
 
   return {
     type: "no_overlap",
@@ -399,6 +394,7 @@ export function assessRelationship(
     roleCompatibility: "unknown",
     confirmed: false,
     evidenceSource: null,
-    reasoning: "Trabalharam na mesma empresa mas em periodos diferentes. Sem evidencia de convivencia.",
+    reasoning:
+      "Trabalharam na mesma empresa mas em periodos diferentes. Sem evidencia de convivencia.",
   };
 }

@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import type { HdwProfileResponse } from "../discovery";
-import type { CompanyGroup, ReferenceResult } from "../types";
+import type { CompanyGroupV2, RecommendedReference } from "../types";
 import { ipBuckets } from "../../app/api/references/route";
 
 const mockFetchProfile = vi.fn();
@@ -33,12 +33,16 @@ function makeProfile(overrides: Partial<HdwProfileResponse>): HdwProfileResponse
   };
 }
 
-function flattenNames(groups: CompanyGroup[]): string[] {
-  return groups.flatMap((g) => g.references.map((r) => r.name));
+function flattenNames(groups: CompanyGroupV2[]): string[] {
+  return groups.flatMap((g) => [
+    ...g.recommended.map((r) => r.name),
+    ...g.possible.map((r) => r.name),
+    ...g.other.map((r) => r.name),
+  ]);
 }
 
-function flattenRefs(groups: CompanyGroup[]): ReferenceResult[] {
-  return groups.flatMap((g) => g.references);
+function flattenRefs(groups: CompanyGroupV2[]): RecommendedReference[] {
+  return groups.flatMap((g) => [...g.recommended, ...g.possible, ...g.other]);
 }
 
 const arthurProfile = makeProfile({
@@ -176,7 +180,7 @@ afterEach(() => {
 });
 
 describe("POST /api/references - integration with mocked HDW", () => {
-  it("returns references grouped by company with correct structure", async () => {
+  it("returns references grouped by company with v2 structure", async () => {
     mockFetchProfile.mockResolvedValueOnce(arthurProfile);
     mockSearchByCompany.mockResolvedValueOnce([
       brunoProfile,
@@ -197,11 +201,12 @@ describe("POST /api/references - integration with mocked HDW", () => {
     expect(json.meta.targetCompanies).toContain("Push Matcha");
 
     if (json.data.length > 0) {
-      const group = json.data[0] as CompanyGroup;
+      const group = json.data[0] as CompanyGroupV2;
       expect(group.companyName).toBeDefined();
       expect(group.companyUrn).toBeDefined();
-      expect(group.references).toBeDefined();
-      expect(Array.isArray(group.references)).toBe(true);
+      expect(Array.isArray(group.recommended)).toBe(true);
+      expect(Array.isArray(group.possible)).toBe(true);
+      expect(Array.isArray(group.other)).toBe(true);
     }
   });
 
@@ -286,7 +291,7 @@ describe("POST /api/references - integration with mocked HDW", () => {
     const json = await res.json();
     const refs = flattenRefs(json.data);
     for (const ref of refs) {
-      expect(["direct_manager", "indirect_manager", "founder_executive"]).toContain(ref.relationship);
+      expect(["direct_manager", "indirect_manager", "founder_executive"]).toContain(ref.relationshipType);
     }
   });
 
@@ -302,7 +307,7 @@ describe("POST /api/references - integration with mocked HDW", () => {
     const json = await res.json();
     const refs = flattenRefs(json.data);
     for (const ref of refs) {
-      expect(["same_team_peer", "other_area_peer"]).toContain(ref.relationship);
+      expect(["same_team_peer", "other_area_peer"]).toContain(ref.relationshipType);
     }
   });
 
@@ -391,7 +396,7 @@ describe("POST /api/references - integration with mocked HDW", () => {
     expect(json.message).toContain("Erro na API de dados");
   });
 
-  it("returns results sorted by score within each company group", async () => {
+  it("v2: each reference has group, justification, and summary", async () => {
     mockFetchProfile.mockResolvedValueOnce(arthurProfile);
     mockSearchByCompany.mockResolvedValueOnce([brunoProfile, gabrielProfile]);
 
@@ -401,18 +406,24 @@ describe("POST /api/references - integration with mocked HDW", () => {
     });
 
     const json = await res.json();
-    for (const group of json.data as CompanyGroup[]) {
-      for (let i = 1; i < group.references.length; i++) {
-        expect(group.references[i - 1].score).toBeGreaterThanOrEqual(
-          group.references[i].score,
-        );
-      }
+    const refs = flattenRefs(json.data);
+    for (const ref of refs) {
+      expect(["recommended", "possible", "other"]).toContain(ref.group);
+      expect(ref.justification).toBeDefined();
+      expect(ref.justification.whyFound).toBeTypeOf("string");
+      expect(ref.justification.supportingSignals).toBeDefined();
+      expect(ref.justification.evidenceQuality).toBeDefined();
+      expect(ref.summary).toBeDefined();
+      expect(ref.summary.overlapClassification).toBeTypeOf("string");
+      expect(ref.summary.collaborationClassification).toBeTypeOf("string");
+      expect(ref.relationshipType).toBeTypeOf("string");
+      expect(ref.overlapMonths).toBeTypeOf("number");
     }
   });
 
-  it("includes score, scoreDimensions, confidence, and reasoning in results", async () => {
+  it("v2: references sorted by group priority then sortKey", async () => {
     mockFetchProfile.mockResolvedValueOnce(arthurProfile);
-    mockSearchByCompany.mockResolvedValueOnce([gabrielProfile]);
+    mockSearchByCompany.mockResolvedValueOnce([brunoProfile, gabrielProfile]);
 
     const res = await callRoute({
       linkedinUrl: "https://www.linkedin.com/in/arthurchaves",
@@ -420,18 +431,15 @@ describe("POST /api/references - integration with mocked HDW", () => {
     });
 
     const json = await res.json();
-    const refs = flattenRefs(json.data);
-    if (refs.length > 0) {
-      const first = refs[0];
-      expect(first.score).toBeTypeOf("number");
-      expect(first.score).toBeGreaterThanOrEqual(0);
-      expect(first.score).toBeLessThanOrEqual(100);
-      expect(first.overlapMonths).toBeTypeOf("number");
-      expect(first.reasoning).toBeTypeOf("string");
-      expect(first.scoreDimensions).toBeDefined();
-      expect(first.confidence).toBeTypeOf("number");
-      expect(first.confidenceLevel).toBeTypeOf("string");
-      expect(first.confidenceFactors).toBeDefined();
+    for (const group of json.data as CompanyGroupV2[]) {
+      const checkSorted = (refs: RecommendedReference[]) => {
+        for (let i = 1; i < refs.length; i++) {
+          expect(refs[i - 1]._internal.sortKey).toBeGreaterThanOrEqual(refs[i]._internal.sortKey);
+        }
+      };
+      checkSorted(group.recommended);
+      checkSorted(group.possible);
+      checkSorted(group.other);
     }
   });
 });

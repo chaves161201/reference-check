@@ -1,4 +1,10 @@
 import type { ScoreDimensions, EvidenceLevel } from "./scoring";
+import type {
+  RecommendedReference,
+  Justification,
+  SupportingSignal,
+  RecommendationGroup,
+} from "./recommendation/recommendation-types";
 
 export type ReferenceType = "ex-leaders" | "peers" | "all";
 
@@ -7,18 +13,20 @@ export interface ReferenceSearchRequest {
   referenceType: ReferenceType;
 }
 
-export interface CompanyGroup {
+export interface CompanyGroupV2 {
   companyName: string;
   companyUrn: string;
   candidateRole: string;
   candidatePeriod: string;
-  references: ReferenceResult[];
+  recommended: RecommendedReference[];
+  possible: RecommendedReference[];
+  other: RecommendedReference[];
 }
 
 export interface ReferenceSearchResponse {
   success: boolean;
   message: string;
-  data?: CompanyGroup[];
+  data?: CompanyGroupV2[];
   meta?: {
     candidateName: string;
     targetCompanies: string[];
@@ -28,6 +36,31 @@ export interface ReferenceSearchResponse {
     companiesSearched: number;
     creditsUsed: number;
   };
+}
+
+export type {
+  RecommendedReference,
+  Justification,
+  SupportingSignal,
+  RecommendationGroup,
+};
+
+export interface SearchFormState {
+  url: string;
+  referenceType: ReferenceType;
+  status: "idle" | "validating" | "processing" | "done" | "error";
+  errorMessage?: string;
+  results?: CompanyGroupV2[];
+  meta?: ReferenceSearchResponse["meta"];
+}
+
+// Legacy types kept for backward compat with existing tests
+export interface CompanyGroup {
+  companyName: string;
+  companyUrn: string;
+  candidateRole: string;
+  candidatePeriod: string;
+  references: ReferenceResult[];
 }
 
 export interface ReferenceResult {
@@ -42,6 +75,9 @@ export interface ReferenceResult {
   linkedinUrl?: string;
   score: number;
   scoreDimensions: ScoreDimensions;
+  evidenceTier: number;
+  densityModifier: number;
+  floorApplied: boolean;
   confidence: number;
   confidenceLevel: EvidenceLevel;
   confidenceFactors: string[];
@@ -49,13 +85,4 @@ export interface ReferenceResult {
   seniorityLevel: string;
   roleCompatibility: string;
   reasoning: string;
-}
-
-export interface SearchFormState {
-  url: string;
-  referenceType: ReferenceType;
-  status: "idle" | "validating" | "processing" | "done" | "error";
-  errorMessage?: string;
-  results?: CompanyGroup[];
-  meta?: ReferenceSearchResponse["meta"];
 }

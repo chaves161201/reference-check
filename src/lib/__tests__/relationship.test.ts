@@ -4,6 +4,7 @@ import {
   classifySeniority,
   assessRelationship,
 } from "../relationship";
+import { collectEvidence } from "../evidence";
 import type { ExperienceEntry, CompanyIdentifier } from "../linkedin-types";
 
 const pushMatcha: CompanyIdentifier = {
@@ -241,6 +242,32 @@ describe("assessRelationship", () => {
     expect(result.seniorityLevel).toBe("mid");
   });
 
+  describe("P19: senior in unrelated area = other_area_peer, NOT manager", () => {
+    it("Senior Engineering Manager vs Sales candidate = other_area_peer", () => {
+      const refExp = [exp(pushMatcha, "Engineering Manager", "2022-01", "2023-12")];
+      const result = assessRelationship(arthurExp, refExp, "company:69919019");
+
+      expect(result.type).toBe("other_area_peer");
+      expect(result.seniorityLevel).toBe("senior");
+    });
+
+    it("Head of Product vs Sales candidate = other_area_peer", () => {
+      const refExp = [exp(pushMatcha, "Head of Product", "2022-01", "2023-12")];
+      const result = assessRelationship(arthurExp, refExp, "company:69919019");
+
+      expect(result.type).toBe("other_area_peer");
+      expect(result.seniorityLevel).toBe("senior");
+    });
+
+    it("CTO vs Sales candidate = other_area_peer (executive in unrelated area)", () => {
+      const refExp = [exp(pushMatcha, "CTO", "2022-01", "2023-12")];
+      const result = assessRelationship(arthurExp, refExp, "company:69919019");
+
+      expect(result.type).toBe("other_area_peer");
+      expect(result.seniorityLevel).toBe("executive");
+    });
+  });
+
   describe("role changes at same company", () => {
     it("operational then non-operational: classifies by operational overlap, deduped total overlap", () => {
       const refExp = [
@@ -292,7 +319,7 @@ describe("assessRelationship", () => {
     });
   });
 
-  describe("direct evidence from candidate description (Fix 3)", () => {
+  describe("direct evidence via evidence engine", () => {
     const arthurWithDescription = [
       exp(
         pushMatcha,
@@ -303,50 +330,43 @@ describe("assessRelationship", () => {
       ),
     ];
 
-    it("Bruno Rohlfs: confirmed leadership via candidate description mentioning fundador", () => {
+    it("Bruno Rohlfs: confirmed leadership via evidence mentioning fundador", () => {
       const refExp = [exp(pushMatcha, "Founder & Rainmaker", "2021-02", null)];
+      const evidence = collectEvidence(
+        arthurWithDescription, refExp, "company:69919019",
+        "Bruno Rohlfs", "Founder & Rainmaker", "Arthur Chaves", "Sales",
+      );
       const result = assessRelationship(
-        arthurWithDescription,
-        refExp,
-        "company:69919019",
-        "Bruno Rohlfs",
+        arthurWithDescription, refExp, "company:69919019", evidence,
       );
 
       expect(result.type).toBe("direct_manager");
       expect(result.confirmed).toBe(true);
-      expect(result.reasoning).toContain("declarada");
     });
 
     it("no confirmation when description has no direct work pattern", () => {
       const arthurNoPattern = [
         exp(
-          pushMatcha,
-          "Sales",
-          "2022-05",
-          "2023-07",
+          pushMatcha, "Sales", "2022-05", "2023-07",
           "Atuei na área de vendas B2B, focando em prospecção e fechamento.",
         ),
       ];
       const refExp = [exp(pushMatcha, "Founder & Rainmaker", "2021-02", null)];
+      const evidence = collectEvidence(
+        arthurNoPattern, refExp, "company:69919019",
+        "Bruno Rohlfs", "Founder & Rainmaker", "Arthur Chaves", "Sales",
+      );
       const result = assessRelationship(
-        arthurNoPattern,
-        refExp,
-        "company:69919019",
-        "Bruno Rohlfs",
+        arthurNoPattern, refExp, "company:69919019", evidence,
       );
 
       expect(result.type).toBe("founder_executive");
       expect(result.confirmed).toBe(false);
     });
 
-    it("no confirmation when description is absent", () => {
+    it("no confirmation when evidence is absent", () => {
       const refExp = [exp(pushMatcha, "Founder & Rainmaker", "2021-02", null)];
-      const result = assessRelationship(
-        arthurExp,
-        refExp,
-        "company:69919019",
-        "Bruno Rohlfs",
-      );
+      const result = assessRelationship(arthurExp, refExp, "company:69919019");
 
       expect(result.type).toBe("founder_executive");
       expect(result.confirmed).toBe(false);
@@ -355,19 +375,17 @@ describe("assessRelationship", () => {
     it("confirmed when description mentions reference name directly", () => {
       const arthurNameMention = [
         exp(
-          pushMatcha,
-          "Sales",
-          "2022-05",
-          "2023-07",
+          pushMatcha, "Sales", "2022-05", "2023-07",
           "Trabalhei diretamente com Bruno na definição de estratégias comerciais.",
         ),
       ];
       const refExp = [exp(pushMatcha, "Founder & Rainmaker", "2021-02", null)];
+      const evidence = collectEvidence(
+        arthurNameMention, refExp, "company:69919019",
+        "Bruno Rohlfs", "Founder & Rainmaker", "Arthur Chaves", "Sales",
+      );
       const result = assessRelationship(
-        arthurNameMention,
-        refExp,
-        "company:69919019",
-        "Bruno Rohlfs",
+        arthurNameMention, refExp, "company:69919019", evidence,
       );
 
       expect(result.type).toBe("direct_manager");
@@ -377,32 +395,27 @@ describe("assessRelationship", () => {
     it("confirmed for other_area_peer with evidence (peer with direct pattern)", () => {
       const arthurEvidence = [
         exp(
-          pushMatcha,
-          "Sales",
-          "2022-05",
-          "2023-07",
+          pushMatcha, "Sales", "2022-05", "2023-07",
           "Worked closely with Gabriel on financial planning and operations.",
         ),
       ];
       const refExp = [exp(pushMatcha, "Finance & Operations Analyst", "2022-01", "2023-01")];
+      const evidence = collectEvidence(
+        arthurEvidence, refExp, "company:69919019",
+        "Gabriel Mecchi", "Finance & Operations Analyst", "Arthur Chaves", "Sales",
+      );
       const result = assessRelationship(
-        arthurEvidence,
-        refExp,
-        "company:69919019",
-        "Gabriel Mecchi",
+        arthurEvidence, refExp, "company:69919019", evidence,
       );
 
       expect(result.type).toBe("other_area_peer");
       expect(result.confirmed).toBe(true);
-      expect(result.reasoning).toContain("declarada");
     });
 
-    it("no confirmation without referenceName param (backward compat)", () => {
+    it("no confirmation without evidence param (backward compat)", () => {
       const refExp = [exp(pushMatcha, "Founder & Rainmaker", "2021-02", null)];
       const result = assessRelationship(
-        arthurWithDescription,
-        refExp,
-        "company:69919019",
+        arthurWithDescription, refExp, "company:69919019",
       );
 
       expect(result.type).toBe("founder_executive");

@@ -280,7 +280,7 @@ describe("Pipeline with real API data", () => {
     it("each scored reference has score dimensions", () => {
       for (const s of result.scored) {
         expect(s.scoreBreakdown).toBeDefined();
-        expect(s.scoreBreakdown.dimensions.roleCompatibility).toBeGreaterThanOrEqual(0);
+        expect(s.scoreBreakdown.dimensions.functionalCompatibility).toBeGreaterThanOrEqual(0);
         expect(s.scoreBreakdown.dimensions.temporalOverlap).toBeGreaterThanOrEqual(0);
       }
     });
