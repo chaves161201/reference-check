@@ -183,13 +183,13 @@ function ReferenceCard({ result }: { result: ReferenceResult }) {
 
           <div className="mt-3 space-y-1">
             <ScoreBar
-              label="Compatibilidade"
-              value={result.scoreDimensions.roleCompatibility}
+              label="Func. Compat."
+              value={result.scoreDimensions.functionalCompatibility}
               color="bg-violet-400"
             />
             <ScoreBar
-              label="Relacionamento"
-              value={result.scoreDimensions.relationshipStrength}
+              label="Evidência"
+              value={result.scoreDimensions.evidenceScore}
               color="bg-blue-400"
             />
             <ScoreBar
@@ -202,12 +202,25 @@ function ReferenceCard({ result }: { result: ReferenceResult }) {
               value={result.scoreDimensions.hierarchicalProximity}
               color="bg-amber-400"
             />
-            <ScoreBar
-              label="Recência"
-              value={result.scoreDimensions.recency}
-              color="bg-stone-400"
-            />
           </div>
+
+          {(result.evidenceTier <= 2 || result.floorApplied || result.densityModifier !== 1) && (
+            <div className="mt-2 flex flex-wrap gap-1.5">
+              <span className="inline-flex items-center rounded-full bg-indigo-50 px-2 py-0.5 text-[10px] font-medium text-indigo-600">
+                Tier {result.evidenceTier}
+              </span>
+              {result.floorApplied && (
+                <span className="inline-flex items-center rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-medium text-emerald-600">
+                  Floor aplicado
+                </span>
+              )}
+              {result.densityModifier !== 1 && (
+                <span className="inline-flex items-center rounded-full bg-amber-50 px-2 py-0.5 text-[10px] font-medium text-amber-600">
+                  Densidade {result.densityModifier.toFixed(2)}x
+                </span>
+              )}
+            </div>
+          )}
 
           {result.reasoning && (
             <p className="mt-3 text-xs text-stone-500 leading-relaxed">

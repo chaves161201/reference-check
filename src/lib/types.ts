@@ -42,6 +42,9 @@ export interface ReferenceResult {
   linkedinUrl?: string;
   score: number;
   scoreDimensions: ScoreDimensions;
+  evidenceTier: number;
+  densityModifier: number;
+  floorApplied: boolean;
   confidence: number;
   confidenceLevel: EvidenceLevel;
   confidenceFactors: string[];

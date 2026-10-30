@@ -4,20 +4,29 @@ import type {
   ExcludedReference,
 } from "./linkedin-types";
 import { excludeSelf, excludeCurrentCoworkers } from "./filters";
-import { assessRelationship, type RelationshipAssessment } from "./relationship";
+import {
+  assessRelationship,
+  isNonOperationalRole,
+  type RelationshipAssessment,
+} from "./relationship";
 import {
   calculateScore,
   assessConfidence,
+  scoreFunctionalCompatibility,
   type ScoreBreakdown,
   type ConfidenceBreakdown,
   type ScoringInput,
 } from "./scoring";
+import { collectEvidence, noEvidence, type EvidenceResult } from "./evidence";
+import { calculateDensityModifier, type DensityInfo } from "./density";
 
 const MIN_OVERLAP_MONTHS = 3;
 
 export interface ScoredReference {
   candidate: ReferenceCandidate;
   relationship: RelationshipAssessment;
+  evidence: EvidenceResult;
+  densityInfo: DensityInfo;
   score: number;
   scoreBreakdown: ScoreBreakdown;
   confidence: ConfidenceBreakdown;
@@ -33,6 +42,7 @@ export function runPipeline(
   candidate: CandidateProfile,
   rawReferences: ReferenceCandidate[],
   targetCompanyUrn: string,
+  companySize?: number | null,
 ): PipelineResult {
   const allExcluded: ExcludedReference[] = [];
 
@@ -48,35 +58,67 @@ export function runPipeline(
   const scored: ScoredReference[] = [];
   const filteredByOverlap: ReferenceCandidate[] = [];
 
+  const candidateRole =
+    candidate.experience.find((e) => e.company.urn === targetCompanyUrn)
+      ?.position ?? "";
+
   for (const ref of coworkerResult.accepted) {
+    const refRoleAtCompany =
+      ref.experience.find((e) => e.company.urn === targetCompanyUrn)
+        ?.position ?? "";
+
+    const evidence = ref.name
+      ? collectEvidence(
+          candidate.experience,
+          ref.experience,
+          targetCompanyUrn,
+          ref.name,
+          refRoleAtCompany,
+          candidate.name,
+          candidateRole,
+        )
+      : noEvidence();
+
     const relationship = assessRelationship(
       candidate.experience,
       ref.experience,
       targetCompanyUrn,
-      ref.name,
+      evidence,
     );
 
     if (relationship.type === "non_operational") {
+      const densityInfo = calculateDensityModifier(
+        companySize ?? null,
+        evidence.tier,
+      );
+
+      const fcScore = scoreFunctionalCompatibility(
+        relationship.roleCompatibility,
+      );
       const input: ScoringInput = {
-        roleCompatibility: relationship.roleCompatibility,
-        relationshipType: relationship.scoringType,
-        confirmed: relationship.confirmed,
+        functionalCompatibility: fcScore,
+        evidenceTier: evidence.tier,
+        evidenceScore: evidence.score,
         overlapMonths: relationship.overlapMonths,
+        densityInfo,
         candidateSeniority: relationship.candidateSeniority,
         referenceSeniority: relationship.seniorityLevel,
-        referenceEndDate: relationship.referenceEndDate,
+        isDirectRelationship: false,
+        isNonOperational: true,
       };
       const scoreBreakdown = calculateScore(input);
       const confidence = assessConfidence(
-        relationship.confirmed,
-        relationship.evidenceSource,
+        evidence.tier,
+        evidence.score,
         relationship.overlapMonths,
-        true,
+        evidence.hasBidirectional,
       );
 
       scored.push({
         candidate: ref,
         relationship,
+        evidence,
+        densityInfo,
         score: scoreBreakdown.total,
         scoreBreakdown,
         confidence,
@@ -89,26 +131,42 @@ export function runPipeline(
       continue;
     }
 
+    const densityInfo = calculateDensityModifier(
+      companySize ?? null,
+      evidence.tier,
+    );
+
+    const fcScore = scoreFunctionalCompatibility(
+      relationship.roleCompatibility,
+    );
+    const isDirectRelationship =
+      relationship.type === "direct_manager" ||
+      relationship.type === "subordinate";
+
     const input: ScoringInput = {
-      roleCompatibility: relationship.roleCompatibility,
-      relationshipType: relationship.scoringType,
-      confirmed: relationship.confirmed,
+      functionalCompatibility: fcScore,
+      evidenceTier: evidence.tier,
+      evidenceScore: evidence.score,
       overlapMonths: relationship.overlapMonths,
+      densityInfo,
       candidateSeniority: relationship.candidateSeniority,
       referenceSeniority: relationship.seniorityLevel,
-      referenceEndDate: relationship.referenceEndDate,
+      isDirectRelationship,
+      isNonOperational: false,
     };
     const scoreBreakdown = calculateScore(input);
     const confidence = assessConfidence(
-      relationship.confirmed,
-      relationship.evidenceSource,
+      evidence.tier,
+      evidence.score,
       relationship.overlapMonths,
-      true,
+      evidence.hasBidirectional,
     );
 
     scored.push({
       candidate: ref,
       relationship,
+      evidence,
+      densityInfo,
       score: scoreBreakdown.total,
       scoreBreakdown,
       confidence,

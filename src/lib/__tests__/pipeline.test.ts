@@ -17,8 +17,17 @@ function exp(
   position: string,
   startDate: string | null,
   endDate: string | null,
+  description?: string,
 ): ExperienceEntry {
-  return { company, position, startDate, endDate, interval: endDate === null ? "Present" : "", period: "" };
+  return {
+    company,
+    position,
+    startDate,
+    endDate,
+    interval: endDate === null ? "Present" : "",
+    period: "",
+    ...(description !== undefined && { description }),
+  };
 }
 
 const arthur: CandidateProfile = {
@@ -287,6 +296,81 @@ describe("runPipeline", () => {
     });
   });
 
+  describe("new scoring model fields", () => {
+    it("ScoredReference contains evidence and densityInfo", () => {
+      const mecchi = ref(
+        "urn:li:fsd_profile:MECCHI",
+        "Gabriel Mecchi",
+        null,
+        [exp(pushMatcha, "Finance & Operations Analyst", "2022-01", "2023-01")],
+      );
+
+      const result = runPipeline(arthur, [mecchi], "company:69919019");
+
+      expect(result.scored[0].evidence).toBeDefined();
+      expect(result.scored[0].evidence.tier).toBeGreaterThanOrEqual(1);
+      expect(result.scored[0].evidence.tier).toBeLessThanOrEqual(4);
+      expect(result.scored[0].densityInfo).toBeDefined();
+      expect(result.scored[0].densityInfo.modifier).toBe(1.0);
+    });
+
+    it("scoreBreakdown contains 4 dimensions", () => {
+      const mecchi = ref(
+        "urn:li:fsd_profile:MECCHI",
+        "Gabriel Mecchi",
+        null,
+        [exp(pushMatcha, "Finance & Operations Analyst", "2022-01", "2023-01")],
+      );
+
+      const result = runPipeline(arthur, [mecchi], "company:69919019");
+
+      const dims = result.scored[0].scoreBreakdown.dimensions;
+      expect(dims).toHaveProperty("functionalCompatibility");
+      expect(dims).toHaveProperty("evidenceScore");
+      expect(dims).toHaveProperty("temporalOverlap");
+      expect(dims).toHaveProperty("hierarchicalProximity");
+    });
+
+    it("companySize parameter is passed to density calculation", () => {
+      const mecchi = ref(
+        "urn:li:fsd_profile:MECCHI",
+        "Gabriel Mecchi",
+        null,
+        [exp(pushMatcha, "Finance & Operations Analyst", "2022-01", "2023-01")],
+      );
+
+      const withSize = runPipeline(arthur, [mecchi], "company:69919019", 5);
+      const withoutSize = runPipeline(arthur, [mecchi], "company:69919019");
+
+      expect(withSize.scored[0].densityInfo.companySize).toBe(5);
+      expect(withoutSize.scored[0].densityInfo.companySize).toBeNull();
+    });
+
+    it("evidence from descriptions flows into pipeline", () => {
+      const arthurWithDesc: CandidateProfile = {
+        ...arthur,
+        experience: [
+          exp(contaSimples, "Business Analyst", "2023-08", null),
+          exp(
+            pushMatcha, "Sales", "2022-05", "2023-07",
+            "Trabalhei diretamente com Bruno na definição de estratégias comerciais.",
+          ),
+        ],
+      };
+      const brunoRef = ref(
+        "urn:li:fsd_profile:BRUNO",
+        "Bruno Rohlfs",
+        pushMatcha,
+        [exp(pushMatcha, "Founder & Rainmaker", "2021-02", null)],
+      );
+
+      const result = runPipeline(arthurWithDesc, [brunoRef], "company:69919019");
+
+      expect(result.scored[0].evidence.tier).toBeLessThanOrEqual(2);
+      expect(result.scored[0].relationship.confirmed).toBe(true);
+    });
+  });
+
   describe("full pipeline integration with real Push Matcha data", () => {
     it("processes all 10 real results correctly", () => {
       const allRefs: ReferenceCandidate[] = [
@@ -331,6 +415,9 @@ describe("runPipeline", () => {
       for (const s of result.scored) {
         expect(s.score).toBeGreaterThanOrEqual(0);
         expect(s.score).toBeLessThanOrEqual(100);
+        expect(s.evidence).toBeDefined();
+        expect(s.densityInfo).toBeDefined();
+        expect(s.scoreBreakdown.dimensions).toBeDefined();
       }
     });
   });

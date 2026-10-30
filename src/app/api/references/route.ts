@@ -109,6 +109,9 @@ function scoredToResult(
     linkedinUrl: sr.candidate.url || undefined,
     score: sr.score,
     scoreDimensions: sr.scoreBreakdown.dimensions,
+    evidenceTier: sr.evidence.tier,
+    densityModifier: sr.scoreBreakdown.densityModifier,
+    floorApplied: sr.scoreBreakdown.floorApplied,
     confidence: sr.confidence.score,
     confidenceLevel: sr.confidence.level,
     confidenceFactors: sr.confidence.factors,
@@ -219,7 +222,11 @@ export async function POST(request: NextRequest) {
 
       const references = hdwResults.map(apiResponseToReferenceCandidate);
 
-      const pipelineResult = runPipeline(candidate, references, company.urn);
+      const pipelineResult = runPipeline(
+        candidate,
+        references,
+        company.urn,
+      );
 
       totalExcluded += pipelineResult.excluded.length;
       totalFilteredByOverlap += pipelineResult.filteredByOverlap.length;
@@ -254,7 +261,6 @@ export async function POST(request: NextRequest) {
       }
     }
 
-    // Deduplicate across companies: keep best score per person
     const seenIds = new Set<string>();
     for (const group of companyGroups) {
       group.references = group.references.filter((r) => {
@@ -265,7 +271,6 @@ export async function POST(request: NextRequest) {
     }
     const filtered = companyGroups.filter((g) => g.references.length > 0);
 
-    // Sort companies by best reference score
     filtered.sort((a, b) => {
       const aMax = Math.max(...a.references.map((r) => r.score));
       const bMax = Math.max(...b.references.map((r) => r.score));
