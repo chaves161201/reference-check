@@ -356,12 +356,12 @@ export function ResultsList({ results, meta }: Props) {
     return (
       <div className="mt-10 rounded-2xl border border-stone-200 bg-stone-50 p-6 text-center">
         <p className="text-sm font-medium text-stone-700">
-          Nenhuma referencia encontrada
+          Nenhuma referência encontrada
         </p>
         <p className="mt-1 text-sm text-stone-400">
           {meta
-            ? `${meta.totalFound} perfis analisados, ${meta.excluded} excluidos, ${meta.filteredByOverlap} sem sobreposicao suficiente.`
-            : "Tente com outro perfil ou tipo de referencia."}
+            ? `${meta.totalFound} perfis analisados, ${meta.excluded} excluídos, ${meta.filteredByOverlap} sem sobreposição suficiente.`
+            : "Tente com outro perfil ou tipo de referência."}
         </p>
       </div>
     );
@@ -375,7 +375,7 @@ export function ResultsList({ results, meta }: Props) {
       {meta && (
         <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 text-xs text-stone-400 mb-2">
           <span className="text-sm font-medium text-stone-700">
-            {totalRefs} referencia{totalRefs !== 1 ? "s" : ""} para{" "}
+            {totalRefs} referência{totalRefs !== 1 ? "s" : ""} para{" "}
             <span className="text-stone-900">{meta.candidateName}</span>
           </span>
           {totalRecommended > 0 && (
@@ -392,7 +392,7 @@ export function ResultsList({ results, meta }: Props) {
             {meta.companiesSearched} empresa{meta.companiesSearched !== 1 ? "s" : ""} pesquisada{meta.companiesSearched !== 1 ? "s" : ""}
           </span>
           <span>{meta.totalFound} perfis analisados</span>
-          <span>{meta.excluded} excluidos</span>
+          <span>{meta.excluded} excluídos</span>
         </div>
       )}
 

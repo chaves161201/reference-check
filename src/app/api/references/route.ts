@@ -106,7 +106,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(
       {
         success: false,
-        message: "Muitas requisicoes. Tente novamente em 1 minuto.",
+        message: "Muitas requisições. Tente novamente em 1 minuto.",
       } satisfies ReferenceSearchResponse,
       { status: 429 },
     );
@@ -120,7 +120,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(
       {
         success: false,
-        message: "Requisicao invalida.",
+        message: "Requisição inválida.",
       } satisfies ReferenceSearchResponse,
       { status: 400 },
     );
@@ -142,7 +142,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(
       {
         success: false,
-        message: "Tipo de referencia invalido.",
+        message: "Tipo de referência inválido.",
       } satisfies ReferenceSearchResponse,
       { status: 422 },
     );
@@ -162,7 +162,7 @@ export async function POST(request: NextRequest) {
         {
           success: false,
           message:
-            "Nenhuma empresa anterior encontrada no perfil. Necessario pelo menos uma experiencia encerrada com URN.",
+            "Nenhuma empresa anterior encontrada no perfil. Necessário pelo menos uma experiência encerrada com URN.",
         } satisfies ReferenceSearchResponse,
         { status: 422 },
       );
@@ -244,7 +244,7 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json({
       success: true,
-      message: `${totalRefs} referencia(s) encontrada(s) em ${previousCompanies.length} empresa(s).`,
+      message: `${totalRefs} referência(s) encontrada(s) em ${previousCompanies.length} empresa(s).`,
       data: filtered,
       meta: {
         candidateName: candidate.name,
