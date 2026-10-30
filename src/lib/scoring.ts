@@ -231,32 +231,32 @@ export function assessConfidence(
   }
 
   if (overlapMonths >= 12) {
-    factors.push(`Sobreposicao de ${overlapMonths} meses (longa)`);
+    factors.push(`Sobreposição de ${overlapMonths} meses (longa)`);
     score += 25;
   } else if (overlapMonths >= 6) {
-    factors.push(`Sobreposicao de ${overlapMonths} meses (moderada)`);
+    factors.push(`Sobreposição de ${overlapMonths} meses (moderada)`);
     score += 15;
   } else if (overlapMonths >= 3) {
-    factors.push(`Sobreposicao de ${overlapMonths} meses (minima)`);
+    factors.push(`Sobreposição de ${overlapMonths} meses (mínima)`);
     score += 8;
   }
 
   let level: EvidenceLevel;
 
   if (confirmed && evidenceSource === "candidate_description") {
-    factors.push("Relacao declarada pelo candidato em descricao de experiencia");
+    factors.push("Relação declarada pelo candidato em descrição de experiência");
     score += 25;
     level = "candidate_declared";
   } else if (confirmed && evidenceSource) {
-    factors.push("Relacao corroborada por fonte independente");
+    factors.push("Relação corroborada por fonte independente");
     score += 35;
     level = "corroborated";
   } else if (hasSameCompany && overlapMonths >= 3) {
-    factors.push("Relacao inferida a partir do perfil profissional");
+    factors.push("Relação inferida a partir do perfil profissional");
     score += 10;
     level = "profile_inferred";
   } else {
-    factors.push("Relacao nao confirmada por evidencias disponiveis");
+    factors.push("Relação não confirmada por evidências disponíveis");
     level = "not_confirmed";
   }
 

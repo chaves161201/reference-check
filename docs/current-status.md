@@ -487,3 +487,37 @@ O Reference Check deixou de ser um motor de descoberta e passou a ser um motor d
 | Testes | 173 | 208 |
 
 **Creditos HDW consumidos: 0**
+
+## 18. Melhorias de frontend v2
+
+**Data:** 2026-10-30
+**PR:** (pendente)
+**Creditos HDW consumidos: 0**
+
+### Mudancas
+
+1. **Accordion por empresa:** CompanySection agora e um accordion colapsavel com chevron animado. Mostra nome da empresa, quantidade de referencias e melhor score no header.
+2. **Top 5 + expandir:** Apenas as 5 melhores referencias aparecem por padrao. Botao "Outras possiveis referencias (N)" expande o restante.
+3. **Portugues corrigido:** Todos os textos visíveis ao usuario corrigidos com acentos e concordancia (aderencia, sobreposicao, referencia, relacao, evidencia, etc.) em 4 arquivos: results-list.tsx, route.ts, scoring.ts, relationship.ts.
+4. **Links LinkedIn azuis:** Nomes com URL do LinkedIn agora sao azuis (text-blue-600) com icone de link externo (SVG inline), abrindo em nova aba.
+5. **Cores por tipo de relacao:** Cada tipo de relacionamento tem cor propria no badge (emerald para direct_manager, violet para other_area_peer, etc.).
+6. **Labels de score renomeados:** "Cargo" -> "Compatibilidade", "Relacao" -> "Relacionamento", "Overlap" -> "Sobreposicao", "Recencia" -> "Recencia" (com acentos no componente).
+7. **Visual polish:** Cards com padding responsivo (p-4 mobile, p-5 desktop), spacing reduzido entre groups (space-y-4 vs space-y-8), ScoreBar label width aumentado (w-24 vs w-20) para acomodar labels maiores.
+8. **Footer:** Ano atualizado para 2026.
+
+### Arquivos alterados
+
+| Arquivo | Tipo de mudanca |
+|---|---|
+| `src/components/results-list.tsx` | Reescrito: accordion, top 5, links azuis, cores, portugues |
+| `src/app/api/references/route.ts` | Correcao de acentos em labels e mensagens de erro |
+| `src/lib/scoring.ts` | Correcao de acentos em fatores de confianca |
+| `src/lib/relationship.ts` | Correcao de acentos em reasoning e labels de tipo |
+| `src/lib/__tests__/relationship.test.ts` | Assert atualizado para texto com acento |
+| `src/components/footer.tsx` | Ano 2025 -> 2026 |
+| `docs/current-status.md` | Esta secao |
+
+### Testes
+
+- 208 testes passando (nenhum novo necessario, 1 assert atualizado)
+- Build de producao limpo
