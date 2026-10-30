@@ -62,6 +62,75 @@ POST /api/references
   7. Retornar resultados
 ```
 
+## RN-004: Scoring v2 - 5 dimensoes ponderadas
+
+**Status:** Implementada
+**Arquivo:** `src/lib/scoring.ts` -> `calculateScore()`
+
+### Dimensoes
+
+| Dimensao | Peso | Range | Descricao |
+|---|---|---|---|
+| Compatibilidade de cargo | 30% | 0-100 | Mesma funcao (90), lideranca direta (100), area correlata (50), sem relacao (20) |
+| Forca da relacao | 25% | 0-100 | direct_manager (100), same_team_peer (80), founder_executive (70), non_op (15). Unconfirmed: 70% do base |
+| Sobreposicao temporal | 20% | 0-100 | Curva decrescente: <3m=0, 3m=30, 6m=55, 12m=80, 24m=95, 36m+=100 |
+| Proximidade hierarquica | 15% | 0-100 | Gestor direto/subordinado=100, mesmo nivel=70, 1 nivel=90, 2+=50 |
+| Recencia | 10% | 0-100 | Atual=100, <6m=100, <12m=85, <24m=70, <36m=55, <60m=40, >60m=25 |
+
+### Regras
+
+1. Score final = soma ponderada das 5 dimensoes, capped a 100
+2. Confianca e separada do score: 4 niveis (candidate_declared, profile_inferred, corroborated, not_confirmed)
+3. SDR Supervisor scores mais alto que Head of Growth para candidato de vendas (direct_leadership > related_area)
+4. Relacao confirmada por evidencia recebe bonus de 30% vs unconfirmed
+
+## RN-005: Classificacao granular de relacionamento
+
+**Status:** Implementada
+**Arquivo:** `src/lib/relationship.ts` -> `assessRelationship()`
+
+### Tipos de relacao
+
+| Tipo | Descricao | Criterio |
+|---|---|---|
+| `direct_manager` | Gestor direto | Senior/exec + lideranca da funcao do candidato + overlap |
+| `indirect_manager` | Gestor indireto | Senior/exec + area correlata + overlap |
+| `subordinate` | Subordinado | Candidato senior/exec + referencia junior/mid |
+| `same_team_peer` | Par da mesma equipe | Mesma funcao, mesmo nivel |
+| `other_area_peer` | Colega de outra area | Funcao diferente, mesmo nivel |
+| `founder_executive` | Founder/Executivo | Cargo executive sem evidencia direta de gestao |
+| `non_operational` | Vinculo nao operacional | Investidor, advisor, mentor, consultor |
+| `no_overlap` | Sem sobreposicao | Mesma empresa, periodos diferentes |
+| `insufficient_data` | Dados insuficientes | Sem experiencia na empresa-alvo |
+
+### Regras de promocao
+
+- Founder/executive + evidencia direta -> promovido a `direct_manager`
+- Senior + direct_leadership roleCompat -> `direct_manager` (mesmo sem evidencia)
+- Senior + area_leadership ou related_area -> `indirect_manager`
+
+## RN-006: Deduplicacao de overlap temporal
+
+**Status:** Implementada
+**Arquivo:** `src/lib/overlap.ts` -> `calculateTotalOverlapAtCompany()`
+
+### Regra
+
+Quando uma pessoa teve multiplos cargos na mesma empresa, o overlap e calculado como a uniao de meses de calendario, nao a soma dos overlaps individuais. Evita inflacao (ex: 15 meses de Intern + 3 meses de Manager = 15 meses totais, nao 18).
+
+## RN-007: Compatibilidade de funcao
+
+**Status:** Implementada
+**Arquivo:** `src/lib/scoring.ts` -> `classifyRoleCompatibility()`
+
+### Familias funcionais
+
+sales, marketing, finance, operations, engineering, product, design, hr, legal, data
+
+### Areas correlatas
+
+sales <-> marketing, product <-> design, product <-> engineering, data <-> engineering, finance <-> operations, hr <-> operations
+
 ### Limitacoes conhecidas
 
 1. **Dependencia de dados da API:** Se a API nao retornar `endDate` para uma experiencia vigente, a funcao `extractCurrentCompany` pode nao identificar a empresa correta.

@@ -67,7 +67,7 @@ export function SearchForm() {
         ...prev,
         status: "done",
         results: data.data ?? [],
-        meta: data.meta,
+        meta: data.meta ?? undefined,
       }));
     } catch {
       setState((prev) => ({

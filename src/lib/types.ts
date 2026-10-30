@@ -1,3 +1,5 @@
+import type { ScoreDimensions, EvidenceLevel } from "./scoring";
+
 export type ReferenceType = "ex-leaders" | "peers" | "all";
 
 export interface ReferenceSearchRequest {
@@ -5,10 +7,18 @@ export interface ReferenceSearchRequest {
   referenceType: ReferenceType;
 }
 
+export interface CompanyGroup {
+  companyName: string;
+  companyUrn: string;
+  candidateRole: string;
+  candidatePeriod: string;
+  references: ReferenceResult[];
+}
+
 export interface ReferenceSearchResponse {
   success: boolean;
   message: string;
-  data?: ReferenceResult[];
+  data?: CompanyGroup[];
   meta?: {
     candidateName: string;
     targetCompanies: string[];
@@ -27,12 +37,18 @@ export interface ReferenceResult {
   company: string;
   sourceCompany?: string;
   relationship: string;
+  relationshipLabel: string;
   period: string;
   linkedinUrl?: string;
-  score?: number;
-  overlapMonths?: number;
-  seniorityLevel?: string;
-  reasoning?: string;
+  score: number;
+  scoreDimensions: ScoreDimensions;
+  confidence: number;
+  confidenceLevel: EvidenceLevel;
+  confidenceFactors: string[];
+  overlapMonths: number;
+  seniorityLevel: string;
+  roleCompatibility: string;
+  reasoning: string;
 }
 
 export interface SearchFormState {
@@ -40,6 +56,6 @@ export interface SearchFormState {
   referenceType: ReferenceType;
   status: "idle" | "validating" | "processing" | "done" | "error";
   errorMessage?: string;
-  results?: ReferenceResult[];
+  results?: CompanyGroup[];
   meta?: ReferenceSearchResponse["meta"];
 }

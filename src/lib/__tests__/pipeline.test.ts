@@ -110,7 +110,7 @@ describe("runPipeline", () => {
       expect(excludedUrns).not.toContain("urn:li:fsd_profile:BRUNO");
     });
 
-    it("Bruno Rohlfs: scored as possible_leadership with 15 months overlap", () => {
+    it("Bruno Rohlfs: scored as founder_executive with 15 months overlap", () => {
       const brunoRohlfs = ref(
         "urn:li:fsd_profile:BRUNO",
         "Bruno Rohlfs",
@@ -121,7 +121,7 @@ describe("runPipeline", () => {
       const result = runPipeline(arthur, [brunoRohlfs], "company:69919019");
 
       expect(result.scored).toHaveLength(1);
-      expect(result.scored[0].relationship.type).toBe("possible_leadership");
+      expect(result.scored[0].relationship.type).toBe("founder_executive");
       expect(result.scored[0].relationship.overlapMonths).toBe(15);
       expect(result.scored[0].relationship.seniorityLevel).toBe("executive");
     });
@@ -138,7 +138,7 @@ describe("runPipeline", () => {
 
       expect(result.excluded).toHaveLength(0);
       expect(result.scored).toHaveLength(1);
-      expect(result.scored[0].relationship.type).toBe("possible_leadership");
+      expect(result.scored[0].relationship.type).toBe("founder_executive");
     });
   });
 
@@ -244,7 +244,7 @@ describe("runPipeline", () => {
   });
 
   describe("scoring and ranking", () => {
-    it("ranks possible_leadership above operational_overlap", () => {
+    it("ranks direct_manager above other_area_peer", () => {
       const leadership = ref(
         "urn:li:fsd_profile:LEADER",
         "Leader Person",
@@ -261,9 +261,9 @@ describe("runPipeline", () => {
       const result = runPipeline(arthur, [peer, leadership], "company:69919019");
 
       expect(result.scored[0].candidate.name).toBe("Leader Person");
-      expect(result.scored[0].relationship.type).toBe("possible_leadership");
+      expect(result.scored[0].relationship.type).toBe("direct_manager");
       expect(result.scored[1].candidate.name).toBe("Peer Person");
-      expect(result.scored[1].relationship.type).toBe("operational_overlap");
+      expect(result.scored[1].relationship.type).toBe("other_area_peer");
     });
 
     it("ranks higher overlap above lower overlap for same type", () => {
@@ -314,25 +314,24 @@ describe("runPipeline", () => {
 
       const result = runPipeline(arthur, allRefs, "company:69919019");
 
-      // Arthur excluded (self)
       expect(result.excluded.find((e) => e.reason === "self_excluded")).toBeTruthy();
 
-      // Bruno NOT excluded (Push Matcha employee, not Conta Simples)
       const scoredNames = result.scored.map((s) => s.candidate.name);
       expect(scoredNames).toContain("Bruno Rohlfs");
 
-      // Scored with >= 3 months or non-operational: Bruno, Mecchi, Alice, Joao, Victoria, Frederico
       expect(result.scored).toHaveLength(6);
 
-      // Filtered by overlap < 3 months: Gustavo (1m), Stephanie (0m), Isabella (1m)
       expect(result.filteredByOverlap).toHaveLength(3);
 
-      // Non-operational bypasses overlap: Joao Pedro (Angel Investor)
       expect(scoredNames).toContain("Joao Pedro Perpetuo");
 
-      // Bruno ranked high (possible_leadership, executive, 15 months)
       expect(result.scored[0].candidate.name).toBe("Bruno Rohlfs");
-      expect(result.scored[0].relationship.type).toBe("possible_leadership");
+      expect(result.scored[0].relationship.type).toBe("founder_executive");
+
+      for (const s of result.scored) {
+        expect(s.score).toBeGreaterThanOrEqual(0);
+        expect(s.score).toBeLessThanOrEqual(100);
+      }
     });
   });
 });

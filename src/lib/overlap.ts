@@ -103,3 +103,45 @@ export function bestOverlapAtCompany(
   const all = findSharedCompanyOverlaps(candidateExperience, referenceExperience);
   return all.find((o) => o.companyId === companyUrn) ?? null;
 }
+
+export function calculateTotalOverlapAtCompany(
+  candidateExperience: ExperienceEntry[],
+  referenceExperience: ExperienceEntry[],
+  companyUrn: string,
+): number {
+  const candAtCo = candidateExperience.filter((e) => e.company.urn === companyUrn);
+  const refAtCo = referenceExperience.filter((e) => e.company.urn === companyUrn);
+  if (candAtCo.length === 0 || refAtCo.length === 0) return 0;
+
+  const candMonths = new Set<number>();
+  const refMonths = new Set<number>();
+  const now = currentYearMonth();
+
+  for (const e of candAtCo) {
+    if (!e.startDate) continue;
+    const s = parseYearMonth(e.startDate);
+    if (!s) continue;
+    const end = e.endDate ? parseYearMonth(e.endDate) : now;
+    if (!end) continue;
+    for (let m = toMonthIndex(s); m <= toMonthIndex(end); m++) {
+      candMonths.add(m);
+    }
+  }
+
+  for (const e of refAtCo) {
+    if (!e.startDate) continue;
+    const s = parseYearMonth(e.startDate);
+    if (!s) continue;
+    const end = e.endDate ? parseYearMonth(e.endDate) : now;
+    if (!end) continue;
+    for (let m = toMonthIndex(s); m <= toMonthIndex(end); m++) {
+      refMonths.add(m);
+    }
+  }
+
+  let count = 0;
+  for (const m of candMonths) {
+    if (refMonths.has(m)) count++;
+  }
+  return count;
+}

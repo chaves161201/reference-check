@@ -5,6 +5,13 @@ import type {
 } from "./linkedin-types";
 import { excludeSelf, excludeCurrentCoworkers } from "./filters";
 import { assessRelationship, type RelationshipAssessment } from "./relationship";
+import {
+  calculateScore,
+  assessConfidence,
+  type ScoreBreakdown,
+  type ConfidenceBreakdown,
+  type ScoringInput,
+} from "./scoring";
 
 const MIN_OVERLAP_MONTHS = 3;
 
@@ -12,36 +19,14 @@ export interface ScoredReference {
   candidate: ReferenceCandidate;
   relationship: RelationshipAssessment;
   score: number;
+  scoreBreakdown: ScoreBreakdown;
+  confidence: ConfidenceBreakdown;
 }
 
 export interface PipelineResult {
   scored: ScoredReference[];
   excluded: ExcludedReference[];
   filteredByOverlap: ReferenceCandidate[];
-}
-
-function calculateScore(rel: RelationshipAssessment): number {
-  const typeScores: Record<string, number> = {
-    possible_leadership: 100,
-    operational_overlap: 80,
-    non_operational: 40,
-    no_overlap: 10,
-    insufficient_data: 0,
-  };
-
-  let score = typeScores[rel.type] ?? 0;
-  score += Math.min(rel.overlapMonths, 24);
-
-  const seniorityBonus: Record<string, number> = {
-    executive: 15,
-    senior: 10,
-    mid: 5,
-    junior: 2,
-    unknown: 0,
-  };
-  score += seniorityBonus[rel.seniorityLevel] ?? 0;
-
-  return score;
 }
 
 export function runPipeline(
@@ -72,10 +57,29 @@ export function runPipeline(
     );
 
     if (relationship.type === "non_operational") {
+      const input: ScoringInput = {
+        roleCompatibility: relationship.roleCompatibility,
+        relationshipType: relationship.scoringType,
+        confirmed: relationship.confirmed,
+        overlapMonths: relationship.overlapMonths,
+        candidateSeniority: relationship.candidateSeniority,
+        referenceSeniority: relationship.seniorityLevel,
+        referenceEndDate: relationship.referenceEndDate,
+      };
+      const scoreBreakdown = calculateScore(input);
+      const confidence = assessConfidence(
+        relationship.confirmed,
+        relationship.evidenceSource,
+        relationship.overlapMonths,
+        true,
+      );
+
       scored.push({
         candidate: ref,
         relationship,
-        score: calculateScore(relationship),
+        score: scoreBreakdown.total,
+        scoreBreakdown,
+        confidence,
       });
       continue;
     }
@@ -85,10 +89,29 @@ export function runPipeline(
       continue;
     }
 
+    const input: ScoringInput = {
+      roleCompatibility: relationship.roleCompatibility,
+      relationshipType: relationship.scoringType,
+      confirmed: relationship.confirmed,
+      overlapMonths: relationship.overlapMonths,
+      candidateSeniority: relationship.candidateSeniority,
+      referenceSeniority: relationship.seniorityLevel,
+      referenceEndDate: relationship.referenceEndDate,
+    };
+    const scoreBreakdown = calculateScore(input);
+    const confidence = assessConfidence(
+      relationship.confirmed,
+      relationship.evidenceSource,
+      relationship.overlapMonths,
+      true,
+    );
+
     scored.push({
       candidate: ref,
       relationship,
-      score: calculateScore(relationship),
+      score: scoreBreakdown.total,
+      scoreBreakdown,
+      confidence,
     });
   }
 
