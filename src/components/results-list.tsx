@@ -2,23 +2,42 @@
 
 import { useState } from "react";
 import type {
-  ReferenceResult,
+  RecommendedReference,
   ReferenceSearchResponse,
-  CompanyGroup,
+  CompanyGroupV2,
+  RecommendationGroup,
 } from "@/lib/types";
 
 interface Props {
-  results: CompanyGroup[];
+  results: CompanyGroupV2[];
   meta?: ReferenceSearchResponse["meta"];
 }
 
-const TOP_COUNT = 5;
-
-const confidenceLevelLabels: Record<string, string> = {
-  candidate_declared: "Declarado pelo candidato",
-  profile_inferred: "Inferido do perfil",
-  corroborated: "Corroborado",
-  not_confirmed: "Não confirmado",
+const GROUP_CONFIG: Record<
+  RecommendationGroup,
+  { label: string; description: string; borderColor: string; bgColor: string; textColor: string }
+> = {
+  recommended: {
+    label: "Referencias recomendadas",
+    description: "Evidencia forte de relacao profissional direta",
+    borderColor: "border-emerald-200",
+    bgColor: "bg-emerald-50",
+    textColor: "text-emerald-700",
+  },
+  possible: {
+    label: "Referencias possiveis",
+    description: "Sinais contextuais relevantes encontrados",
+    borderColor: "border-amber-200",
+    bgColor: "bg-amber-50",
+    textColor: "text-amber-700",
+  },
+  other: {
+    label: "Outras possiveis referencias",
+    description: "Criterios basicos atendidos, sem sinais fortes",
+    borderColor: "border-stone-200",
+    bgColor: "bg-stone-50",
+    textColor: "text-stone-600",
+  },
 };
 
 const relationshipColors: Record<string, string> = {
@@ -29,6 +48,14 @@ const relationshipColors: Record<string, string> = {
   other_area_peer: "bg-violet-100 text-violet-700",
   founder_executive: "bg-amber-100 text-amber-700",
   non_operational: "bg-stone-100 text-stone-500",
+};
+
+const collaborationLabels: Record<string, { text: string; color: string }> = {
+  confirmed: { text: "Confirmada", color: "bg-emerald-100 text-emerald-700" },
+  strong: { text: "Forte", color: "bg-emerald-100 text-emerald-700" },
+  probable: { text: "Provavel", color: "bg-blue-100 text-blue-700" },
+  possible: { text: "Possivel", color: "bg-amber-100 text-amber-700" },
+  not_found: { text: "Nao encontrada", color: "bg-stone-100 text-stone-500" },
 };
 
 function ChevronIcon({ open }: { open: boolean }) {
@@ -71,76 +98,18 @@ function ExternalLinkIcon() {
   );
 }
 
-function ScoreBar({
-  label,
-  value,
-  color,
-}: {
-  label: string;
-  value: number;
-  color: string;
-}) {
+function SignalPill({ label, color }: { label: string; color: string }) {
   return (
-    <div className="flex items-center gap-2 text-xs">
-      <span className="w-24 shrink-0 text-stone-400">{label}</span>
-      <div className="flex-1 h-1.5 rounded-full bg-stone-100 overflow-hidden">
-        <div
-          className={`h-full rounded-full ${color}`}
-          style={{ width: `${Math.min(value, 100)}%` }}
-        />
-      </div>
-      <span className="w-6 text-right tabular-nums text-stone-500">
-        {value}
-      </span>
-    </div>
-  );
-}
-
-function ScoreBadge({ score }: { score: number }) {
-  let color = "text-stone-400 bg-stone-50 border-stone-200";
-  if (score >= 75)
-    color = "text-emerald-700 bg-emerald-50 border-emerald-200";
-  else if (score >= 55)
-    color = "text-amber-700 bg-amber-50 border-amber-200";
-  else if (score >= 35)
-    color = "text-stone-600 bg-stone-50 border-stone-200";
-
-  return (
-    <div
-      className={`flex flex-col items-center rounded-lg border px-3 py-1.5 ${color}`}
-    >
-      <span className="text-lg font-bold tabular-nums">{score}</span>
-      <span className="text-[9px] uppercase tracking-wider opacity-70">
-        aderência
-      </span>
-    </div>
-  );
-}
-
-function ConfidencePill({
-  level,
-  score,
-}: {
-  level: string;
-  score: number;
-}) {
-  let bg = "bg-stone-100 text-stone-500";
-  if (score >= 60) bg = "bg-emerald-100 text-emerald-700";
-  else if (score >= 35) bg = "bg-amber-100 text-amber-700";
-
-  return (
-    <span
-      className={`inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-medium ${bg}`}
-    >
-      {confidenceLevelLabels[level] ?? level} ({score}%)
+    <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-medium ${color}`}>
+      {label}
     </span>
   );
 }
 
-function ReferenceCard({ result }: { result: ReferenceResult }) {
-  const relColor =
-    relationshipColors[result.relationship] ??
-    "bg-stone-100 text-stone-600";
+function ReferenceCard({ result }: { result: RecommendedReference }) {
+  const [expanded, setExpanded] = useState(false);
+  const relColor = relationshipColors[result.relationshipType] ?? "bg-stone-100 text-stone-600";
+  const collab = collaborationLabels[result.summary.collaborationClassification] ?? { text: "?", color: "bg-stone-100 text-stone-500" };
 
   return (
     <div className="rounded-xl border border-stone-200 bg-white p-4 sm:p-5 transition-colors hover:border-stone-300">
@@ -162,11 +131,7 @@ function ReferenceCard({ result }: { result: ReferenceResult }) {
                 {result.name}
               </span>
             )}
-            <span
-              className={`inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-medium ${relColor}`}
-            >
-              {result.relationshipLabel}
-            </span>
+            <SignalPill label={result.relationshipLabel} color={relColor} />
           </div>
 
           <p className="mt-1 text-sm text-stone-600">
@@ -174,97 +139,172 @@ function ReferenceCard({ result }: { result: ReferenceResult }) {
             {result.period ? ` · ${result.period}` : ""}
           </p>
 
-          <div className="mt-2 flex flex-wrap items-center gap-2">
-            <ConfidencePill
-              level={result.confidenceLevel}
-              score={result.confidence}
-            />
+          <div className="mt-2 flex flex-wrap gap-1.5">
+            <SignalPill label={`Evidencia: ${collab.text}`} color={collab.color} />
+            {result.summary.intensityClassification !== "sporadic" && (
+              <SignalPill
+                label={`Convivencia: ${result.summary.intensityClassification}`}
+                color="bg-blue-50 text-blue-600"
+              />
+            )}
+            {result.summary.functionalFitClassification !== "low" &&
+              result.summary.functionalFitClassification !== "unknown" && (
+              <SignalPill
+                label={`Funcao: ${result.summary.functionalFitClassification}`}
+                color="bg-violet-50 text-violet-600"
+              />
+            )}
+            {result.summary.reliabilityClassification === "high" && (
+              <SignalPill label="Alta confiabilidade" color="bg-emerald-50 text-emerald-600" />
+            )}
           </div>
 
-          <div className="mt-3 space-y-1">
-            <ScoreBar
-              label="Func. Compat."
-              value={result.scoreDimensions.functionalCompatibility}
-              color="bg-violet-400"
-            />
-            <ScoreBar
-              label="Evidência"
-              value={result.scoreDimensions.evidenceScore}
-              color="bg-blue-400"
-            />
-            <ScoreBar
-              label="Sobreposição"
-              value={result.scoreDimensions.temporalOverlap}
-              color="bg-emerald-400"
-            />
-            <ScoreBar
-              label="Hierarquia"
-              value={result.scoreDimensions.hierarchicalProximity}
-              color="bg-amber-400"
-            />
-          </div>
+          <p className="mt-3 text-xs text-stone-500 leading-relaxed">
+            {result.justification.whyFound}
+          </p>
 
-          {(result.evidenceTier <= 2 || result.floorApplied || result.densityModifier !== 1) && (
-            <div className="mt-2 flex flex-wrap gap-1.5">
-              <span className="inline-flex items-center rounded-full bg-indigo-50 px-2 py-0.5 text-[10px] font-medium text-indigo-600">
-                Tier {result.evidenceTier}
-              </span>
-              {result.floorApplied && (
-                <span className="inline-flex items-center rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-medium text-emerald-600">
-                  Floor aplicado
-                </span>
+          <button
+            type="button"
+            onClick={() => setExpanded(!expanded)}
+            className="mt-2 text-[11px] font-medium text-blue-600 hover:text-blue-800"
+          >
+            {expanded ? "Menos detalhes" : "Mais detalhes"}
+          </button>
+
+          {expanded && (
+            <div className="mt-3 space-y-3 border-t border-stone-100 pt-3">
+              {result.justification.supportingSignals.length > 0 && (
+                <div>
+                  <h4 className="text-[11px] font-semibold text-stone-700 uppercase tracking-wide mb-1">
+                    Sinais de suporte
+                  </h4>
+                  <ul className="space-y-1">
+                    {result.justification.supportingSignals.map((signal, idx) => (
+                      <li key={idx} className="flex items-start gap-1.5 text-xs text-stone-600">
+                        <span className={`mt-0.5 w-1.5 h-1.5 rounded-full shrink-0 ${
+                          signal.strength === "strong" ? "bg-emerald-400" :
+                          signal.strength === "moderate" ? "bg-amber-400" : "bg-stone-300"
+                        }`} />
+                        <span>
+                          {signal.description}
+                          <span className="ml-1 text-stone-400">
+                            ({signal.source === "explicit" ? "explicito" : "inferido"})
+                          </span>
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               )}
-              {result.densityModifier !== 1 && (
-                <span className="inline-flex items-center rounded-full bg-amber-50 px-2 py-0.5 text-[10px] font-medium text-amber-600">
-                  Densidade {result.densityModifier.toFixed(2)}x
-                </span>
+
+              {(result.justification.evidenceQuality.explicit.length > 0 ||
+                result.justification.evidenceQuality.inferred.length > 0) && (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {result.justification.evidenceQuality.explicit.length > 0 && (
+                    <div>
+                      <h4 className="text-[11px] font-semibold text-emerald-700 uppercase tracking-wide mb-1">
+                        Explicito
+                      </h4>
+                      <ul className="space-y-0.5">
+                        {result.justification.evidenceQuality.explicit.map((item, idx) => (
+                          <li key={idx} className="text-[11px] text-stone-500 before:content-['·'] before:mr-1.5 before:text-emerald-400">
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                  {result.justification.evidenceQuality.inferred.length > 0 && (
+                    <div>
+                      <h4 className="text-[11px] font-semibold text-amber-700 uppercase tracking-wide mb-1">
+                        Inferido
+                      </h4>
+                      <ul className="space-y-0.5">
+                        {result.justification.evidenceQuality.inferred.map((item, idx) => (
+                          <li key={idx} className="text-[11px] text-stone-500 before:content-['·'] before:mr-1.5 before:text-amber-400">
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {result.justification.limitations.length > 0 && (
+                <div>
+                  <h4 className="text-[11px] font-semibold text-stone-400 uppercase tracking-wide mb-1">
+                    Limitacoes
+                  </h4>
+                  <ul className="space-y-0.5">
+                    {result.justification.limitations.map((item, idx) => (
+                      <li key={idx} className="text-[11px] text-stone-400 before:content-['·'] before:mr-1.5">
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               )}
             </div>
           )}
-
-          {result.reasoning && (
-            <p className="mt-3 text-xs text-stone-500 leading-relaxed">
-              {result.reasoning}
-            </p>
-          )}
-
-          {result.confidenceFactors.length > 0 && (
-            <ul className="mt-2 space-y-0.5">
-              {result.confidenceFactors.map((f, i) => (
-                <li
-                  key={i}
-                  className="text-[11px] text-stone-400 before:content-['·'] before:mr-1.5"
-                >
-                  {f}
-                </li>
-              ))}
-            </ul>
-          )}
         </div>
-
-        <ScoreBadge score={result.score} />
       </div>
     </div>
   );
 }
 
-function CompanySection({ group }: { group: CompanyGroup }) {
-  const [expanded, setExpanded] = useState(true);
+function GroupSection({
+  groupType,
+  refs,
+}: {
+  groupType: RecommendationGroup;
+  refs: RecommendedReference[];
+}) {
   const [showAll, setShowAll] = useState(false);
+  const config = GROUP_CONFIG[groupType];
 
-  const topRefs = group.references.slice(0, TOP_COUNT);
-  const extraRefs = group.references.slice(TOP_COUNT);
-  const hasExtra = extraRefs.length > 0;
-  const visibleRefs = showAll ? group.references : topRefs;
+  if (refs.length === 0) return null;
 
-  const bestScore =
-    group.references.length > 0
-      ? Math.max(...group.references.map((r) => r.score))
-      : 0;
+  const visible = showAll ? refs : refs.slice(0, 5);
+  const hasMore = refs.length > 5;
 
-  let bestScoreColor = "text-stone-400";
-  if (bestScore >= 75) bestScoreColor = "text-emerald-600";
-  else if (bestScore >= 55) bestScoreColor = "text-amber-600";
+  return (
+    <div className="space-y-2">
+      <div className={`flex items-center gap-2 rounded-lg px-3 py-2 ${config.bgColor} border ${config.borderColor}`}>
+        <span className={`text-xs font-semibold ${config.textColor}`}>
+          {config.label}
+        </span>
+        <span className={`text-[10px] ${config.textColor} opacity-70`}>
+          {refs.length} referencia{refs.length !== 1 ? "s" : ""}
+        </span>
+        <span className="text-[10px] text-stone-400 ml-auto">
+          {config.description}
+        </span>
+      </div>
+
+      <div className="space-y-2 ml-1">
+        {visible.map((ref) => (
+          <ReferenceCard key={ref.id} result={ref} />
+        ))}
+      </div>
+
+      {hasMore && (
+        <button
+          type="button"
+          onClick={() => setShowAll(!showAll)}
+          className="w-full rounded-xl border border-dashed border-stone-200 py-2 text-xs font-medium text-stone-500 hover:border-stone-300 hover:text-stone-700 hover:bg-stone-50 transition-colors"
+        >
+          {showAll ? "Mostrar menos" : `Mais ${refs.length - 5} referencia(s)`}
+        </button>
+      )}
+    </div>
+  );
+}
+
+function CompanySection({ group }: { group: CompanyGroupV2 }) {
+  const [expanded, setExpanded] = useState(true);
+
+  const totalRefs = group.recommended.length + group.possible.length + group.other.length;
 
   return (
     <div className="rounded-2xl border border-stone-200 bg-white overflow-hidden">
@@ -279,14 +319,13 @@ function CompanySection({ group }: { group: CompanyGroup }) {
               {group.companyName}
             </h3>
             <span className="text-xs text-stone-400">
-              {group.references.length} referência
-              {group.references.length !== 1 ? "s" : ""}
+              {totalRefs} referencia{totalRefs !== 1 ? "s" : ""}
             </span>
-            <span
-              className={`text-xs font-medium tabular-nums ${bestScoreColor}`}
-            >
-              até {bestScore} pts
-            </span>
+            {group.recommended.length > 0 && (
+              <span className="text-xs font-medium text-emerald-600">
+                {group.recommended.length} recomendada{group.recommended.length !== 1 ? "s" : ""}
+              </span>
+            )}
           </div>
           <p className="mt-0.5 text-xs text-stone-400">
             {group.candidateRole}
@@ -297,30 +336,10 @@ function CompanySection({ group }: { group: CompanyGroup }) {
       </button>
 
       {expanded && (
-        <div className="px-4 sm:px-5 pb-4 space-y-3">
-          {visibleRefs.map((result) => (
-            <ReferenceCard key={result.id} result={result} />
-          ))}
-
-          {hasExtra && !showAll && (
-            <button
-              type="button"
-              onClick={() => setShowAll(true)}
-              className="w-full rounded-xl border border-dashed border-stone-200 py-2.5 text-xs font-medium text-stone-500 hover:border-stone-300 hover:text-stone-700 hover:bg-stone-50 transition-colors"
-            >
-              Outras possíveis referências ({extraRefs.length})
-            </button>
-          )}
-
-          {hasExtra && showAll && (
-            <button
-              type="button"
-              onClick={() => setShowAll(false)}
-              className="w-full rounded-xl border border-dashed border-stone-200 py-2.5 text-xs font-medium text-stone-500 hover:border-stone-300 hover:text-stone-700 hover:bg-stone-50 transition-colors"
-            >
-              Mostrar apenas as 5 principais
-            </button>
-          )}
+        <div className="px-4 sm:px-5 pb-4 space-y-4">
+          <GroupSection groupType="recommended" refs={group.recommended} />
+          <GroupSection groupType="possible" refs={group.possible} />
+          <GroupSection groupType="other" refs={group.other} />
         </div>
       )}
     </div>
@@ -329,7 +348,7 @@ function CompanySection({ group }: { group: CompanyGroup }) {
 
 export function ResultsList({ results, meta }: Props) {
   const totalRefs = results.reduce(
-    (sum, g) => sum + g.references.length,
+    (sum, g) => sum + g.recommended.length + g.possible.length + g.other.length,
     0,
   );
 
@@ -337,32 +356,43 @@ export function ResultsList({ results, meta }: Props) {
     return (
       <div className="mt-10 rounded-2xl border border-stone-200 bg-stone-50 p-6 text-center">
         <p className="text-sm font-medium text-stone-700">
-          Nenhuma referência encontrada
+          Nenhuma referencia encontrada
         </p>
         <p className="mt-1 text-sm text-stone-400">
           {meta
-            ? `${meta.totalFound} perfis analisados, ${meta.excluded} excluídos, ${meta.filteredByOverlap} sem sobreposição suficiente.`
-            : "Tente com outro perfil ou tipo de referência."}
+            ? `${meta.totalFound} perfis analisados, ${meta.excluded} excluidos, ${meta.filteredByOverlap} sem sobreposicao suficiente.`
+            : "Tente com outro perfil ou tipo de referencia."}
         </p>
       </div>
     );
   }
+
+  const totalRecommended = results.reduce((sum, g) => sum + g.recommended.length, 0);
+  const totalPossible = results.reduce((sum, g) => sum + g.possible.length, 0);
 
   return (
     <div className="mt-10 space-y-4">
       {meta && (
         <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 text-xs text-stone-400 mb-2">
           <span className="text-sm font-medium text-stone-700">
-            {totalRefs} referência{totalRefs !== 1 ? "s" : ""} para{" "}
+            {totalRefs} referencia{totalRefs !== 1 ? "s" : ""} para{" "}
             <span className="text-stone-900">{meta.candidateName}</span>
           </span>
+          {totalRecommended > 0 && (
+            <span className="text-emerald-600 font-medium">
+              {totalRecommended} recomendada{totalRecommended !== 1 ? "s" : ""}
+            </span>
+          )}
+          {totalPossible > 0 && (
+            <span className="text-amber-600">
+              {totalPossible} possive{totalPossible !== 1 ? "is" : "l"}
+            </span>
+          )}
           <span>
-            {meta.companiesSearched} empresa
-            {meta.companiesSearched !== 1 ? "s" : ""} pesquisada
-            {meta.companiesSearched !== 1 ? "s" : ""}
+            {meta.companiesSearched} empresa{meta.companiesSearched !== 1 ? "s" : ""} pesquisada{meta.companiesSearched !== 1 ? "s" : ""}
           </span>
           <span>{meta.totalFound} perfis analisados</span>
-          <span>{meta.excluded} excluídos</span>
+          <span>{meta.excluded} excluidos</span>
         </div>
       )}
 
