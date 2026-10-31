@@ -261,7 +261,7 @@ export function assessRelationship(
       confirmed: false,
       evidenceSource: null,
       reasoning:
-        "Referencia nao tem experiencia registrada na empresa-alvo.",
+        "Referência não tem experiência registrada na empresa-alvo.",
     };
   }
 
@@ -395,6 +395,6 @@ export function assessRelationship(
     confirmed: false,
     evidenceSource: null,
     reasoning:
-      "Trabalharam na mesma empresa mas em periodos diferentes. Sem evidencia de convivencia.",
+      "Trabalharam na mesma empresa mas em períodos diferentes. Sem evidência de convivência.",
   };
 }

@@ -18,22 +18,22 @@ const GROUP_CONFIG: Record<
   { label: string; description: string; borderColor: string; bgColor: string; textColor: string }
 > = {
   recommended: {
-    label: "Referencias recomendadas",
-    description: "Evidencia forte de relacao profissional direta",
+    label: "Referências recomendadas",
+    description: "Evidência forte de relação profissional direta",
     borderColor: "border-emerald-200",
     bgColor: "bg-emerald-50",
     textColor: "text-emerald-700",
   },
   possible: {
-    label: "Referencias possiveis",
+    label: "Referências possíveis",
     description: "Sinais contextuais relevantes encontrados",
     borderColor: "border-amber-200",
     bgColor: "bg-amber-50",
     textColor: "text-amber-700",
   },
   other: {
-    label: "Outras possiveis referencias",
-    description: "Criterios basicos atendidos, sem sinais fortes",
+    label: "Outras possíveis referências",
+    description: "Critérios básicos atendidos, sem sinais fortes",
     borderColor: "border-stone-200",
     bgColor: "bg-stone-50",
     textColor: "text-stone-600",
@@ -53,9 +53,9 @@ const relationshipColors: Record<string, string> = {
 const collaborationLabels: Record<string, { text: string; color: string }> = {
   confirmed: { text: "Confirmada", color: "bg-emerald-100 text-emerald-700" },
   strong: { text: "Forte", color: "bg-emerald-100 text-emerald-700" },
-  probable: { text: "Provavel", color: "bg-blue-100 text-blue-700" },
-  possible: { text: "Possivel", color: "bg-amber-100 text-amber-700" },
-  not_found: { text: "Nao encontrada", color: "bg-stone-100 text-stone-500" },
+  probable: { text: "Provável", color: "bg-blue-100 text-blue-700" },
+  possible: { text: "Possível", color: "bg-amber-100 text-amber-700" },
+  not_found: { text: "Não encontrada", color: "bg-stone-100 text-stone-500" },
 };
 
 function ChevronIcon({ open }: { open: boolean }) {
@@ -140,17 +140,17 @@ function ReferenceCard({ result }: { result: RecommendedReference }) {
           </p>
 
           <div className="mt-2 flex flex-wrap gap-1.5">
-            <SignalPill label={`Evidencia: ${collab.text}`} color={collab.color} />
+            <SignalPill label={`Evidência: ${collab.text}`} color={collab.color} />
             {result.summary.intensityClassification !== "sporadic" && (
               <SignalPill
-                label={`Convivencia: ${result.summary.intensityClassification}`}
+                label={`Convivência: ${result.summary.intensityClassification}`}
                 color="bg-blue-50 text-blue-600"
               />
             )}
             {result.summary.functionalFitClassification !== "low" &&
               result.summary.functionalFitClassification !== "unknown" && (
               <SignalPill
-                label={`Funcao: ${result.summary.functionalFitClassification}`}
+                label={`Função: ${result.summary.functionalFitClassification}`}
                 color="bg-violet-50 text-violet-600"
               />
             )}
@@ -188,7 +188,7 @@ function ReferenceCard({ result }: { result: RecommendedReference }) {
                         <span>
                           {signal.description}
                           <span className="ml-1 text-stone-400">
-                            ({signal.source === "explicit" ? "explicito" : "inferido"})
+                            ({signal.source === "explicit" ? "explícito" : "inferido"})
                           </span>
                         </span>
                       </li>
@@ -203,7 +203,7 @@ function ReferenceCard({ result }: { result: RecommendedReference }) {
                   {result.justification.evidenceQuality.explicit.length > 0 && (
                     <div>
                       <h4 className="text-[11px] font-semibold text-emerald-700 uppercase tracking-wide mb-1">
-                        Explicito
+                        Explícito
                       </h4>
                       <ul className="space-y-0.5">
                         {result.justification.evidenceQuality.explicit.map((item, idx) => (
@@ -234,7 +234,7 @@ function ReferenceCard({ result }: { result: RecommendedReference }) {
               {result.justification.limitations.length > 0 && (
                 <div>
                   <h4 className="text-[11px] font-semibold text-stone-400 uppercase tracking-wide mb-1">
-                    Limitacoes
+                    Limitações
                   </h4>
                   <ul className="space-y-0.5">
                     {result.justification.limitations.map((item, idx) => (
@@ -275,7 +275,7 @@ function GroupSection({
           {config.label}
         </span>
         <span className={`text-[10px] ${config.textColor} opacity-70`}>
-          {refs.length} referencia{refs.length !== 1 ? "s" : ""}
+          {refs.length} referência{refs.length !== 1 ? "s" : ""}
         </span>
         <span className="text-[10px] text-stone-400 ml-auto">
           {config.description}
@@ -294,7 +294,7 @@ function GroupSection({
           onClick={() => setShowAll(!showAll)}
           className="w-full rounded-xl border border-dashed border-stone-200 py-2 text-xs font-medium text-stone-500 hover:border-stone-300 hover:text-stone-700 hover:bg-stone-50 transition-colors"
         >
-          {showAll ? "Mostrar menos" : `Mais ${refs.length - 5} referencia(s)`}
+          {showAll ? "Mostrar menos" : `Mais ${refs.length - 5} referência(s)`}
         </button>
       )}
     </div>
@@ -319,7 +319,7 @@ function CompanySection({ group }: { group: CompanyGroupV2 }) {
               {group.companyName}
             </h3>
             <span className="text-xs text-stone-400">
-              {totalRefs} referencia{totalRefs !== 1 ? "s" : ""}
+              {totalRefs} referência{totalRefs !== 1 ? "s" : ""}
             </span>
             {group.recommended.length > 0 && (
               <span className="text-xs font-medium text-emerald-600">
@@ -385,7 +385,7 @@ export function ResultsList({ results, meta }: Props) {
           )}
           {totalPossible > 0 && (
             <span className="text-amber-600">
-              {totalPossible} possive{totalPossible !== 1 ? "is" : "l"}
+              {totalPossible} possíve{totalPossible !== 1 ? "is" : "l"}
             </span>
           )}
           <span>
