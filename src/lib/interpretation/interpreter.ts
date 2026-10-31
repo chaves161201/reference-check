@@ -37,11 +37,11 @@ function interpretOverlap(signals: CollectedSignals): OverlapInterpretation {
   const isEliminatory = months < 3 && !signals.orgStructure.isNonOperational;
 
   const labels: Record<OverlapClassification, string> = {
-    insufficient: "Menos de 3 meses de sobreposicao",
-    minimal: `${months} meses de sobreposicao (minima)`,
-    moderate: `${months} meses de sobreposicao (moderada)`,
-    substantial: `${months} meses de sobreposicao (substancial)`,
-    extensive: `${months} meses de sobreposicao (extensa)`,
+    insufficient: "Menos de 3 meses de sobreposição",
+    minimal: `${months} meses de sobreposição (mínima)`,
+    moderate: `${months} meses de sobreposição (moderada)`,
+    substantial: `${months} meses de sobreposição (substancial)`,
+    extensive: `${months} meses de sobreposição (extensa)`,
   };
 
   return { overlapMonths: months, classification, isEliminatory, reasoning: labels[classification] };
@@ -67,11 +67,11 @@ function interpretFunctionalFit(signals: CollectedSignals): FunctionalFitInterpr
 
   const labels: Record<FunctionalFitClassification, string> = {
     high: "Alta compatibilidade funcional: pode avaliar o trabalho do candidato com propriedade",
-    good: "Boa compatibilidade: contexto proximo, visibilidade do trabalho",
-    partial: "Compatibilidade parcial: perspectiva complementar de area relacionada",
+    good: "Boa compatibilidade: contexto próximo, visibilidade do trabalho",
+    partial: "Compatibilidade parcial: perspectiva complementar de área relacionada",
     low: "Baixa compatibilidade funcional: perspectiva limitada ao comportamental",
-    unknown: "Compatibilidade funcional nao determinada",
-    insufficient_data: "Informacao insuficiente para avaliar compatibilidade funcional",
+    unknown: "Compatibilidade funcional não determinada",
+    insufficient_data: "Informação insuficiente para avaliar compatibilidade funcional",
   };
 
   return { classification, matrixScore, matchLevel, reasoning: labels[classification] };
@@ -88,11 +88,11 @@ function interpretCollaboration(signals: CollectedSignals): CollaborationInterpr
   else classification = "not_found";
 
   const labels: Record<CollaborationClassification, string> = {
-    confirmed: "Colaboracao confirmada: ambos descrevem trabalho conjunto",
-    strong: "Evidencia forte: um confirma trabalho direto com identidade verificada",
-    probable: "Evidencia provavel: indicios fortes com identificacao parcial",
-    possible: "Evidencia possivel: indicios indiretos encontrados",
-    not_found: "Sem evidencia textual de colaboracao direta",
+    confirmed: "Colaboração confirmada: ambos descrevem trabalho conjunto",
+    strong: "Evidência forte: um confirma trabalho direto com identidade verificada",
+    probable: "Evidência provável: indícios fortes com identificação parcial",
+    possible: "Evidência possível: indícios indiretos encontrados",
+    not_found: "Sem evidência textual de colaboração direta",
   };
 
   return {
@@ -119,7 +119,7 @@ function interpretRelationship(signals: CollectedSignals): RelationshipInterpret
       referenceSeniority: org.referenceSeniority,
       roleCompatibility: compat,
       isDirectRelationship: false,
-      reasoning: `Vinculo nao operacional: "${refRole}"`,
+      reasoning: `Vínculo não operacional: "${refRole}"`,
     };
   }
 
@@ -185,10 +185,10 @@ function interpretRelationship(signals: CollectedSignals): RelationshipInterpret
     indirect_manager: "Gestor indireto",
     subordinate: "Subordinado",
     same_team_peer: "Par da mesma equipe",
-    other_area_peer: "Colega de outra area",
+    other_area_peer: "Colega de outra área",
     founder_executive: "Founder/Executivo",
-    non_operational: "Vinculo nao operacional",
-    no_overlap: "Sem sobreposicao",
+    non_operational: "Vínculo não operacional",
+    no_overlap: "Sem sobreposição",
     insufficient_data: "Dados insuficientes",
   };
 
@@ -215,10 +215,10 @@ function interpretHierarchy(signals: CollectedSignals, relInterp: RelationshipIn
   }
 
   const labels: Record<HierarchyClassification, string> = {
-    direct: "Relacao hierarquica direta (gestor/subordinado)",
-    close: "Proximidade hierarquica (1 nivel de diferenca)",
-    peer: "Mesmo nivel hierarquico",
-    distant: "Distancia hierarquica significativa (2+ niveis)",
+    direct: "Relação hierárquica direta (gestor/subordinado)",
+    close: "Proximidade hierárquica (1 nível de diferença)",
+    peer: "Mesmo nível hierárquico",
+    distant: "Distância hierárquica significativa (2+ níveis)",
   };
 
   return {
@@ -278,16 +278,16 @@ function interpretDensity(signals: CollectedSignals): DensityInterpretation {
   let reasoning: string;
   if (!info.applied) {
     reasoning = info.companySize === null
-      ? "Tamanho da empresa desconhecido, modificador nao aplicado"
+      ? "Tamanho da empresa desconhecido, modificador não aplicado"
       : info.companySize <= 0
-        ? "Tamanho da empresa invalido"
-        : "Tier 4 (sem evidencia): modificador de densidade nao aplicado";
+        ? "Tamanho da empresa inválido"
+        : "Tier 4 (sem evidência): modificador de densidade não aplicado";
   } else if (info.modifier > 1.0) {
-    reasoning = `Empresa pequena (~${info.companySize} pessoas): maior probabilidade de convivencia`;
+    reasoning = `Empresa pequena (~${info.companySize} pessoas): maior probabilidade de convivência`;
   } else if (info.modifier < 1.0) {
-    reasoning = `Empresa grande (~${info.companySize} pessoas): menor probabilidade de convivencia`;
+    reasoning = `Empresa grande (~${info.companySize} pessoas): menor probabilidade de convivência`;
   } else {
-    reasoning = "Tamanho medio: probabilidade neutra";
+    reasoning = "Tamanho médio: probabilidade neutra";
   }
 
   return { companySize: info.companySize, modifier: info.modifier, applied: info.applied, reasoning };
@@ -302,7 +302,7 @@ function interpretRecency(signals: CollectedSignals): RecencyInterpretation {
     if (hasCurrentAtTarget) {
       return { yearsSinceDeparture: 0, classification: "recent", reasoning: "Ainda na empresa" };
     }
-    return { yearsSinceDeparture: null, classification: "unknown", reasoning: "Data de saida desconhecida" };
+    return { yearsSinceDeparture: null, classification: "unknown", reasoning: "Data de saída desconhecida" };
   }
 
   const latest = endDates.sort().reverse()[0];
@@ -319,11 +319,11 @@ function interpretRecency(signals: CollectedSignals): RecencyInterpretation {
   else classification = "very_distant";
 
   const labels: Record<RecencyClassification, string> = {
-    recent: `Saiu ha menos de 1 ano (${rounded} anos)`,
-    moderate: `Saiu ha ${rounded} anos (memorias razoaveis)`,
-    distant: `Saiu ha ${rounded} anos (memorias menos confiaveis)`,
-    very_distant: `Saiu ha ${rounded} anos (valor reduzido como referencia)`,
-    unknown: "Data de saida desconhecida",
+    recent: `Saiu há menos de 1 ano (${rounded} anos)`,
+    moderate: `Saiu há ${rounded} anos (memórias razoáveis)`,
+    distant: `Saiu há ${rounded} anos (memórias menos confiáveis)`,
+    very_distant: `Saiu há ${rounded} anos (valor reduzido como referência)`,
+    unknown: "Data de saída desconhecida",
   };
 
   return { yearsSinceDeparture: rounded, classification, reasoning: labels[classification] };
@@ -335,20 +335,20 @@ function interpretReliability(signals: CollectedSignals, collabInterp: Collabora
 
   if (collabInterp.hasBidirectional && signals.dataQuality.hasDescriptions) {
     classification = "high";
-    factors.push("Evidencia bidirecional confirmada");
-    factors.push("Descricoes de experiencia disponiveis");
+    factors.push("Evidência bidirecional confirmada");
+    factors.push("Descrições de experiência disponíveis");
   } else if (collabInterp.evidenceTier <= 2 && signals.dataQuality.hasCompleteDates) {
     classification = "good";
-    factors.push(`Evidencia Tier ${collabInterp.evidenceTier}`);
-    factors.push("Datas de experiencia completas");
+    factors.push(`Evidência Tier ${collabInterp.evidenceTier}`);
+    factors.push("Datas de experiência completas");
   } else if (collabInterp.evidenceTier === 3) {
     classification = "moderate";
-    factors.push("Evidencia indireta (Tier 3)");
-    if (!signals.dataQuality.hasDescriptions) factors.push("Sem descricoes de experiencia");
+    factors.push("Evidência indireta (Tier 3)");
+    if (!signals.dataQuality.hasDescriptions) factors.push("Sem descrições de experiência");
   } else {
     classification = "low";
-    factors.push("Sem evidencia textual (Tier 4)");
-    if (!signals.dataQuality.hasDescriptions) factors.push("Sem descricoes de experiencia");
+    factors.push("Sem evidência textual (Tier 4)");
+    if (!signals.dataQuality.hasDescriptions) factors.push("Sem descrições de experiência");
     if (!signals.dataQuality.hasCompleteDates) factors.push("Datas incompletas");
   }
 
@@ -361,12 +361,14 @@ function interpretReliability(signals: CollectedSignals, collabInterp: Collabora
 
 function interpretEligibility(
   overlapInterp: OverlapInterpretation,
+  functionalFitInterp: FunctionalFitInterpretation,
+  collaborationInterp: CollaborationInterpretation,
   signals: CollectedSignals,
 ): EligibilityInterpretation {
   if (overlapInterp.isEliminatory) {
     return {
       eligible: false,
-      exclusionReason: `Sobreposicao insuficiente: ${overlapInterp.overlapMonths} meses (minimo 3)`,
+      exclusionReason: `Sobreposição insuficiente: ${overlapInterp.overlapMonths} meses (mínimo 3)`,
       exclusionRule: "R2",
     };
   }
@@ -374,8 +376,29 @@ function interpretEligibility(
   if (signals.history.totalMonthsAtTarget === 0 && !signals.orgStructure.isNonOperational) {
     return {
       eligible: false,
-      exclusionReason: "Sem sobreposicao temporal na empresa-alvo",
+      exclusionReason: "Sem sobreposição temporal na empresa-alvo",
       exclusionRule: "R2",
+    };
+  }
+
+  if (signals.history.experiencesAtTarget.length === 0) {
+    return {
+      eligible: false,
+      exclusionReason: "Referência sem experiência registrada na empresa-alvo",
+      exclusionRule: "R3",
+    };
+  }
+
+  const weakEvidence = collaborationInterp.evidenceTier >= 3;
+  const unknownFunction = functionalFitInterp.classification === "insufficient_data";
+  const minimalOverlap = overlapInterp.classification === "minimal";
+  const notFounder = !signals.orgStructure.isFounder;
+
+  if (weakEvidence && unknownFunction && minimalOverlap && notFounder) {
+    return {
+      eligible: false,
+      exclusionReason: "Qualidade insuficiente: sem evidência forte, função não reconhecida e sobreposição mínima",
+      exclusionRule: "R4",
     };
   }
 
@@ -392,7 +415,7 @@ export function interpretSignals(signals: CollectedSignals): InterpretedProfile 
   const density = interpretDensity(signals);
   const recency = interpretRecency(signals);
   const reliability = interpretReliability(signals, collaboration);
-  const eligibility = interpretEligibility(overlap, signals);
+  const eligibility = interpretEligibility(overlap, functionalFit, collaboration, signals);
 
   return {
     signals,

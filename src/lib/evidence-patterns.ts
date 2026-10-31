@@ -69,7 +69,11 @@ export function mentionsName(text: string, fullName: string): boolean {
   const words = fullName.split(/\s+/).filter((w) => w.length > 2);
   if (words.length === 0) return false;
   const lower = text.toLowerCase();
-  return words.some((w) => lower.includes(w.toLowerCase()));
+  return words.some((w) => {
+    const wLower = w.toLowerCase();
+    const re = new RegExp(`\\b${wLower.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i");
+    return re.test(lower);
+  });
 }
 
 export function mentionsRole(text: string, role: string): boolean {
