@@ -12,10 +12,10 @@ const RELATIONSHIP_LABELS: Record<RelationshipType, string> = {
   indirect_manager: "Gestor indireto",
   subordinate: "Subordinado",
   same_team_peer: "Par da mesma equipe",
-  other_area_peer: "Colega de outra area",
+  other_area_peer: "Colega de outra área",
   founder_executive: "Founder/Executivo",
-  non_operational: "Vinculo nao operacional",
-  no_overlap: "Sem sobreposicao",
+  non_operational: "Vínculo não operacional",
+  no_overlap: "Sem sobreposição",
   insufficient_data: "Dados insuficientes",
 };
 
@@ -90,18 +90,18 @@ function buildJustification(profile: InterpretedProfile): Justification {
 
   let whyFound: string;
   if (i.collaboration.classification === "confirmed") {
-    whyFound = `${name} trabalhou como ${role} na ${company} durante ${months} meses no mesmo periodo que o candidato. Ambos descrevem trabalho conjunto em suas experiencias no LinkedIn.`;
+    whyFound = `${name} trabalhou como ${role} na ${company} durante ${months} meses no mesmo período que o candidato. Ambos descrevem trabalho conjunto em suas experiências no LinkedIn.`;
   } else if (i.collaboration.classification === "strong") {
-    whyFound = `${name} trabalhou como ${role} na ${company} durante ${months} meses no mesmo periodo que o candidato. Ha evidencia direta de trabalho conjunto.`;
+    whyFound = `${name} trabalhou como ${role} na ${company} durante ${months} meses no mesmo período que o candidato. Há evidência direta de trabalho conjunto.`;
   } else if (s.orgStructure.isFounder) {
     const sizeNote = s.companyContext.companySize
-      ? ` Em uma empresa de ~${s.companyContext.companySize} pessoas, e altamente provavel que tenham interagido.`
+      ? ` Em uma empresa de ~${s.companyContext.companySize} pessoas, é altamente provável que tenham interagido.`
       : "";
-    whyFound = `${name} e fundador(a) da ${company}, empresa onde o candidato trabalhou por ${months} meses.${sizeNote}`;
+    whyFound = `${name} é fundador(a) da ${company}, empresa onde o candidato trabalhou por ${months} meses.${sizeNote}`;
   } else if (i.relationship.type === "direct_manager") {
-    whyFound = `${name} atuou como ${role} na ${company}, cargo de lideranca da funcao do candidato, com ${months} meses de sobreposicao.`;
+    whyFound = `${name} atuou como ${role} na ${company}, cargo de liderança da função do candidato, com ${months} meses de sobreposição.`;
   } else {
-    whyFound = `${name} trabalhou como ${role} na ${company} durante o mesmo periodo que o candidato (${months} meses de sobreposicao).`;
+    whyFound = `${name} trabalhou como ${role} na ${company} durante o mesmo período que o candidato (${months} meses de sobreposição).`;
   }
 
   const supportingSignals: SupportingSignal[] = [];
@@ -110,18 +110,18 @@ function buildJustification(profile: InterpretedProfile): Justification {
     if (i.collaboration.hasBidirectional) {
       supportingSignals.push({
         category: "evidencia_textual",
-        description: "Evidencia bidirecional: candidato e referencia mencionam trabalho conjunto",
+        description: "Evidência bidirecional: candidato e referência mencionam trabalho conjunto",
         strength: "strong",
         source: "explicit",
       });
     } else {
       const ev = s.relationEvidence;
       const direction = ev.items.find((item) => item.source === "candidate_description")
-        ? "candidato menciona a referencia"
-        : "referencia menciona o candidato";
+        ? "candidato menciona a referência"
+        : "referência menciona o candidato";
       supportingSignals.push({
         category: "evidencia_textual",
-        description: `Evidencia direta: ${direction}`,
+        description: `Evidência direta: ${direction}`,
         strength: "strong",
         source: "explicit",
       });
@@ -129,7 +129,7 @@ function buildJustification(profile: InterpretedProfile): Justification {
   } else if (i.collaboration.evidenceTier === 3) {
     supportingSignals.push({
       category: "evidencia_textual",
-      description: "Indicios indiretos de trabalho conjunto encontrados nas descricoes",
+      description: "Indícios indiretos de trabalho conjunto encontrados nas descrições",
       strength: "moderate",
       source: "inferred",
     });
@@ -138,7 +138,7 @@ function buildJustification(profile: InterpretedProfile): Justification {
   if (i.functionalFit.classification === "high" || i.functionalFit.classification === "good") {
     supportingSignals.push({
       category: "compatibilidade_funcional",
-      description: `${role} tem ${i.functionalFit.classification === "high" ? "alta" : "boa"} compatibilidade com a funcao do candidato`,
+      description: `${role} tem ${i.functionalFit.classification === "high" ? "alta" : "boa"} compatibilidade com a função do candidato`,
       strength: i.functionalFit.classification === "high" ? "strong" : "moderate",
       source: "inferred",
     });
@@ -152,7 +152,7 @@ function buildJustification(profile: InterpretedProfile): Justification {
     };
     supportingSignals.push({
       category: "tempo_de_convivencia",
-      description: `${months} meses de sobreposicao (periodo ${labels[i.overlap.classification] ?? i.overlap.classification})`,
+      description: `${months} meses de sobreposição (período ${labels[i.overlap.classification] ?? i.overlap.classification})`,
       strength: i.overlap.classification === "extensive" || i.overlap.classification === "substantial" ? "strong" : "moderate",
       source: "explicit",
     });
@@ -161,7 +161,7 @@ function buildJustification(profile: InterpretedProfile): Justification {
   if (i.intensity.densityEffect === "amplifies") {
     supportingSignals.push({
       category: "contexto_empresa",
-      description: `Empresa de ~${s.companyContext.companySize} pessoas: alta probabilidade de convivencia direta`,
+      description: `Empresa de ~${s.companyContext.companySize} pessoas: alta probabilidade de convivência direta`,
       strength: "moderate",
       source: "explicit",
     });
@@ -181,44 +181,44 @@ function buildJustification(profile: InterpretedProfile): Justification {
 
   if (i.collaboration.evidenceTier <= 2) {
     if (i.collaboration.hasBidirectional) {
-      explicit.push("Ambos mencionam trabalho conjunto em suas descricoes");
+      explicit.push("Ambos mencionam trabalho conjunto em suas descrições");
     } else {
-      explicit.push("Evidencia textual de trabalho conjunto encontrada");
+      explicit.push("Evidência textual de trabalho conjunto encontrada");
     }
   }
   if (s.dataQuality.hasCompleteDates) {
-    explicit.push("Periodo de sobreposicao confirmado pelas datas de experiencia");
+    explicit.push("Período de sobreposição confirmado pelas datas de experiência");
   }
   if (s.orgStructure.isFounder) {
-    explicit.push("Identificado(a) como fundador(a) pelo titulo no LinkedIn");
+    explicit.push("Identificado(a) como fundador(a) pelo título no LinkedIn");
   }
 
   if (i.relationship.type === "direct_manager" && !s.orgStructure.isFounder) {
-    inferred.push("Classificacao como gestor direto baseada nos titulos dos cargos");
+    inferred.push("Classificação como gestor direto baseada nos títulos dos cargos");
   }
   if (i.functionalFit.classification === "high" || i.functionalFit.classification === "good") {
-    inferred.push("Compatibilidade funcional inferida da classificacao dos cargos");
+    inferred.push("Compatibilidade funcional inferida da classificação dos cargos");
   }
 
   const limitations: string[] = [];
 
   if (i.collaboration.classification === "not_found") {
-    limitations.push("Nenhuma evidencia textual de trabalho conjunto encontrada");
+    limitations.push("Nenhuma evidência textual de trabalho conjunto encontrada");
   }
   if (i.functionalFit.classification === "low") {
-    limitations.push(`${s.functionalFit.candidateArea ?? "?"} e ${s.functionalFit.referenceArea ?? "?"} sao areas sem relacao funcional direta`);
+    limitations.push(`${s.functionalFit.candidateArea ?? "?"} e ${s.functionalFit.referenceArea ?? "?"} são áreas sem relação funcional direta`);
   }
   if (i.functionalFit.classification === "insufficient_data") {
-    limitations.push("Cargos nao reconhecidos: compatibilidade funcional nao pode ser avaliada");
+    limitations.push("Cargos não reconhecidos: compatibilidade funcional não pode ser avaliada");
   }
   if (s.companyContext.companySize === null) {
     limitations.push("Tamanho da empresa desconhecido");
   }
   if (!s.dataQuality.hasDescriptions) {
-    limitations.push("Sem descricoes de experiencia para analise");
+    limitations.push("Sem descrições de experiência para análise");
   }
   if (i.relationship.type !== "non_operational" && !i.relationship.isDirectRelationship) {
-    limitations.push("Estrutura hierarquica exata nao confirmada alem dos titulos");
+    limitations.push("Estrutura hierárquica exata não confirmada além dos títulos");
   }
 
   return { whyFound, supportingSignals, evidenceQuality: { explicit, inferred }, limitations };
@@ -251,7 +251,7 @@ export function buildRecommendation(
       relationshipType: i.relationship.type,
       relationshipLabel: RELATIONSHIP_LABELS[i.relationship.type] ?? i.relationship.type,
       overlapMonths: months,
-      period: months > 0 ? `${months} meses de sobreposicao` : "",
+      period: months > 0 ? `${months} meses de sobreposição` : "",
       justification,
       summary: {
         overlapClassification: i.overlap.classification,
