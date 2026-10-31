@@ -723,3 +723,157 @@ describe("Full Pipeline V2 (end-to-end)", () => {
     expect(allRecs.length).toBeGreaterThan(0);
   });
 });
+
+describe("Independent Dimensions (potentialQuality, evidenceStrength, assessmentConfidence)", () => {
+  function getFirstRef(candidate: CandidateProfile, reference: ReferenceCandidate, companyUrn: string, companySize: number | null = null) {
+    const result = runPipelineV2(candidate, [reference], companyUrn, companySize);
+    const all = [
+      ...result.recommendation.groups.recommended,
+      ...result.recommendation.groups.possible,
+      ...result.recommendation.groups.other,
+    ];
+    return all[0];
+  }
+
+  it("dimensions object exists with 3 scores", () => {
+    const ref = getFirstRef(makeCandidate(), makeReference(), "company:TARGET");
+    expect(ref.dimensions).toBeDefined();
+    expect(ref.dimensions.potentialQuality).toBeTypeOf("number");
+    expect(ref.dimensions.evidenceStrength).toBeTypeOf("number");
+    expect(ref.dimensions.assessmentConfidence).toBeTypeOf("number");
+  });
+
+  it("all scores are between 0 and 100", () => {
+    const ref = getFirstRef(makeCandidate(), makeReference(), "company:TARGET");
+    for (const key of ["potentialQuality", "evidenceStrength", "assessmentConfidence"] as const) {
+      expect(ref.dimensions[key]).toBeGreaterThanOrEqual(0);
+      expect(ref.dimensions[key]).toBeLessThanOrEqual(100);
+    }
+  });
+
+  it("strong evidence profile has high evidenceStrength", () => {
+    const ref = getFirstRef(makeCandidate(), makeReference(), "company:TARGET");
+    expect(ref.dimensions.evidenceStrength).toBeGreaterThanOrEqual(50);
+  });
+
+  it("weak evidence profile has low evidenceStrength", () => {
+    const candidate = makeCandidate({
+      experience: [
+        ...makeCandidate().experience.slice(0, 1),
+        exp({
+          company: { urn: "company:TARGET", name: "Empresa Alvo", alias: undefined },
+          position: "Sales Lead",
+          startDate: "2021-01",
+          endDate: "2023-12",
+        }),
+      ],
+    });
+    const reference = makeReference({
+      name: "Sem Evidencia",
+      urn: "ref-no-ev",
+      experience: [
+        exp({
+          company: { urn: "company:TARGET", name: "Empresa Alvo", alias: undefined },
+          position: "Backend Developer",
+          startDate: "2021-06",
+          endDate: "2023-06",
+        }),
+      ],
+    });
+    const ref = getFirstRef(candidate, reference, "company:TARGET");
+    expect(ref.dimensions.evidenceStrength).toBeLessThan(30);
+  });
+
+  it("high functional fit increases potentialQuality", () => {
+    const sameFn = getFirstRef(makeCandidate(), makeReference(), "company:TARGET");
+    const diffFnCandidate = makeCandidate({
+      experience: [
+        ...makeCandidate().experience.slice(0, 1),
+        exp({
+          company: { urn: "company:TARGET", name: "Empresa Alvo", alias: undefined },
+          position: "Sales Lead",
+          startDate: "2021-01",
+          endDate: "2023-12",
+        }),
+      ],
+    });
+    const diffFnRef = makeReference({
+      name: "Diff Area",
+      urn: "ref-diff",
+      experience: [
+        exp({
+          company: { urn: "company:TARGET", name: "Empresa Alvo", alias: undefined },
+          position: "Legal Counsel",
+          startDate: "2021-01",
+          endDate: "2023-12",
+        }),
+      ],
+    });
+    const diffFn = getFirstRef(diffFnCandidate, diffFnRef, "company:TARGET");
+    expect(sameFn.dimensions.potentialQuality).toBeGreaterThan(diffFn.dimensions.potentialQuality);
+  });
+
+  it("complete data increases assessmentConfidence", () => {
+    const withDescriptions = getFirstRef(makeCandidate(), makeReference(), "company:TARGET");
+    const noDescCandidate = makeCandidate({
+      experience: [
+        ...makeCandidate().experience.slice(0, 1),
+        exp({
+          company: { urn: "company:TARGET", name: "Empresa Alvo", alias: undefined },
+          position: "Sales Lead",
+          startDate: "2021-01",
+          endDate: "2023-12",
+        }),
+      ],
+    });
+    const noDescRef = makeReference({
+      name: "No Desc",
+      urn: "ref-nodesc",
+      experience: [
+        exp({
+          company: { urn: "company:TARGET", name: "Empresa Alvo", alias: undefined },
+          position: "Sales Manager",
+          startDate: "2021-01",
+          endDate: "2023-12",
+        }),
+      ],
+    });
+    const withoutDescriptions = getFirstRef(noDescCandidate, noDescRef, "company:TARGET");
+    expect(withDescriptions.dimensions.assessmentConfidence).toBeGreaterThan(withoutDescriptions.dimensions.assessmentConfidence);
+  });
+
+  it("dimensions are independent from group assignment", () => {
+    const ref = getFirstRef(makeCandidate(), makeReference(), "company:TARGET");
+    expect(ref.group).toBeDefined();
+    expect(ref.dimensions.potentialQuality).not.toBe(ref.dimensions.evidenceStrength);
+  });
+
+  it("density modifier affects potentialQuality", () => {
+    const candidate = makeCandidate({
+      experience: [
+        ...makeCandidate().experience.slice(0, 1),
+        exp({
+          company: { urn: "company:TARGET", name: "Empresa Alvo", alias: undefined },
+          position: "Sales Lead",
+          startDate: "2021-01",
+          endDate: "2023-12",
+        }),
+      ],
+    });
+    const reference = makeReference({
+      name: "Dense Ref",
+      urn: "ref-dense",
+      experience: [
+        exp({
+          company: { urn: "company:TARGET", name: "Empresa Alvo", alias: undefined },
+          position: "Sales Manager",
+          startDate: "2021-01",
+          endDate: "2023-12",
+        }),
+      ],
+    });
+    const withSize = getFirstRef(candidate, reference, "company:TARGET", 15);
+    const noSize = getFirstRef(candidate, reference, "company:TARGET", null);
+    expect(withSize.dimensions.potentialQuality).toBeGreaterThanOrEqual(noSize.dimensions.potentialQuality);
+  });
+});

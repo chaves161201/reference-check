@@ -2,6 +2,7 @@ import type { InterpretedProfile } from "../interpretation/interpretation-types"
 import type {
   RecommendationGroup,
   RecommendedReference,
+  DimensionScores,
   Justification,
   SupportingSignal,
 } from "./recommendation-types";
@@ -224,6 +225,45 @@ function buildJustification(profile: InterpretedProfile): Justification {
   return { whyFound, supportingSignals, evidenceQuality: { explicit, inferred }, limitations };
 }
 
+function calculateDimensions(profile: InterpretedProfile): DimensionScores {
+  const i = profile.interpretations;
+  const s = profile.signals;
+
+  // potentialQuality: overlap + functionalFit + hierarchy + density
+  let pq = 0;
+  const overlapMap: Record<string, number> = { extensive: 30, substantial: 25, moderate: 18, minimal: 8, insufficient: 0 };
+  pq += overlapMap[i.overlap.classification] ?? 0;
+  const fitMap: Record<string, number> = { high: 30, good: 22, partial: 12, low: 5, unknown: 0, insufficient_data: 0 };
+  pq += fitMap[i.functionalFit.classification] ?? 0;
+  const hierMap: Record<string, number> = { direct: 25, close: 18, peer: 12, distant: 5 };
+  pq += hierMap[i.hierarchy.classification] ?? 0;
+  if (i.density.modifier > 0) pq += Math.min(Math.round(i.density.modifier * 15), 15);
+  pq = Math.min(pq, 100);
+
+  // evidenceStrength: tier + bidirectional + sources + collaboration
+  let es = 0;
+  const tierMap: Record<number, number> = { 1: 45, 2: 35, 3: 18, 4: 5 };
+  es += tierMap[i.collaboration.evidenceTier] ?? 0;
+  if (i.collaboration.hasBidirectional) es += 20;
+  es += Math.min(i.collaboration.independentSources * 10, 20);
+  const collabMap: Record<string, number> = { confirmed: 15, strong: 12, probable: 8, possible: 4, not_found: 0 };
+  es += collabMap[i.collaboration.classification] ?? 0;
+  es = Math.min(es, 100);
+
+  // assessmentConfidence: reliability + data completeness
+  let ac = 0;
+  const relMap: Record<string, number> = { high: 35, good: 25, moderate: 15, low: 5 };
+  ac += relMap[i.reliability.classification] ?? 0;
+  if (s.dataQuality.hasCompleteDates) ac += 20;
+  if (s.dataQuality.hasDescriptions) ac += 15;
+  if (s.companyContext.companySize !== null) ac += 10;
+  if (i.overlap.overlapMonths > 0) ac += 10;
+  if (i.functionalFit.classification !== "insufficient_data" && i.functionalFit.classification !== "unknown") ac += 10;
+  ac = Math.min(ac, 100);
+
+  return { potentialQuality: pq, evidenceStrength: es, assessmentConfidence: ac };
+}
+
 export function buildRecommendation(
   profiles: InterpretedProfile[],
 ): RecommendedReference[] {
@@ -235,6 +275,7 @@ export function buildRecommendation(
     const group = classifyGroup(profile);
     const sortKey = calculateSortKey(profile);
     const justification = buildJustification(profile);
+    const dimensions = calculateDimensions(profile);
     const s = profile.signals;
     const i = profile.interpretations;
 
@@ -253,6 +294,7 @@ export function buildRecommendation(
       overlapMonths: months,
       period: months > 0 ? `${months} meses de sobreposição` : "",
       justification,
+      dimensions,
       summary: {
         overlapClassification: i.overlap.classification,
         functionalFitClassification: i.functionalFit.classification,
