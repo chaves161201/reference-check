@@ -663,4 +663,63 @@ describe("Full Pipeline V2 (end-to-end)", () => {
     expect(rec.justification.supportingSignals.length).toBeGreaterThan(0);
     expect(rec.justification.evidenceQuality.explicit.length + rec.justification.evidenceQuality.inferred.length).toBeGreaterThan(0);
   });
+
+  it("R4: filters out weak references (no evidence + unknown role + minimal overlap)", () => {
+    const candidate = makeCandidate();
+    const weakRef: ReferenceCandidate = {
+      urn: "ref-weak",
+      name: "Enrico Scarpelli",
+      headline: "Vendite",
+      url: "https://linkedin.com/in/enrico",
+      currentCompany: null,
+      experience: [
+        exp({
+          company: { urn: "company:TARGET", name: "Empresa Alvo", alias: undefined },
+          position: "Vendite",
+          startDate: "2022-01",
+          endDate: "2022-04",
+        }),
+      ],
+    };
+
+    const result = runPipelineV2(candidate, [weakRef], "company:TARGET");
+
+    const allRecs = [
+      ...result.recommendation.groups.recommended,
+      ...result.recommendation.groups.possible,
+      ...result.recommendation.groups.other,
+    ];
+    expect(allRecs).toHaveLength(0);
+    expect(result.recommendation.filteredByOverlap.some(
+      (f) => f.name === "Enrico Scarpelli",
+    )).toBe(true);
+  });
+
+  it("R4: keeps weak evidence ref if overlap is moderate (7+ months)", () => {
+    const candidate = makeCandidate();
+    const ref: ReferenceCandidate = {
+      urn: "ref-moderate",
+      name: "Unknown Person",
+      headline: "Vendite",
+      url: "https://linkedin.com/in/unknown",
+      currentCompany: null,
+      experience: [
+        exp({
+          company: { urn: "company:TARGET", name: "Empresa Alvo", alias: undefined },
+          position: "Vendite",
+          startDate: "2021-06",
+          endDate: "2022-06",
+        }),
+      ],
+    };
+
+    const result = runPipelineV2(candidate, [ref], "company:TARGET");
+
+    const allRecs = [
+      ...result.recommendation.groups.recommended,
+      ...result.recommendation.groups.possible,
+      ...result.recommendation.groups.other,
+    ];
+    expect(allRecs.length).toBeGreaterThan(0);
+  });
 });
