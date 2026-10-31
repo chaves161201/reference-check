@@ -7,8 +7,8 @@ export default function Home() {
     <>
       <Header />
       <main className="flex-1">
-        <section className="mx-auto max-w-xl px-6 pt-16 pb-20 sm:pt-24">
-          <div className="text-center mb-10">
+        <section className="mx-auto max-w-2xl px-6 pt-16 pb-20 sm:pt-24">
+          <div className="text-center mb-10 max-w-lg mx-auto">
             <h1 className="text-2xl font-semibold tracking-tight text-stone-900 sm:text-3xl">
               Descubra quem pode falar sobre a trajetória profissional de
               alguém.

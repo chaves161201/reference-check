@@ -3,7 +3,7 @@ import Link from "next/link";
 export function Header() {
   return (
     <header className="w-full border-b border-stone-200">
-      <div className="mx-auto flex max-w-3xl items-center justify-between px-6 py-5">
+      <div className="mx-auto flex max-w-2xl items-center justify-between px-6 py-5">
         <Link href="/" className="flex items-center gap-2.5">
           <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-stone-900">
             <svg
