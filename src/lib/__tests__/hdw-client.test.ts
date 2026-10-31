@@ -195,7 +195,25 @@ describe("searchByCompany", () => {
     expect(secondUrl).toContain("/api/linkedin/user");
   });
 
-  it("keeps all profiles when enrichment is needed (enriches with URL, keeps without)", async () => {
+  it("enriches only profiles without experience (per-profile, not all-or-nothing)", async () => {
+    const withExp = { ...realProfile, name: "Has Experience", url: "https://linkedin.com/in/has-exp" };
+    const withoutExp = { ...realProfile, name: "No Experience", experience: [], url: "https://linkedin.com/in/no-exp" };
+
+    mockFetch.mockResolvedValueOnce(
+      jsonResponse({ items: [withExp, withoutExp], total: 2 }),
+    );
+    mockFetch.mockResolvedValueOnce(
+      jsonResponse({ items: [{ ...realProfile, name: "Enriched" }] }),
+    );
+
+    const result = await searchByCompany("69919019");
+    expect(mockFetch).toHaveBeenCalledTimes(2);
+    expect(result).toHaveLength(2);
+    expect(result.find((r) => r.name === "Has Experience")).toBeDefined();
+    expect(result.find((r) => r.name === "Enriched")).toBeDefined();
+  });
+
+  it("drops profiles without experience AND without URL (unenrichable)", async () => {
     const withUrl = { ...realProfile, name: "Has URL", experience: [], url: "https://linkedin.com/in/has-url" };
     const noUrl = { ...realProfile, name: "No URL", experience: [], url: undefined };
 
@@ -207,9 +225,49 @@ describe("searchByCompany", () => {
     );
 
     const result = await searchByCompany("69919019");
-    expect(result).toHaveLength(2);
-    expect(result.find((r) => r.name === "Enriched")).toBeDefined();
-    expect(result.find((r) => r.name === "No URL")).toBeDefined();
+    expect(result).toHaveLength(1);
+    expect(result[0].name).toBe("Enriched");
+  });
+
+  it("normalizes linkedin_url and full_name from search results", async () => {
+    const normalizedItem = {
+      full_name: "Lucas Machado",
+      linkedin_url: "https://linkedin.com/in/lucasmachado",
+      title: "Software Engineer",
+      id: "fsd_profile:ABC123",
+    };
+
+    mockFetch.mockResolvedValueOnce(
+      jsonResponse({ items: [normalizedItem], total: 1 }),
+    );
+    mockFetch.mockResolvedValueOnce(
+      jsonResponse({ items: [{ ...realProfile, name: "Lucas Enriched" }] }),
+    );
+
+    const result = await searchByCompany("12999304");
+    expect(mockFetch).toHaveBeenCalledTimes(2);
+    const enrichCall = mockFetch.mock.calls[1];
+    const body = JSON.parse(enrichCall[1].body);
+    expect(body.user).toBe("https://linkedin.com/in/lucasmachado");
+    expect(result[0].name).toBe("Lucas Enriched");
+  });
+
+  it("parses id field into urn when urn object is missing", async () => {
+    const itemWithId = {
+      full_name: "Test User",
+      linkedin_url: "https://linkedin.com/in/test",
+      id: "fsd_profile:XYZ789",
+      experience: [realProfile.experience[0]],
+    };
+
+    mockFetch.mockResolvedValueOnce(
+      jsonResponse({ items: [itemWithId], total: 1 }),
+    );
+
+    const result = await searchByCompany("12345");
+    expect(result).toHaveLength(1);
+    expect(result[0].urn).toEqual({ type: "fsd_profile", value: "XYZ789" });
+    expect(result[0].name).toBe("Test User");
   });
 
   it("falls back to original profile when enrichment fails", async () => {

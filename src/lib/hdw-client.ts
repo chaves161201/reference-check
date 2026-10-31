@@ -1,4 +1,4 @@
-import type { HdwProfileResponse } from "./discovery";
+import type { HdwProfileResponse, HdwExperienceEntry, HdwUrn } from "./discovery";
 
 const HDW_BASE_URL = process.env.HDW_API_URL || "https://api.anysite.io";
 
@@ -45,6 +45,46 @@ function extractItems(data: unknown): HdwProfileResponse[] {
     if (Array.isArray(obj.data)) return obj.data;
   }
   return [];
+}
+
+function extractRawItems(data: unknown): Record<string, unknown>[] {
+  if (Array.isArray(data)) return data;
+  if (data && typeof data === "object") {
+    const obj = data as Record<string, unknown>;
+    if (Array.isArray(obj.items)) return obj.items;
+    if (Array.isArray(obj.data)) return obj.data;
+  }
+  return [];
+}
+
+function normalizeSearchItem(raw: Record<string, unknown>): HdwProfileResponse {
+  const name = ((raw.name ?? raw.full_name ?? "") as string);
+  const url = ((raw.url ?? raw.linkedin_url ?? "") as string);
+  const headline = ((raw.headline ?? raw.title ?? "") as string);
+  const alias = (raw.alias as string) || null;
+
+  let urn: HdwUrn | null = null;
+  if (raw.urn && typeof raw.urn === "object") {
+    urn = raw.urn as HdwUrn;
+  } else if (typeof raw.id === "string" && (raw.id as string).includes(":")) {
+    const parts = (raw.id as string).split(":");
+    urn = { type: parts[0], value: parts.slice(1).join(":") };
+  }
+
+  const experience = Array.isArray(raw.experience)
+    ? (raw.experience as HdwExperienceEntry[])
+    : [];
+
+  return {
+    name,
+    url,
+    headline,
+    alias,
+    urn,
+    experience,
+    follower_count: (raw.follower_count as number) ?? null,
+    connection_count: (raw.connection_count as number) ?? null,
+  };
 }
 
 export async function fetchProfile(
@@ -100,30 +140,35 @@ export async function searchByCompany(
     count,
   });
 
-  const items = extractItems(data);
+  const rawItems = extractRawItems(data);
+  const items = rawItems.map(normalizeSearchItem);
 
-  const needsEnrichment = items.length > 0 && items.every(
-    (item) => !item.experience || item.experience.length === 0,
-  );
+  if (items.length === 0) return [];
 
-  if (!needsEnrichment) return items;
+  const ready: HdwProfileResponse[] = [];
+  const needEnrichment: HdwProfileResponse[] = [];
 
-  const ranked = rankForEnrichment(items);
-  const toEnrich = ranked.slice(0, MAX_ENRICHMENT);
-  const skipped = new Set(ranked.slice(MAX_ENRICHMENT).map((i) => i.url));
-
-  const enriched: HdwProfileResponse[] = [];
-  for (const item of ranked) {
-    if (!item.url || skipped.has(item.url)) {
-      enriched.push(item);
-      continue;
-    }
-    try {
-      const full = await fetchProfile(item.url);
-      enriched.push(full);
-    } catch {
-      enriched.push(item);
+  for (const item of items) {
+    if (item.experience.length > 0) {
+      ready.push(item);
+    } else if (item.url) {
+      needEnrichment.push(item);
     }
   }
-  return enriched;
+
+  if (needEnrichment.length === 0) return ready;
+
+  const ranked = rankForEnrichment(needEnrichment);
+  const toEnrich = ranked.slice(0, MAX_ENRICHMENT);
+
+  for (const item of toEnrich) {
+    try {
+      const full = await fetchProfile(item.url);
+      ready.push(full);
+    } catch {
+      ready.push(item);
+    }
+  }
+
+  return ready;
 }
