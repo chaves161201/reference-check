@@ -21,6 +21,12 @@ export interface Justification {
   limitations: string[];
 }
 
+export interface DimensionScores {
+  potentialQuality: number;
+  evidenceStrength: number;
+  assessmentConfidence: number;
+}
+
 export interface RecommendedReference {
   id: string;
   name: string;
@@ -34,6 +40,7 @@ export interface RecommendedReference {
   overlapMonths: number;
   period: string;
   justification: Justification;
+  dimensions: DimensionScores;
   summary: {
     overlapClassification: string;
     functionalFitClassification: string;

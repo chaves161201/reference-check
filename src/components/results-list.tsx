@@ -52,6 +52,31 @@ function ExternalLinkIcon() {
   );
 }
 
+function DimensionBar({ label, value }: { label: string; value: number }) {
+  const clamped = Math.max(0, Math.min(100, value));
+  const color = clamped >= 70 ? "bg-stone-700" : clamped >= 40 ? "bg-stone-400" : "bg-stone-300";
+  return (
+    <div className="flex items-center gap-2">
+      <span className="text-[10px] text-stone-400 w-[72px] shrink-0 text-right">{label}</span>
+      <div className="flex-1 h-1 bg-stone-100 rounded-full overflow-hidden">
+        <div className={`h-full rounded-full ${color}`} style={{ width: `${clamped}%` }} />
+      </div>
+      <span className="text-[10px] text-stone-400 w-6 text-right">{clamped}</span>
+    </div>
+  );
+}
+
+function DimensionScores({ ref: r }: { ref: RecommendedReference }) {
+  if (!r.dimensions) return null;
+  return (
+    <div className="mt-2.5 space-y-1">
+      <DimensionBar label="Qualidade" value={r.dimensions.potentialQuality} />
+      <DimensionBar label="Evidência" value={r.dimensions.evidenceStrength} />
+      <DimensionBar label="Confiança" value={r.dimensions.assessmentConfidence} />
+    </div>
+  );
+}
+
 function PersonCard({ ref: r }: { ref: RecommendedReference }) {
   const [showDetail, setShowDetail] = useState(false);
 
@@ -90,6 +115,8 @@ function PersonCard({ ref: r }: { ref: RecommendedReference }) {
           <p className="mt-2 text-[13px] text-stone-600 leading-relaxed">
             {r.justification.whyFound}
           </p>
+
+          <DimensionScores ref={r} />
 
           {hasExpandedContent(r) && (
             <>
@@ -236,28 +263,34 @@ function CompanyAccordion({ group, defaultOpen }: { group: CompanyGroupV2; defau
 export function ResultsList({ results, meta }: Props) {
   const [othersOpen, setOthersOpen] = useState(false);
 
-  const recommended: CompanyGroupV2[] = [];
+  const recommendedGroups: CompanyGroupV2[] = [];
+  const possibleGroups: CompanyGroupV2[] = [];
   const others: RecommendedReference[] = [];
 
   for (const group of results) {
-    const recRefs = [...group.recommended, ...group.possible];
-    const otherRefs = group.other;
-
-    if (recRefs.length > 0) {
-      recommended.push({
+    if (group.recommended.length > 0) {
+      recommendedGroups.push({
         ...group,
-        recommended: recRefs,
+        recommended: group.recommended,
         possible: [],
         other: [],
       });
     }
-
-    others.push(...otherRefs);
+    if (group.possible.length > 0) {
+      possibleGroups.push({
+        ...group,
+        recommended: group.possible,
+        possible: [],
+        other: [],
+      });
+    }
+    others.push(...group.other);
   }
 
-  const totalRecommended = recommended.reduce((sum, g) => sum + g.recommended.length, 0);
+  const totalRecommended = recommendedGroups.reduce((sum, g) => sum + g.recommended.length, 0);
+  const totalPossible = possibleGroups.reduce((sum, g) => sum + g.recommended.length, 0);
   const hasOthers = others.length > 0;
-  const hasResults = totalRecommended > 0 || hasOthers;
+  const hasResults = totalRecommended > 0 || totalPossible > 0 || hasOthers;
 
   if (!hasResults) {
     return (
@@ -276,8 +309,8 @@ export function ResultsList({ results, meta }: Props) {
     <div className="mt-10 space-y-8">
       {meta && (
         <p className="text-sm text-stone-700">
-          {totalRecommended > 0
-            ? `${totalRecommended} referência${totalRecommended !== 1 ? "s" : ""} encontrada${totalRecommended !== 1 ? "s" : ""} para `
+          {(totalRecommended + totalPossible) > 0
+            ? `${totalRecommended + totalPossible} referência${(totalRecommended + totalPossible) !== 1 ? "s" : ""} encontrada${(totalRecommended + totalPossible) !== 1 ? "s" : ""} para `
             : "Resultados para "}
           <span className="font-semibold text-stone-900">{meta.candidateName}</span>
         </p>
@@ -289,8 +322,21 @@ export function ResultsList({ results, meta }: Props) {
             Referências recomendadas
           </h2>
           <div className="divide-y divide-stone-200">
-            {recommended.map((group) => (
+            {recommendedGroups.map((group) => (
               <CompanyAccordion key={group.companyUrn} group={group} defaultOpen={false} />
+            ))}
+          </div>
+        </section>
+      )}
+
+      {totalPossible > 0 && (
+        <section>
+          <h2 className="text-xs font-medium text-stone-400 uppercase tracking-wide mb-4">
+            Possíveis referências
+          </h2>
+          <div className="divide-y divide-stone-200">
+            {possibleGroups.map((group) => (
+              <CompanyAccordion key={`possible-${group.companyUrn}`} group={group} defaultOpen={false} />
             ))}
           </div>
         </section>
