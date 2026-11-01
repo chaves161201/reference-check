@@ -5,8 +5,9 @@ export const AREAS: Record<string, string[]> = {
   sales: [
     "sales", "vendas", "sdr", "bdr", "closer", "account executive", "ae",
     "comercial", "business development", "inside sales", "pre-sales",
-    "pre-vendas", "sales engineering", "sales enablement", "channel sales",
-    "revenue operations", "revops",
+    "pre-vendas", "pré-vendas", "sales engineering", "sales enablement",
+    "channel sales", "revenue operations", "revops", "outbound",
+    "new revenue", "new business", "hunter", "revenue",
   ],
   marketing: [
     "marketing", "growth", "content", "brand", "demand gen",
@@ -107,6 +108,11 @@ const DISAMBIGUATION: [string, string][] = [
   ["cloud security", "infosec"],
   ["revenue operations", "sales"],
   ["revops", "sales"],
+  ["outbound", "sales"],
+  ["new revenue", "sales"],
+  ["new business", "sales"],
+  ["pré-vendas", "sales"],
+  ["hunter", "sales"],
 ];
 
 const FOUNDER_RE = /\b(co-?)?found(er|ador)\b|\bsocio[- ]?fundador\b/i;

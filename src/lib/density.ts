@@ -6,13 +6,8 @@ export interface DensityInfo {
 
 export function calculateDensityModifier(
   companySize: number | null,
-  evidenceTier: number,
 ): DensityInfo {
   if (companySize === null || companySize <= 0) {
-    return { companySize, modifier: 1.0, applied: false };
-  }
-
-  if (evidenceTier >= 4) {
     return { companySize, modifier: 1.0, applied: false };
   }
 

@@ -89,7 +89,6 @@ export function runPipeline(
     if (relationship.type === "non_operational") {
       const densityInfo = calculateDensityModifier(
         companySize ?? null,
-        evidence.tier,
       );
 
       const fcScore = scoreFunctionalCompatibility(
@@ -133,7 +132,6 @@ export function runPipeline(
 
     const densityInfo = calculateDensityModifier(
       companySize ?? null,
-      evidence.tier,
     );
 
     const fcScore = scoreFunctionalCompatibility(

@@ -133,7 +133,7 @@ describe("12 cenarios de validacao", () => {
     expect(r.evidenceTier).toBe(4);
     expect(r.dimensions!.functionalCompatibility).toBe(90);
     expect(r.floorApplied).toBe(false);
-    expect(r.densityModifier).toBe(1.0);
+    expect(r.densityModifier).toBe(0.8);
   });
 
   it("C3: Founder como referencia, 24 meses, Tier 2 evidence", () => {

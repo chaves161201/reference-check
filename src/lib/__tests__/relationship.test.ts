@@ -95,8 +95,8 @@ describe("classifySeniority", () => {
     expect(classifySeniority("Head of Growth")).toBe("senior");
   });
 
-  it("classifies Coordenador as senior", () => {
-    expect(classifySeniority("Coordenador de Vendas")).toBe("senior");
+  it("classifies Coordenador as mid (coordination level, below Head/Gerente)", () => {
+    expect(classifySeniority("Coordenador de Vendas")).toBe("mid");
   });
 
   it("classifies Intern as junior", () => {

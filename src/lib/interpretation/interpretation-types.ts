@@ -25,12 +25,15 @@ export interface FunctionalFitInterpretation {
   reasoning: string;
 }
 
+export type EvidenceCategory = "A" | "B" | "C" | "D" | "E" | "F";
+
 export interface CollaborationInterpretation {
   classification: CollaborationClassification;
   evidenceTier: 1 | 2 | 3 | 4;
   evidenceScore: number;
   hasBidirectional: boolean;
   independentSources: number;
+  evidenceCategory: EvidenceCategory;
   reasoning: string;
 }
 

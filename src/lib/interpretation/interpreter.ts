@@ -20,8 +20,10 @@ import type {
   DensityEffect,
   RecencyClassification,
   ReliabilityClassification,
+  EvidenceCategory,
 } from "./interpretation-types";
 import type { RelationshipType, SeniorityLevel } from "../relationship";
+import { isCoordinationLevel } from "../relationship";
 import type { RelationshipTypeForScoring, RoleCompatibility } from "../scoring";
 import { calculateDensityModifier } from "../density";
 
@@ -77,23 +79,80 @@ function interpretFunctionalFit(signals: CollectedSignals): FunctionalFitInterpr
   return { classification, matrixScore, matchLevel, reasoning: labels[classification] };
 }
 
+function classifyEvidenceCategory(signals: CollectedSignals): EvidenceCategory {
+  const ev = signals.relationEvidence;
+  const org = signals.orgStructure;
+  const fit = signals.functionalFit;
+  const months = signals.history.totalMonthsAtTarget;
+
+  if (ev.tier <= 2) return "B";
+
+  const hierarchyAbove = org.hierarchyDirection === "above";
+  const sameOrRelatedArea = fit.roleCompatibility === "same_function" ||
+    fit.roleCompatibility === "direct_leadership" ||
+    fit.roleCompatibility === "area_leadership";
+  const moderateOverlap = months >= 7;
+
+  if (hierarchyAbove && sameOrRelatedArea && moderateOverlap) return "A";
+
+  const highFit = fit.matrixScore !== null && fit.matrixScore >= 60;
+  if (highFit && moderateOverlap) return "C";
+
+  const smallCompany = signals.companyContext.companySize !== null && signals.companyContext.companySize <= 100;
+  const relatedArea = fit.roleCompatibility === "related_area";
+  if ((smallCompany || relatedArea) && months >= 3) return "D";
+
+  if (months >= 3) return "E";
+
+  return "F";
+}
+
 function interpretCollaboration(signals: CollectedSignals): CollaborationInterpretation {
   const ev = signals.relationEvidence;
+  const org = signals.orgStructure;
+  const fit = signals.functionalFit;
+  const months = signals.history.totalMonthsAtTarget;
+  const evidenceCategory = classifyEvidenceCategory(signals);
+
   let classification: CollaborationClassification;
 
-  if (ev.tier === 1 && ev.hasBidirectional) classification = "confirmed";
-  else if (ev.tier === 1) classification = "strong";
-  else if (ev.tier === 2) classification = "probable";
-  else if (ev.tier === 3) classification = "possible";
-  else classification = "not_found";
+  if (ev.tier === 1 && ev.hasBidirectional) {
+    classification = "confirmed";
+  } else if (ev.tier === 1) {
+    classification = "strong";
+  } else if (ev.tier === 2) {
+    classification = "probable";
+  } else if (ev.tier === 3) {
+    classification = "possible";
+  } else if (evidenceCategory === "A") {
+    classification = "probable";
+  } else if (evidenceCategory === "C") {
+    classification = "possible";
+  } else if (evidenceCategory === "D" && org.isFounder) {
+    classification = "possible";
+  } else {
+    classification = "not_found";
+  }
 
-  const labels: Record<CollaborationClassification, string> = {
-    confirmed: "Colaboração confirmada: ambos descrevem trabalho conjunto",
-    strong: "Evidência forte: um confirma trabalho direto com identidade verificada",
-    probable: "Evidência provável: indícios fortes com identificação parcial",
-    possible: "Evidência possível: indícios indiretos encontrados",
-    not_found: "Sem evidência textual de colaboração direta",
-  };
+  const reasonParts: string[] = [];
+  if (ev.tier <= 2) {
+    const labels: Record<string, string> = {
+      confirmed: "Colaboração confirmada: ambos descrevem trabalho conjunto",
+      strong: "Evidência forte: um confirma trabalho direto com identidade verificada",
+      probable: "Evidência provável: indícios fortes com identificação parcial",
+    };
+    reasonParts.push(labels[classification] ?? "Evidência textual encontrada");
+  } else if (evidenceCategory === "A") {
+    reasonParts.push("Relação hierárquica identificável: senioridade superior na mesma área com sobreposição significativa");
+  } else if (evidenceCategory === "C") {
+    reasonParts.push("Relação profissional: compatibilidade funcional e sobreposição temporal indicam trabalho próximo");
+  } else if (evidenceCategory === "D") {
+    reasonParts.push("Relação contextual: contexto organizacional sugere interação");
+  } else if (months >= 3) {
+    reasonParts.push("Sem evidência direta de colaboração. Avaliação baseada em contexto organizacional");
+  } else {
+    reasonParts.push("Sinais insuficientes de colaboração");
+  }
 
   return {
     classification,
@@ -101,15 +160,19 @@ function interpretCollaboration(signals: CollectedSignals): CollaborationInterpr
     evidenceScore: ev.score,
     hasBidirectional: ev.hasBidirectional,
     independentSources: ev.independentSources,
-    reasoning: labels[classification],
+    evidenceCategory,
+    reasoning: reasonParts.join(". "),
   };
 }
 
 function interpretRelationship(signals: CollectedSignals): RelationshipInterpretation {
   const org = signals.orgStructure;
   const compat = signals.functionalFit.roleCompatibility;
-  const hasEvidence = signals.relationEvidence.tier <= 2;
+  const hasTextualEvidence = signals.relationEvidence.tier <= 2;
   const refRole = signals.history.experiencesAtTarget[0]?.position ?? "";
+  const candRole = signals.history.experiencesAtTarget.length > 0
+    ? (signals.functionalFit.candidateArea ? "" : "")
+    : "";
 
   if (org.isNonOperational) {
     return {
@@ -128,9 +191,12 @@ function interpretRelationship(signals: CollectedSignals): RelationshipInterpret
   let isDirectRelationship = false;
 
   const isExecutive = org.referenceSeniority === "executive";
+  const isRefSenior = org.referenceSeniority === "senior";
+  const isCandMidOrBelow = org.candidateSeniority === "mid" || org.candidateSeniority === "junior" || org.candidateSeniority === "unknown";
+  const sameOrRelatedFunction = compat === "same_function" || compat === "area_leadership" || compat === "direct_leadership";
 
   if (isExecutive && org.isFounder) {
-    if (hasEvidence) {
+    if (hasTextualEvidence) {
       type = "direct_manager";
       scoringType = "direct_manager";
       isDirectRelationship = true;
@@ -138,45 +204,49 @@ function interpretRelationship(signals: CollectedSignals): RelationshipInterpret
       type = "founder_executive";
       scoringType = "founder_executive";
     }
-  } else if (isExecutive && (hasEvidence || compat === "direct_leadership")) {
+  } else if (isExecutive && (hasTextualEvidence || compat === "direct_leadership")) {
     type = "direct_manager";
     scoringType = "direct_manager";
     isDirectRelationship = true;
-  } else {
-    const isSenior = (org.referenceSeniority === "executive" || org.referenceSeniority === "senior") &&
-      (org.candidateSeniority === "mid" || org.candidateSeniority === "junior" || org.candidateSeniority === "unknown");
-
-    if (isSenior) {
-      if (compat === "direct_leadership") {
-        type = "direct_manager";
-        scoringType = "direct_manager";
-        isDirectRelationship = true;
-      } else if (hasEvidence && (compat === "same_function" || compat === "area_leadership")) {
-        type = "direct_manager";
-        scoringType = "direct_manager";
-        isDirectRelationship = true;
-      } else if (compat === "area_leadership" || compat === "same_function") {
-        type = "indirect_manager";
-        scoringType = "indirect_manager";
-      } else {
-        type = "other_area_peer";
-        scoringType = "other_area_peer";
-      }
+  } else if (isExecutive && sameOrRelatedFunction) {
+    type = "indirect_manager";
+    scoringType = "indirect_manager";
+  } else if ((isExecutive || isRefSenior) && isCandMidOrBelow) {
+    if (compat === "direct_leadership") {
+      type = "direct_manager";
+      scoringType = "direct_manager";
+      isDirectRelationship = true;
+    } else if (hasTextualEvidence && sameOrRelatedFunction) {
+      type = "direct_manager";
+      scoringType = "direct_manager";
+      isDirectRelationship = true;
+    } else if (compat === "area_leadership" || compat === "same_function") {
+      type = "indirect_manager";
+      scoringType = "indirect_manager";
+    } else if (compat === "related_area") {
+      type = "other_area_peer";
+      scoringType = "other_area_peer";
     } else {
-      const isJunior = (org.candidateSeniority === "executive" || org.candidateSeniority === "senior") &&
-        (org.referenceSeniority === "mid" || org.referenceSeniority === "junior" || org.referenceSeniority === "unknown");
+      type = "other_area_peer";
+      scoringType = "other_area_peer";
+    }
+  } else {
+    const isJunior = (org.candidateSeniority === "executive" || org.candidateSeniority === "senior") &&
+      (org.referenceSeniority === "mid" || org.referenceSeniority === "junior" || org.referenceSeniority === "unknown");
 
-      if (isJunior) {
-        type = "subordinate";
-        scoringType = "subordinate";
-        isDirectRelationship = true;
-      } else if (compat === "same_function" || compat === "direct_leadership") {
-        type = "same_team_peer";
-        scoringType = "same_team_peer";
-      } else {
-        type = "other_area_peer";
-        scoringType = "other_area_peer";
-      }
+    if (isJunior) {
+      type = "subordinate";
+      scoringType = "subordinate";
+      isDirectRelationship = true;
+    } else if (compat === "same_function" || compat === "direct_leadership") {
+      type = "same_team_peer";
+      scoringType = "same_team_peer";
+    } else if (compat === "area_leadership") {
+      type = "same_team_peer";
+      scoringType = "same_team_peer";
+    } else {
+      type = "other_area_peer";
+      scoringType = "other_area_peer";
     }
   }
 
@@ -234,7 +304,7 @@ function interpretIntensity(
   overlapInterp: OverlapInterpretation,
   functionalInterp: FunctionalFitInterpretation,
 ): IntensityInterpretation {
-  const densityInfo = calculateDensityModifier(signals.companyContext.companySize, signals.relationEvidence.tier);
+  const densityInfo = calculateDensityModifier(signals.companyContext.companySize);
 
   let densityEffect: DensityEffect = "neutral";
   if (densityInfo.applied) {
@@ -273,15 +343,13 @@ function interpretIntensity(
 }
 
 function interpretDensity(signals: CollectedSignals): DensityInterpretation {
-  const info = calculateDensityModifier(signals.companyContext.companySize, signals.relationEvidence.tier);
+  const info = calculateDensityModifier(signals.companyContext.companySize);
 
   let reasoning: string;
   if (!info.applied) {
     reasoning = info.companySize === null
       ? "Tamanho da empresa desconhecido, modificador não aplicado"
-      : info.companySize <= 0
-        ? "Tamanho da empresa inválido"
-        : "Tier 4 (sem evidência): modificador de densidade não aplicado";
+      : "Tamanho da empresa inválido";
   } else if (info.modifier > 1.0) {
     reasoning = `Empresa pequena (~${info.companySize} pessoas): maior probabilidade de convivência`;
   } else if (info.modifier < 1.0) {
@@ -341,13 +409,25 @@ function interpretReliability(signals: CollectedSignals, collabInterp: Collabora
     classification = "good";
     factors.push(`Evidência Tier ${collabInterp.evidenceTier}`);
     factors.push("Datas de experiência completas");
+  } else if (collabInterp.evidenceCategory === "A" || collabInterp.evidenceCategory === "B") {
+    classification = "good";
+    factors.push(`Categoria de evidência ${collabInterp.evidenceCategory}`);
+    if (signals.dataQuality.hasCompleteDates) factors.push("Datas de experiência completas");
+  } else if (collabInterp.evidenceCategory === "C") {
+    classification = "moderate";
+    factors.push("Relação profissional identificada por compatibilidade funcional e temporal");
+    if (signals.dataQuality.hasCompleteDates) factors.push("Datas completas");
+  } else if (collabInterp.evidenceCategory === "D") {
+    classification = "moderate";
+    factors.push("Relação contextual: contexto organizacional");
+    if (!signals.dataQuality.hasDescriptions) factors.push("Sem descrições de experiência");
   } else if (collabInterp.evidenceTier === 3) {
     classification = "moderate";
     factors.push("Evidência indireta (Tier 3)");
     if (!signals.dataQuality.hasDescriptions) factors.push("Sem descrições de experiência");
   } else {
     classification = "low";
-    factors.push("Sem evidência textual (Tier 4)");
+    factors.push("Sinais limitados de relacionamento profissional");
     if (!signals.dataQuality.hasDescriptions) factors.push("Sem descrições de experiência");
     if (!signals.dataQuality.hasCompleteDates) factors.push("Datas incompletas");
   }

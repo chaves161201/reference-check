@@ -63,6 +63,8 @@ const EXECUTIVE_PATTERNS = [
   /\bdiretor[a]?\b/i,
   /\bdirector\b/i,
   /\bsocio[- ]?fundador[a]?\b/i,
+  /\bpartner\b/i,
+  /\bs[oó]cio\b/i,
 ];
 
 const SENIOR_PATTERNS = [
@@ -70,12 +72,15 @@ const SENIOR_PATTERNS = [
   /\blead\b/i,
   /\bmanager\b/i,
   /\bgerente\b/i,
+];
+
+const MID_LEADERSHIP_PATTERNS = [
   /\bcoordenador[a]?\b/i,
   /\bcoordinator\b/i,
   /\bsupervisor[a]?\b/i,
+  /\bespecialista\b/i,
   /\bs[eê]nior\b/i,
   /\bsr\.?\b/i,
-  /\bespecialista\b/i,
 ];
 
 const JUNIOR_PATTERNS = [
@@ -99,6 +104,10 @@ export function classifySeniority(position: string): SeniorityLevel {
   if (SENIOR_PATTERNS.some((p) => p.test(position))) return "senior";
   if (JUNIOR_PATTERNS.some((p) => p.test(position))) return "junior";
   return "mid";
+}
+
+export function isCoordinationLevel(position: string): boolean {
+  return MID_LEADERSHIP_PATTERNS.some((p) => p.test(position));
 }
 
 function determineRelationshipType(
