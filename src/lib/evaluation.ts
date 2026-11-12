@@ -88,6 +88,12 @@ function calculateDimensionsV3(
     pq += densityPts;
     if (densityPts > 0) pqFactors.push(`Densidade empresa pequena: +${densityPts}`);
   }
+
+  const recMap: Record<string, number> = { recent: 15, moderate: 10, distant: 3, very_distant: 0, unknown: 0 };
+  const recPts = recMap[i.recency.classification] ?? 0;
+  pq += recPts;
+  if (recPts > 0) pqFactors.push(`Recência ${i.recency.classification}: +${recPts}`);
+
   pq = Math.min(pq, 100);
 
   // evidenceStrength: social signals + textual evidence + structural + convergence
@@ -210,7 +216,7 @@ function classifyGroupV3(
   const ac = dimensions.assessmentConfidence.value;
 
   // Pathway 1: Strong social evidence (mention + cross-validated)
-  if (person.crossValidated && person.socialSignals.some(s => s.source === "post_mention")) {
+  if (person.crossValidated && person.socialSignals.some(s => s.source === "post_mention" || (s.source === "farewell_comment" && s.strength === "strong"))) {
     return "recommended";
   }
 
@@ -264,6 +270,12 @@ function calculateSortKeyV3(
 
   // Cross-validation bonus
   if (person.crossValidated) key += 10;
+
+  const hasStrongSocial = person.socialSignals.some(s => s.strength === "strong");
+  if (hasStrongSocial) key += 12;
+
+  if (profile?.interpretations.recency.classification === "recent") key += 8;
+  else if (profile?.interpretations.recency.classification === "moderate") key += 4;
 
   return Math.round(key);
 }

@@ -66,6 +66,7 @@ function makePipelineResult(overrides: Partial<PipelineV3Result> = {}): Pipeline
     meta: {
       candidateName: "Arthur Chaves",
       currentCompany: "Conta Simples",
+      previousCompanies: [{ name: "Push Matcha", urn: "company:123", candidatePeriod: "2020-01 a 2024-01", candidateRoles: ["Manager"] }],
       companiesSearched: ["Push Matcha"],
       stageCredits: { investigation: 2, discoveryA: 2, discoveryB: 5, enrichment: 3, expansion: 0 },
       totalCredits: 12,

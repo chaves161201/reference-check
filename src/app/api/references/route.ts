@@ -24,13 +24,46 @@ function isRateLimited(ip: string): boolean {
   return bucket.count > RATE_MAX_REQUESTS;
 }
 
-function toV3Reference(evaluated: EvaluatedReference): V3Reference {
+function toV3Reference(evaluated: EvaluatedReference, previousCompanyUrns: Set<string>): V3Reference {
+  let companyName: string | null = null;
+  let companyUrn: string | null = null;
+
+  for (const org of evaluated.person.orgContext) {
+    if (previousCompanyUrns.has(org.company.urn)) {
+      companyName = org.company.name;
+      companyUrn = org.company.urn;
+      break;
+    }
+  }
+
+  if (!companyName) {
+    for (const signal of evaluated.person.socialSignals) {
+      if (signal.companyContext && previousCompanyUrns.has(signal.companyContext.urn)) {
+        companyName = signal.companyContext.name;
+        companyUrn = signal.companyContext.urn;
+        break;
+      }
+    }
+  }
+
+  if (!companyName) {
+    for (const signal of evaluated.person.socialSignals) {
+      if (signal.companyContext) {
+        companyName = signal.companyContext.name;
+        companyUrn = signal.companyContext.urn;
+        break;
+      }
+    }
+  }
+
   return {
     id: evaluated.person.urn,
     name: evaluated.person.name,
     url: evaluated.person.url,
     headline: evaluated.person.headline,
     group: evaluated.evaluation.group,
+    companyName,
+    companyUrn,
     dimensions: evaluated.evaluation.dimensions,
     convergence: evaluated.evaluation.convergenceBoost,
     crossValidated: evaluated.person.crossValidated,
@@ -79,9 +112,10 @@ export async function POST(request: NextRequest) {
   try {
     const result = await runPipelineV3(body.linkedinUrl);
 
-    const recommended = result.eligible.filter(e => e.evaluation.group === "recommended").map(toV3Reference);
-    const possible = result.eligible.filter(e => e.evaluation.group === "possible").map(toV3Reference);
-    const other = result.eligible.filter(e => e.evaluation.group === "other").map(toV3Reference);
+    const previousCompanyUrns = new Set(result.meta.previousCompanies.map(c => c.urn));
+    const recommended = result.eligible.filter(e => e.evaluation.group === "recommended").map(e => toV3Reference(e, previousCompanyUrns));
+    const possible = result.eligible.filter(e => e.evaluation.group === "possible").map(e => toV3Reference(e, previousCompanyUrns));
+    const other = result.eligible.filter(e => e.evaluation.group === "other").map(e => toV3Reference(e, previousCompanyUrns));
 
     const totalRefs = recommended.length + possible.length + other.length;
 
@@ -101,6 +135,12 @@ export async function POST(request: NextRequest) {
         candidateName: result.meta.candidateName,
         currentCompany: result.meta.currentCompany,
         companiesSearched: result.meta.companiesSearched,
+        previousCompanies: result.meta.previousCompanies.map(c => ({
+          name: c.name,
+          urn: c.urn,
+          candidatePeriod: c.candidatePeriod,
+          candidateRoles: c.candidateRoles,
+        })),
         totalCredits: result.meta.totalCredits,
         stageCredits: result.meta.stageCredits,
         volumetry: result.meta.volumetry,

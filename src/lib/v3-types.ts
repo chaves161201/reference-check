@@ -228,6 +228,7 @@ export interface DimensionDetail {
 export interface PipelineMeta {
   candidateName: string;
   currentCompany: string | null;
+  previousCompanies: Array<{ name: string; urn: string; candidatePeriod: string; candidateRoles: string[] }>;
   companiesSearched: string[];
   stageCredits: {
     investigation: number;

@@ -124,6 +124,12 @@ export async function runPipelineV3(
   const meta: PipelineMeta = {
     candidateName: investigation.profile.name,
     currentCompany: investigation.currentCompany?.name ?? null,
+    previousCompanies: investigation.previousCompanies.map(c => ({
+      name: c.name,
+      urn: c.urn,
+      candidatePeriod: c.candidatePeriod,
+      candidateRoles: c.candidateRoles,
+    })),
     companiesSearched: discoveryB.companiesSearched,
     stageCredits: {
       investigation: investigationCredits,

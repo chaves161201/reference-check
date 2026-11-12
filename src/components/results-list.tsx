@@ -3,6 +3,13 @@
 import { useState } from "react";
 import type { V3Reference, ReferenceSearchResponseV3 } from "@/lib/types";
 
+interface PreviousCompanyMeta {
+  name: string;
+  urn: string;
+  candidatePeriod: string;
+  candidateRoles: string[];
+}
+
 interface Props {
   results: {
     recommended: V3Reference[];
@@ -14,33 +21,21 @@ interface Props {
   meta?: ReferenceSearchResponseV3["meta"];
 }
 
-const DIMENSION_LABELS: Record<string, string> = {
-  potentialQuality: "Potencial",
-  evidenceStrength: "Evidência",
-  assessmentConfidence: "Confiança",
-};
-
-const LEVEL_LABELS: Record<string, string> = {
-  high: "Alto",
-  good: "Bom",
-  moderate: "Moderado",
-  low: "Baixo",
-};
-
-const CONVERGENCE_LABELS: Record<string, string> = {
-  none: "Nenhuma",
-  low: "Baixa",
-  partial: "Parcial",
-  high: "Alta",
-  total: "Total",
-};
+interface CompanyGroup {
+  company: PreviousCompanyMeta | null;
+  label: string;
+  recommended: V3Reference[];
+  possible: V3Reference[];
+  other: V3Reference[];
+  total: number;
+}
 
 const SOURCE_LABELS: Record<string, string> = {
-  post_mention: "Menção em post",
+  post_mention: "Mencionado em post",
   farewell_comment: "Comentário de despedida",
-  post_comment: "Comentário",
+  post_comment: "Comentário em post",
   endorser: "Endossador",
-  current_function_match: "Colega (função)",
+  current_function_match: "Colega (mesma função)",
   current_leadership: "Liderança",
   alumni_function: "Ex-colega (função)",
   alumni_leadership: "Ex-liderança",
@@ -53,6 +48,58 @@ const EXCLUSION_LABELS: Record<string, string> = {
   current_coworker: "Colega atual",
   ambiguous_current_company: "Vínculo ambíguo",
 };
+
+function groupByCompany(
+  results: Props["results"],
+  previousCompanies: PreviousCompanyMeta[],
+): CompanyGroup[] {
+  const all = [
+    ...results.recommended,
+    ...results.possible,
+    ...results.other,
+  ];
+
+  const companyMap = new Map<string, CompanyGroup>();
+
+  for (const company of previousCompanies) {
+    companyMap.set(company.urn, {
+      company,
+      label: `${company.name} · ${company.candidateRoles[0] || ""} · ${company.candidatePeriod}`,
+      recommended: [],
+      possible: [],
+      other: [],
+      total: 0,
+    });
+  }
+
+  const ungrouped: CompanyGroup = {
+    company: null,
+    label: "Outras referências",
+    recommended: [],
+    possible: [],
+    other: [],
+    total: 0,
+  };
+
+  for (const ref of all) {
+    const group = ref.companyUrn ? companyMap.get(ref.companyUrn) : undefined;
+    const target = group || ungrouped;
+
+    if (ref.group === "recommended") target.recommended.push(ref);
+    else if (ref.group === "possible") target.possible.push(ref);
+    else target.other.push(ref);
+    target.total++;
+  }
+
+  const groups: CompanyGroup[] = [];
+  for (const company of previousCompanies) {
+    const group = companyMap.get(company.urn);
+    if (group && group.total > 0) groups.push(group);
+  }
+  if (ungrouped.total > 0) groups.push(ungrouped);
+
+  return groups;
+}
 
 function ExternalLinkIcon() {
   return (
@@ -94,73 +141,34 @@ function ChevronIcon({ open }: { open: boolean }) {
   );
 }
 
-function DimensionBar({
-  label,
-  value,
-  level,
-}: {
-  label: string;
-  value: number;
-  level: string;
-}) {
-  const levelLabel = LEVEL_LABELS[level] || level;
-  const barColor =
-    value >= 70
-      ? "bg-stone-800"
-      : value >= 50
-        ? "bg-stone-500"
-        : value >= 30
-          ? "bg-stone-400"
-          : "bg-stone-300";
-
-  return (
-    <div className="flex items-center gap-2">
-      <span className="text-[11px] text-stone-400 w-16 shrink-0">{label}</span>
-      <div className="flex-1 h-1.5 bg-stone-100 rounded-full overflow-hidden">
-        <div
-          className={`h-full rounded-full transition-all ${barColor}`}
-          style={{ width: `${value}%` }}
-        />
-      </div>
-      <span className="text-[11px] text-stone-400 w-20 text-right shrink-0">
-        {value} · {levelLabel}
-      </span>
-    </div>
-  );
-}
-
-function ConvergenceBadge({ level }: { level: string }) {
-  if (level === "none") return null;
-
-  const colors: Record<string, string> = {
-    low: "bg-stone-100 text-stone-500",
-    partial: "bg-amber-50 text-amber-600",
-    high: "bg-emerald-50 text-emerald-600",
-    total: "bg-blue-50 text-blue-600",
+function GroupLabel({ group }: { group: "recommended" | "possible" | "other" }) {
+  const labels = {
+    recommended: "Recomendadas",
+    possible: "Possíveis",
+    other: "Outras",
   };
-
+  const colors = {
+    recommended: "text-emerald-600",
+    possible: "text-amber-600",
+    other: "text-stone-400",
+  };
   return (
-    <span
-      className={`inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium ${colors[level] || "bg-stone-100 text-stone-500"}`}
-    >
-      Convergência {CONVERGENCE_LABELS[level] || level}
+    <span className={`text-[10px] font-semibold uppercase tracking-wider ${colors[group]}`}>
+      {labels[group]}
     </span>
   );
 }
 
 function PersonCard({ reference }: { reference: V3Reference }) {
-  const [expanded, setExpanded] = useState(false);
-
-  const hasDimensionFactors = Object.values(reference.dimensions).some(
-    (d) => d.factors.length > 0,
+  const uniqueSources = Array.from(
+    new Map(reference.discoveryPaths.map(p => [p.source, p])).values(),
   );
-  const hasDetails = hasDimensionFactors || reference.convergence.reasoning;
 
   return (
-    <div className="py-4 first:pt-0 last:pb-0">
-      <div className="min-w-0 space-y-2.5">
+    <div className="py-3 first:pt-0 last:pb-0">
+      <div className="min-w-0 space-y-1.5">
         <div>
-          <div className="flex items-baseline gap-2 flex-wrap">
+          <div className="flex items-center gap-2 flex-wrap">
             {reference.url ? (
               <a
                 href={reference.url}
@@ -183,134 +191,94 @@ function PersonCard({ reference }: { reference: V3Reference }) {
             )}
           </div>
           {reference.headline && (
-            <p className="mt-0.5 text-xs text-stone-500">
+            <p className="mt-0.5 text-xs text-stone-500 line-clamp-1">
               {reference.headline}
             </p>
           )}
-        </div>
-
-        <div className="space-y-1">
-          <DimensionBar
-            label={DIMENSION_LABELS.potentialQuality}
-            value={reference.dimensions.potentialQuality.value}
-            level={reference.dimensions.potentialQuality.level}
-          />
-          <DimensionBar
-            label={DIMENSION_LABELS.evidenceStrength}
-            value={reference.dimensions.evidenceStrength.value}
-            level={reference.dimensions.evidenceStrength.level}
-          />
-          <DimensionBar
-            label={DIMENSION_LABELS.assessmentConfidence}
-            value={reference.dimensions.assessmentConfidence.value}
-            level={reference.dimensions.assessmentConfidence.level}
-          />
-        </div>
-
-        <div className="flex flex-wrap gap-1.5">
-          <ConvergenceBadge level={reference.convergence.level} />
-          {reference.discoveryPaths.map((path, idx) => (
-            <span
-              key={idx}
-              className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] bg-stone-50 text-stone-500"
-            >
-              {SOURCE_LABELS[path.source] || path.source}
-            </span>
-          ))}
         </div>
 
         <p className="text-[13px] text-stone-600 leading-relaxed">
           {reference.justification}
         </p>
 
-        {hasDetails && (
-          <>
-            <button
-              type="button"
-              onClick={() => setExpanded(!expanded)}
-              className="text-xs text-stone-400 hover:text-stone-600 transition-colors"
+        <div className="flex flex-wrap gap-1">
+          {uniqueSources.map((path, idx) => (
+            <span
+              key={idx}
+              className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] bg-stone-50 text-stone-500 border border-stone-100"
             >
-              {expanded ? "Ocultar detalhes" : "Ver detalhes"}
-            </button>
-
-            {expanded && (
-              <div className="space-y-2 border-t border-stone-100 pt-2">
-                {Object.entries(reference.dimensions).map(
-                  ([key, dim]) =>
-                    dim.factors.length > 0 && (
-                      <div key={key}>
-                        <h4 className="text-[11px] font-medium text-stone-400 uppercase tracking-wide mb-1">
-                          {DIMENSION_LABELS[key] || key}
-                        </h4>
-                        <ul className="space-y-0.5">
-                          {dim.factors.map((f, i) => (
-                            <li
-                              key={i}
-                              className="text-[11px] text-stone-500 before:content-['·'] before:mr-1.5 before:text-stone-300"
-                            >
-                              {f}
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    ),
-                )}
-                {reference.convergence.reasoning && (
-                  <div>
-                    <h4 className="text-[11px] font-medium text-stone-400 uppercase tracking-wide mb-1">
-                      Convergência
-                    </h4>
-                    <p className="text-[11px] text-stone-500">
-                      {reference.convergence.reasoning}
-                    </p>
-                  </div>
-                )}
-              </div>
-            )}
-          </>
-        )}
+              {SOURCE_LABELS[path.source] || path.source}
+            </span>
+          ))}
+        </div>
       </div>
     </div>
   );
 }
 
-function ReferenceSection({
-  title,
+function ReferenceSubgroup({
+  group,
   references,
+}: {
+  group: "recommended" | "possible" | "other";
+  references: V3Reference[];
+}) {
+  if (references.length === 0) return null;
+
+  return (
+    <div>
+      <div className="mb-1">
+        <GroupLabel group={group} />
+      </div>
+      <div className="divide-y divide-stone-50">
+        {references.map((ref) => (
+          <PersonCard key={ref.id} reference={ref} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function CompanySection({
+  group,
   defaultOpen,
 }: {
-  title: string;
-  references: V3Reference[];
+  group: CompanyGroup;
   defaultOpen: boolean;
 }) {
   const [open, setOpen] = useState(defaultOpen);
 
-  if (references.length === 0) return null;
-
   return (
-    <section>
+    <section className="border border-stone-150 rounded-xl overflow-hidden">
       <button
         type="button"
         onClick={() => setOpen(!open)}
-        className="w-full flex items-center justify-between gap-3 py-1 group"
+        className="w-full flex items-center justify-between gap-3 px-4 py-3 bg-stone-50 hover:bg-stone-100 transition-colors"
       >
-        <h2 className="text-xs font-medium text-stone-400 uppercase tracking-wide group-hover:text-stone-500 transition-colors">
-          {title}
-        </h2>
-        <div className="flex items-center gap-2">
+        <div className="text-left min-w-0">
+          <h2 className="text-sm font-semibold text-stone-800 truncate">
+            {group.company?.name || "Outras referências"}
+          </h2>
+          {group.company && (
+            <p className="text-xs text-stone-400 mt-0.5 truncate">
+              {group.company.candidateRoles[0]}
+              {group.company.candidatePeriod ? ` · ${group.company.candidatePeriod}` : ""}
+            </p>
+          )}
+        </div>
+        <div className="flex items-center gap-2 shrink-0">
           <span className="text-xs text-stone-400">
-            {references.length}{" "}
-            {references.length === 1 ? "pessoa" : "pessoas"}
+            {group.total} {group.total === 1 ? "pessoa" : "pessoas"}
           </span>
           <ChevronIcon open={open} />
         </div>
       </button>
 
       {open && (
-        <div className="divide-y divide-stone-100 mt-1">
-          {references.map((ref) => (
-            <PersonCard key={ref.id} reference={ref} />
-          ))}
+        <div className="px-4 py-3 space-y-4">
+          <ReferenceSubgroup group="recommended" references={group.recommended} />
+          <ReferenceSubgroup group="possible" references={group.possible} />
+          <ReferenceSubgroup group="other" references={group.other} />
         </div>
       )}
     </section>
@@ -339,8 +307,11 @@ export function ResultsList({
     );
   }
 
+  const previousCompanies: PreviousCompanyMeta[] = meta?.previousCompanies ?? [];
+  const companyGroups = groupByCompany(results, previousCompanies);
+
   return (
-    <div className="mt-10 space-y-8">
+    <div className="mt-10 space-y-6">
       {meta && (
         <div className="space-y-1">
           <p className="text-sm text-stone-700">
@@ -365,21 +336,15 @@ export function ResultsList({
         </div>
       )}
 
-      <ReferenceSection
-        title="Referências recomendadas"
-        references={results.recommended}
-        defaultOpen={true}
-      />
-      <ReferenceSection
-        title="Possíveis referências"
-        references={results.possible}
-        defaultOpen={true}
-      />
-      <ReferenceSection
-        title="Outras referências"
-        references={results.other}
-        defaultOpen={false}
-      />
+      <div className="space-y-3">
+        {companyGroups.map((group, idx) => (
+          <CompanySection
+            key={group.company?.urn || "ungrouped"}
+            group={group}
+            defaultOpen={idx === 0}
+          />
+        ))}
+      </div>
 
       {excluded && excluded.length > 0 && (
         <section className="border-t border-stone-200 pt-4">

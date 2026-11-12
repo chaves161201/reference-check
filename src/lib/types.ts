@@ -37,6 +37,7 @@ export interface ReferenceSearchResponseV3 {
     candidateName: string;
     currentCompany: string | null;
     companiesSearched: string[];
+    previousCompanies: Array<{ name: string; urn: string; candidatePeriod: string; candidateRoles: string[] }>;
     totalCredits: number;
     stageCredits: Record<string, number>;
     volumetry: { classification: string; eligibleCount: number; threshold: number };
@@ -59,6 +60,8 @@ export interface V3Reference {
   url: string | null;
   headline: string | null;
   group: "recommended" | "possible" | "other";
+  companyName: string | null;
+  companyUrn: string | null;
   dimensions: {
     potentialQuality: { value: number; level: string; factors: string[] };
     evidenceStrength: { value: number; level: string; factors: string[] };
