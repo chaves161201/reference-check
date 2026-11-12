@@ -11,8 +11,9 @@ import type {
   VolumetryClassification,
   SocialSignal,
   OrgDiscovery,
+  PreviousCompany,
 } from "./v3-types";
-import type { CompanyIdentifier, ReferenceCandidate } from "./linkedin-types";
+import type { CompanyIdentifier, ExperienceEntry, ReferenceCandidate } from "./linkedin-types";
 import { excludeCurrentCoworkers, excludeSelf } from "./filters";
 
 function classifyConvergence(
@@ -57,6 +58,27 @@ function convergenceLevelToBoost(level: ConvergenceLevel): number {
     total: 30,
   };
   return boosts[level];
+}
+
+export function hasTemporalOverlap(
+  person: DiscoveredPerson,
+  previousCompanies: PreviousCompany[],
+): boolean {
+  for (const org of person.orgContext) {
+    const prevCompany = previousCompanies.find(c => c.urn === org.company.urn);
+    if (!prevCompany?.candidateStartDate || !prevCompany?.candidateEndDate) continue;
+
+    for (const exp of org.experience) {
+      if (exp.company.urn !== org.company.urn) continue;
+      if (!exp.startDate) continue;
+
+      const personEnd = exp.endDate || "2099-12";
+      if (exp.startDate <= prevCompany.candidateEndDate && personEnd >= prevCompany.candidateStartDate) {
+        return true;
+      }
+    }
+  }
+  return false;
 }
 
 export function consolidate(
@@ -210,15 +232,34 @@ export function consolidate(
     }
   }
 
-  // Social-only persons: eligible but will need enrichment for full RN-001 check.
+  // Social-only persons: eligible (strong signal, no overlap check needed).
   // RN-001 is reapplied after enrichment in Stage 5.
   for (const person of socialOnly) {
     person.verificationStatus = "confirmed_eligible";
     eligible.push(person);
   }
 
-  // 6. Sort eligible by preliminary relevance
-  eligible.sort((a, b) => calculatePreliminaryScore(b) - calculatePreliminaryScore(a));
+  // 6. Filter B-only persons without temporal overlap
+  let filteredNoOverlap = 0;
+  const afterOverlapFilter = eligible.filter(person => {
+    const hasSocialSignals = person.socialSignals.length > 0;
+    if (hasSocialSignals) return true;
+
+    const previousCompanyUrns = new Set(investigation.previousCompanies.map(c => c.urn));
+    const hasExpAtPrevCompany = person.orgContext.some(
+      o => previousCompanyUrns.has(o.company.urn) &&
+           o.experience.some(e => e.company.urn === o.company.urn),
+    );
+    if (!hasExpAtPrevCompany) return true;
+
+    if (hasTemporalOverlap(person, investigation.previousCompanies)) return true;
+
+    filteredNoOverlap++;
+    return false;
+  });
+
+  // 7. Sort eligible: social signal holders first, then by preliminary score
+  afterOverlapFilter.sort((a, b) => calculatePreliminaryScore(b) - calculatePreliminaryScore(a));
 
   const stats: ConsolidationStats = {
     totalDiscovered: discoveryA.signals.length + allOrgDiscoveries.length,
@@ -226,10 +267,11 @@ export function consolidate(
     crossValidated: afterSelf.filter(p => p.crossValidated).length,
     excluded: excluded.length,
     pending: pendingVerification.length,
-    eligible: eligible.length,
+    eligible: afterOverlapFilter.length,
+    filteredNoOverlap,
   };
 
-  return { eligible, excluded, pendingVerification, stats };
+  return { eligible: afterOverlapFilter, excluded, pendingVerification, stats };
 }
 
 function inferCurrentCompany(person: DiscoveredPerson): CompanyIdentifier | null {

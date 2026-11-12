@@ -92,6 +92,8 @@ export function extractAllPreviousCompanies(
       alias: e.company.alias,
       candidateRoles: rolesAtCompany.map(r => r.position).filter(Boolean),
       candidatePeriod: earliest && latest ? `${earliest} a ${latest}` : "",
+      candidateStartDate: earliest || null,
+      candidateEndDate: latest || null,
       totalMonths,
     });
   }

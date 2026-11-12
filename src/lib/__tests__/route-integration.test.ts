@@ -71,7 +71,7 @@ function makePipelineResult(overrides: Partial<PipelineV3Result> = {}): Pipeline
       totalCredits: 12,
       volumetry: { classification: "high", eligibleCount: 8, threshold: 5 },
       alumniSearchTriggered: false,
-      stats: { totalDiscovered: 15, uniquePersons: 10, crossValidated: 2, excluded: 1, pending: 1, eligible: 8 },
+      stats: { totalDiscovered: 15, uniquePersons: 10, crossValidated: 2, excluded: 1, pending: 1, eligible: 8, filteredNoOverlap: 0 },
       timing: { totalMs: 5000 },
     },
     ...overrides,

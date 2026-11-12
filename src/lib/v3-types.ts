@@ -8,6 +8,8 @@ export interface PreviousCompany {
   alias?: string;
   candidateRoles: string[];
   candidatePeriod: string;
+  candidateStartDate: string | null;
+  candidateEndDate: string | null;
   totalMonths: number;
 }
 
@@ -131,6 +133,7 @@ export interface ConsolidationStats {
   excluded: number;
   pending: number;
   eligible: number;
+  filteredNoOverlap: number;
 }
 
 // --- Volumetry Classification ---

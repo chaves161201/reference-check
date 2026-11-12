@@ -1,9 +1,11 @@
 import { describe, it, expect } from "vitest";
-import { consolidate, classifyVolumetry } from "../consolidation";
+import { consolidate, classifyVolumetry, hasTemporalOverlap } from "../consolidation";
 import type {
   CandidateInvestigation,
   DiscoveryAResult,
   DiscoveryBResult,
+  DiscoveredPerson,
+  PreviousCompany,
   SocialSignal,
   OrgDiscovery,
 } from "../v3-types";
@@ -19,7 +21,7 @@ function makeInvestigation(overrides: Partial<CandidateInvestigation> = {}): Can
       experience: [],
     },
     currentCompany: { urn: "company:current", name: "Current Corp" },
-    previousCompanies: [{ urn: "company:prev", name: "Previous Corp", candidateRoles: ["Manager"], candidatePeriod: "2020-01 a 2024-01", totalMonths: 48 }],
+    previousCompanies: [{ urn: "company:prev", name: "Previous Corp", candidateRoles: ["Manager"], candidatePeriod: "2020-01 a 2024-01", candidateStartDate: "2020-01", candidateEndDate: "2024-01", totalMonths: 48 }],
     functionalArea: "sales",
     hdwFunctions: ["sales"],
     posts: [],
@@ -50,7 +52,14 @@ function makeOrgDiscovery(overrides: Partial<OrgDiscovery> = {}): OrgDiscovery {
     personUrl: "https://linkedin.com/in/person2",
     source: "current_function_match",
     company: { urn: "company:prev", name: "Previous Corp" },
-    experience: [],
+    experience: [{
+      company: { urn: "company:prev", name: "Previous Corp" },
+      position: "Sales Manager",
+      startDate: "2021-01",
+      endDate: "2023-06",
+      interval: "",
+      period: "2 years 5 months",
+    }],
     ...overrides,
   };
 }
@@ -196,6 +205,160 @@ describe("consolidate", () => {
     const result = consolidate(inv, a, b);
     expect(result.eligible.length).toBe(1);
     expect(result.eligible[0].socialSignals.length).toBe(2);
+  });
+
+  it("filters B-only persons without temporal overlap", () => {
+    const inv = makeInvestigation();
+    const a: DiscoveryAResult = {
+      signals: [],
+      uniquePersonUrns: new Set(),
+      queryCredits: 0,
+    };
+    const b: DiscoveryBResult = {
+      discoveries: [makeOrgDiscovery({
+        personUrn: "fsd_profile:no_overlap",
+        personName: "No Overlap Person",
+        experience: [{
+          company: { urn: "company:prev", name: "Previous Corp" },
+          position: "Dev",
+          startDate: "2025-01",
+          endDate: "2026-01",
+          interval: "",
+          period: "1 year",
+        }],
+      })],
+      uniquePersonUrns: new Set(["fsd_profile:no_overlap"]),
+      queryCredits: 1,
+      companiesSearched: ["Previous Corp"],
+    };
+
+    const result = consolidate(inv, a, b);
+    expect(result.eligible.length).toBe(0);
+    expect(result.stats.filteredNoOverlap).toBe(1);
+  });
+
+  it("keeps B-only persons WITH temporal overlap", () => {
+    const inv = makeInvestigation();
+    const a: DiscoveryAResult = {
+      signals: [],
+      uniquePersonUrns: new Set(),
+      queryCredits: 0,
+    };
+    const b: DiscoveryBResult = {
+      discoveries: [makeOrgDiscovery({
+        personUrn: "fsd_profile:has_overlap",
+        personName: "Has Overlap Person",
+        experience: [{
+          company: { urn: "company:prev", name: "Previous Corp" },
+          position: "Dev",
+          startDate: "2022-06",
+          endDate: "2023-12",
+          interval: "",
+          period: "1 year 6 months",
+        }],
+      })],
+      uniquePersonUrns: new Set(["fsd_profile:has_overlap"]),
+      queryCredits: 1,
+      companiesSearched: ["Previous Corp"],
+    };
+
+    const result = consolidate(inv, a, b);
+    expect(result.eligible.length).toBe(1);
+  });
+
+  it("keeps social signal holders regardless of overlap", () => {
+    const inv = makeInvestigation();
+    const a: DiscoveryAResult = {
+      signals: [makeSignal({
+        personUrn: "fsd_profile:social_only",
+        personName: "Social Only",
+      })],
+      uniquePersonUrns: new Set(["fsd_profile:social_only"]),
+      queryCredits: 1,
+    };
+    const b: DiscoveryBResult = {
+      discoveries: [],
+      uniquePersonUrns: new Set(),
+      queryCredits: 0,
+      companiesSearched: [],
+    };
+
+    const result = consolidate(inv, a, b);
+    expect(result.eligible.length).toBe(1);
+    expect(result.eligible[0].name).toBe("Social Only");
+  });
+});
+
+describe("hasTemporalOverlap", () => {
+  const prevCompanies: PreviousCompany[] = [{
+    urn: "company:cobli",
+    name: "Cobli",
+    candidateRoles: ["Analyst"],
+    candidatePeriod: "2021-01 a 2024-05",
+    candidateStartDate: "2021-01",
+    candidateEndDate: "2024-05",
+    totalMonths: 40,
+  }];
+
+  function makePerson(exp: Array<{ urn: string; start: string; end: string | null }>): DiscoveredPerson {
+    return {
+      urn: "fsd_profile:test",
+      name: "Test",
+      headline: null,
+      url: null,
+      sources: [],
+      socialSignals: [],
+      orgContext: [{
+        personUrn: "fsd_profile:test",
+        personName: "Test",
+        personHeadline: null,
+        personUrl: null,
+        source: "current_function_match",
+        company: { urn: "company:cobli", name: "Cobli" },
+        experience: exp.map(e => ({
+          company: { urn: e.urn, name: "Cobli" },
+          position: "Dev",
+          startDate: e.start,
+          endDate: e.end,
+          interval: "",
+          period: "",
+        })),
+      }],
+      crossValidated: false,
+      convergenceLevel: "none",
+      verificationStatus: "confirmed_eligible",
+      securityExclusionReason: null,
+    };
+  }
+
+  it("returns true when person overlaps candidate period", () => {
+    const person = makePerson([{ urn: "company:cobli", start: "2022-01", end: "2023-06" }]);
+    expect(hasTemporalOverlap(person, prevCompanies)).toBe(true);
+  });
+
+  it("returns false when person joined after candidate left", () => {
+    const person = makePerson([{ urn: "company:cobli", start: "2026-05", end: null }]);
+    expect(hasTemporalOverlap(person, prevCompanies)).toBe(false);
+  });
+
+  it("returns false when person left before candidate started", () => {
+    const person = makePerson([{ urn: "company:cobli", start: "2018-01", end: "2020-06" }]);
+    expect(hasTemporalOverlap(person, prevCompanies)).toBe(false);
+  });
+
+  it("returns true when person still works there and candidate period overlaps", () => {
+    const person = makePerson([{ urn: "company:cobli", start: "2023-01", end: null }]);
+    expect(hasTemporalOverlap(person, prevCompanies)).toBe(true);
+  });
+
+  it("returns true for boundary overlap (person starts on candidate end month)", () => {
+    const person = makePerson([{ urn: "company:cobli", start: "2024-05", end: "2025-01" }]);
+    expect(hasTemporalOverlap(person, prevCompanies)).toBe(true);
+  });
+
+  it("Cristiano case: Cobli mai/2026, Marcos left mai/2024 = no overlap", () => {
+    const cristiano = makePerson([{ urn: "company:cobli", start: "2026-05", end: null }]);
+    expect(hasTemporalOverlap(cristiano, prevCompanies)).toBe(false);
   });
 });
 
