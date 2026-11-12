@@ -44,7 +44,7 @@ const realProfile = {
 };
 
 describe("fetchProfile", () => {
-  it("sends correct URL, auth header, and params to /api/linkedin/user", async () => {
+  it("sends correct URL and params to /api/linkedin/user", async () => {
     mockFetch.mockResolvedValueOnce(
       jsonResponse({ items: [realProfile], total: 1 }),
     );
@@ -56,12 +56,25 @@ describe("fetchProfile", () => {
     expect(mockFetch).toHaveBeenCalledOnce();
     const [url, opts] = mockFetch.mock.calls[0];
     expect(url).toContain("/api/linkedin/user");
-    expect(opts.headers["access-token"]).toBeDefined();
+    expect(opts.headers["Content-Type"]).toBe("application/json");
     const body = JSON.parse(opts.body);
     expect(body.user).toBe("https://www.linkedin.com/in/arthurchaves");
     expect(body.with_experience).toBe(true);
     expect(body.with_education).toBe(false);
     expect(result.name).toBe("Arthur Chaves");
+  });
+
+  it("sends access-token header when ANYSITE_API_KEY is set", async () => {
+    vi.stubEnv("ANYSITE_API_KEY", "test-key");
+    mockFetch.mockResolvedValueOnce(
+      jsonResponse({ items: [realProfile], total: 1 }),
+    );
+
+    await fetchProfile("https://www.linkedin.com/in/arthurchaves");
+
+    const [, opts] = mockFetch.mock.calls[0];
+    expect(opts.headers["access-token"]).toBe("test-key");
+    vi.unstubAllEnvs();
   });
 
   it("handles items-wrapped response", async () => {

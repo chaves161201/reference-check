@@ -3,8 +3,10 @@ import {
   isFarewellPost,
   extractAllPreviousCompanies,
   mapAreaToHdwFunction,
+  inferCurrentCompanyFromFarewell,
 } from "../candidate-investigation";
 import type { ExperienceEntry } from "../linkedin-types";
+import type { CandidatePost } from "../v3-types";
 
 describe("isFarewellPost", () => {
   it("detects farewell post with keyword and high comments", () => {
@@ -125,5 +127,86 @@ describe("mapAreaToHdwFunction", () => {
 
   it("returns empty for unknown area", () => {
     expect(mapAreaToHdwFunction("underwater_basket_weaving")).toEqual([]);
+  });
+});
+
+describe("inferCurrentCompanyFromFarewell", () => {
+  function makePost(mentions: Array<{ urn: string; name: string }>): CandidatePost {
+    return {
+      urn: "post:1",
+      text: "Farewell post text",
+      createdAt: "2026-10-01",
+      mentionedPersons: mentions.map(m => ({
+        urn: m.urn,
+        name: m.name,
+        headline: null,
+        url: null,
+      })),
+      commentCount: 20,
+      reactionCount: 50,
+    };
+  }
+
+  it("infers new company from farewell mentions excluding previous companies", () => {
+    const post = makePost([
+      { urn: "company:111", name: "Old Company" },
+      { urn: "company:222", name: "New Company" },
+      { urn: "fsd_profile:abc", name: "Some Person" },
+    ]);
+    const previousUrns = new Set(["company:111"]);
+
+    const result = inferCurrentCompanyFromFarewell(post, previousUrns);
+    expect(result).toEqual({ urn: "company:222", name: "New Company" });
+  });
+
+  it("returns null when no company mentions exist", () => {
+    const post = makePost([
+      { urn: "fsd_profile:abc", name: "Person A" },
+      { urn: "fsd_profile:def", name: "Person B" },
+    ]);
+    const result = inferCurrentCompanyFromFarewell(post, new Set());
+    expect(result).toBeNull();
+  });
+
+  it("returns null when all mentioned companies are previous employers", () => {
+    const post = makePost([
+      { urn: "company:111", name: "Old Company A" },
+      { urn: "company:222", name: "Old Company B" },
+    ]);
+    const previousUrns = new Set(["company:111", "company:222"]);
+
+    const result = inferCurrentCompanyFromFarewell(post, previousUrns);
+    expect(result).toBeNull();
+  });
+
+  it("returns null when multiple non-previous companies mentioned (ambiguous)", () => {
+    const post = makePost([
+      { urn: "company:111", name: "Old Company" },
+      { urn: "company:222", name: "New Company A" },
+      { urn: "company:333", name: "New Company B" },
+    ]);
+    const previousUrns = new Set(["company:111"]);
+
+    const result = inferCurrentCompanyFromFarewell(post, previousUrns);
+    expect(result).toBeNull();
+  });
+
+  it("returns null when mentions array is empty", () => {
+    const post = makePost([]);
+    const result = inferCurrentCompanyFromFarewell(post, new Set());
+    expect(result).toBeNull();
+  });
+
+  it("correctly handles Marcos benchmark case (Conta Simples + Fintalk)", () => {
+    const post = makePost([
+      { urn: "company:12999304", name: "Conta Simples" },
+      { urn: "company:20154824", name: "Fintalk" },
+      { urn: "fsd_profile:abc", name: "Ricardo Gottschalk" },
+      { urn: "fsd_profile:def", name: "Guilherme Leonardi" },
+    ]);
+    const previousUrns = new Set(["company:12999304"]);
+
+    const result = inferCurrentCompanyFromFarewell(post, previousUrns);
+    expect(result).toEqual({ urn: "company:20154824", name: "Fintalk" });
   });
 });

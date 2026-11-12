@@ -16,7 +16,9 @@ const GOLDEN_NAMES = [
   "Brunna Theobaldo",
 ];
 
-describe("V3 Pipeline HDW Integration - Marcos Vinicius", () => {
+const HAS_HDW_API = Boolean(process.env.ANYSITE_API_KEY);
+
+describe.skipIf(!HAS_HDW_API)("V3 Pipeline HDW Integration - Marcos Vinicius", () => {
   it("Stage 1: investigates candidate correctly", async () => {
     const { investigation, credits } = await investigateCandidate(MARCOS_URL);
 

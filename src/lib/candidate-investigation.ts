@@ -4,7 +4,7 @@ import type {
   MentionedPerson,
   PreviousCompany,
 } from "./v3-types";
-import type { CandidateProfile, ExperienceEntry } from "./linkedin-types";
+import type { CandidateProfile, ExperienceEntry, CompanyIdentifier } from "./linkedin-types";
 import { fetchProfileFull, fetchUserPosts, type HdwPost } from "./hdw-client";
 import { hdwProfileToCandidateProfile } from "./discovery";
 import { detectArea } from "./functional-matrix";
@@ -105,6 +105,24 @@ export function mapAreaToHdwFunction(area: string | null): string[] {
   return AREA_TO_HDW_FUNCTION[area] || [];
 }
 
+export function inferCurrentCompanyFromFarewell(
+  farewellPost: CandidatePost,
+  previousCompanyUrns: Set<string>,
+): CompanyIdentifier | null {
+  const mentionedCompanies = farewellPost.mentionedPersons
+    .filter(m => m.urn.startsWith("company:"))
+    .filter(m => !previousCompanyUrns.has(m.urn));
+
+  if (mentionedCompanies.length === 1) {
+    return {
+      urn: mentionedCompanies[0].urn,
+      name: mentionedCompanies[0].name,
+    };
+  }
+
+  return null;
+}
+
 export async function investigateCandidate(
   linkedinUrl: string,
 ): Promise<{ investigation: CandidateInvestigation; credits: number }> {
@@ -114,7 +132,8 @@ export async function investigateCandidate(
   credits++;
 
   const profile = hdwProfileToCandidateProfile(hdwProfile);
-  const currentCompany = profile.currentCompany;
+  let currentCompany = profile.currentCompany;
+  let currentCompanySource: "experience" | "farewell_inference" | undefined = currentCompany ? "experience" : undefined;
 
   const previousCompanies = extractAllPreviousCompanies(
     profile.experience,
@@ -139,10 +158,20 @@ export async function investigateCandidate(
     // Posts fetch can fail silently; Discovery B will still work
   }
 
+  if (!currentCompany && farewellPost) {
+    const previousUrns = new Set(previousCompanies.map(c => c.urn));
+    const inferred = inferCurrentCompanyFromFarewell(farewellPost, previousUrns);
+    if (inferred) {
+      currentCompany = inferred;
+      currentCompanySource = "farewell_inference";
+    }
+  }
+
   return {
     investigation: {
       profile,
       currentCompany,
+      currentCompanySource,
       previousCompanies,
       functionalArea,
       hdwFunctions,

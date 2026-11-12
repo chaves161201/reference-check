@@ -95,11 +95,16 @@ export type {
 
 export interface SearchFormState {
   url: string;
-  referenceType: ReferenceType;
   status: "idle" | "validating" | "processing" | "done" | "error";
   errorMessage?: string;
-  results?: CompanyGroupV2[];
-  meta?: ReferenceSearchResponse["meta"];
+  results?: {
+    recommended: V3Reference[];
+    possible: V3Reference[];
+    other: V3Reference[];
+  };
+  excluded?: Array<{ name: string; reason: string }>;
+  pendingVerification?: Array<{ name: string; headline: string | null }>;
+  meta?: ReferenceSearchResponseV3["meta"];
 }
 
 // Legacy types kept for backward compat with existing tests

@@ -28,7 +28,7 @@ function makePerson(overrides: Partial<DiscoveredPerson> = {}): DiscoveredPerson
     name: "Test Person",
     headline: "Developer",
     url: "https://linkedin.com/in/test",
-    sources: [{ stage: "2B", source: "company_search", company: "company:123", strength: "medium" }],
+    sources: [{ stage: "2B", source: "any_company_function", company: "company:123", strength: "medium" }],
     socialSignals: [],
     orgContext: [],
     crossValidated: false,
@@ -42,6 +42,7 @@ function makePerson(overrides: Partial<DiscoveredPerson> = {}): DiscoveredPerson
 function makeEvaluated(overrides: Partial<EvaluatedReference> = {}): EvaluatedReference {
   return {
     person: makePerson(),
+    profile: null,
     evaluation: {
       dimensions: {
         potentialQuality: { value: 60, level: "good", factors: ["seniority"] },

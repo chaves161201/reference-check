@@ -30,6 +30,7 @@ export interface MentionedPerson {
 export interface CandidateInvestigation {
   profile: CandidateProfile;
   currentCompany: CompanyIdentifier | null;
+  currentCompanySource?: "experience" | "farewell_inference";
   previousCompanies: PreviousCompany[];
   functionalArea: string | null;
   hdwFunctions: string[];

@@ -16,8 +16,10 @@ export class HdwError extends Error {
 export async function hdwPost<T>(path: string, body: Record<string, unknown>): Promise<T> {
   const headers: Record<string, string> = {
     "Content-Type": "application/json",
-    "access-token": process.env.ANYSITE_API_KEY || "",
   };
+  if (process.env.ANYSITE_API_KEY) {
+    headers["access-token"] = process.env.ANYSITE_API_KEY;
+  }
 
   const res = await fetch(`${HDW_BASE_URL}/api${path}`, {
     method: "POST",

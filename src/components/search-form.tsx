@@ -1,16 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import type { SearchFormState, ReferenceType } from "@/lib/types";
+import type { SearchFormState } from "@/lib/types";
 import { validateLinkedInUrl } from "@/lib/validation";
-import { ReferenceTypeSelector } from "./reference-type-selector";
 import { ProcessingState } from "./processing-state";
 import { ResultsList } from "./results-list";
 
 export function SearchForm() {
   const [state, setState] = useState<SearchFormState>({
     url: "",
-    referenceType: "ex-leaders",
     status: "idle",
   });
 
@@ -21,10 +19,6 @@ export function SearchForm() {
       status: "idle",
       errorMessage: undefined,
     }));
-  }
-
-  function handleTypeChange(type: ReferenceType) {
-    setState((prev) => ({ ...prev, referenceType: type }));
   }
 
   async function handleSubmit(e: React.FormEvent) {
@@ -46,10 +40,7 @@ export function SearchForm() {
       const res = await fetch("/api/references", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          linkedinUrl: state.url.trim(),
-          referenceType: state.referenceType,
-        }),
+        body: JSON.stringify({ linkedinUrl: state.url.trim() }),
       });
 
       const data = await res.json();
@@ -66,7 +57,9 @@ export function SearchForm() {
       setState((prev) => ({
         ...prev,
         status: "done",
-        results: data.data ?? [],
+        results: data.data ?? { recommended: [], possible: [], other: [] },
+        excluded: data.excluded ?? [],
+        pendingVerification: data.pendingVerification ?? [],
         meta: data.meta ?? undefined,
       }));
     } catch {
@@ -110,11 +103,6 @@ export function SearchForm() {
           )}
         </div>
 
-        <ReferenceTypeSelector
-          value={state.referenceType}
-          onChange={handleTypeChange}
-        />
-
         <button
           type="submit"
           disabled={isProcessing}
@@ -126,8 +114,13 @@ export function SearchForm() {
 
       {state.status === "processing" && <ProcessingState />}
 
-      {state.status === "done" && (
-        <ResultsList results={state.results ?? []} meta={state.meta} />
+      {state.status === "done" && state.results && (
+        <ResultsList
+          results={state.results}
+          excluded={state.excluded}
+          pendingVerification={state.pendingVerification}
+          meta={state.meta}
+        />
       )}
     </div>
   );

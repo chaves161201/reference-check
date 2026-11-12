@@ -61,7 +61,7 @@ function calculateDimensionsV3(
 
   const i = profile.interpretations;
   const s = profile.signals;
-  const evCategory = i.collaboration.evidenceCategory;
+  const evCategory = i.collaboration.evidenceTier;
   const boost = convergenceBoost(person);
 
   // potentialQuality: overlap + functionalFit + hierarchy + density
