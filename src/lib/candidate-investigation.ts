@@ -1,0 +1,154 @@
+import type {
+  CandidateInvestigation,
+  CandidatePost,
+  MentionedPerson,
+  PreviousCompany,
+} from "./v3-types";
+import type { CandidateProfile, ExperienceEntry } from "./linkedin-types";
+import { fetchProfileFull, fetchUserPosts, type HdwPost } from "./hdw-client";
+import { hdwProfileToCandidateProfile } from "./discovery";
+import { detectArea } from "./functional-matrix";
+
+const FAREWELL_KEYWORDS = [
+  "novo desafio", "nova jornada", "novo capítulo", "me despedir",
+  "encerro", "deixo", "gratidão", "saio", "agradecer",
+  "último dia", "new chapter", "new challenge", "moving on",
+  "leaving", "farewell", "goodbye", "até logo", "me despeço",
+];
+
+const MIN_FAREWELL_COMMENTS = 10;
+
+const AREA_TO_HDW_FUNCTION: Record<string, string[]> = {
+  sales: ["sales"],
+  marketing: ["marketing"],
+  cs: ["sales"],
+  product: ["product"],
+  engineering: ["engineering"],
+  data: ["engineering"],
+  design: ["design"],
+  operations: ["ops"],
+  finance: ["finance"],
+  hr: ["hr"],
+  legal: ["legal"],
+  supply_chain: ["ops"],
+  analytics: ["engineering"],
+  research: ["engineering"],
+  corporate_dev: ["finance"],
+  security: ["engineering"],
+  real_estate: ["ops"],
+};
+
+export function isFarewellPost(text: string, commentCount: number): boolean {
+  const lower = text.toLowerCase();
+  const hasKeyword = FAREWELL_KEYWORDS.some(kw => lower.includes(kw));
+  return hasKeyword && commentCount >= MIN_FAREWELL_COMMENTS;
+}
+
+function mapHdwPost(post: HdwPost): CandidatePost {
+  const mentionedPersons: MentionedPerson[] = (post.mentioned || []).map(m => ({
+    urn: m.urn ? `${m.urn.type}:${m.urn.value}` : "",
+    name: m.name || "",
+    headline: m.headline || null,
+    url: m.url || null,
+  }));
+
+  return {
+    urn: post.urn || "",
+    text: post.text || "",
+    createdAt: post.created_at || "",
+    mentionedPersons,
+    commentCount: post.comment_count || 0,
+    reactionCount: post.reaction_count || 0,
+  };
+}
+
+export function extractAllPreviousCompanies(
+  experience: ExperienceEntry[],
+  currentCompanyUrn: string | null,
+): PreviousCompany[] {
+  const seen = new Set<string>();
+  const companies: PreviousCompany[] = [];
+
+  for (const e of experience) {
+    if (e.endDate === null) continue;
+    if (!e.company.urn || e.company.urn === currentCompanyUrn) continue;
+    if (seen.has(e.company.urn)) continue;
+    seen.add(e.company.urn);
+
+    const rolesAtCompany = experience.filter(x => x.company.urn === e.company.urn);
+    const earliest = rolesAtCompany.map(x => x.startDate).filter(Boolean).sort()[0];
+    const latest = rolesAtCompany.map(x => x.endDate).filter(Boolean).sort().reverse()[0];
+
+    let totalMonths = 0;
+    if (earliest && latest) {
+      const start = new Date(earliest);
+      const end = new Date(latest);
+      totalMonths = Math.max(0, (end.getFullYear() - start.getFullYear()) * 12 + (end.getMonth() - start.getMonth()));
+    }
+
+    companies.push({
+      urn: e.company.urn,
+      name: e.company.name,
+      alias: e.company.alias,
+      candidateRoles: rolesAtCompany.map(r => r.position).filter(Boolean),
+      candidatePeriod: earliest && latest ? `${earliest} a ${latest}` : "",
+      totalMonths,
+    });
+  }
+
+  companies.sort((a, b) => b.totalMonths - a.totalMonths);
+  return companies;
+}
+
+export function mapAreaToHdwFunction(area: string | null): string[] {
+  if (!area) return [];
+  return AREA_TO_HDW_FUNCTION[area] || [];
+}
+
+export async function investigateCandidate(
+  linkedinUrl: string,
+): Promise<{ investigation: CandidateInvestigation; credits: number }> {
+  let credits = 0;
+
+  const hdwProfile = await fetchProfileFull(linkedinUrl);
+  credits++;
+
+  const profile = hdwProfileToCandidateProfile(hdwProfile);
+  const currentCompany = profile.currentCompany;
+
+  const previousCompanies = extractAllPreviousCompanies(
+    profile.experience,
+    currentCompany?.urn ?? null,
+  );
+
+  const mostRecentRole = profile.experience[0]?.position ?? "";
+  const functionalArea = detectArea(mostRecentRole);
+  const hdwFunctions = mapAreaToHdwFunction(functionalArea);
+
+  let posts: CandidatePost[] = [];
+  let farewellPost: CandidatePost | null = null;
+
+  try {
+    const userIdentifier = hdwProfile.alias || hdwProfile.url || linkedinUrl;
+    const hdwPosts = await fetchUserPosts(userIdentifier);
+    credits++;
+
+    posts = hdwPosts.map(mapHdwPost);
+    farewellPost = posts.find(p => isFarewellPost(p.text, p.commentCount)) ?? null;
+  } catch {
+    // Posts fetch can fail silently; Discovery B will still work
+  }
+
+  return {
+    investigation: {
+      profile,
+      currentCompany,
+      previousCompanies,
+      functionalArea,
+      hdwFunctions,
+      posts,
+      farewellPost,
+    },
+    credits,
+  };
+}

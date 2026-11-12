@@ -1,0 +1,276 @@
+import type {
+  CandidateInvestigation,
+  DiscoveryAResult,
+  DiscoveryBResult,
+  DiscoveredPerson,
+  DiscoverySource,
+  ConsolidatedPool,
+  ConsolidationStats,
+  ConvergenceLevel,
+  VolumetryResult,
+  VolumetryClassification,
+  SocialSignal,
+  OrgDiscovery,
+} from "./v3-types";
+import type { CompanyIdentifier, ReferenceCandidate } from "./linkedin-types";
+import { excludeCurrentCoworkers, excludeSelf } from "./filters";
+
+function classifyConvergence(
+  socialSignals: SocialSignal[],
+  orgContext: OrgDiscovery[],
+): ConvergenceLevel {
+  const hasSocial = socialSignals.length > 0;
+  const hasOrg = orgContext.length > 0;
+
+  if (!hasSocial || !hasOrg) return "none";
+
+  const socialCompanies = new Set(
+    socialSignals.map(s => s.companyContext?.urn).filter(Boolean),
+  );
+  const orgCompanies = new Set(
+    orgContext.map(o => o.company.urn).filter(Boolean),
+  );
+
+  const socialStrong = socialSignals.some(s => s.strength === "strong");
+  const orgMultiple = orgContext.length > 1;
+
+  // Truly independent: social from one company, org from different company
+  const differentCompanies = [...socialCompanies].some(sc => ![...orgCompanies].includes(sc!));
+  if (differentCompanies && socialStrong) return "total";
+
+  // Strong social + multiple org signals at same company
+  if (socialStrong && orgMultiple) return "high";
+
+  // Strong social + at least one org signal
+  if (socialStrong) return "partial";
+
+  // Weak social + org context
+  return "low";
+}
+
+function convergenceLevelToBoost(level: ConvergenceLevel): number {
+  const boosts: Record<ConvergenceLevel, number> = {
+    none: 0,
+    low: 5,
+    partial: 15,
+    high: 25,
+    total: 30,
+  };
+  return boosts[level];
+}
+
+export function consolidate(
+  investigation: CandidateInvestigation,
+  discoveryA: DiscoveryAResult,
+  discoveryB: DiscoveryBResult,
+  alumniDiscoveries: OrgDiscovery[] = [],
+): ConsolidatedPool {
+  const candidateUrn = investigation.profile.urn;
+  const candidateCurrentCompany = investigation.currentCompany;
+
+  // 1. Build person map by URN
+  const personMap = new Map<string, DiscoveredPerson>();
+
+  // Add Discovery A persons
+  for (const signal of discoveryA.signals) {
+    if (!signal.personUrn) continue;
+
+    const existing = personMap.get(signal.personUrn);
+    if (existing) {
+      existing.socialSignals.push(signal);
+      existing.sources.push({
+        stage: "2A",
+        source: signal.source,
+        company: signal.companyContext?.urn ?? null,
+        strength: signal.strength,
+      });
+    } else {
+      personMap.set(signal.personUrn, {
+        urn: signal.personUrn,
+        name: signal.personName,
+        headline: signal.personHeadline,
+        url: signal.personUrl,
+        sources: [{
+          stage: "2A",
+          source: signal.source,
+          company: signal.companyContext?.urn ?? null,
+          strength: signal.strength,
+        }],
+        socialSignals: [signal],
+        orgContext: [],
+        crossValidated: false,
+        convergenceLevel: "none",
+        verificationStatus: "confirmed_eligible",
+        securityExclusionReason: null,
+      });
+    }
+  }
+
+  // Add Discovery B persons
+  const allOrgDiscoveries = [...discoveryB.discoveries, ...alumniDiscoveries];
+
+  for (const disc of allOrgDiscoveries) {
+    if (!disc.personUrn) continue;
+
+    const existing = personMap.get(disc.personUrn);
+    if (existing) {
+      existing.orgContext.push(disc);
+      existing.sources.push({
+        stage: "2B",
+        source: disc.source,
+        company: disc.company.urn,
+        strength: disc.source.includes("leadership") ? "strong" : "medium",
+      });
+      if (!existing.name && disc.personName) existing.name = disc.personName;
+      if (!existing.headline && disc.personHeadline) existing.headline = disc.personHeadline;
+      if (!existing.url && disc.personUrl) existing.url = disc.personUrl;
+    } else {
+      personMap.set(disc.personUrn, {
+        urn: disc.personUrn,
+        name: disc.personName,
+        headline: disc.personHeadline,
+        url: disc.personUrl,
+        sources: [{
+          stage: "2B",
+          source: disc.source,
+          company: disc.company.urn,
+          strength: disc.source.includes("leadership") ? "strong" : "medium",
+        }],
+        socialSignals: [],
+        orgContext: [disc],
+        crossValidated: false,
+        convergenceLevel: "none",
+        verificationStatus: "confirmed_eligible",
+        securityExclusionReason: null,
+      });
+    }
+  }
+
+  // 2. Calculate cross-validation and convergence
+  for (const person of personMap.values()) {
+    const hasA = person.socialSignals.length > 0;
+    const hasB = person.orgContext.length > 0;
+    person.crossValidated = hasA && hasB;
+    person.convergenceLevel = classifyConvergence(person.socialSignals, person.orgContext);
+  }
+
+  // 3. Exclude self
+  const personsArray = Array.from(personMap.values());
+  const afterSelf = personsArray.filter(p => p.urn !== candidateUrn);
+
+  // 4. Separate persons with and without experience data for RN-001
+  const withData: DiscoveredPerson[] = [];
+  const socialOnly: DiscoveredPerson[] = [];
+
+  for (const person of afterSelf) {
+    const hasExperience = person.orgContext.some(o => o.experience.length > 0);
+    if (hasExperience) {
+      withData.push(person);
+    } else {
+      socialOnly.push(person);
+    }
+  }
+
+  // Apply RN-001 to persons with experience data
+  const referenceCandidates: ReferenceCandidate[] = withData.map(p => ({
+    urn: p.urn,
+    name: p.name,
+    url: p.url || "",
+    headline: p.headline || undefined,
+    currentCompany: inferCurrentCompany(p),
+    experience: p.orgContext.flatMap(o => o.experience),
+  }));
+
+  const filterResult = excludeCurrentCoworkers(candidateCurrentCompany, referenceCandidates);
+
+  const excludedUrns = new Set(filterResult.excluded.map(e => e.candidate.urn));
+  const ambiguousUrns = new Set(
+    filterResult.excluded
+      .filter(e => e.reason === "ambiguous_current_company")
+      .map(e => e.candidate.urn),
+  );
+
+  // 5. Classify results
+  const eligible: DiscoveredPerson[] = [];
+  const excluded: DiscoveredPerson[] = [];
+  const pendingVerification: DiscoveredPerson[] = [];
+
+  for (const person of withData) {
+    if (ambiguousUrns.has(person.urn)) {
+      person.verificationStatus = "pending_verification";
+      person.securityExclusionReason = "ambiguous_current_company";
+      pendingVerification.push(person);
+    } else if (excludedUrns.has(person.urn)) {
+      person.verificationStatus = "confirmed_excluded";
+      person.securityExclusionReason = "current_coworker";
+      excluded.push(person);
+    } else {
+      person.verificationStatus = "confirmed_eligible";
+      eligible.push(person);
+    }
+  }
+
+  // Social-only persons: eligible but will need enrichment for full RN-001 check.
+  // RN-001 is reapplied after enrichment in Stage 5.
+  for (const person of socialOnly) {
+    person.verificationStatus = "confirmed_eligible";
+    eligible.push(person);
+  }
+
+  // 6. Sort eligible by preliminary relevance
+  eligible.sort((a, b) => calculatePreliminaryScore(b) - calculatePreliminaryScore(a));
+
+  const stats: ConsolidationStats = {
+    totalDiscovered: discoveryA.signals.length + allOrgDiscoveries.length,
+    uniquePersons: personMap.size,
+    crossValidated: afterSelf.filter(p => p.crossValidated).length,
+    excluded: excluded.length,
+    pending: pendingVerification.length,
+    eligible: eligible.length,
+  };
+
+  return { eligible, excluded, pendingVerification, stats };
+}
+
+function inferCurrentCompany(person: DiscoveredPerson): CompanyIdentifier | null {
+  // Try org context for current company info
+  for (const org of person.orgContext) {
+    const current = org.experience.find(e => e.endDate === null);
+    if (current) return current.company;
+  }
+
+  // If person has headline suggesting a company, we can't resolve reliably
+  return null;
+}
+
+function calculatePreliminaryScore(person: DiscoveredPerson): number {
+  let score = 0;
+
+  if (person.crossValidated) score += 30;
+
+  const hasMention = person.socialSignals.some(s => s.source === "post_mention");
+  if (hasMention) score += 25;
+
+  const strongComments = person.socialSignals.filter(
+    s => (s.source === "farewell_comment" || s.source === "post_comment") && s.strength === "strong",
+  );
+  score += Math.min(strongComments.length * 15, 25);
+
+  const hasLeadership = person.orgContext.some(o => o.source === "current_leadership");
+  if (hasLeadership) score += 15;
+
+  const hasSameFunction = person.orgContext.some(o => o.source === "current_function_match");
+  if (hasSameFunction) score += 10;
+
+  score += convergenceLevelToBoost(person.convergenceLevel);
+
+  return Math.min(score, 100);
+}
+
+export function classifyVolumetry(
+  eligibleCount: number,
+  threshold = 5,
+): VolumetryResult {
+  const classification: VolumetryClassification = eligibleCount >= threshold ? "high" : "low";
+  return { classification, eligibleCount, threshold };
+}

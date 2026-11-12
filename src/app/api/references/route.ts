@@ -1,18 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
 import type {
   ReferenceSearchRequest,
-  ReferenceSearchResponse,
-  CompanyGroupV2,
+  ReferenceSearchResponseV3,
+  V3Reference,
 } from "@/lib/types";
-import type { RecommendedReference } from "@/lib/recommendation/recommendation-types";
 import { validateLinkedInUrl } from "@/lib/validation";
-import { runPipelineV2 } from "@/lib/pipeline-v2";
-import {
-  hdwProfileToCandidateProfile,
-  apiResponseToReferenceCandidate,
-} from "@/lib/discovery";
-import type { ExperienceEntry } from "@/lib/linkedin-types";
-import { fetchProfile, searchByCompany, HdwError } from "@/lib/hdw-client";
+import { runPipelineV3 } from "@/lib/orchestrator";
+import { HdwError } from "@/lib/hdw-client";
+import type { EvaluatedReference } from "@/lib/v3-types";
 
 const RATE_WINDOW_MS = 60_000;
 const RATE_MAX_REQUESTS = Number(process.env.RATE_LIMIT) || 5;
@@ -29,71 +24,24 @@ function isRateLimited(ip: string): boolean {
   return bucket.count > RATE_MAX_REQUESTS;
 }
 
-interface PreviousCompany {
-  urn: string;
-  name: string;
-  candidateRole: string;
-  candidatePeriod: string;
-}
-
-function extractAllPreviousCompanies(
-  experience: ExperienceEntry[],
-  currentCompanyUrn: string | null,
-): PreviousCompany[] {
-  const seen = new Set<string>();
-  const companies: PreviousCompany[] = [];
-
-  for (const e of experience) {
-    if (e.endDate === null) continue;
-    if (!e.company.urn || e.company.urn === currentCompanyUrn) continue;
-    if (seen.has(e.company.urn)) continue;
-    seen.add(e.company.urn);
-
-    const rolesAtCompany = experience.filter(
-      (x) => x.company.urn === e.company.urn,
-    );
-    const earliest = rolesAtCompany
-      .map((x) => x.startDate)
-      .filter(Boolean)
-      .sort()[0];
-    const latest = rolesAtCompany
-      .map((x) => x.endDate)
-      .filter(Boolean)
-      .sort()
-      .reverse()[0];
-
-    companies.push({
-      urn: e.company.urn,
-      name: e.company.name,
-      candidateRole: rolesAtCompany[0]?.position ?? "",
-      candidatePeriod:
-        earliest && latest ? `${earliest} a ${latest}` : "",
-    });
-  }
-
-  return companies;
-}
-
-function filterByReferenceType(
-  refs: RecommendedReference[],
-  referenceType: string,
-): RecommendedReference[] {
-  if (referenceType === "ex-leaders") {
-    return refs.filter(
-      (r) =>
-        r.relationshipType === "direct_manager" ||
-        r.relationshipType === "indirect_manager" ||
-        r.relationshipType === "founder_executive",
-    );
-  }
-  if (referenceType === "peers") {
-    return refs.filter(
-      (r) =>
-        r.relationshipType === "same_team_peer" ||
-        r.relationshipType === "other_area_peer",
-    );
-  }
-  return refs;
+function toV3Reference(evaluated: EvaluatedReference): V3Reference {
+  return {
+    id: evaluated.person.urn,
+    name: evaluated.person.name,
+    url: evaluated.person.url,
+    headline: evaluated.person.headline,
+    group: evaluated.evaluation.group,
+    dimensions: evaluated.evaluation.dimensions,
+    convergence: evaluated.evaluation.convergenceBoost,
+    crossValidated: evaluated.person.crossValidated,
+    discoveryPaths: evaluated.person.sources.map(s => ({
+      stage: s.stage,
+      source: s.source,
+      strength: s.strength,
+    })),
+    justification: evaluated.evaluation.justification,
+    sortKey: evaluated.evaluation.sortKey,
+  };
 }
 
 export async function POST(request: NextRequest) {
@@ -104,10 +52,7 @@ export async function POST(request: NextRequest) {
 
   if (isRateLimited(clientIp)) {
     return NextResponse.json(
-      {
-        success: false,
-        message: "Muitas requisições. Tente novamente em 1 minuto.",
-      } satisfies ReferenceSearchResponse,
+      { success: false, message: "Muitas requisições. Tente novamente em 1 minuto." } satisfies ReferenceSearchResponseV3,
       { status: 429 },
     );
   }
@@ -118,10 +63,7 @@ export async function POST(request: NextRequest) {
     body = await request.json();
   } catch {
     return NextResponse.json(
-      {
-        success: false,
-        message: "Requisição inválida.",
-      } satisfies ReferenceSearchResponse,
+      { success: false, message: "Requisição inválida." } satisfies ReferenceSearchResponseV3,
       { status: 400 },
     );
   }
@@ -129,151 +71,56 @@ export async function POST(request: NextRequest) {
   const validation = validateLinkedInUrl(body.linkedinUrl);
   if (!validation.valid) {
     return NextResponse.json(
-      {
-        success: false,
-        message: validation.error!,
-      } satisfies ReferenceSearchResponse,
-      { status: 422 },
-    );
-  }
-
-  const validTypes = ["ex-leaders", "peers", "all"];
-  if (!validTypes.includes(body.referenceType)) {
-    return NextResponse.json(
-      {
-        success: false,
-        message: "Tipo de referência inválido.",
-      } satisfies ReferenceSearchResponse,
+      { success: false, message: validation.error! } satisfies ReferenceSearchResponseV3,
       { status: 422 },
     );
   }
 
   try {
-    const hdwProfile = await fetchProfile(body.linkedinUrl);
-    const candidate = hdwProfileToCandidateProfile(hdwProfile);
+    const result = await runPipelineV3(body.linkedinUrl);
 
-    const previousCompanies = extractAllPreviousCompanies(
-      candidate.experience,
-      candidate.currentCompany?.urn ?? null,
-    );
+    const recommended = result.eligible.filter(e => e.evaluation.group === "recommended").map(toV3Reference);
+    const possible = result.eligible.filter(e => e.evaluation.group === "possible").map(toV3Reference);
+    const other = result.eligible.filter(e => e.evaluation.group === "other").map(toV3Reference);
 
-    if (previousCompanies.length === 0) {
-      return NextResponse.json(
-        {
-          success: false,
-          message:
-            "Nenhuma empresa anterior encontrada no perfil. Necessário pelo menos uma experiência encerrada com URN.",
-        } satisfies ReferenceSearchResponse,
-        { status: 422 },
-      );
-    }
-
-    const companyGroups: CompanyGroupV2[] = [];
-    let totalFound = 0;
-    let totalExcluded = 0;
-    let totalFilteredByOverlap = 0;
-    const companyNames: string[] = [];
-    let creditsUsed = 1;
-
-    for (const company of previousCompanies) {
-      const companyIdNumeric = company.urn.replace("company:", "");
-      const hdwResults = await searchByCompany(companyIdNumeric);
-      creditsUsed += 1;
-      totalFound += hdwResults.length;
-      companyNames.push(company.name);
-
-      const references = hdwResults.map(apiResponseToReferenceCandidate);
-
-      const result = runPipelineV2(candidate, references, company.urn);
-
-      totalExcluded += result.recommendation.excluded.length;
-      totalFilteredByOverlap += result.recommendation.filteredByOverlap.length;
-
-      const recommended = filterByReferenceType(result.recommendation.groups.recommended, body.referenceType);
-      const possible = filterByReferenceType(result.recommendation.groups.possible, body.referenceType);
-      const other = filterByReferenceType(result.recommendation.groups.other, body.referenceType);
-
-      if (recommended.length > 0 || possible.length > 0 || other.length > 0) {
-        companyGroups.push({
-          companyName: company.name,
-          companyUrn: company.urn,
-          candidateRole: company.candidateRole,
-          candidatePeriod: company.candidatePeriod,
-          recommended,
-          possible,
-          other,
-        });
-      }
-    }
-
-    const seenIds = new Set<string>();
-    for (const group of companyGroups) {
-      const dedup = (refs: RecommendedReference[]) =>
-        refs.filter((r) => {
-          if (seenIds.has(r.id)) return false;
-          seenIds.add(r.id);
-          return true;
-        });
-      group.recommended = dedup(group.recommended);
-      group.possible = dedup(group.possible);
-      group.other = dedup(group.other);
-    }
-
-    const filtered = companyGroups.filter(
-      (g) => g.recommended.length > 0 || g.possible.length > 0 || g.other.length > 0,
-    );
-
-    filtered.sort((a, b) => {
-      const aMax = Math.max(
-        ...a.recommended.map((r) => r._internal.sortKey),
-        ...a.possible.map((r) => r._internal.sortKey),
-        0,
-      );
-      const bMax = Math.max(
-        ...b.recommended.map((r) => r._internal.sortKey),
-        ...b.possible.map((r) => r._internal.sortKey),
-        0,
-      );
-      return bMax - aMax;
-    });
-
-    const totalRefs = filtered.reduce(
-      (sum, g) => sum + g.recommended.length + g.possible.length + g.other.length,
-      0,
-    );
+    const totalRefs = recommended.length + possible.length + other.length;
 
     return NextResponse.json({
       success: true,
-      message: `${totalRefs} referência(s) encontrada(s) em ${previousCompanies.length} empresa(s).`,
-      data: filtered,
+      message: `${totalRefs} referência(s) encontrada(s) em ${result.meta.companiesSearched.length} empresa(s).`,
+      data: { recommended, possible, other },
+      excluded: result.excluded.map(e => ({
+        name: e.name,
+        reason: e.securityExclusionReason || "unknown",
+      })),
+      pendingVerification: result.pendingVerification.map(p => ({
+        name: p.name,
+        headline: p.headline,
+      })),
       meta: {
-        candidateName: candidate.name,
-        targetCompanies: companyNames,
-        totalFound,
-        excluded: totalExcluded,
-        filteredByOverlap: totalFilteredByOverlap,
-        companiesSearched: previousCompanies.length,
-        creditsUsed,
+        candidateName: result.meta.candidateName,
+        currentCompany: result.meta.currentCompany,
+        companiesSearched: result.meta.companiesSearched,
+        totalCredits: result.meta.totalCredits,
+        stageCredits: result.meta.stageCredits,
+        volumetry: result.meta.volumetry,
+        alumniSearchTriggered: result.meta.alumniSearchTriggered,
+        stats: result.meta.stats,
+        timingMs: result.meta.timing.totalMs,
       },
-    } satisfies ReferenceSearchResponse);
+    } satisfies ReferenceSearchResponseV3);
   } catch (error) {
     if (error instanceof HdwError) {
-      const status =
-        error.status >= 400 && error.status < 600 ? error.status : 502;
+      const status = error.status >= 400 && error.status < 600 ? error.status : 502;
       return NextResponse.json(
-        {
-          success: false,
-          message: `Erro na API de dados: ${error.message}`,
-        } satisfies ReferenceSearchResponse,
+        { success: false, message: `Erro na API de dados: ${error.message}` } satisfies ReferenceSearchResponseV3,
         { status },
       );
     }
 
+    const message = error instanceof Error ? error.message : "Erro interno ao processar a busca.";
     return NextResponse.json(
-      {
-        success: false,
-        message: "Erro interno ao processar a busca.",
-      } satisfies ReferenceSearchResponse,
+      { success: false, message } satisfies ReferenceSearchResponseV3,
       { status: 500 },
     );
   }

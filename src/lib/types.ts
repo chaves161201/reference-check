@@ -23,6 +23,54 @@ export interface CompanyGroupV2 {
   other: RecommendedReference[];
 }
 
+export interface ReferenceSearchResponseV3 {
+  success: boolean;
+  message: string;
+  data?: {
+    recommended: V3Reference[];
+    possible: V3Reference[];
+    other: V3Reference[];
+  };
+  excluded?: Array<{ name: string; reason: string }>;
+  pendingVerification?: Array<{ name: string; headline: string | null }>;
+  meta?: {
+    candidateName: string;
+    currentCompany: string | null;
+    companiesSearched: string[];
+    totalCredits: number;
+    stageCredits: Record<string, number>;
+    volumetry: { classification: string; eligibleCount: number; threshold: number };
+    alumniSearchTriggered: boolean;
+    stats: {
+      totalDiscovered: number;
+      uniquePersons: number;
+      crossValidated: number;
+      excluded: number;
+      pending: number;
+      eligible: number;
+    };
+    timingMs: number;
+  };
+}
+
+export interface V3Reference {
+  id: string;
+  name: string;
+  url: string | null;
+  headline: string | null;
+  group: "recommended" | "possible" | "other";
+  dimensions: {
+    potentialQuality: { value: number; level: string; factors: string[] };
+    evidenceStrength: { value: number; level: string; factors: string[] };
+    assessmentConfidence: { value: number; level: string; factors: string[] };
+  };
+  convergence: { level: string; points: number; reasoning: string };
+  crossValidated: boolean;
+  discoveryPaths: Array<{ stage: string; source: string; strength: string }>;
+  justification: string;
+  sortKey: number;
+}
+
 export interface ReferenceSearchResponse {
   success: boolean;
   message: string;

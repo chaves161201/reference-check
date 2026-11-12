@@ -1,0 +1,436 @@
+import type {
+  CandidateInvestigation,
+  DiscoveredPerson,
+  EvaluatedReference,
+  ReferenceEvaluation,
+  DimensionDetail,
+  ConvergenceBoost,
+  ConvergenceLevel,
+} from "./v3-types";
+import type { ReferenceCandidate, CompanyIdentifier } from "./linkedin-types";
+import { collectSignals } from "./signals/collector";
+import { interpretSignals } from "./interpretation/interpreter";
+import { fetchProfile } from "./hdw-client";
+import { apiResponseToReferenceCandidate } from "./discovery";
+import { isSameCompany } from "./company-match";
+import type { InterpretedProfile } from "./interpretation/interpretation-types";
+
+const CONVERGENCE_POINTS: Record<ConvergenceLevel, number> = {
+  none: 0,
+  low: 5,
+  partial: 15,
+  high: 25,
+  total: 30,
+};
+
+function convergenceBoost(person: DiscoveredPerson): ConvergenceBoost {
+  const points = CONVERGENCE_POINTS[person.convergenceLevel];
+  const reasonParts: string[] = [];
+
+  if (person.convergenceLevel === "total") {
+    reasonParts.push("Descoberta em caminhos totalmente independentes (empresas diferentes)");
+  } else if (person.convergenceLevel === "high") {
+    reasonParts.push("Sinal social forte + múltiplos sinais organizacionais");
+  } else if (person.convergenceLevel === "partial") {
+    reasonParts.push("Sinal social forte + contexto organizacional na mesma empresa");
+  } else if (person.convergenceLevel === "low") {
+    reasonParts.push("Sinais sociais fracos + contexto organizacional");
+  }
+
+  return {
+    level: person.convergenceLevel,
+    points,
+    reasoning: reasonParts.join("; ") || "Sem convergência de caminhos",
+  };
+}
+
+function levelFromValue(value: number): "high" | "good" | "moderate" | "low" {
+  if (value >= 70) return "high";
+  if (value >= 50) return "good";
+  if (value >= 30) return "moderate";
+  return "low";
+}
+
+function calculateDimensionsV3(
+  profile: InterpretedProfile | null,
+  person: DiscoveredPerson,
+): { potentialQuality: DimensionDetail; evidenceStrength: DimensionDetail; assessmentConfidence: DimensionDetail } {
+  if (!profile) {
+    return socialOnlyDimensions(person);
+  }
+
+  const i = profile.interpretations;
+  const s = profile.signals;
+  const evCategory = i.collaboration.evidenceCategory;
+  const boost = convergenceBoost(person);
+
+  // potentialQuality: overlap + functionalFit + hierarchy + density
+  let pq = 0;
+  const pqFactors: string[] = [];
+
+  const overlapMap: Record<string, number> = { extensive: 30, substantial: 25, moderate: 18, minimal: 8, insufficient: 0 };
+  const overlapPts = overlapMap[i.overlap.classification] ?? 0;
+  pq += overlapPts;
+  if (overlapPts > 0) pqFactors.push(`Overlap ${i.overlap.classification}: +${overlapPts}`);
+
+  const fitMap: Record<string, number> = { high: 30, good: 22, partial: 12, low: 5, unknown: 0, insufficient_data: 0 };
+  const fitPts = fitMap[i.functionalFit.classification] ?? 0;
+  pq += fitPts;
+  if (fitPts > 0) pqFactors.push(`Fit funcional ${i.functionalFit.classification}: +${fitPts}`);
+
+  const hierMap: Record<string, number> = { direct: 25, close: 18, peer: 12, distant: 5 };
+  const hierPts = hierMap[i.hierarchy.classification] ?? 0;
+  pq += hierPts;
+  if (hierPts > 0) pqFactors.push(`Hierarquia ${i.hierarchy.classification}: +${hierPts}`);
+
+  if (i.density.applied && i.density.modifier > 1.0) {
+    const densityPts = Math.round((i.density.modifier - 1.0) * 60);
+    pq += densityPts;
+    if (densityPts > 0) pqFactors.push(`Densidade empresa pequena: +${densityPts}`);
+  }
+  pq = Math.min(pq, 100);
+
+  // evidenceStrength: social signals + textual evidence + structural + convergence
+  let es = 0;
+  const esFactors: string[] = [];
+
+  // Social signals contribution (NEW)
+  const socialPts = calculateSocialEvidencePoints(person);
+  es += socialPts;
+  if (socialPts > 0) esFactors.push(`Sinais sociais: +${socialPts}`);
+
+  // Convergence boost (NEW)
+  es += boost.points;
+  if (boost.points > 0) esFactors.push(`Convergência ${person.convergenceLevel}: +${boost.points}`);
+
+  // Textual evidence from descriptions
+  const tierMap: Record<number, number> = { 1: 25, 2: 20, 3: 10, 4: 0 };
+  const tierPts = tierMap[i.collaboration.evidenceTier] ?? 0;
+  es += tierPts;
+  if (tierPts > 0) esFactors.push(`Evidência textual tier ${i.collaboration.evidenceTier}: +${tierPts}`);
+
+  if (i.collaboration.hasBidirectional) {
+    es += 10;
+    esFactors.push("Evidência bidirecional: +10");
+  }
+
+  // Structural evidence category
+  const catMap: Record<string, number> = { A: 20, B: 25, C: 15, D: 8, E: 3, F: 0 };
+  const catPts = catMap[evCategory] ?? 0;
+  es += catPts;
+  if (catPts > 0) esFactors.push(`Categoria estrutural ${evCategory}: +${catPts}`);
+
+  es = Math.min(es, 100);
+
+  // assessmentConfidence: reliability + data completeness
+  let ac = 0;
+  const acFactors: string[] = [];
+
+  const relMap: Record<string, number> = { high: 30, good: 22, moderate: 15, low: 5 };
+  const relPts = relMap[i.reliability.classification] ?? 0;
+  ac += relPts;
+  if (relPts > 0) acFactors.push(`Confiabilidade ${i.reliability.classification}: +${relPts}`);
+
+  if (s.dataQuality.hasCompleteDates) { ac += 15; acFactors.push("Datas completas: +15"); }
+  if (s.dataQuality.hasDescriptions) { ac += 10; acFactors.push("Descrições presentes: +10"); }
+  if (s.companyContext.companySize !== null) { ac += 8; acFactors.push("Tamanho empresa conhecido: +8"); }
+  if (i.overlap.overlapMonths > 0) { ac += 10; acFactors.push("Overlap confirmado: +10"); }
+  if (i.functionalFit.classification !== "insufficient_data" && i.functionalFit.classification !== "unknown") {
+    ac += 8; acFactors.push("Função reconhecida: +8");
+  }
+
+  // Social signals boost confidence
+  if (person.socialSignals.length > 0) {
+    const socialConfidence = Math.min(person.socialSignals.length * 5, 15);
+    ac += socialConfidence;
+    acFactors.push(`Sinais sociais (confiança): +${socialConfidence}`);
+  }
+
+  ac = Math.min(ac, 100);
+
+  return {
+    potentialQuality: { value: pq, level: levelFromValue(pq), factors: pqFactors },
+    evidenceStrength: { value: es, level: levelFromValue(es), factors: esFactors },
+    assessmentConfidence: { value: ac, level: levelFromValue(ac), factors: acFactors },
+  };
+}
+
+function calculateSocialEvidencePoints(person: DiscoveredPerson): number {
+  let points = 0;
+
+  const hasMention = person.socialSignals.some(s => s.source === "post_mention");
+  if (hasMention) points += 25;
+
+  const strongComments = person.socialSignals.filter(
+    s => (s.source === "farewell_comment" || s.source === "post_comment") && s.strength === "strong",
+  );
+  points += Math.min(strongComments.length * 10, 20);
+
+  const hasEndorsement = person.socialSignals.some(s => s.source === "endorser");
+  if (hasEndorsement) points += 5;
+
+  return Math.min(points, 35);
+}
+
+function socialOnlyDimensions(
+  person: DiscoveredPerson,
+): { potentialQuality: DimensionDetail; evidenceStrength: DimensionDetail; assessmentConfidence: DimensionDetail } {
+  const socialPts = calculateSocialEvidencePoints(person);
+  const boost = convergenceBoost(person);
+
+  return {
+    potentialQuality: {
+      value: 20,
+      level: "low",
+      factors: ["Sem perfil enriquecido: avaliação limitada"],
+    },
+    evidenceStrength: {
+      value: Math.min(socialPts + boost.points, 100),
+      level: levelFromValue(socialPts + boost.points),
+      factors: [
+        socialPts > 0 ? `Sinais sociais: +${socialPts}` : "Sem sinais sociais",
+        boost.points > 0 ? `Convergência: +${boost.points}` : "",
+      ].filter(Boolean),
+    },
+    assessmentConfidence: {
+      value: 15,
+      level: "low",
+      factors: ["Sem dados de experiência para análise"],
+    },
+  };
+}
+
+function classifyGroupV3(
+  profile: InterpretedProfile | null,
+  person: DiscoveredPerson,
+  dimensions: { potentialQuality: DimensionDetail; evidenceStrength: DimensionDetail; assessmentConfidence: DimensionDetail },
+): "recommended" | "possible" | "other" {
+  const pq = dimensions.potentialQuality.value;
+  const es = dimensions.evidenceStrength.value;
+  const ac = dimensions.assessmentConfidence.value;
+
+  // Pathway 1: Strong social evidence (mention + cross-validated)
+  if (person.crossValidated && person.socialSignals.some(s => s.source === "post_mention")) {
+    return "recommended";
+  }
+
+  // Pathway 2: High evidence + good quality
+  if (es >= 60 && pq >= 50) return "recommended";
+
+  // Pathway 3: Profile-based classification (use existing logic)
+  if (profile) {
+    const { collaboration, relationship, functionalFit, overlap, hierarchy } = profile.interpretations;
+    const org = profile.signals.orgStructure;
+    const companySize = profile.signals.companyContext.companySize;
+    const overlapModerate = overlap.classification === "moderate" || overlap.classification === "substantial" || overlap.classification === "extensive";
+    const overlapSubstantial = overlap.classification === "substantial" || overlap.classification === "extensive";
+    const funcGood = functionalFit.classification === "high" || functionalFit.classification === "good";
+
+    if (collaboration.classification === "confirmed" || collaboration.classification === "strong") return "recommended";
+    if (hierarchy.classification === "direct" && overlapSubstantial && funcGood) return "recommended";
+    if (relationship.type === "indirect_manager" && overlapSubstantial && funcGood) return "recommended";
+    if (funcGood && overlapSubstantial && (hierarchy.classification === "direct" || hierarchy.classification === "close")) return "recommended";
+    if (org.isFounder && companySize !== null && companySize <= 50 && overlapModerate) return "recommended";
+    if (collaboration.classification === "probable" && (relationship.isDirectRelationship || funcGood)) return "recommended";
+
+    if (collaboration.classification === "probable") return "possible";
+    if ((hierarchy.classification === "direct" || hierarchy.classification === "close") && overlapModerate && funcGood) return "possible";
+    if (relationship.type === "indirect_manager" && overlapModerate) return "possible";
+    if (funcGood && overlapModerate) return "possible";
+    if (org.isFounder && companySize !== null && companySize <= 500 && overlapModerate) return "possible";
+    if (relationship.type === "same_team_peer" && overlapModerate) return "possible";
+  }
+
+  // Pathway 4: Social-only possible (strong signal but no profile data)
+  if (es >= 40 && person.socialSignals.some(s => s.strength === "strong")) return "possible";
+
+  // Pathway 5: Moderate evidence
+  if (es >= 30 && pq >= 30) return "possible";
+
+  return "other";
+}
+
+function calculateSortKeyV3(
+  profile: InterpretedProfile | null,
+  person: DiscoveredPerson,
+  dimensions: { potentialQuality: DimensionDetail; evidenceStrength: DimensionDetail; assessmentConfidence: DimensionDetail },
+): number {
+  let key = 0;
+
+  // Weighted combination of dimensions
+  key += dimensions.evidenceStrength.value * 0.45;
+  key += dimensions.potentialQuality.value * 0.35;
+  key += dimensions.assessmentConfidence.value * 0.20;
+
+  // Cross-validation bonus
+  if (person.crossValidated) key += 10;
+
+  return Math.round(key);
+}
+
+function buildJustificationV3(
+  profile: InterpretedProfile | null,
+  person: DiscoveredPerson,
+): string {
+  const parts: string[] = [];
+
+  // Social evidence
+  const mentions = person.socialSignals.filter(s => s.source === "post_mention");
+  if (mentions.length > 0) {
+    parts.push(`Mencionado(a) em ${mentions.length} post(s) do candidato`);
+  }
+
+  const strongComments = person.socialSignals.filter(
+    s => (s.source === "farewell_comment" || s.source === "post_comment") && s.strength === "strong",
+  );
+  if (strongComments.length > 0) {
+    parts.push(`${strongComments.length} comentário(s) com linguagem de trabalho`);
+  }
+
+  if (person.crossValidated) {
+    parts.push("Validação cruzada: encontrado(a) por sinais sociais E busca organizacional");
+  }
+
+  // Profile evidence
+  if (profile) {
+    const overlap = profile.interpretations.overlap;
+    if (overlap.overlapMonths > 0) {
+      parts.push(`${overlap.overlapMonths} meses de sobreposição temporal`);
+    }
+
+    const fit = profile.interpretations.functionalFit;
+    if (fit.classification === "high" || fit.classification === "good") {
+      parts.push(`Compatibilidade funcional ${fit.classification === "high" ? "alta" : "boa"}`);
+    }
+
+    if (profile.signals.orgStructure.isFounder) {
+      parts.push("Fundador(a)/Sócio(a) da empresa");
+    }
+  }
+
+  // Org context
+  const orgSources = person.orgContext.map(o => o.source);
+  if (orgSources.includes("current_leadership")) {
+    parts.push("Identificado(a) como liderança na área funcional");
+  }
+
+  return parts.join(". ") + ".";
+}
+
+export async function evaluatePool(
+  investigation: CandidateInvestigation,
+  eligible: DiscoveredPerson[],
+  maxEnrichment = 15,
+): Promise<{ results: EvaluatedReference[]; credits: number }> {
+  const results: EvaluatedReference[] = [];
+  let credits = 0;
+
+  // Determine which company URN to evaluate against
+  // Use the top previous company as primary target
+  const primaryCompany = investigation.previousCompanies[0];
+  const targetCompanyUrn = primaryCompany?.urn ?? "";
+
+  const toEnrich = eligible.slice(0, maxEnrichment);
+  const remaining = eligible.slice(maxEnrichment);
+
+  // Enrich top N profiles
+  for (const person of toEnrich) {
+    let profile: InterpretedProfile | null = null;
+    let refCandidate: ReferenceCandidate | null = null;
+
+    if (person.url) {
+      try {
+        const hdwProfile = await fetchProfile(person.url);
+        credits++;
+        refCandidate = apiResponseToReferenceCandidate(hdwProfile);
+
+        // RN-001 re-check after enrichment (defense in depth)
+        if (investigation.currentCompany && refCandidate.currentCompany) {
+          const match = isSameCompany(investigation.currentCompany, refCandidate.currentCompany);
+          if (match === true) {
+            person.verificationStatus = "confirmed_excluded";
+            person.securityExclusionReason = "current_coworker";
+            continue;
+          }
+        }
+
+        const companyUrn = findBestTargetCompany(refCandidate, investigation);
+
+        const signals = collectSignals(
+          investigation.profile,
+          refCandidate,
+          companyUrn,
+          null,
+        );
+        profile = interpretSignals(signals);
+      } catch {
+        // Enrichment failure is non-fatal
+      }
+    }
+
+    const dimensions = calculateDimensionsV3(profile, person);
+    const group = classifyGroupV3(profile, person, dimensions);
+    const sortKey = calculateSortKeyV3(profile, person, dimensions);
+    const justification = buildJustificationV3(profile, person);
+    const boost = convergenceBoost(person);
+
+    results.push({
+      person,
+      profile: refCandidate,
+      evaluation: {
+        group,
+        dimensions,
+        convergenceBoost: boost,
+        sortKey,
+        justification,
+      },
+    });
+  }
+
+  // Evaluate remaining without enrichment
+  for (const person of remaining) {
+    const dimensions = calculateDimensionsV3(null, person);
+    const group = classifyGroupV3(null, person, dimensions);
+    const sortKey = calculateSortKeyV3(null, person, dimensions);
+    const justification = buildJustificationV3(null, person);
+    const boost = convergenceBoost(person);
+
+    results.push({
+      person,
+      profile: null,
+      evaluation: {
+        group,
+        dimensions,
+        convergenceBoost: boost,
+        sortKey,
+        justification,
+      },
+    });
+  }
+
+  // Sort: recommended first, then possible, then other; within each group by sortKey
+  const groupOrder = { recommended: 0, possible: 1, other: 2 };
+  results.sort((a, b) => {
+    if (a.evaluation.group !== b.evaluation.group) {
+      return groupOrder[a.evaluation.group] - groupOrder[b.evaluation.group];
+    }
+    return b.evaluation.sortKey - a.evaluation.sortKey;
+  });
+
+  return { results, credits };
+}
+
+function findBestTargetCompany(
+  ref: ReferenceCandidate,
+  investigation: CandidateInvestigation,
+): string {
+  const companyUrns = new Set(investigation.previousCompanies.map(c => c.urn));
+
+  for (const exp of ref.experience) {
+    if (companyUrns.has(exp.company.urn)) {
+      return exp.company.urn;
+    }
+  }
+
+  return investigation.previousCompanies[0]?.urn ?? "";
+}
