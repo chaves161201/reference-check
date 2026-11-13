@@ -329,95 +329,123 @@ function buildJustificationV3(
   return parts.join(". ") + ".";
 }
 
+async function enrichAndEvaluate(
+  person: DiscoveredPerson,
+  investigation: CandidateInvestigation,
+): Promise<{ evaluated: EvaluatedReference; creditsUsed: number }> {
+  let profile: InterpretedProfile | null = null;
+  let refCandidate: ReferenceCandidate | null = null;
+  let creditsUsed = 0;
+
+  if (person.url) {
+    try {
+      const hdwProfile = await fetchProfile(person.url);
+      creditsUsed = 1;
+      refCandidate = apiResponseToReferenceCandidate(hdwProfile);
+
+      // RN-001 re-check after enrichment (defense in depth)
+      if (investigation.currentCompany && refCandidate.currentCompany) {
+        const match = isSameCompany(investigation.currentCompany, refCandidate.currentCompany);
+        if (match === true) {
+          person.verificationStatus = "confirmed_excluded";
+          person.securityExclusionReason = "current_coworker";
+          return {
+            evaluated: {
+              person,
+              profile: refCandidate,
+              evaluation: {
+                group: "other",
+                dimensions: calculateDimensionsV3(null, person),
+                convergenceBoost: convergenceBoost(person),
+                sortKey: -1,
+                justification: "Excluído: colega atual (RN-001)",
+              },
+            },
+            creditsUsed,
+          };
+        }
+      }
+
+      const companyUrn = findBestTargetCompany(refCandidate, investigation);
+      const signals = collectSignals(investigation.profile, refCandidate, companyUrn, null);
+      profile = interpretSignals(signals);
+    } catch {
+      // Enrichment failure is non-fatal
+    }
+  }
+
+  const dimensions = calculateDimensionsV3(profile, person);
+  const group = classifyGroupV3(profile, person, dimensions);
+  const sortKey = calculateSortKeyV3(profile, person, dimensions);
+  const justification = buildJustificationV3(profile, person);
+  const boost = convergenceBoost(person);
+
+  return {
+    evaluated: {
+      person,
+      profile: refCandidate,
+      evaluation: { group, dimensions, convergenceBoost: boost, sortKey, justification },
+    },
+    creditsUsed,
+  };
+}
+
+function evaluateWithoutEnrichment(person: DiscoveredPerson): EvaluatedReference {
+  const dimensions = calculateDimensionsV3(null, person);
+  const group = classifyGroupV3(null, person, dimensions);
+  const sortKey = calculateSortKeyV3(null, person, dimensions);
+  const justification = buildJustificationV3(null, person);
+  const boost = convergenceBoost(person);
+
+  return {
+    person,
+    profile: null,
+    evaluation: { group, dimensions, convergenceBoost: boost, sortKey, justification },
+  };
+}
+
 export async function evaluatePool(
   investigation: CandidateInvestigation,
   eligible: DiscoveredPerson[],
-  maxEnrichment = 15,
+  maxOrgEnrichment = 10,
 ): Promise<{ results: EvaluatedReference[]; credits: number }> {
   const results: EvaluatedReference[] = [];
   let credits = 0;
 
-  // Determine which company URN to evaluate against
-  // Use the top previous company as primary target
-  const primaryCompany = investigation.previousCompanies[0];
-  const targetCompanyUrn = primaryCompany?.urn ?? "";
+  // Split eligible into two tiers:
+  // Tier 1 "Interações": has social signals (comments, mentions, endorsements)
+  // Tier 2 "Organograma": org-discovered only (already overlap-confirmed by consolidation)
+  const socialHolders: DiscoveredPerson[] = [];
+  const orgOnly: DiscoveredPerson[] = [];
 
-  const toEnrich = eligible.slice(0, maxEnrichment);
-  const remaining = eligible.slice(maxEnrichment);
-
-  // Enrich top N profiles
-  for (const person of toEnrich) {
-    let profile: InterpretedProfile | null = null;
-    let refCandidate: ReferenceCandidate | null = null;
-
-    if (person.url) {
-      try {
-        const hdwProfile = await fetchProfile(person.url);
-        credits++;
-        refCandidate = apiResponseToReferenceCandidate(hdwProfile);
-
-        // RN-001 re-check after enrichment (defense in depth)
-        if (investigation.currentCompany && refCandidate.currentCompany) {
-          const match = isSameCompany(investigation.currentCompany, refCandidate.currentCompany);
-          if (match === true) {
-            person.verificationStatus = "confirmed_excluded";
-            person.securityExclusionReason = "current_coworker";
-            continue;
-          }
-        }
-
-        const companyUrn = findBestTargetCompany(refCandidate, investigation);
-
-        const signals = collectSignals(
-          investigation.profile,
-          refCandidate,
-          companyUrn,
-          null,
-        );
-        profile = interpretSignals(signals);
-      } catch {
-        // Enrichment failure is non-fatal
-      }
+  for (const person of eligible) {
+    if (person.socialSignals.length > 0) {
+      socialHolders.push(person);
+    } else {
+      orgOnly.push(person);
     }
-
-    const dimensions = calculateDimensionsV3(profile, person);
-    const group = classifyGroupV3(profile, person, dimensions);
-    const sortKey = calculateSortKeyV3(profile, person, dimensions);
-    const justification = buildJustificationV3(profile, person);
-    const boost = convergenceBoost(person);
-
-    results.push({
-      person,
-      profile: refCandidate,
-      evaluation: {
-        group,
-        dimensions,
-        convergenceBoost: boost,
-        sortKey,
-        justification,
-      },
-    });
   }
 
-  // Evaluate remaining without enrichment
-  for (const person of remaining) {
-    const dimensions = calculateDimensionsV3(null, person);
-    const group = classifyGroupV3(null, person, dimensions);
-    const sortKey = calculateSortKeyV3(null, person, dimensions);
-    const justification = buildJustificationV3(null, person);
-    const boost = convergenceBoost(person);
+  // Tier 1: Enrich ALL social signal holders (garantia de relação)
+  for (const person of socialHolders) {
+    const { evaluated, creditsUsed } = await enrichAndEvaluate(person, investigation);
+    credits += creditsUsed;
+    results.push(evaluated);
+  }
 
-    results.push({
-      person,
-      profile: null,
-      evaluation: {
-        group,
-        dimensions,
-        convergenceBoost: boost,
-        sortKey,
-        justification,
-      },
-    });
+  // Tier 2: Enrich org-only up to budget (overlap already confirmed)
+  const orgToEnrich = orgOnly.slice(0, maxOrgEnrichment);
+  const orgRemaining = orgOnly.slice(maxOrgEnrichment);
+
+  for (const person of orgToEnrich) {
+    const { evaluated, creditsUsed } = await enrichAndEvaluate(person, investigation);
+    credits += creditsUsed;
+    results.push(evaluated);
+  }
+
+  // Evaluate remaining org-only without enrichment
+  for (const person of orgRemaining) {
+    results.push(evaluateWithoutEnrichment(person));
   }
 
   // Sort: recommended first, then possible, then other; within each group by sortKey

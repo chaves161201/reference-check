@@ -62,6 +62,7 @@ function toV3Reference(evaluated: EvaluatedReference, previousCompanyUrns: Set<s
     url: evaluated.person.url,
     headline: evaluated.person.headline,
     group: evaluated.evaluation.group,
+    discoveryTier: evaluated.person.socialSignals.length > 0 ? "interaction" : "org",
     companyName,
     companyUrn,
     dimensions: evaluated.evaluation.dimensions,

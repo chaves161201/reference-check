@@ -190,6 +190,7 @@ describe("POST /api/references - V3 integration", () => {
     expect(ref.id).toBe("fsd_profile:full");
     expect(ref.name).toBe("Full Person");
     expect(ref.group).toBe("recommended");
+    expect(ref.discoveryTier).toBe("org");
     expect(ref.dimensions).toBeDefined();
     expect(ref.dimensions.potentialQuality).toBeDefined();
     expect(ref.dimensions.evidenceStrength).toBeDefined();

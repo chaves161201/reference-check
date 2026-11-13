@@ -50,15 +50,9 @@ const EXCLUSION_LABELS: Record<string, string> = {
 };
 
 function groupByCompany(
-  results: Props["results"],
+  refs: V3Reference[],
   previousCompanies: PreviousCompanyMeta[],
 ): CompanyGroup[] {
-  const all = [
-    ...results.recommended,
-    ...results.possible,
-    ...results.other,
-  ];
-
   const companyMap = new Map<string, CompanyGroup>();
 
   for (const company of previousCompanies) {
@@ -81,7 +75,7 @@ function groupByCompany(
     total: 0,
   };
 
-  for (const ref of all) {
+  for (const ref of refs) {
     const group = ref.companyUrn ? companyMap.get(ref.companyUrn) : undefined;
     const target = group || ungrouped;
 
@@ -308,10 +302,16 @@ export function ResultsList({
   }
 
   const previousCompanies: PreviousCompanyMeta[] = meta?.previousCompanies ?? [];
-  const companyGroups = groupByCompany(results, previousCompanies);
+
+  const allRefs = [...results.recommended, ...results.possible, ...results.other];
+  const interactionRefs = allRefs.filter(r => r.discoveryTier === "interaction");
+  const orgRefs = allRefs.filter(r => r.discoveryTier === "org");
+
+  const interactionGroups = groupByCompany(interactionRefs, previousCompanies);
+  const orgGroups = groupByCompany(orgRefs, previousCompanies);
 
   return (
-    <div className="mt-10 space-y-6">
+    <div className="mt-10 space-y-8">
       {meta && (
         <div className="space-y-1">
           <p className="text-sm text-stone-700">
@@ -336,15 +336,57 @@ export function ResultsList({
         </div>
       )}
 
-      <div className="space-y-3">
-        {companyGroups.map((group, idx) => (
-          <CompanySection
-            key={group.company?.urn || "ungrouped"}
-            group={group}
-            defaultOpen={idx === 0}
-          />
-        ))}
-      </div>
+      {interactionRefs.length > 0 && (
+        <div className="space-y-3">
+          <div className="flex items-center gap-2">
+            <div className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+            <h2 className="text-sm font-semibold text-stone-800">
+              Conhecidos por interações
+            </h2>
+            <span className="text-xs text-stone-400">
+              {interactionRefs.length} pessoa{interactionRefs.length !== 1 ? "s" : ""}
+            </span>
+          </div>
+          <p className="text-xs text-stone-400 -mt-1">
+            Garantia de relação: encontrados via comentários, menções ou endorsements
+          </p>
+          <div className="space-y-3">
+            {interactionGroups.map((group, idx) => (
+              <CompanySection
+                key={`int-${group.company?.urn || "ungrouped"}`}
+                group={group}
+                defaultOpen={idx === 0}
+              />
+            ))}
+          </div>
+        </div>
+      )}
+
+      {orgRefs.length > 0 && (
+        <div className="space-y-3">
+          <div className="flex items-center gap-2">
+            <div className="w-1.5 h-1.5 rounded-full bg-blue-500" />
+            <h2 className="text-sm font-semibold text-stone-800">
+              Conhecidos por organograma
+            </h2>
+            <span className="text-xs text-stone-400">
+              {orgRefs.length} pessoa{orgRefs.length !== 1 ? "s" : ""}
+            </span>
+          </div>
+          <p className="text-xs text-stone-400 -mt-1">
+            Encontrados via busca na empresa, com sobreposição temporal confirmada
+          </p>
+          <div className="space-y-3">
+            {orgGroups.map((group, idx) => (
+              <CompanySection
+                key={`org-${group.company?.urn || "ungrouped"}`}
+                group={group}
+                defaultOpen={interactionRefs.length === 0 && idx === 0}
+              />
+            ))}
+          </div>
+        </div>
+      )}
 
       {excluded && excluded.length > 0 && (
         <section className="border-t border-stone-200 pt-4">

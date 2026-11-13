@@ -60,6 +60,7 @@ export interface V3Reference {
   url: string | null;
   headline: string | null;
   group: "recommended" | "possible" | "other";
+  discoveryTier: "interaction" | "org";
   companyName: string | null;
   companyUrn: string | null;
   dimensions: {
