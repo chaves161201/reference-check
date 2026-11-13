@@ -172,10 +172,16 @@ function calculateSocialEvidencePoints(person: DiscoveredPerson): number {
   );
   points += Math.min(strongComments.length * 10, 20);
 
+  // Company-matched comments: the person is from a known company AND commented
+  const companyMatchedComments = person.socialSignals.filter(
+    s => (s.source === "farewell_comment" || s.source === "post_comment") && s.companyContext !== null,
+  );
+  if (companyMatchedComments.length > 0) points += 15;
+
   const hasEndorsement = person.socialSignals.some(s => s.source === "endorser");
   if (hasEndorsement) points += 5;
 
-  return Math.min(points, 35);
+  return Math.min(points, 50);
 }
 
 function socialOnlyDimensions(
@@ -220,10 +226,21 @@ function classifyGroupV3(
     return "recommended";
   }
 
-  // Pathway 2: High evidence + good quality
+  // Pathway 2: Social signal + functional fit + overlap = strong recommendation
+  if (profile && person.socialSignals.length > 0) {
+    const { functionalFit, overlap } = profile.interpretations;
+    const funcGood = functionalFit.classification === "high" || functionalFit.classification === "good";
+    const overlapSubstantial = overlap.classification === "substantial" || overlap.classification === "extensive";
+    const overlapModerate = overlap.classification === "moderate" || overlapSubstantial;
+
+    if (funcGood && overlapSubstantial) return "recommended";
+    if (funcGood && overlapModerate && person.socialSignals.some(s => s.companyContext !== null)) return "recommended";
+  }
+
+  // Pathway 3: High evidence + good quality
   if (es >= 60 && pq >= 50) return "recommended";
 
-  // Pathway 3: Profile-based classification (use existing logic)
+  // Pathway 4: Profile-based classification (use existing logic)
   if (profile) {
     const { collaboration, relationship, functionalFit, overlap, hierarchy } = profile.interpretations;
     const org = profile.signals.orgStructure;
@@ -247,16 +264,23 @@ function classifyGroupV3(
     if (relationship.type === "same_team_peer" && overlapModerate) return "possible";
   }
 
-  // Pathway 4: Social-only possible (strong signal but no profile data)
+  // Pathway 5: Social signal + functional fit + moderate overlap = possible
+  if (profile && person.socialSignals.length > 0) {
+    const funcGood = profile.interpretations.functionalFit.classification === "high" || profile.interpretations.functionalFit.classification === "good";
+    const overlapAny = profile.interpretations.overlap.overlapMonths > 0;
+    if (funcGood && overlapAny) return "possible";
+  }
+
+  // Pathway 6: Social-only possible (strong signal but no profile data)
   if (es >= 40 && person.socialSignals.some(s => s.strength === "strong")) return "possible";
 
-  // Pathway 5: Strong comment + confirmed overlap = worked together
+  // Pathway 7: Strong comment + confirmed overlap = worked together
   const hasStrongComment = person.socialSignals.some(
     s => (s.source === "farewell_comment" || s.source === "post_comment") && s.strength === "strong",
   );
   if (hasStrongComment && pq >= 50) return "possible";
 
-  // Pathway 6: Moderate evidence
+  // Pathway 8: Moderate evidence
   if (es >= 30 && pq >= 30) return "possible";
 
   return "other";
@@ -288,6 +312,13 @@ function calculateSortKeyV3(
   // Company-matched comment boost
   const companyMatchedComments = person.socialSignals.filter(s => s.companyContext !== null);
   if (companyMatchedComments.length > 0) key += 8;
+
+  // Social + functional area combo: strong signal when someone from same area commented
+  if (profile && person.socialSignals.length > 0) {
+    const fit = profile.interpretations.functionalFit.classification;
+    if (fit === "high") key += 20;
+    else if (fit === "good") key += 12;
+  }
 
   return Math.round(key);
 }
@@ -528,9 +559,23 @@ function findBestTargetCompany(
 ): string {
   const companyUrns = new Set(investigation.previousCompanies.map(c => c.urn));
 
+  // 1. Exact URN match (fast path)
   for (const exp of ref.experience) {
     if (companyUrns.has(exp.company.urn)) {
       return exp.company.urn;
+    }
+  }
+
+  // 2. Name-based fallback using isSameCompany
+  for (const exp of ref.experience) {
+    for (const prev of investigation.previousCompanies) {
+      const match = isSameCompany(
+        { urn: exp.company.urn, name: exp.company.name, alias: exp.company.alias },
+        { urn: prev.urn, name: prev.name, alias: prev.alias },
+      );
+      if (match === true) {
+        return exp.company.urn || prev.urn;
+      }
     }
   }
 

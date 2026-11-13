@@ -3,8 +3,9 @@ import type { CollectedSignals } from "./signal-types";
 import { collectEvidence, noEvidence } from "../evidence";
 import { classifyRoleCompatibility, scoreFunctionalCompatibility, type RoleCompatibility } from "../scoring";
 import { classifySeniority, isNonOperationalRole } from "../relationship";
-import { calculateTotalOverlapAtCompany } from "../overlap";
+import { calculateTotalOverlapAtCompany, calculateOverlapMonths } from "../overlap";
 import { detectArea, lookupCompatibility } from "../functional-matrix";
+import { isSameCompany } from "../company-match";
 
 function classifyMatchLevel(compat: RoleCompatibility, compatMatchLevel: string): CollectedSignals["functionalFit"]["matchLevel"] {
   if (compatMatchLevel === "insufficient_data") return "insufficient_data";
@@ -20,20 +21,59 @@ function classifyMatchLevel(compat: RoleCompatibility, compatMatchLevel: string)
 
 const FOUNDER_RE = /\b(co-?)?found(er|ador)\b|\bsocio[- ]?fundador\b/i;
 
+function calculateOverlapFromEntries(candEntries: ExperienceEntry[], refEntries: ExperienceEntry[]): number {
+  let maxOverlap = 0;
+  for (const ce of candEntries) {
+    for (const re of refEntries) {
+      const months = calculateOverlapMonths(ce.startDate, ce.endDate, re.startDate, re.endDate);
+      if (months > maxOverlap) maxOverlap = months;
+    }
+  }
+  return maxOverlap;
+}
+
 export function collectSignals(
   candidate: CandidateProfile,
   reference: ReferenceCandidate,
   targetCompanyUrn: string,
   companySize: number | null,
 ): CollectedSignals {
-  const refAtTarget = reference.experience.filter((e) => e.company.urn === targetCompanyUrn);
-  const candAtTarget = candidate.experience.filter((e) => e.company.urn === targetCompanyUrn);
+  let refAtTarget = reference.experience.filter((e) => e.company.urn === targetCompanyUrn);
+  let candAtTarget = candidate.experience.filter((e) => e.company.urn === targetCompanyUrn);
 
-  const totalMonths = calculateTotalOverlapAtCompany(
+  // Fallback: if one side has no match by URN, try name-based matching
+  if (refAtTarget.length === 0 && candAtTarget.length > 0) {
+    const targetCompanyName = candAtTarget[0].company.name;
+    const targetCompanyAlias = candAtTarget[0].company.alias;
+    refAtTarget = reference.experience.filter((e) => {
+      const match = isSameCompany(
+        { urn: e.company.urn, name: e.company.name, alias: e.company.alias },
+        { urn: targetCompanyUrn, name: targetCompanyName, alias: targetCompanyAlias },
+      );
+      return match === true;
+    });
+  } else if (candAtTarget.length === 0 && refAtTarget.length > 0) {
+    const targetCompanyName = refAtTarget[0].company.name;
+    const targetCompanyAlias = refAtTarget[0].company.alias;
+    candAtTarget = candidate.experience.filter((e) => {
+      const match = isSameCompany(
+        { urn: e.company.urn, name: e.company.name, alias: e.company.alias },
+        { urn: targetCompanyUrn, name: targetCompanyName, alias: targetCompanyAlias },
+      );
+      return match === true;
+    });
+  }
+
+  let totalMonths = calculateTotalOverlapAtCompany(
     candidate.experience,
     reference.experience,
     targetCompanyUrn,
   );
+
+  // If URN-based overlap is 0 but we have name-matched experiences, calculate directly
+  if (totalMonths === 0 && candAtTarget.length > 0 && refAtTarget.length > 0) {
+    totalMonths = calculateOverlapFromEntries(candAtTarget, refAtTarget);
+  }
 
   const candidateRole = candAtTarget[0]?.position ?? "";
   const referenceRole = refAtTarget[0]?.position ?? "";
