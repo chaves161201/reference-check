@@ -17,6 +17,7 @@ export interface CandidatePost {
   urn: string;
   text: string;
   createdAt: string;
+  url: string;
   mentionedPersons: MentionedPerson[];
   commentCount: number;
   reactionCount: number;
@@ -58,6 +59,7 @@ export interface SocialSignal {
   strength: "strong" | "medium" | "weak";
   text: string | null;
   companyContext: CompanyIdentifier | null;
+  postUrl?: string;
 }
 
 export interface DiscoveryAResult {

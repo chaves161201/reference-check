@@ -12,7 +12,6 @@ import { runDiscoveryB, runAlumniSearch } from "./discovery-b";
 import { consolidate, classifyVolumetry } from "./consolidation";
 import { runExpansion } from "./expansion";
 import { evaluatePool } from "./evaluation";
-import { excludeCurrentCoworkers } from "./filters";
 
 const DEFAULTS: PipelineConfig = {
   maxCompaniesFullDiscovery: 3,
@@ -82,35 +81,9 @@ export async function runPipelineV3(
     cfg.expansion,
   );
 
-  // Apply RN-001 to expansion discoveries
-  let expansionEligible: DiscoveredPerson[] = [];
-  if (expansionResult.newDiscoveries.length > 0) {
-    const expansionRefs = expansionResult.newDiscoveries.map(p => ({
-      urn: p.urn,
-      name: p.name,
-      url: p.url || "",
-      headline: p.headline || undefined,
-      currentCompany: null,
-      experience: [],
-    }));
-
-    const filterResult = excludeCurrentCoworkers(
-      investigation.currentCompany,
-      expansionRefs,
-    );
-
-    const excludedUrns = new Set(filterResult.excluded.map(e => e.candidate.urn));
-    expansionEligible = expansionResult.newDiscoveries.filter(p => !excludedUrns.has(p.urn));
-
-    for (const excl of expansionResult.newDiscoveries.filter(p => excludedUrns.has(p.urn))) {
-      excl.verificationStatus = "confirmed_excluded";
-      excl.securityExclusionReason = "current_coworker";
-      pool.excluded.push(excl);
-    }
-  }
-
-  // Merge expansion eligible into pool
-  const fullEligible = [...pool.eligible, ...expansionEligible];
+  // Merge expansion into pool — RN-001 is applied in Stage 5 after enrichment
+  // when real profile data is available (enrichAndEvaluate defense-in-depth)
+  const fullEligible = [...pool.eligible, ...expansionResult.newDiscoveries];
 
   // Stage 5: Evaluation
   const { results, credits: evaluationCredits } = await evaluatePool(
@@ -121,10 +94,17 @@ export async function runPipelineV3(
 
   const totalCredits = investigationCredits + discoveryA.queryCredits + discoveryB.queryCredits + alumniCredits + expansionResult.queryCredits + evaluationCredits;
 
+  // Sort companies by end date descending (most recent first)
+  const sortedCompanies = [...investigation.previousCompanies].sort((a, b) => {
+    const endA = parseEndDate(a.candidatePeriod);
+    const endB = parseEndDate(b.candidatePeriod);
+    return endB - endA;
+  });
+
   const meta: PipelineMeta = {
     candidateName: investigation.profile.name,
     currentCompany: investigation.currentCompany?.name ?? null,
-    previousCompanies: investigation.previousCompanies.map(c => ({
+    previousCompanies: sortedCompanies.map(c => ({
       name: c.name,
       urn: c.urn,
       candidatePeriod: c.candidatePeriod,
@@ -153,4 +133,14 @@ export async function runPipelineV3(
     pendingVerification: pool.pendingVerification,
     meta,
   };
+}
+
+function parseEndDate(period: string): number {
+  const match = period.match(/a\s+(\d{4}-\d{2})/);
+  if (match) {
+    const [year, month] = match[1].split("-").map(Number);
+    return year * 12 + month;
+  }
+  if (/presente/i.test(period)) return 9999;
+  return 0;
 }

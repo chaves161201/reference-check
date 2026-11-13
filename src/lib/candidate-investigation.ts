@@ -56,6 +56,7 @@ function mapHdwPost(post: HdwPost): CandidatePost {
     urn: normalizePostUrn(post.urn) || "",
     text: post.text || "",
     createdAt: post.created_at || "",
+    url: post.url || "",
     mentionedPersons,
     commentCount: post.comment_count || 0,
     reactionCount: post.reaction_count || 0,

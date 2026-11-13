@@ -67,6 +67,7 @@ function mentionToSignal(
   person: MentionedPerson,
   postText: string,
   source: SocialSignalSource,
+  postUrl?: string,
 ): SocialSignal {
   return {
     personUrn: person.urn,
@@ -77,6 +78,7 @@ function mentionToSignal(
     strength: "strong",
     text: postText.length > 200 ? postText.slice(0, 200) + "..." : postText,
     companyContext: null,
+    postUrl: postUrl || undefined,
   };
 }
 
@@ -85,6 +87,7 @@ function commentToSignal(
   source: SocialSignalSource,
   companies: PreviousCompany[],
   currentCompany: CompanyIdentifier | null,
+  postUrl?: string,
 ): SocialSignal {
   const urn = comment.author.urn
     ? `${comment.author.urn.type}:${comment.author.urn.value}`
@@ -102,6 +105,7 @@ function commentToSignal(
     strength: classifyCommentStrength(comment.text, hasCompanyMatch),
     text: comment.text?.length > 200 ? comment.text.slice(0, 200) + "..." : comment.text,
     companyContext: companyMatch,
+    postUrl: postUrl || undefined,
   };
 }
 
@@ -119,9 +123,7 @@ export async function runDiscoveryA(
     for (const person of post.mentionedPersons) {
       if (!person.urn || person.urn === candidateUrn) continue;
 
-      const isFarewell = investigation.farewellPost?.urn === post.urn;
-      const source: SocialSignalSource = isFarewell ? "post_mention" : "post_mention";
-      const signal = mentionToSignal(person, post.text, source);
+      const signal = mentionToSignal(person, post.text, "post_mention", post.url);
       signals.push(signal);
       uniquePersonUrns.add(person.urn);
     }
@@ -135,9 +137,10 @@ export async function runDiscoveryA(
     try {
       const comments = await fetchPostComments(investigation.farewellPost.urn);
       queryCredits++;
+      const farewellUrl = investigation.farewellPost.url || undefined;
 
       for (const comment of comments) {
-        const signal = commentToSignal(comment, "farewell_comment", companies, currentCompany);
+        const signal = commentToSignal(comment, "farewell_comment", companies, currentCompany, farewellUrl);
         if (!signal.personUrn || signal.personUrn === candidateUrn) continue;
         signals.push(signal);
         uniquePersonUrns.add(signal.personUrn);
@@ -156,9 +159,10 @@ export async function runDiscoveryA(
     try {
       const comments = await fetchPostComments(post.urn);
       queryCredits++;
+      const pUrl = post.url || undefined;
 
       for (const comment of comments) {
-        const signal = commentToSignal(comment, "post_comment", companies, currentCompany);
+        const signal = commentToSignal(comment, "post_comment", companies, currentCompany, pUrl);
         if (!signal.personUrn || signal.personUrn === candidateUrn) continue;
         signals.push(signal);
         uniquePersonUrns.add(signal.personUrn);

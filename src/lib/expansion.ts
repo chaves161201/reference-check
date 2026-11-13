@@ -60,6 +60,7 @@ export async function runExpansion(
             : "";
 
           if (!mentionUrn) continue;
+          if (mentionUrn.startsWith("company:")) continue;
           if (mentionUrn === candidateUrn) continue;
           if (alreadySeenUrns.has(mentionUrn)) continue;
 

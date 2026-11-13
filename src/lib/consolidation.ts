@@ -96,6 +96,7 @@ export function consolidate(
   // Add Discovery A persons
   for (const signal of discoveryA.signals) {
     if (!signal.personUrn) continue;
+    if (signal.personUrn.startsWith("company:")) continue;
 
     const existing = personMap.get(signal.personUrn);
     if (existing) {
@@ -133,6 +134,7 @@ export function consolidate(
 
   for (const disc of allOrgDiscoveries) {
     if (!disc.personUrn) continue;
+    if (disc.personUrn.startsWith("company:")) continue;
 
     const existing = personMap.get(disc.personUrn);
     if (existing) {

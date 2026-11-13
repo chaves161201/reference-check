@@ -378,3 +378,70 @@ describe("classifyVolumetry", () => {
     expect(result.classification).toBe("high");
   });
 });
+
+describe("consolidate - company entity filtering", () => {
+  const emptyB: DiscoveryBResult = {
+    discoveries: [],
+    uniquePersonUrns: new Set(),
+    queryCredits: 0,
+    companiesSearched: [],
+  };
+
+  it("filters out company URNs from Discovery A signals", () => {
+    const inv = makeInvestigation();
+    const a: DiscoveryAResult = {
+      signals: [
+        makeSignal({ personUrn: "company:12999304", personName: "Conta Simples" }),
+        makeSignal({ personUrn: "company:3346755", personName: "Cobli" }),
+        makeSignal({ personUrn: "fsd_profile:real-person", personName: "Real Person" }),
+      ],
+      uniquePersonUrns: new Set(["company:12999304", "company:3346755", "fsd_profile:real-person"]),
+      queryCredits: 1,
+    };
+
+    const result = consolidate(inv, a, emptyB);
+    const names = result.eligible.map(p => p.name);
+    expect(names).toContain("Real Person");
+    expect(names).not.toContain("Conta Simples");
+    expect(names).not.toContain("Cobli");
+  });
+
+  it("filters out company URNs from Discovery B org discoveries", () => {
+    const inv = makeInvestigation();
+    const a: DiscoveryAResult = {
+      signals: [],
+      uniquePersonUrns: new Set(),
+      queryCredits: 0,
+    };
+    const b: DiscoveryBResult = {
+      discoveries: [
+        makeOrgDiscovery({ personUrn: "company:9999", personName: "Oracle" }),
+        makeOrgDiscovery({ personUrn: "fsd_profile:person2", personName: "Pessoa 2" }),
+      ],
+      uniquePersonUrns: new Set(["company:9999", "fsd_profile:person2"]),
+      queryCredits: 1,
+      companiesSearched: ["Previous Corp"],
+    };
+
+    const result = consolidate(inv, a, b);
+    const names = result.eligible.map(p => p.name);
+    expect(names).toContain("Pessoa 2");
+    expect(names).not.toContain("Oracle");
+  });
+
+  it("company URNs never appear in excluded list", () => {
+    const inv = makeInvestigation();
+    const a: DiscoveryAResult = {
+      signals: [
+        makeSignal({ personUrn: "company:20154824", personName: "Fintalk" }),
+        makeSignal({ personUrn: "company:2190", personName: "Visa" }),
+      ],
+      uniquePersonUrns: new Set(["company:20154824", "company:2190"]),
+      queryCredits: 0,
+    };
+
+    const result = consolidate(inv, a, emptyB);
+    expect(result.excluded.length).toBe(0);
+    expect(result.eligible.length).toBe(0);
+  });
+});
