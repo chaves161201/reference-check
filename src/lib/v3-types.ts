@@ -181,7 +181,7 @@ export interface ConvergenceBoost {
 export interface PipelineConfig {
   maxCompaniesFullDiscovery: number;
   volumetryThreshold: number;
-  maxEnrichment: number;
+  maxOrgEnrichment: number;
   expansion: ExpansionConfig;
   maxTotalCredits: number;
 }
@@ -189,7 +189,7 @@ export interface PipelineConfig {
 export const DEFAULT_PIPELINE_CONFIG: PipelineConfig = {
   maxCompaniesFullDiscovery: 3,
   volumetryThreshold: 5,
-  maxEnrichment: 15,
+  maxOrgEnrichment: 10,
   expansion: DEFAULT_EXPANSION_CONFIG,
   maxTotalCredits: 50,
 };

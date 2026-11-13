@@ -17,7 +17,7 @@ import { excludeCurrentCoworkers } from "./filters";
 const DEFAULTS: PipelineConfig = {
   maxCompaniesFullDiscovery: 3,
   volumetryThreshold: 5,
-  maxEnrichment: 15,
+  maxOrgEnrichment: 10,
   expansion: {
     maxPersonsToExpand: 5,
     maxCreditsPerPerson: 3,
@@ -116,7 +116,7 @@ export async function runPipelineV3(
   const { results, credits: evaluationCredits } = await evaluatePool(
     investigation,
     fullEligible,
-    cfg.maxEnrichment,
+    cfg.maxOrgEnrichment,
   );
 
   const totalCredits = investigationCredits + discoveryA.queryCredits + discoveryB.queryCredits + alumniCredits + expansionResult.queryCredits + evaluationCredits;
