@@ -136,6 +136,7 @@ describe("inferCurrentCompanyFromFarewell", () => {
       urn: "post:1",
       text: "Farewell post text",
       createdAt: "2026-10-01",
+      url: "https://www.linkedin.com/posts/test-post",
       mentionedPersons: mentions.map(m => ({
         urn: m.urn,
         name: m.name,

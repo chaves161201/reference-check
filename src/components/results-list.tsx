@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import React, { useState } from "react";
 import type { V3Reference, ReferenceSearchResponseV3 } from "@/lib/types";
 
 interface PreviousCompanyMeta {
@@ -193,6 +193,22 @@ function PersonCard({ reference }: { reference: V3Reference }) {
 
         <p className="text-[13px] text-stone-600 leading-relaxed">
           {reference.justification}
+          {reference.discoveryLinks && reference.discoveryLinks.length > 0 && (
+            <>
+              {" "}
+              {reference.discoveryLinks.map((link, i) => (
+                <a
+                  key={i}
+                  href={link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-blue-600 hover:text-blue-800 text-xs underline"
+                >
+                  Ver post{reference.discoveryLinks.length > 1 ? ` ${i + 1}` : ""}
+                </a>
+              )).reduce<React.ReactNode[]>((acc, el, i) => i === 0 ? [el] : [...acc, " · ", el], [])}
+            </>
+          )}
         </p>
 
         <div className="flex flex-wrap gap-1">

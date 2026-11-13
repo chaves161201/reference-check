@@ -7,7 +7,15 @@ import type {
 import { validateLinkedInUrl } from "@/lib/validation";
 import { runPipelineV3 } from "@/lib/orchestrator";
 import { HdwError } from "@/lib/hdw-client";
-import type { EvaluatedReference } from "@/lib/v3-types";
+import type { EvaluatedReference, DiscoveredPerson } from "@/lib/v3-types";
+
+function collectDiscoveryLinks(person: DiscoveredPerson): string[] {
+  const urls = new Set<string>();
+  for (const signal of person.socialSignals) {
+    if (signal.postUrl) urls.add(signal.postUrl);
+  }
+  return Array.from(urls);
+}
 
 const RATE_WINDOW_MS = 60_000;
 const RATE_MAX_REQUESTS = Number(process.env.RATE_LIMIT) || 5;
@@ -73,6 +81,7 @@ function toV3Reference(evaluated: EvaluatedReference, previousCompanyUrns: Set<s
       source: s.source,
       strength: s.strength,
     })),
+    discoveryLinks: collectDiscoveryLinks(evaluated.person),
     justification: evaluated.evaluation.justification,
     sortKey: evaluated.evaluation.sortKey,
   };

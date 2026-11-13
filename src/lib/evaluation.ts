@@ -357,52 +357,86 @@ function companyRecencyBoost(person: DiscoveredPerson, investigation: CandidateI
   return 0;
 }
 
+const AREA_LABELS: Record<string, string> = {
+  sales: "Vendas",
+  cs: "Customer Success",
+  marketing: "Marketing",
+  product: "Produto",
+  engineering: "Engenharia",
+  data: "Dados",
+  design: "Design",
+  finance: "Finanças",
+  hr: "RH",
+  legal: "Jurídico",
+  operations: "Operações",
+};
+
 function buildJustificationV3(
   profile: InterpretedProfile | null,
   person: DiscoveredPerson,
+  candidateName?: string,
 ): string {
   const parts: string[] = [];
+  const companyName = profile?.signals.companyContext.companyName || null;
+
+  // Core story: overlap + company
+  if (profile) {
+    const months = profile.interpretations.overlap.overlapMonths;
+    if (months > 0 && companyName) {
+      parts.push(`${months} meses na mesma empresa (${companyName})`);
+    } else if (months > 0) {
+      parts.push(`${months} meses na mesma empresa`);
+    }
+  }
+
+  // Functional fit
+  if (profile) {
+    const fit = profile.interpretations.functionalFit;
+    const candArea = profile.signals.functionalFit.candidateArea;
+    const refArea = profile.signals.functionalFit.referenceArea;
+    if (fit.classification === "high" && candArea && refArea) {
+      if (candArea === refArea) {
+        parts.push(`Mesma área (${AREA_LABELS[candArea] || candArea})`);
+      } else {
+        parts.push(`Áreas próximas (${AREA_LABELS[refArea] || refArea})`);
+      }
+    } else if (fit.classification === "good" && refArea) {
+      parts.push(`Área relacionada (${AREA_LABELS[refArea] || refArea})`);
+    }
+  }
+
+  // Founder/C-level
+  if (profile?.signals.orgStructure.isFounder) {
+    parts.push(`Fundador(a) da ${companyName || "empresa"}`);
+  }
 
   // Social evidence
   const mentions = person.socialSignals.filter(s => s.source === "post_mention");
-  if (mentions.length > 0) {
-    parts.push(`Mencionado(a) em ${mentions.length} post(s) do candidato`);
-  }
-
-  const strongComments = person.socialSignals.filter(
-    s => (s.source === "farewell_comment" || s.source === "post_comment") && s.strength === "strong",
+  const comments = person.socialSignals.filter(
+    s => s.source === "farewell_comment" || s.source === "post_comment",
   );
-  if (strongComments.length > 0) {
-    parts.push(`${strongComments.length} comentário(s) com linguagem de trabalho`);
+  const name = candidateName?.split(" ")[0] || "candidato";
+
+  if (mentions.length > 0 && comments.length > 0) {
+    parts.push(`Mencionado em ${mentions.length} post${mentions.length > 1 ? "s" : ""} e ${comments.length} comentário${comments.length > 1 ? "s" : ""}`);
+  } else if (mentions.length > 0) {
+    parts.push(`Mencionado em ${mentions.length} post${mentions.length > 1 ? "s" : ""} de ${name}`);
+  } else if (comments.length > 0) {
+    parts.push(`${comments.length} comentário${comments.length > 1 ? "s" : ""} em posts`);
   }
 
-  if (person.crossValidated) {
-    parts.push("Validação cruzada: encontrado(a) por sinais sociais E busca organizacional");
+  // Cross-validation
+  if (person.crossValidated && companyName) {
+    parts.push(`Interagiram no LinkedIn e trabalharam juntos na ${companyName}`);
   }
 
-  // Profile evidence
-  if (profile) {
-    const overlap = profile.interpretations.overlap;
-    if (overlap.overlapMonths > 0) {
-      parts.push(`${overlap.overlapMonths} meses de sobreposição temporal`);
-    }
-
-    const fit = profile.interpretations.functionalFit;
-    if (fit.classification === "high" || fit.classification === "good") {
-      parts.push(`Compatibilidade funcional ${fit.classification === "high" ? "alta" : "boa"}`);
-    }
-
-    if (profile.signals.orgStructure.isFounder) {
-      parts.push("Fundador(a)/Sócio(a) da empresa");
-    }
-  }
-
-  // Org context
+  // Leadership from org
   const orgSources = person.orgContext.map(o => o.source);
   if (orgSources.includes("current_leadership")) {
-    parts.push("Identificado(a) como liderança na área funcional");
+    parts.push(`Liderança na ${companyName || "empresa"}`);
   }
 
+  if (parts.length === 0) return "Referência identificada pelo pipeline.";
   return parts.join(". ") + ".";
 }
 
@@ -470,7 +504,7 @@ async function enrichAndEvaluate(
   const dimensions = calculateDimensionsV3(profile, person);
   const group = classifyGroupV3WithRecency(profile, person, dimensions, investigation);
   const sortKey = calculateSortKeyV3(profile, person, dimensions, investigation);
-  const justification = buildJustificationV3(profile, person);
+  const justification = buildJustificationV3(profile, person, investigation.profile.name);
   const boost = convergenceBoost(person);
 
   return {
@@ -487,7 +521,7 @@ function evaluateWithoutEnrichment(person: DiscoveredPerson, investigation: Cand
   const dimensions = calculateDimensionsV3(null, person);
   const group = classifyGroupV3WithRecency(null, person, dimensions, investigation);
   const sortKey = calculateSortKeyV3(null, person, dimensions, investigation);
-  const justification = buildJustificationV3(null, person);
+  const justification = buildJustificationV3(null, person, investigation.profile.name);
   const boost = convergenceBoost(person);
 
   return {

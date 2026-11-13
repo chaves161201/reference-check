@@ -71,6 +71,7 @@ export interface V3Reference {
   convergence: { level: string; points: number; reasoning: string };
   crossValidated: boolean;
   discoveryPaths: Array<{ stage: string; source: string; strength: string }>;
+  discoveryLinks: string[];
   justification: string;
   sortKey: number;
 }
