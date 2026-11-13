@@ -412,6 +412,7 @@ function buildJustificationV3(
 
   // Social evidence
   const mentions = person.socialSignals.filter(s => s.source === "post_mention");
+  const expansionMentions = person.socialSignals.filter(s => s.source === "expansion_mention");
   const comments = person.socialSignals.filter(
     s => s.source === "farewell_comment" || s.source === "post_comment",
   );
@@ -423,6 +424,10 @@ function buildJustificationV3(
     parts.push(`Mencionado em ${mentions.length} post${mentions.length > 1 ? "s" : ""} de ${name}`);
   } else if (comments.length > 0) {
     parts.push(`${comments.length} comentário${comments.length > 1 ? "s" : ""} em posts`);
+  }
+
+  if (expansionMentions.length > 0 && mentions.length === 0 && comments.length === 0) {
+    parts.push("Descoberto via rede de contatos");
   }
 
   // Cross-validation

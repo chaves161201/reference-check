@@ -71,7 +71,7 @@ export async function runExpansion(
             personName: mention.name || "",
             personHeadline: mention.headline || null,
             personUrl: mention.url || null,
-            source: "post_mention",
+            source: "expansion_mention",
             strength: "medium",
             text: post.text?.length > 200 ? post.text.slice(0, 200) + "..." : post.text,
             companyContext: null,
