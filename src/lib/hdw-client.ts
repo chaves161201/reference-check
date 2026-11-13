@@ -1,6 +1,17 @@
 import type { HdwProfileResponse, HdwExperienceEntry, HdwUrn } from "./discovery";
+import { ProxyAgent, fetch as undiciFetch } from "undici";
+import * as fs from "fs";
 
 const HDW_BASE_URL = process.env.HDW_API_URL || "https://api.anysite.io";
+
+let proxyDispatcher: ProxyAgent | undefined;
+if (process.env.HTTPS_PROXY && process.env.NODE_ENV !== "test") {
+  const caPath = process.env.NODE_EXTRA_CA_CERTS;
+  proxyDispatcher = new ProxyAgent({
+    uri: process.env.HTTPS_PROXY,
+    requestTls: caPath ? { ca: fs.readFileSync(caPath) } : undefined,
+  });
+}
 
 export class HdwError extends Error {
   constructor(
@@ -21,11 +32,12 @@ export async function hdwPost<T>(path: string, body: Record<string, unknown>): P
     headers["access-token"] = process.env.ANYSITE_API_KEY;
   }
 
-  const res = await fetch(`${HDW_BASE_URL}/api${path}`, {
-    method: "POST",
-    headers,
-    body: JSON.stringify(body),
-  });
+  const url = `${HDW_BASE_URL}/api${path}`;
+  const opts = { method: "POST" as const, headers, body: JSON.stringify(body) };
+
+  const res = proxyDispatcher
+    ? await undiciFetch(url, { ...opts, dispatcher: proxyDispatcher })
+    : await fetch(url, opts);
 
   if (!res.ok) {
     const text = await res.text().catch(() => "");
