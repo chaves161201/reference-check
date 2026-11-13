@@ -260,15 +260,14 @@ function calculateSortKeyV3(
   profile: InterpretedProfile | null,
   person: DiscoveredPerson,
   dimensions: { potentialQuality: DimensionDetail; evidenceStrength: DimensionDetail; assessmentConfidence: DimensionDetail },
+  investigation: CandidateInvestigation,
 ): number {
   let key = 0;
 
-  // Weighted combination of dimensions
   key += dimensions.evidenceStrength.value * 0.45;
   key += dimensions.potentialQuality.value * 0.35;
   key += dimensions.assessmentConfidence.value * 0.20;
 
-  // Cross-validation bonus
   if (person.crossValidated) key += 10;
 
   const hasStrongSocial = person.socialSignals.some(s => s.strength === "strong");
@@ -277,7 +276,48 @@ function calculateSortKeyV3(
   if (profile?.interpretations.recency.classification === "recent") key += 8;
   else if (profile?.interpretations.recency.classification === "moderate") key += 4;
 
+  // Recency bias: boost persons from more recent companies
+  key += companyRecencyBoost(person, investigation);
+
+  // Company-matched comment boost
+  const companyMatchedComments = person.socialSignals.filter(s => s.companyContext !== null);
+  if (companyMatchedComments.length > 0) key += 8;
+
   return Math.round(key);
+}
+
+function companyRecencyBoost(person: DiscoveredPerson, investigation: CandidateInvestigation): number {
+  const companyUrns = new Set<string>();
+
+  for (const signal of person.socialSignals) {
+    if (signal.companyContext?.urn) companyUrns.add(signal.companyContext.urn);
+  }
+  for (const org of person.orgContext) {
+    if (org.company.urn) companyUrns.add(org.company.urn);
+  }
+
+  if (companyUrns.size === 0) return 0;
+
+  // previousCompanies is sorted by totalMonths desc, but we want recency order
+  // Sort by candidateEndDate desc to find most recent
+  const sorted = [...investigation.previousCompanies]
+    .filter(c => c.candidateEndDate)
+    .sort((a, b) => (b.candidateEndDate || "").localeCompare(a.candidateEndDate || ""));
+
+  for (let i = 0; i < sorted.length; i++) {
+    if (companyUrns.has(sorted[i].urn)) {
+      if (i === 0) return 15; // most recent company
+      if (i === 1) return 8;  // second most recent
+      return 3;
+    }
+  }
+
+  // Current company match (farewell scenario): most recent
+  if (investigation.currentCompany && companyUrns.has(investigation.currentCompany.urn)) {
+    return 15;
+  }
+
+  return 0;
 }
 
 function buildJustificationV3(
@@ -329,6 +369,22 @@ function buildJustificationV3(
   return parts.join(". ") + ".";
 }
 
+function classifyGroupV3WithRecency(
+  profile: InterpretedProfile | null,
+  person: DiscoveredPerson,
+  dimensions: { potentialQuality: DimensionDetail; evidenceStrength: DimensionDetail; assessmentConfidence: DimensionDetail },
+  investigation: CandidateInvestigation,
+): "recommended" | "possible" | "other" {
+  const base = classifyGroupV3(profile, person, dimensions);
+
+  // Upgrade "other" to "possible" if person has company-matched social signal
+  if (base === "other" && person.socialSignals.some(s => s.companyContext !== null)) {
+    return "possible";
+  }
+
+  return base;
+}
+
 async function enrichAndEvaluate(
   person: DiscoveredPerson,
   investigation: CandidateInvestigation,
@@ -375,8 +431,8 @@ async function enrichAndEvaluate(
   }
 
   const dimensions = calculateDimensionsV3(profile, person);
-  const group = classifyGroupV3(profile, person, dimensions);
-  const sortKey = calculateSortKeyV3(profile, person, dimensions);
+  const group = classifyGroupV3WithRecency(profile, person, dimensions, investigation);
+  const sortKey = calculateSortKeyV3(profile, person, dimensions, investigation);
   const justification = buildJustificationV3(profile, person);
   const boost = convergenceBoost(person);
 
@@ -390,10 +446,10 @@ async function enrichAndEvaluate(
   };
 }
 
-function evaluateWithoutEnrichment(person: DiscoveredPerson): EvaluatedReference {
+function evaluateWithoutEnrichment(person: DiscoveredPerson, investigation: CandidateInvestigation): EvaluatedReference {
   const dimensions = calculateDimensionsV3(null, person);
-  const group = classifyGroupV3(null, person, dimensions);
-  const sortKey = calculateSortKeyV3(null, person, dimensions);
+  const group = classifyGroupV3WithRecency(null, person, dimensions, investigation);
+  const sortKey = calculateSortKeyV3(null, person, dimensions, investigation);
   const justification = buildJustificationV3(null, person);
   const boost = convergenceBoost(person);
 
@@ -445,7 +501,7 @@ export async function evaluatePool(
 
   // Evaluate remaining org-only without enrichment
   for (const person of orgRemaining) {
-    results.push(evaluateWithoutEnrichment(person));
+    results.push(evaluateWithoutEnrichment(person, investigation));
   }
 
   // Sort: recommended first, then possible, then other; within each group by sortKey

@@ -298,6 +298,10 @@ function calculatePreliminaryScore(person: DiscoveredPerson): number {
   );
   score += Math.min(strongComments.length * 15, 25);
 
+  // Company-matched comments (even weak text): the person is from a known company
+  const companyMatchedComments = person.socialSignals.filter(s => s.companyContext !== null);
+  if (companyMatchedComments.length > 0) score += 15;
+
   const hasLeadership = person.orgContext.some(o => o.source === "current_leadership");
   if (hasLeadership) score += 15;
 

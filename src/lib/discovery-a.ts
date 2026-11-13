@@ -4,7 +4,9 @@ import type {
   SocialSignal,
   SocialSignalSource,
   MentionedPerson,
+  PreviousCompany,
 } from "./v3-types";
+import type { CompanyIdentifier } from "./linkedin-types";
 import { fetchPostComments, fetchEndorsers, type HdwComment } from "./hdw-client";
 
 const STRONG_COMMENT_PATTERNS = [
@@ -25,23 +27,40 @@ const STRONG_COMMENT_PATTERNS = [
   /privilege to work/i,
 ];
 
-const WEAK_COMMENT_PATTERNS = [
-  /sucesso/i,
-  /parabéns/i,
-  /boa sorte/i,
-  /felicidades/i,
-  /congratulations/i,
-  /good luck/i,
-  /arrasou/i,
-  /merece/i,
-];
-
-function classifyCommentStrength(text: string): "strong" | "medium" | "weak" {
-  if (!text) return "weak";
+function classifyCommentStrength(text: string, hasCompanyMatch: boolean): "strong" | "medium" | "weak" {
+  if (!text && !hasCompanyMatch) return "weak";
   if (STRONG_COMMENT_PATTERNS.some(p => p.test(text))) return "strong";
-  if (text.length > 80 && !WEAK_COMMENT_PATTERNS.some(p => p.test(text))) return "medium";
-  if (WEAK_COMMENT_PATTERNS.some(p => p.test(text))) return "weak";
-  return "medium";
+  if (hasCompanyMatch) return "medium";
+  if (text.length > 80) return "medium";
+  return "weak";
+}
+
+function matchHeadlineToCompany(
+  headline: string | null,
+  companies: PreviousCompany[],
+  currentCompany: CompanyIdentifier | null,
+): CompanyIdentifier | null {
+  if (!headline) return null;
+  const lower = headline.toLowerCase();
+
+  const allCompanies: CompanyIdentifier[] = [
+    ...(currentCompany ? [currentCompany] : []),
+    ...companies.map(c => ({ urn: c.urn, name: c.name, alias: c.alias })),
+  ];
+
+  for (const company of allCompanies) {
+    const name = company.name?.toLowerCase();
+    if (name && name.length >= 3 && lower.includes(name)) {
+      return company;
+    }
+    if (company.alias) {
+      const alias = company.alias.toLowerCase();
+      if (alias.length >= 3 && lower.includes(alias)) {
+        return company;
+      }
+    }
+  }
+  return null;
 }
 
 function mentionToSignal(
@@ -64,10 +83,15 @@ function mentionToSignal(
 function commentToSignal(
   comment: HdwComment,
   source: SocialSignalSource,
+  companies: PreviousCompany[],
+  currentCompany: CompanyIdentifier | null,
 ): SocialSignal {
   const urn = comment.author.urn
     ? `${comment.author.urn.type}:${comment.author.urn.value}`
     : "";
+
+  const companyMatch = matchHeadlineToCompany(comment.author.headline, companies, currentCompany);
+  const hasCompanyMatch = companyMatch !== null;
 
   return {
     personUrn: urn,
@@ -75,9 +99,9 @@ function commentToSignal(
     personHeadline: comment.author.headline || null,
     personUrl: comment.author.url || null,
     source,
-    strength: classifyCommentStrength(comment.text),
+    strength: classifyCommentStrength(comment.text, hasCompanyMatch),
     text: comment.text?.length > 200 ? comment.text.slice(0, 200) + "..." : comment.text,
-    companyContext: null,
+    companyContext: companyMatch,
   };
 }
 
@@ -103,16 +127,18 @@ export async function runDiscoveryA(
     }
   }
 
-  // 2. Fetch comments on farewell post
+  const companies = investigation.previousCompanies;
+  const currentCompany = investigation.currentCompany;
+
+  // 2. Fetch comments on farewell post (ALL comments are signals, no weak filter)
   if (investigation.farewellPost) {
     try {
       const comments = await fetchPostComments(investigation.farewellPost.urn);
       queryCredits++;
 
       for (const comment of comments) {
-        const signal = commentToSignal(comment, "farewell_comment");
+        const signal = commentToSignal(comment, "farewell_comment", companies, currentCompany);
         if (!signal.personUrn || signal.personUrn === candidateUrn) continue;
-        if (signal.strength === "weak") continue;
         signals.push(signal);
         uniquePersonUrns.add(signal.personUrn);
       }
@@ -132,9 +158,8 @@ export async function runDiscoveryA(
       queryCredits++;
 
       for (const comment of comments) {
-        const signal = commentToSignal(comment, "post_comment");
+        const signal = commentToSignal(comment, "post_comment", companies, currentCompany);
         if (!signal.personUrn || signal.personUrn === candidateUrn) continue;
-        if (signal.strength === "weak") continue;
         signals.push(signal);
         uniquePersonUrns.add(signal.personUrn);
       }

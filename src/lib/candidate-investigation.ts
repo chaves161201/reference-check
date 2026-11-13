@@ -5,7 +5,7 @@ import type {
   PreviousCompany,
 } from "./v3-types";
 import type { CandidateProfile, ExperienceEntry, CompanyIdentifier } from "./linkedin-types";
-import { fetchProfileFull, fetchUserPosts, type HdwPost } from "./hdw-client";
+import { fetchProfileFull, fetchUserPosts, normalizePostUrn, type HdwPost } from "./hdw-client";
 import { hdwProfileToCandidateProfile } from "./discovery";
 import { detectArea } from "./functional-matrix";
 
@@ -53,7 +53,7 @@ function mapHdwPost(post: HdwPost): CandidatePost {
   }));
 
   return {
-    urn: post.urn || "",
+    urn: normalizePostUrn(post.urn) || "",
     text: post.text || "",
     createdAt: post.created_at || "",
     mentionedPersons,

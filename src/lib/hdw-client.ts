@@ -165,13 +165,18 @@ export interface HdwPostMention {
 }
 
 export interface HdwPost {
-  urn: string;
+  urn: string | { type: string; value: string };
   text: string;
   created_at: string;
   mentioned: HdwPostMention[];
   comment_count: number;
   reaction_count: number;
   url: string;
+}
+
+export function normalizePostUrn(urn: string | { type: string; value: string }): string {
+  if (typeof urn === "string") return urn;
+  return `${urn.type}:${urn.value}`;
 }
 
 export interface HdwComment {
@@ -228,8 +233,9 @@ export async function fetchPostComments(
   postUrn: string,
   count = 50,
 ): Promise<HdwComment[]> {
+  const urn = postUrn.includes(":") ? postUrn : `activity:${postUrn}`;
   const data = await hdwPost<unknown>("/linkedin/post/comments", {
-    post: postUrn,
+    urn,
     count,
   });
   return extractGenericItems<HdwComment>(data);
