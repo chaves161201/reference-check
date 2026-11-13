@@ -173,6 +173,19 @@ export function consolidate(
     const hasA = person.socialSignals.length > 0;
     const hasB = person.orgContext.length > 0;
     person.crossValidated = hasA && hasB;
+
+    // Backfill companyContext on social signals from org discovery
+    if (hasA && hasB) {
+      const orgCompany = person.orgContext[0]?.company;
+      if (orgCompany) {
+        for (const signal of person.socialSignals) {
+          if (!signal.companyContext) {
+            signal.companyContext = { urn: orgCompany.urn, name: orgCompany.name };
+          }
+        }
+      }
+    }
+
     person.convergenceLevel = classifyConvergence(person.socialSignals, person.orgContext);
   }
 

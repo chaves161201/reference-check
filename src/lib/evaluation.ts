@@ -250,7 +250,13 @@ function classifyGroupV3(
   // Pathway 4: Social-only possible (strong signal but no profile data)
   if (es >= 40 && person.socialSignals.some(s => s.strength === "strong")) return "possible";
 
-  // Pathway 5: Moderate evidence
+  // Pathway 5: Strong comment + confirmed overlap = worked together
+  const hasStrongComment = person.socialSignals.some(
+    s => (s.source === "farewell_comment" || s.source === "post_comment") && s.strength === "strong",
+  );
+  if (hasStrongComment && pq >= 50) return "possible";
+
+  // Pathway 6: Moderate evidence
   if (es >= 30 && pq >= 30) return "possible";
 
   return "other";
