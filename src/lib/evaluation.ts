@@ -12,7 +12,7 @@ import { collectSignals } from "./signals/collector";
 import { interpretSignals } from "./interpretation/interpreter";
 import { fetchProfile } from "./hdw-client";
 import { apiResponseToReferenceCandidate } from "./discovery";
-import { isSameCompany } from "./company-match";
+import { isSameCompany, isSameCompanyRelaxed } from "./company-match";
 import type { InterpretedProfile } from "./interpretation/interpretation-types";
 
 const CONVERGENCE_POINTS: Record<ConvergenceLevel, number> = {
@@ -566,14 +566,10 @@ function findBestTargetCompany(
     }
   }
 
-  // 2. Name-based fallback using isSameCompany
+  // 2. Name-based fallback (API can return different URNs for the same company)
   for (const exp of ref.experience) {
     for (const prev of investigation.previousCompanies) {
-      const match = isSameCompany(
-        { urn: exp.company.urn, name: exp.company.name, alias: exp.company.alias },
-        { urn: prev.urn, name: prev.name, alias: prev.alias },
-      );
-      if (match === true) {
+      if (isSameCompanyRelaxed(exp.company, { urn: prev.urn, name: prev.name, alias: prev.alias })) {
         return exp.company.urn || prev.urn;
       }
     }

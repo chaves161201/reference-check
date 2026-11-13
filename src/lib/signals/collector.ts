@@ -5,7 +5,7 @@ import { classifyRoleCompatibility, scoreFunctionalCompatibility, type RoleCompa
 import { classifySeniority, isNonOperationalRole } from "../relationship";
 import { calculateTotalOverlapAtCompany, calculateOverlapMonths } from "../overlap";
 import { detectArea, lookupCompatibility } from "../functional-matrix";
-import { isSameCompany } from "../company-match";
+import { isSameCompanyRelaxed } from "../company-match";
 
 function classifyMatchLevel(compat: RoleCompatibility, compatMatchLevel: string): CollectedSignals["functionalFit"]["matchLevel"] {
   if (compatMatchLevel === "insufficient_data") return "insufficient_data";
@@ -41,27 +41,18 @@ export function collectSignals(
   let refAtTarget = reference.experience.filter((e) => e.company.urn === targetCompanyUrn);
   let candAtTarget = candidate.experience.filter((e) => e.company.urn === targetCompanyUrn);
 
-  // Fallback: if one side has no match by URN, try name-based matching
+  // Fallback: if one side has no match by URN, try name-based matching.
+  // The API can return different URNs for the same company across profiles.
   if (refAtTarget.length === 0 && candAtTarget.length > 0) {
-    const targetCompanyName = candAtTarget[0].company.name;
-    const targetCompanyAlias = candAtTarget[0].company.alias;
-    refAtTarget = reference.experience.filter((e) => {
-      const match = isSameCompany(
-        { urn: e.company.urn, name: e.company.name, alias: e.company.alias },
-        { urn: targetCompanyUrn, name: targetCompanyName, alias: targetCompanyAlias },
-      );
-      return match === true;
-    });
+    const targetCompany = candAtTarget[0].company;
+    refAtTarget = reference.experience.filter((e) =>
+      isSameCompanyRelaxed(e.company, targetCompany),
+    );
   } else if (candAtTarget.length === 0 && refAtTarget.length > 0) {
-    const targetCompanyName = refAtTarget[0].company.name;
-    const targetCompanyAlias = refAtTarget[0].company.alias;
-    candAtTarget = candidate.experience.filter((e) => {
-      const match = isSameCompany(
-        { urn: e.company.urn, name: e.company.name, alias: e.company.alias },
-        { urn: targetCompanyUrn, name: targetCompanyName, alias: targetCompanyAlias },
-      );
-      return match === true;
-    });
+    const targetCompany = refAtTarget[0].company;
+    candAtTarget = candidate.experience.filter((e) =>
+      isSameCompanyRelaxed(e.company, targetCompany),
+    );
   }
 
   let totalMonths = calculateTotalOverlapAtCompany(
