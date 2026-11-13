@@ -41,9 +41,10 @@ export async function runExpansion(
 
     if (!person.url) continue;
 
-    // 1. Fetch posts of this reference person
+    // 1. Fetch posts of this reference person (API requires URN value)
+    const urnValue = person.urn.includes(":") ? person.urn.split(":").slice(1).join(":") : person.urn;
     try {
-      const posts = await fetchUserPosts(person.url);
+      const posts = await fetchUserPosts(urnValue);
       personCredits++;
       totalCredits++;
 

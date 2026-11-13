@@ -150,8 +150,9 @@ export async function investigateCandidate(
   let farewellPost: CandidatePost | null = null;
 
   try {
-    const userIdentifier = hdwProfile.alias || hdwProfile.url || linkedinUrl;
-    const hdwPosts = await fetchUserPosts(userIdentifier);
+    const profileUrn = hdwProfile.urn?.value;
+    if (!profileUrn) throw new Error("No URN available for posts fetch");
+    const hdwPosts = await fetchUserPosts(profileUrn);
     credits++;
 
     posts = hdwPosts.map(mapHdwPost);

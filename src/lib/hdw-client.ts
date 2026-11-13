@@ -214,11 +214,11 @@ export async function fetchProfileFull(
 }
 
 export async function fetchUserPosts(
-  userIdentifier: string,
+  urn: string,
   count = 20,
 ): Promise<HdwPost[]> {
   const data = await hdwPost<unknown>("/linkedin/user/posts", {
-    user: userIdentifier,
+    urn,
     count,
   });
   return extractGenericItems<HdwPost>(data);
