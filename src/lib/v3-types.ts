@@ -48,7 +48,8 @@ export type SocialSignalSource =
   | "farewell_comment"
   | "post_comment"
   | "endorser"
-  | "post_reaction";
+  | "post_reaction"
+  | "expansion_mention";
 
 export interface SocialSignal {
   personUrn: string;
