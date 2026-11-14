@@ -125,14 +125,13 @@ export async function POST(request: NextRequest) {
     const previousCompanyUrns = new Set(result.meta.previousCompanies.map(c => c.urn));
     const recommended = result.eligible.filter(e => e.evaluation.group === "recommended").map(e => toV3Reference(e, previousCompanyUrns));
     const possible = result.eligible.filter(e => e.evaluation.group === "possible").map(e => toV3Reference(e, previousCompanyUrns));
-    const other = result.eligible.filter(e => e.evaluation.group === "other").map(e => toV3Reference(e, previousCompanyUrns));
 
-    const totalRefs = recommended.length + possible.length + other.length;
+    const totalRefs = recommended.length + possible.length;
 
     return NextResponse.json({
       success: true,
       message: `${totalRefs} referência(s) encontrada(s) em ${result.meta.companiesSearched.length} empresa(s).`,
-      data: { recommended, possible, other },
+      data: { recommended, possible },
       excluded: result.excluded.map(e => ({
         name: e.name,
         reason: e.securityExclusionReason || "unknown",

@@ -57,7 +57,7 @@ export function SearchForm() {
       setState((prev) => ({
         ...prev,
         status: "done",
-        results: data.data ?? { recommended: [], possible: [], other: [] },
+        results: data.data ?? { recommended: [], possible: [] },
         excluded: data.excluded ?? [],
         pendingVerification: data.pendingVerification ?? [],
         meta: data.meta ?? undefined,

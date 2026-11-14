@@ -122,7 +122,6 @@ describe("POST /api/references - V3 integration", () => {
     expect(json.data).toBeDefined();
     expect(json.data.recommended).toHaveLength(1);
     expect(json.data.possible).toHaveLength(1);
-    expect(json.data.other).toHaveLength(0);
     expect(json.data.recommended[0].name).toBe("Recommended Person");
     expect(json.data.possible[0].name).toBe("Possible Person");
     expect(json.meta).toBeDefined();

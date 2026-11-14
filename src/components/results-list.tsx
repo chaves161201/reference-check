@@ -14,7 +14,6 @@ interface Props {
   results: {
     recommended: V3Reference[];
     possible: V3Reference[];
-    other: V3Reference[];
   };
   excluded?: Array<{ name: string; reason: string }>;
   pendingVerification?: Array<{ name: string; headline: string | null }>;
@@ -23,31 +22,33 @@ interface Props {
 
 interface CompanyGroup {
   company: PreviousCompanyMeta | null;
-  label: string;
   recommended: V3Reference[];
   possible: V3Reference[];
-  other: V3Reference[];
   total: number;
 }
 
-const SOURCE_LABELS: Record<string, string> = {
-  post_mention: "Mencionado em post",
-  farewell_comment: "Comentário de despedida",
-  post_comment: "Comentário em post",
-  endorser: "Endossador",
-  current_function_match: "Colega (mesma função)",
-  current_leadership: "Liderança",
-  alumni_function: "Ex-colega (função)",
-  alumni_leadership: "Ex-liderança",
-  expansion_mention: "Expansão",
-  expansion_coworker: "Expansão (colega)",
-  any_company_function: "Busca por empresa",
-};
+const INITIALS_COLORS = [
+  "bg-blue-100 text-blue-700",
+  "bg-emerald-100 text-emerald-700",
+  "bg-violet-100 text-violet-700",
+  "bg-amber-100 text-amber-700",
+  "bg-rose-100 text-rose-700",
+  "bg-cyan-100 text-cyan-700",
+  "bg-orange-100 text-orange-700",
+  "bg-teal-100 text-teal-700",
+];
 
-const EXCLUSION_LABELS: Record<string, string> = {
-  current_coworker: "Colega atual",
-  ambiguous_current_company: "Vínculo ambíguo",
-};
+function getInitials(name: string): string {
+  const parts = name.trim().split(/\s+/);
+  if (parts.length >= 2) return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+  return (parts[0]?.[0] || "?").toUpperCase();
+}
+
+function getInitialsColor(name: string): string {
+  let hash = 0;
+  for (let i = 0; i < name.length; i++) hash = name.charCodeAt(i) + ((hash << 5) - hash);
+  return INITIALS_COLORS[Math.abs(hash) % INITIALS_COLORS.length];
+}
 
 function groupByCompany(
   refs: V3Reference[],
@@ -58,20 +59,16 @@ function groupByCompany(
   for (const company of previousCompanies) {
     companyMap.set(company.urn, {
       company,
-      label: `${company.name} · ${company.candidateRoles[0] || ""} · ${company.candidatePeriod}`,
       recommended: [],
       possible: [],
-      other: [],
       total: 0,
     });
   }
 
   const ungrouped: CompanyGroup = {
     company: null,
-    label: "Outras referências",
     recommended: [],
     possible: [],
-    other: [],
     total: 0,
   };
 
@@ -80,8 +77,7 @@ function groupByCompany(
     const target = group || ungrouped;
 
     if (ref.group === "recommended") target.recommended.push(ref);
-    else if (ref.group === "possible") target.possible.push(ref);
-    else target.other.push(ref);
+    else target.possible.push(ref);
     target.total++;
   }
 
@@ -97,99 +93,66 @@ function groupByCompany(
 
 function ExternalLinkIcon() {
   return (
-    <svg
-      width="11"
-      height="11"
-      viewBox="0 0 12 12"
-      fill="none"
-      className="inline-block ml-0.5 shrink-0 opacity-50"
-    >
-      <path
-        d="M4.5 2H2.5C1.95 2 1.5 2.45 1.5 3V9.5C1.5 10.05 1.95 10.5 2.5 10.5H9C9.55 10.5 10 10.05 10 9.5V7.5M7 2H10V5M10 2L5.5 6.5"
-        stroke="currentColor"
-        strokeWidth="1.2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
+    <svg width="11" height="11" viewBox="0 0 12 12" fill="none" className="inline-block ml-0.5 shrink-0 opacity-40">
+      <path d="M4.5 2H2.5C1.95 2 1.5 2.45 1.5 3V9.5C1.5 10.05 1.95 10.5 2.5 10.5H9C9.55 10.5 10 10.05 10 9.5V7.5M7 2H10V5M10 2L5.5 6.5" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
 
 function ChevronIcon({ open }: { open: boolean }) {
   return (
-    <svg
-      width="16"
-      height="16"
-      viewBox="0 0 16 16"
-      fill="none"
-      className={`shrink-0 transition-transform duration-200 ${open ? "rotate-180" : ""}`}
-    >
-      <path
-        d="M4 6L8 10L12 6"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" className={`shrink-0 transition-transform duration-200 ${open ? "rotate-180" : ""}`}>
+      <path d="M4 6L8 10L12 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
 
-function GroupLabel({ group }: { group: "recommended" | "possible" | "other" }) {
-  const labels = {
-    recommended: "Recomendadas",
-    possible: "Possíveis",
-    other: "Outras",
-  };
-  const colors = {
-    recommended: "text-emerald-600",
-    possible: "text-amber-600",
-    other: "text-stone-400",
-  };
+function ConfidenceDots({ group }: { group: "recommended" | "possible" }) {
+  const filled = group === "recommended" ? 3 : 2;
   return (
-    <span className={`text-[10px] font-semibold uppercase tracking-wider ${colors[group]}`}>
-      {labels[group]}
-    </span>
+    <div className="flex items-center gap-0.5" title={group === "recommended" ? "Confianca alta" : "Confianca media"}>
+      {[1, 2, 3].map(i => (
+        <div
+          key={i}
+          className={`w-1.5 h-1.5 rounded-full ${
+            i <= filled
+              ? group === "recommended" ? "bg-emerald-500" : "bg-amber-400"
+              : "bg-stone-200"
+          }`}
+        />
+      ))}
+    </div>
   );
 }
 
 function PersonCard({ reference }: { reference: V3Reference }) {
-  const uniqueSources = Array.from(
-    new Map(reference.discoveryPaths.map(p => [p.source, p])).values(),
-  );
-
   return (
-    <div className="py-3 first:pt-0 last:pb-0">
-      <div className="min-w-0 space-y-1.5">
-        <div>
-          <div className="flex items-center gap-2 flex-wrap">
-            {reference.url ? (
-              <a
-                href={reference.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[13px] font-semibold text-stone-900 hover:text-blue-700 transition-colors"
-              >
-                {reference.name}
-                <ExternalLinkIcon />
-              </a>
-            ) : (
-              <span className="text-[13px] font-semibold text-stone-900">
-                {reference.name}
-              </span>
-            )}
-            {reference.crossValidated && (
-              <span className="text-[10px] font-medium text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded">
-                Verificado
-              </span>
-            )}
-          </div>
-          {reference.headline && (
-            <p className="mt-0.5 text-xs text-stone-500 line-clamp-1">
-              {reference.headline}
-            </p>
+    <div className="flex items-start gap-3 py-3.5 group">
+      <div className={`shrink-0 w-9 h-9 rounded-full flex items-center justify-center text-xs font-semibold ${getInitialsColor(reference.name)}`}>
+        {getInitials(reference.name)}
+      </div>
+
+      <div className="min-w-0 flex-1 space-y-1">
+        <div className="flex items-center gap-2">
+          {reference.url ? (
+            <a
+              href={reference.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sm font-semibold text-stone-900 hover:text-blue-700 transition-colors"
+            >
+              {reference.name}
+              <ExternalLinkIcon />
+            </a>
+          ) : (
+            <span className="text-sm font-semibold text-stone-900">{reference.name}</span>
           )}
+          <ConfidenceDots group={reference.group as "recommended" | "possible"} />
         </div>
+
+        {reference.headline && (
+          <p className="text-xs text-stone-400 line-clamp-1">{reference.headline}</p>
+        )}
 
         <p className="text-[13px] text-stone-600 leading-relaxed">
           {reference.justification}
@@ -197,53 +160,21 @@ function PersonCard({ reference }: { reference: V3Reference }) {
             <>
               {" "}
               {reference.discoveryLinks.map((link, i) => (
-                <a
-                  key={i}
-                  href={link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-blue-600 hover:text-blue-800 text-xs underline"
-                >
-                  Ver post{reference.discoveryLinks.length > 1 ? ` ${i + 1}` : ""}
-                </a>
-              )).reduce<React.ReactNode[]>((acc, el, i) => i === 0 ? [el] : [...acc, " · ", el], [])}
+                <React.Fragment key={i}>
+                  {i > 0 && <span className="text-stone-300"> · </span>}
+                  <a
+                    href={link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-blue-500 hover:text-blue-700 text-xs"
+                  >
+                    Ver post{reference.discoveryLinks.length > 1 ? ` ${i + 1}` : ""}
+                  </a>
+                </React.Fragment>
+              ))}
             </>
           )}
         </p>
-
-        <div className="flex flex-wrap gap-1">
-          {uniqueSources.map((path, idx) => (
-            <span
-              key={idx}
-              className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] bg-stone-50 text-stone-500 border border-stone-100"
-            >
-              {SOURCE_LABELS[path.source] || path.source}
-            </span>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function ReferenceSubgroup({
-  group,
-  references,
-}: {
-  group: "recommended" | "possible" | "other";
-  references: V3Reference[];
-}) {
-  if (references.length === 0) return null;
-
-  return (
-    <div>
-      <div className="mb-1">
-        <GroupLabel group={group} />
-      </div>
-      <div className="divide-y divide-stone-50">
-        {references.map((ref) => (
-          <PersonCard key={ref.id} reference={ref} />
-        ))}
       </div>
     </div>
   );
@@ -258,182 +189,164 @@ function CompanySection({
 }) {
   const [open, setOpen] = useState(defaultOpen);
 
+  const recCount = group.recommended.length;
+  const posCount = group.possible.length;
+
   return (
-    <section className="border border-stone-150 rounded-xl overflow-hidden">
+    <section className="rounded-2xl border border-stone-200 bg-white overflow-hidden shadow-sm">
       <button
         type="button"
         onClick={() => setOpen(!open)}
-        className="w-full flex items-center justify-between gap-3 px-4 py-3 bg-stone-50 hover:bg-stone-100 transition-colors"
+        className="w-full flex items-center justify-between gap-3 px-5 py-4 hover:bg-stone-50/50 transition-colors"
       >
         <div className="text-left min-w-0">
-          <h2 className="text-sm font-semibold text-stone-800 truncate">
-            {group.company?.name || "Outras referências"}
+          <h2 className="text-sm font-semibold text-stone-800">
+            {group.company?.name || "Outras conexoes"}
           </h2>
           {group.company && (
-            <p className="text-xs text-stone-400 mt-0.5 truncate">
+            <p className="text-xs text-stone-400 mt-0.5">
               {group.company.candidateRoles[0]}
               {group.company.candidatePeriod ? ` · ${group.company.candidatePeriod}` : ""}
             </p>
           )}
         </div>
-        <div className="flex items-center gap-2 shrink-0">
-          <span className="text-xs text-stone-400">
-            {group.total} {group.total === 1 ? "pessoa" : "pessoas"}
-          </span>
+        <div className="flex items-center gap-3 shrink-0">
+          <div className="flex items-center gap-1.5">
+            {recCount > 0 && (
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-700">
+                {recCount}
+              </span>
+            )}
+            {posCount > 0 && (
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-amber-50 text-amber-700">
+                {posCount}
+              </span>
+            )}
+          </div>
           <ChevronIcon open={open} />
         </div>
       </button>
 
       {open && (
-        <div className="px-4 py-3 space-y-4">
-          <ReferenceSubgroup group="recommended" references={group.recommended} />
-          <ReferenceSubgroup group="possible" references={group.possible} />
-          <ReferenceSubgroup group="other" references={group.other} />
+        <div className="px-5 pb-4">
+          {group.recommended.length > 0 && (
+            <div>
+              <div className="flex items-center gap-2 mb-1 pt-1">
+                <div className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-emerald-600">
+                  Fale com essas pessoas
+                </span>
+              </div>
+              <div className="divide-y divide-stone-100">
+                {group.recommended.map(ref => (
+                  <PersonCard key={ref.id} reference={ref} />
+                ))}
+              </div>
+            </div>
+          )}
+
+          {group.possible.length > 0 && (
+            <div className={group.recommended.length > 0 ? "mt-4" : ""}>
+              <div className="flex items-center gap-2 mb-1 pt-1">
+                <div className="w-1.5 h-1.5 rounded-full bg-amber-400" />
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-amber-600">
+                  Tambem podem ser uteis
+                </span>
+              </div>
+              <div className="divide-y divide-stone-100">
+                {group.possible.map(ref => (
+                  <PersonCard key={ref.id} reference={ref} />
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       )}
     </section>
   );
 }
 
+function SummaryCard({ meta, total }: { meta: NonNullable<Props["meta"]>; total: number }) {
+  return (
+    <div className="rounded-2xl bg-white border border-stone-200 shadow-sm p-5">
+      <div className="flex items-start justify-between">
+        <div>
+          <h2 className="text-lg font-semibold text-stone-900">{meta.candidateName}</h2>
+          {meta.currentCompany && (
+            <p className="text-sm text-stone-400 mt-0.5">Empresa atual: {meta.currentCompany}</p>
+          )}
+        </div>
+        <div className="text-right">
+          <p className="text-2xl font-bold text-stone-900">{total}</p>
+          <p className="text-xs text-stone-400">
+            {total === 1 ? "referencia" : "referencias"}
+          </p>
+        </div>
+      </div>
+      <div className="flex items-center gap-4 mt-4 pt-3 border-t border-stone-100">
+        <div className="flex items-center gap-1.5 text-xs text-stone-400">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" className="text-stone-300">
+            <rect x="1" y="3" width="14" height="10" rx="2" stroke="currentColor" strokeWidth="1.3" />
+            <path d="M5 1V4M11 1V4" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+          </svg>
+          {meta.companiesSearched.length} empresa{meta.companiesSearched.length !== 1 ? "s" : ""}
+        </div>
+        <div className="flex items-center gap-1.5 text-xs text-stone-400">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" className="text-stone-300">
+            <circle cx="8" cy="8" r="6.5" stroke="currentColor" strokeWidth="1.3" />
+            <path d="M8 4.5V8L10.5 10" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+          </svg>
+          {(meta.timingMs / 1000).toFixed(1)}s
+        </div>
+        <div className="flex items-center gap-1.5 text-xs text-stone-400">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" className="text-stone-300">
+            <path d="M2 13L5.5 6L8.5 9L14 3" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+          {meta.totalCredits} creditos
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function ResultsList({
   results,
-  excluded,
-  pendingVerification,
   meta,
 }: Props) {
-  const total =
-    results.recommended.length +
-    results.possible.length +
-    results.other.length;
+  const total = results.recommended.length + results.possible.length;
 
   if (total === 0) {
     return (
-      <div className="mt-12 text-center">
-        <p className="text-sm font-medium text-stone-700">
-          Nenhuma referência encontrada
-        </p>
+      <div className="mt-16 text-center">
+        <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-stone-100 mb-4">
+          <svg width="20" height="20" viewBox="0 0 16 16" fill="none" className="text-stone-400">
+            <circle cx="7" cy="7" r="5.5" stroke="currentColor" strokeWidth="1.3" />
+            <path d="M11 11L14 14" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+          </svg>
+        </div>
+        <p className="text-sm font-medium text-stone-700">Nenhuma referencia encontrada</p>
         <p className="mt-1 text-sm text-stone-400">Tente com outro perfil.</p>
       </div>
     );
   }
 
   const previousCompanies: PreviousCompanyMeta[] = meta?.previousCompanies ?? [];
-
-  const allRefs = [...results.recommended, ...results.possible, ...results.other];
-  const interactionRefs = allRefs.filter(r => r.discoveryTier === "interaction");
-  const orgRefs = allRefs.filter(r => r.discoveryTier === "org");
-
-  const interactionGroups = groupByCompany(interactionRefs, previousCompanies);
-  const orgGroups = groupByCompany(orgRefs, previousCompanies);
+  const allRefs = [...results.recommended, ...results.possible];
+  const companyGroups = groupByCompany(allRefs, previousCompanies);
 
   return (
-    <div className="mt-10 space-y-8">
-      {meta && (
-        <div className="space-y-1">
-          <p className="text-sm text-stone-700">
-            {total} referência{total !== 1 ? "s" : ""} encontrada
-            {total !== 1 ? "s" : ""} para{" "}
-            <span className="font-semibold text-stone-900">
-              {meta.candidateName}
-            </span>
-          </p>
-          {meta.currentCompany && (
-            <p className="text-xs text-stone-400">
-              Empresa atual: {meta.currentCompany}
-            </p>
-          )}
-          <p className="text-xs text-stone-400">
-            {meta.companiesSearched.length} empresa
-            {meta.companiesSearched.length !== 1 ? "s" : ""} analisada
-            {meta.companiesSearched.length !== 1 ? "s" : ""} ·{" "}
-            {meta.totalCredits} créditos ·{" "}
-            {(meta.timingMs / 1000).toFixed(1)}s
-          </p>
-        </div>
-      )}
+    <div className="mt-8 space-y-4">
+      {meta && <SummaryCard meta={meta} total={total} />}
 
-      {interactionRefs.length > 0 && (
-        <div className="space-y-3">
-          <div className="flex items-center gap-2">
-            <div className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-            <h2 className="text-sm font-semibold text-stone-800">
-              Conhecidos por interações
-            </h2>
-            <span className="text-xs text-stone-400">
-              {interactionRefs.length} pessoa{interactionRefs.length !== 1 ? "s" : ""}
-            </span>
-          </div>
-          <p className="text-xs text-stone-400 -mt-1">
-            Garantia de relação: encontrados via comentários, menções ou endorsements
-          </p>
-          <div className="space-y-3">
-            {interactionGroups.map((group, idx) => (
-              <CompanySection
-                key={`int-${group.company?.urn || "ungrouped"}`}
-                group={group}
-                defaultOpen={idx === 0}
-              />
-            ))}
-          </div>
-        </div>
-      )}
-
-      {orgRefs.length > 0 && (
-        <div className="space-y-3">
-          <div className="flex items-center gap-2">
-            <div className="w-1.5 h-1.5 rounded-full bg-blue-500" />
-            <h2 className="text-sm font-semibold text-stone-800">
-              Conhecidos por organograma
-            </h2>
-            <span className="text-xs text-stone-400">
-              {orgRefs.length} pessoa{orgRefs.length !== 1 ? "s" : ""}
-            </span>
-          </div>
-          <p className="text-xs text-stone-400 -mt-1">
-            Encontrados via busca na empresa, com sobreposição temporal confirmada
-          </p>
-          <div className="space-y-3">
-            {orgGroups.map((group, idx) => (
-              <CompanySection
-                key={`org-${group.company?.urn || "ungrouped"}`}
-                group={group}
-                defaultOpen={interactionRefs.length === 0 && idx === 0}
-              />
-            ))}
-          </div>
-        </div>
-      )}
-
-      {excluded && excluded.length > 0 && (
-        <section className="border-t border-stone-200 pt-4">
-          <h2 className="text-xs font-medium text-stone-400 uppercase tracking-wide mb-2">
-            Excluídos (RN-001)
-          </h2>
-          <ul className="space-y-1">
-            {excluded.map((e, i) => (
-              <li key={i} className="text-xs text-stone-400">
-                {e.name} — {EXCLUSION_LABELS[e.reason] || e.reason}
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-
-      {pendingVerification && pendingVerification.length > 0 && (
-        <section className="border-t border-stone-200 pt-4">
-          <h2 className="text-xs font-medium text-stone-400 uppercase tracking-wide mb-2">
-            Verificação pendente
-          </h2>
-          <ul className="space-y-1">
-            {pendingVerification.map((p, i) => (
-              <li key={i} className="text-xs text-stone-400">
-                {p.name}
-                {p.headline ? ` — ${p.headline}` : ""}
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
+      <div className="space-y-3">
+        {companyGroups.map((group, idx) => (
+          <CompanySection
+            key={group.company?.urn || "ungrouped"}
+            group={group}
+            defaultOpen={idx < 2}
+          />
+        ))}
+      </div>
     </div>
   );
 }

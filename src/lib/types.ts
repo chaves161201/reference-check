@@ -29,7 +29,6 @@ export interface ReferenceSearchResponseV3 {
   data?: {
     recommended: V3Reference[];
     possible: V3Reference[];
-    other: V3Reference[];
   };
   excluded?: Array<{ name: string; reason: string }>;
   pendingVerification?: Array<{ name: string; headline: string | null }>;
@@ -105,7 +104,6 @@ export interface SearchFormState {
   results?: {
     recommended: V3Reference[];
     possible: V3Reference[];
-    other: V3Reference[];
   };
   excluded?: Array<{ name: string; reason: string }>;
   pendingVerification?: Array<{ name: string; headline: string | null }>;
