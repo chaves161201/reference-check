@@ -101,12 +101,25 @@ export async function runPipelineV3(
     return endB - endA;
   });
 
+  const stage5Excluded = results.filter(r => r.person.verificationStatus === "confirmed_excluded" || r.person.verificationStatus === "pending_verification");
+  const finalEligible = results.filter(r => r.person.verificationStatus === "confirmed_eligible");
+
+  const s5ExCount = stage5Excluded.filter(r => r.person.verificationStatus === "confirmed_excluded").length;
+  const s5PendCount = stage5Excluded.filter(r => r.person.verificationStatus === "pending_verification").length;
+  const stats: typeof pool.stats = {
+    ...pool.stats,
+    excluded: pool.stats.excluded + s5ExCount,
+    pending: pool.stats.pending + s5PendCount,
+    eligible: finalEligible.length,
+  };
+
   const meta: PipelineMeta = {
     candidateName: investigation.profile.name,
     currentCompany: investigation.currentCompany?.name ?? null,
     previousCompanies: sortedCompanies.map(c => ({
       name: c.name,
       urn: c.urn,
+      alias: c.alias,
       candidatePeriod: c.candidatePeriod,
       candidateRoles: c.candidateRoles,
     })),
@@ -121,16 +134,16 @@ export async function runPipelineV3(
     totalCredits,
     volumetry: classifyVolumetry(pool.eligible.length, cfg.volumetryThreshold),
     alumniSearchTriggered,
-    stats: pool.stats,
+    stats,
     timing: {
       totalMs: Date.now() - startTime,
     },
   };
 
   return {
-    eligible: results,
-    excluded: pool.excluded,
-    pendingVerification: pool.pendingVerification,
+    eligible: finalEligible,
+    excluded: [...pool.excluded, ...stage5Excluded.filter(r => r.person.verificationStatus === "confirmed_excluded").map(r => r.person)],
+    pendingVerification: [...pool.pendingVerification, ...stage5Excluded.filter(r => r.person.verificationStatus === "pending_verification").map(r => r.person)],
     meta,
   };
 }

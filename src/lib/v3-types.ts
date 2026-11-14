@@ -208,6 +208,7 @@ export interface EvaluatedReference {
   person: DiscoveredPerson;
   profile: ReferenceCandidate | null;
   evaluation: ReferenceEvaluation;
+  matchedCompanyUrn: string | null;
 }
 
 export interface ReferenceEvaluation {
@@ -231,7 +232,7 @@ export interface DimensionDetail {
 export interface PipelineMeta {
   candidateName: string;
   currentCompany: string | null;
-  previousCompanies: Array<{ name: string; urn: string; candidatePeriod: string; candidateRoles: string[] }>;
+  previousCompanies: Array<{ name: string; urn: string; alias?: string; candidatePeriod: string; candidateRoles: string[] }>;
   companiesSearched: string[];
   stageCredits: {
     investigation: number;

@@ -469,6 +469,8 @@ async function enrichAndEvaluate(
   let refCandidate: ReferenceCandidate | null = null;
   let creditsUsed = 0;
 
+  let matchedCompanyUrn: string | null = null;
+
   if (person.url) {
     try {
       const hdwProfile = await fetchProfile(person.url);
@@ -476,21 +478,25 @@ async function enrichAndEvaluate(
       refCandidate = apiResponseToReferenceCandidate(hdwProfile);
 
       // RN-001 re-check after enrichment (defense in depth)
+      // match === true -> confirmed coworker; match === null -> ambiguous (also excluded per RN-001)
       if (investigation.currentCompany && refCandidate.currentCompany) {
         const match = isSameCompany(investigation.currentCompany, refCandidate.currentCompany);
-        if (match === true) {
-          person.verificationStatus = "confirmed_excluded";
-          person.securityExclusionReason = "current_coworker";
+        if (match === true || match === null) {
+          person.verificationStatus = match === true ? "confirmed_excluded" : "pending_verification";
+          person.securityExclusionReason = match === true ? "current_coworker" : "ambiguous_current_company";
           return {
             evaluated: {
               person,
               profile: refCandidate,
+              matchedCompanyUrn: null,
               evaluation: {
                 group: "other",
                 dimensions: calculateDimensionsV3(null, person),
                 convergenceBoost: convergenceBoost(person),
                 sortKey: -1,
-                justification: "Excluído: colega atual (RN-001)",
+                justification: match === true
+                  ? "Excluído: colega atual (RN-001)"
+                  : "Excluído: vínculo ambíguo com empresa atual (RN-001)",
               },
             },
             creditsUsed,
@@ -499,11 +505,32 @@ async function enrichAndEvaluate(
       }
 
       const companyUrn = findBestTargetCompany(refCandidate, investigation);
+      if (companyUrn && companyUrn !== "") {
+        const prevUrns = new Set(investigation.previousCompanies.map(c => c.urn));
+        if (prevUrns.has(companyUrn)) {
+          matchedCompanyUrn = companyUrn;
+        } else {
+          for (const prev of investigation.previousCompanies) {
+            for (const exp of refCandidate.experience) {
+              if (isSameCompanyRelaxed(exp.company, { urn: prev.urn, name: prev.name, alias: prev.alias })) {
+                matchedCompanyUrn = prev.urn;
+                break;
+              }
+            }
+            if (matchedCompanyUrn) break;
+          }
+        }
+      }
+
       const signals = collectSignals(investigation.profile, refCandidate, companyUrn, null);
       profile = interpretSignals(signals);
     } catch {
       // Enrichment failure is non-fatal
     }
+  }
+
+  if (!matchedCompanyUrn) {
+    matchedCompanyUrn = findCompanyFromDiscoveryData(person, investigation);
   }
 
   const dimensions = calculateDimensionsV3(profile, person);
@@ -516,10 +543,40 @@ async function enrichAndEvaluate(
     evaluated: {
       person,
       profile: refCandidate,
+      matchedCompanyUrn,
       evaluation: { group, dimensions, convergenceBoost: boost, sortKey, justification },
     },
     creditsUsed,
   };
+}
+
+function findCompanyFromDiscoveryData(
+  person: DiscoveredPerson,
+  investigation: CandidateInvestigation,
+): string | null {
+  const prevCompanies = investigation.previousCompanies;
+
+  for (const org of person.orgContext) {
+    const exact = prevCompanies.find(c => c.urn === org.company.urn);
+    if (exact) return exact.urn;
+  }
+  for (const org of person.orgContext) {
+    const relaxed = prevCompanies.find(c =>
+      isSameCompanyRelaxed({ urn: c.urn, name: c.name, alias: c.alias }, org.company));
+    if (relaxed) return relaxed.urn;
+  }
+  for (const signal of person.socialSignals) {
+    if (!signal.companyContext) continue;
+    const exact = prevCompanies.find(c => c.urn === signal.companyContext!.urn);
+    if (exact) return exact.urn;
+  }
+  for (const signal of person.socialSignals) {
+    if (!signal.companyContext) continue;
+    const relaxed = prevCompanies.find(c =>
+      isSameCompanyRelaxed({ urn: c.urn, name: c.name, alias: c.alias }, signal.companyContext!));
+    if (relaxed) return relaxed.urn;
+  }
+  return null;
 }
 
 function evaluateWithoutEnrichment(person: DiscoveredPerson, investigation: CandidateInvestigation): EvaluatedReference {
@@ -528,10 +585,12 @@ function evaluateWithoutEnrichment(person: DiscoveredPerson, investigation: Cand
   const sortKey = calculateSortKeyV3(null, person, dimensions, investigation);
   const justification = buildJustificationV3(null, person, investigation.profile.name);
   const boost = convergenceBoost(person);
+  const matchedCompanyUrn = findCompanyFromDiscoveryData(person, investigation);
 
   return {
     person,
     profile: null,
+    matchedCompanyUrn,
     evaluation: { group, dimensions, convergenceBoost: boost, sortKey, justification },
   };
 }

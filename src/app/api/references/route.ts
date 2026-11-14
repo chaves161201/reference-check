@@ -9,6 +9,8 @@ import { runPipelineV3 } from "@/lib/orchestrator";
 import { HdwError } from "@/lib/hdw-client";
 import type { EvaluatedReference, DiscoveredPerson } from "@/lib/v3-types";
 
+interface CompanyRef { urn: string; name: string; alias?: string | null }
+
 function collectDiscoveryLinks(person: DiscoveredPerson): string[] {
   const urls = new Set<string>();
   for (const signal of person.socialSignals) {
@@ -32,37 +34,11 @@ function isRateLimited(ip: string): boolean {
   return bucket.count > RATE_MAX_REQUESTS;
 }
 
-function toV3Reference(evaluated: EvaluatedReference, previousCompanyUrns: Set<string>): V3Reference {
-  let companyName: string | null = null;
-  let companyUrn: string | null = null;
-
-  for (const org of evaluated.person.orgContext) {
-    if (previousCompanyUrns.has(org.company.urn)) {
-      companyName = org.company.name;
-      companyUrn = org.company.urn;
-      break;
-    }
-  }
-
-  if (!companyName) {
-    for (const signal of evaluated.person.socialSignals) {
-      if (signal.companyContext && previousCompanyUrns.has(signal.companyContext.urn)) {
-        companyName = signal.companyContext.name;
-        companyUrn = signal.companyContext.urn;
-        break;
-      }
-    }
-  }
-
-  if (!companyName) {
-    for (const signal of evaluated.person.socialSignals) {
-      if (signal.companyContext) {
-        companyName = signal.companyContext.name;
-        companyUrn = signal.companyContext.urn;
-        break;
-      }
-    }
-  }
+function toV3Reference(evaluated: EvaluatedReference, previousCompanies: CompanyRef[]): V3Reference {
+  const urn = evaluated.matchedCompanyUrn;
+  const matched = urn ? previousCompanies.find(c => c.urn === urn) : null;
+  const companyName = matched?.name ?? null;
+  const companyUrn = urn ?? null;
 
   return {
     id: evaluated.person.urn,
@@ -122,9 +98,15 @@ export async function POST(request: NextRequest) {
   try {
     const result = await runPipelineV3(body.linkedinUrl);
 
-    const previousCompanyUrns = new Set(result.meta.previousCompanies.map(c => c.urn));
-    const recommended = result.eligible.filter(e => e.evaluation.group === "recommended").map(e => toV3Reference(e, previousCompanyUrns));
-    const possible = result.eligible.filter(e => e.evaluation.group === "possible").map(e => toV3Reference(e, previousCompanyUrns));
+    const prevCompanies = result.meta.previousCompanies;
+    const recommended = result.eligible
+      .filter(e => e.evaluation.group === "recommended")
+      .map(e => toV3Reference(e, prevCompanies))
+      .filter(r => r.companyUrn !== null);
+    const possible = result.eligible
+      .filter(e => e.evaluation.group === "possible")
+      .map(e => toV3Reference(e, prevCompanies))
+      .filter(r => r.companyUrn !== null);
 
     const totalRefs = recommended.length + possible.length;
 

@@ -36,7 +36,7 @@ export interface ReferenceSearchResponseV3 {
     candidateName: string;
     currentCompany: string | null;
     companiesSearched: string[];
-    previousCompanies: Array<{ name: string; urn: string; candidatePeriod: string; candidateRoles: string[] }>;
+    previousCompanies: Array<{ name: string; urn: string; alias?: string; candidatePeriod: string; candidateRoles: string[] }>;
     totalCredits: number;
     stageCredits: Record<string, number>;
     volumetry: { classification: string; eligibleCount: number; threshold: number };

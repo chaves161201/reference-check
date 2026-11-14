@@ -30,7 +30,15 @@ function makePerson(overrides: Partial<DiscoveredPerson> = {}): DiscoveredPerson
     url: "https://linkedin.com/in/test",
     sources: [{ stage: "2B", source: "any_company_function", company: "company:123", strength: "medium" }],
     socialSignals: [],
-    orgContext: [],
+    orgContext: [{
+      personUrn: "fsd_profile:test",
+      personName: "Test Person",
+      personHeadline: "Developer",
+      personUrl: "https://linkedin.com/in/test",
+      company: { urn: "company:123", name: "Push Matcha" },
+      source: "any_company_function",
+      experience: [],
+    }],
     crossValidated: false,
     convergenceLevel: "none",
     verificationStatus: "confirmed_eligible",
@@ -43,6 +51,7 @@ function makeEvaluated(overrides: Partial<EvaluatedReference> = {}): EvaluatedRe
   return {
     person: makePerson(),
     profile: null,
+    matchedCompanyUrn: "company:123",
     evaluation: {
       dimensions: {
         potentialQuality: { value: 60, level: "good", factors: ["seniority"] },

@@ -9,6 +9,15 @@ import { fetchProfileFull, fetchUserPosts, normalizePostUrn, type HdwPost } from
 import { hdwProfileToCandidateProfile } from "./discovery";
 import { detectArea } from "./functional-matrix";
 
+const MONTH_NAMES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+
+function formatPeriodDate(dateStr: string): string {
+  const [year, month] = dateStr.split("-");
+  const monthIdx = parseInt(month, 10) - 1;
+  if (isNaN(monthIdx) || monthIdx < 0 || monthIdx > 11) return dateStr;
+  return `${MONTH_NAMES[monthIdx]}/${year}`;
+}
+
 const FAREWELL_KEYWORDS = [
   "novo desafio", "nova jornada", "novo capítulo", "me despedir",
   "encerro", "deixo", "gratidão", "saio", "agradecer",
@@ -92,7 +101,7 @@ export function extractAllPreviousCompanies(
       name: e.company.name,
       alias: e.company.alias,
       candidateRoles: rolesAtCompany.map(r => r.position).filter(Boolean),
-      candidatePeriod: earliest && latest ? `${earliest} a ${latest}` : "",
+      candidatePeriod: earliest && latest ? `${formatPeriodDate(earliest)} a ${formatPeriodDate(latest)}` : "",
       candidateStartDate: earliest || null,
       candidateEndDate: latest || null,
       totalMonths,

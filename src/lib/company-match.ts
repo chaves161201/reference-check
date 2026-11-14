@@ -51,7 +51,12 @@ export function isSameCompany(
 
   const bothUrns = Boolean(a.urn) && Boolean(b.urn);
   if (bothUrns) {
-    return a.urn === b.urn;
+    if (a.urn === b.urn) return true;
+    // URNs differ: check if names still match (API returns inconsistent URNs)
+    const na = normalizeCompanyName(a.name);
+    const nb = normalizeCompanyName(b.name);
+    if (na && nb && na === nb) return null;
+    return false;
   }
 
   if (a.alias && b.alias) {

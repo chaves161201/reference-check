@@ -37,9 +37,15 @@ describe("isSameCompany", () => {
     expect(isSameCompany(a, b)).toBe(false);
   });
 
-  it("returns false when both URNs differ even if names match", () => {
+  it("returns null (ambiguous) when URNs differ but names match", () => {
     const a = company({ urn: "company:1", name: "Digital Services" });
     const b = company({ urn: "company:2", name: "Digital Services" });
+    expect(isSameCompany(a, b)).toBeNull();
+  });
+
+  it("returns false when both URNs and names differ", () => {
+    const a = company({ urn: "company:1", name: "Digital Services" });
+    const b = company({ urn: "company:2", name: "Tech Corp" });
     expect(isSameCompany(a, b)).toBe(false);
   });
 

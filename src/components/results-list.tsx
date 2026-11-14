@@ -65,20 +65,14 @@ function groupByCompany(
     });
   }
 
-  const ungrouped: CompanyGroup = {
-    company: null,
-    recommended: [],
-    possible: [],
-    total: 0,
-  };
-
   for (const ref of refs) {
-    const group = ref.companyUrn ? companyMap.get(ref.companyUrn) : undefined;
-    const target = group || ungrouped;
+    if (!ref.companyUrn) continue;
+    const group = companyMap.get(ref.companyUrn);
+    if (!group) continue;
 
-    if (ref.group === "recommended") target.recommended.push(ref);
-    else target.possible.push(ref);
-    target.total++;
+    if (ref.group === "recommended") group.recommended.push(ref);
+    else group.possible.push(ref);
+    group.total++;
   }
 
   const groups: CompanyGroup[] = [];
@@ -86,7 +80,6 @@ function groupByCompany(
     const group = companyMap.get(company.urn);
     if (group && group.total > 0) groups.push(group);
   }
-  if (ungrouped.total > 0) groups.push(ungrouped);
 
   return groups;
 }
