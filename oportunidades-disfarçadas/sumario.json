@@ -1,8 +1,272 @@
 {
   "livro": "Oportunidades Disfarçadas",
   "autor": "Carlos Domingos",
-  "total_historias": 0,
-  "status_extracao": "pendente",
-  "ultima_atualizacao": null,
-  "historias": []
+  "total_historias": 29,
+  "paginas_extraidas": "1-40",
+  "paginas_pendentes": "41-207",
+  "status_extracao": "em_andamento",
+  "ultima_atualizacao": "2026-11-26",
+  "historias": [
+    {
+      "id": "01",
+      "arquivo": "01-xerox.md",
+      "titulo": "Xerox: A Maior Reviravolta Corporativa do Século",
+      "empresa": "Xerox",
+      "pagina": 12,
+      "categoria": "Falência virou império",
+      "potencial_instagram": "alto"
+    },
+    {
+      "id": "02",
+      "arquivo": "02-monopoly-charles-darrow.md",
+      "titulo": "Monopoly: O Jogo Criado pela Grande Depressão",
+      "empresa": "Charles Darrow / Parker Brothers",
+      "pagina": 13,
+      "categoria": "Rejeição virou combustível",
+      "potencial_instagram": "alto"
+    },
+    {
+      "id": "03",
+      "arquivo": "03-fuckedcompany.md",
+      "titulo": "FuckedCompany: O Site que Lucrou com as Falências",
+      "empresa": "Philip J. Kaplan",
+      "pagina": 15,
+      "categoria": "Crise virou produto",
+      "potencial_instagram": "médio"
+    },
+    {
+      "id": "04",
+      "arquivo": "04-gol-airlines.md",
+      "titulo": "Gol: A Companhia que Cresceu Enquanto o Setor Encolhia",
+      "empresa": "Gol Linhas Aéreas",
+      "pagina": 17,
+      "categoria": "Mudança de mercado",
+      "potencial_instagram": "alto"
+    },
+    {
+      "id": "05",
+      "arquivo": "05-nintendo.md",
+      "titulo": "Nintendo: O Colapso que Criou uma Geração de Jogadores",
+      "empresa": "Nintendo",
+      "pagina": 17,
+      "categoria": "Mudança de mercado",
+      "potencial_instagram": "alto"
+    },
+    {
+      "id": "06",
+      "arquivo": "06-fortune-magazine.md",
+      "titulo": "Fortune: A Revista de Luxo Lançada na Maior Crise da História",
+      "empresa": "Fortune Magazine / Time Inc.",
+      "pagina": 18,
+      "categoria": "Mudança de mercado",
+      "potencial_instagram": "alto"
+    },
+    {
+      "id": "07",
+      "arquivo": "07-cadillac.md",
+      "titulo": "Cadillac: Vendas Cresceram 70% na Grande Depressão",
+      "empresa": "Cadillac",
+      "pagina": 18,
+      "categoria": "Mudança de mercado",
+      "potencial_instagram": "alto"
+    },
+    {
+      "id": "08",
+      "arquivo": "08-sony-europa.md",
+      "titulo": "Sony: Estudantes Simulando Demanda em Loja de Piano",
+      "empresa": "Sony / Komashio",
+      "pagina": 19,
+      "categoria": "Limitação virou diferencial",
+      "potencial_instagram": "alto"
+    },
+    {
+      "id": "09",
+      "arquivo": "09-avon-mcconnell.md",
+      "titulo": "Avon: O Perfume que Era Brinde Virou Negócio",
+      "empresa": "David McConnell / Avon",
+      "pagina": 19,
+      "categoria": "Crise virou produto",
+      "potencial_instagram": "alto"
+    },
+    {
+      "id": "10",
+      "arquivo": "10-tam-adolfo-amaro.md",
+      "titulo": "TAM: O Piloto que Distribuiu Rádios para Conquistar Fazendeiros",
+      "empresa": "Rolim Adolfo Amaro / TAM",
+      "pagina": 20,
+      "categoria": "Limitação virou diferencial",
+      "potencial_instagram": "alto"
+    },
+    {
+      "id": "11",
+      "arquivo": "11-amazon-jeff-bezos.md",
+      "titulo": "Amazon: 95% de Queda e a Fé que Salvou o Negócio",
+      "empresa": "Amazon / Jeff Bezos",
+      "pagina": 21,
+      "categoria": "Falência virou império",
+      "potencial_instagram": "alto"
+    },
+    {
+      "id": "12",
+      "arquivo": "12-uniao-acucar.md",
+      "titulo": "União: A Guerra de Preços que Criou uma Empresa",
+      "empresa": "Açúcar União",
+      "pagina": 22,
+      "categoria": "Concorrente como trampolim",
+      "potencial_instagram": "baixo"
+    },
+    {
+      "id": "13",
+      "arquivo": "13-swatch.md",
+      "titulo": "Swatch: Como a Suíça Reinventou o Relógio e Salvou uma Indústria",
+      "empresa": "Swatch",
+      "pagina": 23,
+      "categoria": "Concorrente como trampolim",
+      "potencial_instagram": "alto"
+    },
+    {
+      "id": "14",
+      "arquivo": "14-mcdonalds.md",
+      "titulo": "McDonald's: O Drive-in Que Virou a Maior Rede de Fast-food do Mundo",
+      "empresa": "Richard e Maurice McDonald",
+      "pagina": 25,
+      "categoria": "Limitação virou diferencial",
+      "potencial_instagram": "alto"
+    },
+    {
+      "id": "15",
+      "arquivo": "15-intel.md",
+      "titulo": "Intel: 'E se a gente saísse pela porta e voltasse como novos presidentes?'",
+      "empresa": "Intel / Andy Grove e Gordon Moore",
+      "pagina": 26,
+      "categoria": "Concorrente como trampolim",
+      "potencial_instagram": "alto"
+    },
+    {
+      "id": "16",
+      "arquivo": "16-prada-miuccia.md",
+      "titulo": "Prada: A Herdeira Sem Experiência que Salvou a Família com um Paraquedas",
+      "empresa": "Miuccia Prada / Prada",
+      "pagina": 27,
+      "categoria": "Limitação virou diferencial",
+      "potencial_instagram": "alto"
+    },
+    {
+      "id": "17",
+      "arquivo": "17-natura.md",
+      "titulo": "Natura: A Loja que Virou a Maior Empresa de Cosméticos da América Latina",
+      "empresa": "Natura",
+      "pagina": 29,
+      "categoria": "Limitação virou diferencial",
+      "potencial_instagram": "alto"
+    },
+    {
+      "id": "18",
+      "arquivo": "18-haagen-dazs.md",
+      "titulo": "Häagen-Dazs: O Nome Inventado que Virou Sinônimo de Premium",
+      "empresa": "Reuben Mattus / Häagen-Dazs",
+      "pagina": 29,
+      "categoria": "Limitação virou diferencial",
+      "potencial_instagram": "alto"
+    },
+    {
+      "id": "19",
+      "arquivo": "19-bikini-reard.md",
+      "titulo": "Biquíni: O Escândalo que Virou a Peça Mais Vendida do Verão",
+      "empresa": "Louis Réard",
+      "pagina": 31,
+      "categoria": "Rejeição virou combustível",
+      "potencial_instagram": "alto"
+    },
+    {
+      "id": "20",
+      "arquivo": "20-lacta-diamante-negro.md",
+      "titulo": "Lacta & Leônidas: Como a Copa do Mundo Virou um Chocolate",
+      "empresa": "Lacta / Leônidas da Silva",
+      "pagina": 32,
+      "categoria": "Concorrente como trampolim",
+      "potencial_instagram": "alto"
+    },
+    {
+      "id": "21",
+      "arquivo": "21-biotonico-fontoura.md",
+      "titulo": "Biotônico Fontoura: Jeca Tatu Dentro da Garrafa",
+      "empresa": "Cândido Fontoura / Biotônico Fontoura",
+      "pagina": 33,
+      "categoria": "Concorrente como trampolim",
+      "potencial_instagram": "médio"
+    },
+    {
+      "id": "22",
+      "arquivo": "22-klm-casas-delft.md",
+      "titulo": "KLM: O Brinde Proibido que Virou Febre Nacional",
+      "empresa": "KLM Airlines",
+      "pagina": 34,
+      "categoria": "Limitação virou diferencial",
+      "potencial_instagram": "alto"
+    },
+    {
+      "id": "23",
+      "arquivo": "23-eucalol-estampas.md",
+      "titulo": "Eucalol: O Sabonete Verde que Ninguém Queria",
+      "empresa": "Perfumaria Stern&Cia / Eucalol",
+      "pagina": 36,
+      "categoria": "Limitação virou diferencial",
+      "potencial_instagram": "médio"
+    },
+    {
+      "id": "24",
+      "arquivo": "24-lojas-clipper-dia-namorados.md",
+      "titulo": "Dia dos Namorados: Inventado por uma Loja de Sapatos",
+      "empresa": "Lojas Clipper / João Dória",
+      "pagina": 38,
+      "categoria": "Limitação virou diferencial",
+      "potencial_instagram": "alto"
+    },
+    {
+      "id": "25",
+      "arquivo": "25-dia-das-criancas.md",
+      "titulo": "Dia das Crianças: A Data que Já Existia e Ninguém Sabia",
+      "empresa": "Brinquedos Estrela e Johnson&Johnson",
+      "pagina": 39,
+      "categoria": "Concorrente como trampolim",
+      "potencial_instagram": "médio"
+    },
+    {
+      "id": "26",
+      "arquivo": "26-inal-dia-do-sexo.md",
+      "titulo": "Inal/Olla: Como uma Marca de Preservativos Criou uma Data Nacional",
+      "empresa": "Inal / Olla",
+      "pagina": 40,
+      "categoria": "Limitação virou diferencial",
+      "potencial_instagram": "médio"
+    },
+    {
+      "id": "27",
+      "arquivo": "27-pasta-dentes-bocal.md",
+      "titulo": "A Pasta de Dentes e o Buraco Maior",
+      "empresa": "Fabricante americano não identificado",
+      "pagina": 40,
+      "categoria": "Limitação virou diferencial",
+      "potencial_instagram": "médio"
+    },
+    {
+      "id": "28",
+      "arquivo": "28-gm-toyota-nummi.md",
+      "titulo": "GM + Toyota: A Fábrica Fracassada que Virou Case de Gestão",
+      "empresa": "General Motors + Toyota / NUMMI",
+      "pagina": 40,
+      "categoria": "Concorrente como trampolim",
+      "potencial_instagram": "alto"
+    },
+    {
+      "id": "29",
+      "arquivo": "29-airbus.md",
+      "titulo": "Airbus: Rivais Europeus que Uniram Forças contra a Boeing",
+      "empresa": "Airbus",
+      "pagina": 41,
+      "categoria": "Concorrente como trampolim",
+      "potencial_instagram": "médio"
+    }
+  ]
 }
