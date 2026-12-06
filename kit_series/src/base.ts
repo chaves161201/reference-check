@@ -11,6 +11,9 @@ export const COR = {
 	branco: "#FFFFFF",
 	amarelo: "#FFE135",
 	apoio: "#8C8C8C",
+	navy: "#14142B",
+	coral: "#E8553D",
+	turquesa: "#7FD1C7",
 } as const;
 
 export const FONTE = "Oswald, sans-serif";
