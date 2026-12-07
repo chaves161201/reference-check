@@ -4,29 +4,9 @@ import {IconeBalao, MarcaDagua} from "./Logo";
 import {FundoSorveteria, Palco, Pos} from "./cenas";
 import {Personagem} from "./Personagem";
 
-// Capa do formato Anônima: molde fixo (selo, faixa do gancho, marca) e miolo por história
+// Capa do formato Anônima: molde fixo (frase-pista, faixa do gancho, marca; sem o nome do formato) e miolo por história
 // (cena da história + frase-pista de até 4 palavras, sem nunca entregar o nome da empresa).
 // Tudo dentro do recorte 4:5 da grade do perfil (y de 285 a 1635).
-
-const Selo: React.FC = () => (
-	<div style={{position: "absolute", left: 0, right: 0, top: 305, display: "flex", justifyContent: "center"}}>
-		<div
-			style={{
-				background: COR.amarelo,
-				color: COR.navy,
-				fontFamily: FONTE,
-				fontWeight: 700,
-				fontSize: 46,
-				letterSpacing: 8,
-				padding: "6px 32px",
-				borderRadius: 999,
-				border: `5px solid ${COR.navy}`,
-			}}
-		>
-			ANÔNIMA
-		</div>
-	</div>
-);
 
 const FaixaGancho: React.FC = () => (
 	<div
@@ -95,7 +75,6 @@ export const CapaAnonimaEp18: React.FC = () => (
 			<Personagem tipo="fabricante" expr="feliz" item="cone" largura={330} />
 		</Pos>
 		<Pista linhas={["O sorvete", "dinamarquês"]} />
-		<Selo />
 		<FaixaGancho />
 		<Rodape />
 	</Palco>

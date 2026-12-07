@@ -57,7 +57,7 @@ Ordem de postagem: os formatos de adivinhar (Anônima, Real ou Falsa, Pistas) sa
   - Real ou Falso: "Isso aconteceu ou eu inventei?"
   - Original (personalizado, muda a cada vídeo): "Você vai se surpreender como a [empresa] fez [algo da história]."
   - Pistas (carrossel, não é vídeo): "Aposto que você não acerta essa empresa nem com três dicas."
-- Capa do Reels, modelo V1 (cena): molde fixo por formato (selo do formato no topo, frase-pista grande, faixa de papel com o gancho e a marca no rodapé) e miolo por história (a cena da história, com o personagem no cenário principal). A frase-pista tem até 4 palavras, sai da história e nunca entrega o nome da empresa. Tudo dentro do recorte 4:5. Código em `src/Capas.tsx` (exemplo: `CapaAnonimaEp18`). A frase-pista de cada capa fica registrada em `producao.json`.
+- Capa do Reels, modelo V1 (cena): molde fixo por formato (frase-pista grande, faixa de papel com o gancho e a marca no rodapé). Nunca escrever o nome do formato (Anônima, Real ou Falso, etc.) na capa e miolo por história (a cena da história, com o personagem no cenário principal). A frase-pista tem até 4 palavras, sai da história e nunca entrega o nome da empresa. Tudo dentro do recorte 4:5. Código em `src/Capas.tsx` (exemplo: `CapaAnonimaEp18`). A frase-pista de cada capa fica registrada em `producao.json`.
 
 ## Voz (ElevenLabs)
 
