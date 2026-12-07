@@ -24,9 +24,9 @@
       "empresa": "Nintendo",
       "formatos": {
         "pistas": {
-          "etapa": "roteiro",
+          "etapa": "storyboard",
           "feito": "Todo mundo abandonou esse mercado. Ela entrou e ficou com 80% dele.",
-          "obs": "Roteiro final em roteiros/pistas_nintendo.md, aguardando OK do usuário para seguir ao storyboard. Teste do formato Pistas antes de automatizar."
+          "obs": "Storyboard em out/pistas/storyboard/ (prancha + 5 slides), aguardando validação. Roteiro em roteiros/pistas_nintendo.md."
         }
       }
     }

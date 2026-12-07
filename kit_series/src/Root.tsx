@@ -9,7 +9,7 @@ import {AnonimaEp} from "./VideoEp";
 import {AnonimaEp18, FPS_EP18, TOTAL_EP18} from "./VideoEp18";
 import {CapaAnonimaEp18, CapaAnonimaEp18Grade} from "./Capas";
 import {LogoOpcoes, LogoZona} from "./Logo";
-import {HibBiblioteca, HibRua, HibSorveteria} from "./Hibrido";
+import {PistaSlide1, PistaSlide2, PistaSlide3, PistaSlide4, PistaSlide5, PranchaPistasNintendo, SH, SW} from "./PistasNintendo";
 
 export const RemotionRoot: React.FC = () => {
 	const dim = {width: W, height: H};
@@ -19,9 +19,12 @@ export const RemotionRoot: React.FC = () => {
 			<Composition id="AnonimaEp18" component={AnonimaEp18} durationInFrames={TOTAL_EP18} fps={FPS_EP18} {...dim} />
 			<Still id="CapaAnonimaEp18" component={CapaAnonimaEp18} {...dim} />
 			<Still id="CapaAnonimaEp18Grade" component={CapaAnonimaEp18Grade} width={W} height={1350} />
-			<Still id="HibSorveteria" component={HibSorveteria} {...dim} />
-			<Still id="HibRua" component={HibRua} {...dim} />
-			<Still id="HibBiblioteca" component={HibBiblioteca} {...dim} />
+			<Still id="PistasNintendo1" component={PistaSlide1} width={SW} height={SH} />
+			<Still id="PistasNintendo2" component={PistaSlide2} width={SW} height={SH} />
+			<Still id="PistasNintendo3" component={PistaSlide3} width={SW} height={SH} />
+			<Still id="PistasNintendo4" component={PistaSlide4} width={SW} height={SH} />
+			<Still id="PistasNintendo5" component={PistaSlide5} width={SW} height={SH} />
+			<Still id="PistasNintendoPrancha" component={PranchaPistasNintendo} width={2600} height={920} />
 			<Still id="FichaPersonagens" component={FichaPersonagens} {...dim} />
 			{QUADROS.map((q) => (
 				<Still key={q.n} id={`Quadro${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
