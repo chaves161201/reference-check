@@ -7,6 +7,7 @@ import {QUADROS_EP18} from "./cenasEp18";
 import {EstB1, EstB7, EstB13, EstC1, EstC7, EstC13, EstD1, EstD7, EstD13, PranchaEstilos} from "./estilos";
 import {AnonimaEp} from "./VideoEp";
 import {AnonimaEp18, FPS_EP18, TOTAL_EP18} from "./VideoEp18";
+import {CapaAnonima, CapaAnonimaGrade} from "./Capas";
 import {LogoOpcoes, LogoZona} from "./Logo";
 
 export const RemotionRoot: React.FC = () => {
@@ -15,6 +16,8 @@ export const RemotionRoot: React.FC = () => {
 		<>
 			<Composition id="AnonimaEp" component={AnonimaEp} durationInFrames={TOTAL_FRAMES} fps={FPS} {...dim} />
 			<Composition id="AnonimaEp18" component={AnonimaEp18} durationInFrames={TOTAL_EP18} fps={FPS_EP18} {...dim} />
+			<Still id="CapaAnonima" component={CapaAnonima} {...dim} />
+			<Still id="CapaAnonimaGrade" component={CapaAnonimaGrade} width={W} height={1350} />
 			<Still id="FichaPersonagens" component={FichaPersonagens} {...dim} />
 			{QUADROS.map((q) => (
 				<Still key={q.n} id={`Quadro${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />

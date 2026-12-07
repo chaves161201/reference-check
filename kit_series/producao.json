@@ -13,8 +13,8 @@
       "empresa": "Häagen-Dazs",
       "formatos": {
         "anonima": {
-          "etapa": "previa",
-          "obs": "Etapa 6: prévia em vídeo gerada (out/anonima/anonima_ep18_previa.mp4, 1:02, voz Lucas a 0,9, loudnorm). Aguardando aprovação. Depois: versão final com capa da Anônima (capa igual para todo o formato). Carimbo INVENTADA no quadro 14 ainda em aberto."
+          "etapa": "final",
+          "obs": "Versão final entregue em out/anonima/: anonima_ep18.mp4, anonima_ep18_capa.png, anonima_ep18_capa_grade.png e anonima_ep18_roteiro.md (com legenda do post e resposta do direct). Falta o usuário publicar. Postar a Anônima antes do Original da mesma empresa."
         }
       }
     }
