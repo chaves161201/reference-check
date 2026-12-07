@@ -82,79 +82,80 @@ const Chao: React.FC<{y: number; cor: string; linha: string}> = ({y, cor, linha}
 	</svg>
 );
 
-// Slide 1 limpo: só texto. O 80% é o herói, o gancho é uma linha simples e a seta convida a deslizar.
-const Slide1Limpo: React.FC<{fundo: string; cor1: string; cor2: string; corNum: string; corGancho: string; corDestaque: string}> = ({
-	fundo,
-	cor1,
-	cor2,
-	corNum,
-	corGancho,
-	corDestaque,
-}) => (
-	<Slide fundo={fundo}>
+// ---------- Slide 1: feito + gancho + seta (versão aprovada pelo usuário, com o feito corrido na mesma linha) ----------
+const Loja: React.FC<{x: number; ligada?: boolean; cor: string}> = ({x, ligada, cor}) => (
+	<g transform={`translate(${x},650)`}>
+		<rect width={300} height={380} rx={10} fill={cor} />
+		<rect x={0} y={0} width={300} height={56} fill={ligada ? COR.coral : "#3A3C66"} />
+		{Array.from({length: 7}).map((_, i) => (
+			<rect key={i} x={i * 43} y={0} width={21} height={56} fill={ligada ? "#fff" : "#4A4D80"} />
+		))}
+		<rect x={30} y={110} width={110} height={150} rx={8} fill={ligada ? "#FFE9A8" : "#2A2C52"} />
+		<rect x={166} y={110} width={104} height={270} rx={8} fill={ligada ? "#FFD35C" : "#202244"} />
+		{!ligada && (
+			<g transform="translate(40,262)">
+				<rect width={100} height={44} rx={4} fill={PAPEL} stroke={COR.navy} strokeWidth={4} />
+				<text x={50} y={32} textAnchor="middle" fontFamily={FONTE} fontWeight={700} fontSize={26} fill={COR.coral}>
+					FECHADO
+				</text>
+			</g>
+		)}
+	</g>
+);
+
+export const PistaSlide1: React.FC = () => (
+	<Slide fundo="#2B2D5B">
+		<svg width={SW} height={SH} style={{position: "absolute", inset: 0}}>
+			<Loja x={20} cor="#34376E" />
+			<Loja x={390} ligada cor="#5A5FA8" />
+			<Loja x={760} cor="#34376E" />
+		</svg>
+		<Chao y={980} cor="#1E2047" linha="#2B2D5B" />
 		<div
 			style={{
 				position: "absolute",
 				left: 70,
 				right: 70,
-				top: 190,
+				top: 150,
 				textAlign: "center",
 				fontWeight: 700,
 				textTransform: "uppercase",
+				lineHeight: 1.1,
+				WebkitTextStroke: `10px ${COR.navy}`,
+				paintOrder: "stroke fill",
+				fontSize: 76,
 			}}
 		>
-			<div style={{fontSize: 68, lineHeight: 1.12, color: cor1}}>Todo mundo abandonou esse mercado.</div>
-			<div style={{fontSize: 68, lineHeight: 1.12, color: cor2, marginTop: 40}}>Ela entrou e ficou com</div>
-			<div style={{fontSize: 330, lineHeight: 1, color: corNum, marginTop: 4}}>80%</div>
-			<div style={{fontSize: 68, lineHeight: 1.1, color: cor2}}>dele.</div>
+			<span style={{color: "#fff"}}>Todo mundo abandonou esse mercado.</span>{" "}
+			<span style={{color: COR.amarelo}}>Ela&nbsp;entrou e ficou com&nbsp;80%&nbsp;dele.</span>
 		</div>
-		<div
-			style={{
-				position: "absolute",
-				left: 90,
-				right: 90,
-				top: 1020,
-				textAlign: "center",
-				fontWeight: 600,
-				fontSize: 48,
-				lineHeight: 1.2,
-				textTransform: "uppercase",
-				color: corGancho,
-			}}
-		>
-			Aposto que você não acerta essa empresa nem com <span style={{color: corDestaque, fontWeight: 700}}>três dicas</span>.
+		<div style={{position: "absolute", left: 540 - 105, top: 640}}>
+			<Personagem tipo="cliente" expr="feliz" largura={210} camisaCor={COR.coral} />
 		</div>
+		<Tira top={1070} size={50}>
+			Aposto que você não acerta essa empresa nem com <Destaque>três dicas</Destaque>.
+		</Tira>
 		<div
 			style={{
 				position: "absolute",
 				right: 60,
-				bottom: 40,
+				bottom: 36,
 				display: "flex",
 				alignItems: "center",
 				gap: 14,
-				color: corDestaque,
+				color: COR.amarelo,
 				fontWeight: 700,
-				fontSize: 42,
+				fontSize: 44,
 				letterSpacing: 4,
 				textTransform: "uppercase",
 			}}
 		>
 			Deslize
-			<svg width={100} height={56} viewBox="0 0 110 60">
-				<path d="M6 30 H90 M62 6 L96 30 L62 54" stroke={corDestaque} strokeWidth={12} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+			<svg width={110} height={60} viewBox="0 0 110 60">
+				<path d="M6 30 H90 M62 6 L96 30 L62 54" stroke={COR.amarelo} strokeWidth={12} fill="none" strokeLinecap="round" strokeLinejoin="round" />
 			</svg>
 		</div>
 	</Slide>
-);
-
-// Opção A: fundo azul-marinho.
-export const PistaSlide1: React.FC = () => (
-	<Slide1Limpo fundo={COR.navy} cor1="#fff" cor2="#fff" corNum={COR.amarelo} corGancho="#fff" corDestaque={COR.amarelo} />
-);
-
-// Opção B: fundo amarelo.
-export const PistaSlide1B: React.FC = () => (
-	<Slide1Limpo fundo={COR.amarelo} cor1={COR.navy} cor2={COR.navy} corNum={COR.coral} corGancho={COR.navy} corDestaque={COR.coral} />
 );
 
 // ---------- Slide 2: pista 1 (EUA, anos 1980, entretenimento eletrônico) ----------
