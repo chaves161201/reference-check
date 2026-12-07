@@ -30,7 +30,7 @@ const Bowerman: React.FC<{
 
 // ---------- objetos ----------
 
-const Tenis: React.FC<{w: number; waffle?: boolean; pesado?: boolean; cor?: string}> = ({
+export const Tenis: React.FC<{w: number; waffle?: boolean; pesado?: boolean; cor?: string}> = ({
 	w,
 	waffle = false,
 	pesado = false,
@@ -82,7 +82,7 @@ const WaffleComida: React.FC<{s: number}> = ({s}) => (
 	</svg>
 );
 
-const Aparelho: React.FC<{w: number; aberto?: boolean; material?: boolean}> = ({w, aberto = false, material = false}) => {
+export const Aparelho: React.FC<{w: number; aberto?: boolean; material?: boolean}> = ({w, aberto = false, material = false}) => {
 	const grade = (y0: number, y1: number) =>
 		[0, 1, 2, 3, 4, 5, 6].map((c) => (
 			<line key={c} x1={40 + (320 * c) / 6} y1={y0} x2={10 + (380 * c) / 6} y2={y1} stroke="#7A7A90" strokeWidth={5} />

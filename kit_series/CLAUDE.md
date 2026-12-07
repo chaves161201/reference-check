@@ -47,7 +47,7 @@ Ordem de postagem: os formatos de adivinhar (Anônima, Real ou Falsa, Pistas) sa
 - Logo e marca d'água "Chuta a Empresa" em todos os posts, vídeos e carrosséis.
 - A marca d'água fica dentro da área segura, nunca colada na borda. Discreta: 50% de opacidade e tamanho menor (`MARCA_OPACIDADE` em `src/base.ts`).
 - Logo escolhida: opção A, balão amarelo com interrogação (código em `src/Logo.tsx`). Marca d'água já aplicada nas cenas (`Marca` em `src/cenas.tsx`).
-- Capas: modelo V1 (ver "Gancho e capa fixos"). Anônima pronta. No Pistas (carrossel), o slide 1 é a capa. Falta Real ou Falso e Original.
+- Capas: modelo V1 (ver "Gancho e capa fixos"). Anônima e Original prontas (`CapaOriginalNike`, mesmo molde, com a empresa revelada na frase-pista). No Pistas (carrossel), o slide 1 é a capa. Falta Real ou Falso.
 
 ## Gancho e capa fixos
 
@@ -58,7 +58,7 @@ Ordem de postagem: os formatos de adivinhar (Anônima, Real ou Falsa, Pistas) sa
   - Original (personalizado, muda a cada vídeo): "Você vai se surpreender como a [empresa] fez [algo da história]."
   - Pistas (carrossel, não é vídeo): "Aposto que você não acerta essa empresa nem com três dicas."
 - Legenda do post: o CTA sempre diz que a resposta e a história vêm no direct: "Comenta que eu te conto a resposta e a história no direct. 👇". A resposta do direct conta a história completa (não só a curiosidade), com todos os dados saindo do `.md`, e fecha com o convite para compartilhar. O CTA fixo dentro do vídeo e do slide final não muda.
-- Capa do Reels, modelo V1 (cena): molde fixo por formato (frase-pista grande, faixa de papel com o gancho e a marca no rodapé). Nunca escrever o nome do formato (Anônima, Real ou Falso, etc.) na capa e miolo por história (a cena da história, com o personagem no cenário principal). A frase-pista tem até 4 palavras, sai da história e nunca entrega o nome da empresa. Tudo dentro do recorte 4:5. Código em `src/Capas.tsx` (exemplo: `CapaAnonimaEp18`). A frase-pista de cada capa fica registrada em `producao.json`.
+- Capa do Reels, modelo V1 (cena): molde fixo por formato (frase-pista grande, faixa de papel com o gancho e a marca no rodapé). Nunca escrever o nome do formato (Anônima, Real ou Falso, etc.) na capa e miolo por história (a cena da história, com o personagem no cenário principal). A frase-pista tem até 4 palavras, sai da história e, nos formatos de adivinhar, nunca entrega o nome da empresa (no Original a empresa já é revelada, então o nome entra). Tudo dentro do recorte 4:5. Código em `src/Capas.tsx` (exemplo: `CapaAnonimaEp18`). A frase-pista de cada capa fica registrada em `producao.json`.
 
 ## Voz (ElevenLabs)
 

@@ -12,10 +12,10 @@ Versão ajustada após checagem na internet: o livro conta partes que não se co
 | 4 | A textura era interessante: grossa nas bordas, fina no meio, larga e leve. | 13 | 17.9 a 22.4 s | A Virada (.md) |
 | 5 | Ele fez algo maluco. | 4 | 22.4 a 23.8 s | A Virada (.md) |
 | 6 | Despejou o material do solado no aparelho de waffle da esposa, mas esqueceu de untar, e o aparelho grudou e estragou. | 21 | 23.8 a 31.0 s | Fora do .md (Nike About, History.com). Troca "borracha" e "esposa achou que ele tinha perdido o juízo", que não se confirmam |
-| 7 | Mas o que saiu da máquina era exatamente o solado que ele procurava: leve, resistente e com relevos para dar mais tração. | 22 | 31.0 a 38.7 s | A Virada e Fato Surpresa (.md) |
+| 7 | Mas o que saiu da máquina era exatamente o solado que ele procurava: leve, resistente e com mais tração. | 19 | 31.0 a 38.7 s | A Virada e Fato Surpresa (.md) |
 | 8 | Mesmo assim, ele continuou testando, e em 1971 atletas de Oregon usaram os primeiros pares e ganharam o título nacional. | 20 | 38.7 a 45.6 s | Fora do .md (Nike About, NCAA 1971). Troca "fabricantes recusaram" e "330 pares" |
 | 9 | Esse solado virou o Waffle Trainer, o primeiro grande sucesso da Nike. | 12 | 45.6 a 49.8 s | Fora do .md (Business Insider, History.com). Corrige "nasceu a Nike" |
-| 10 | E tudo isso começou no aparelho de waffle da esposa dele. | 11 | 49.8 a 53.6 s | Fecho, só repete fato confirmado |
+| 10 | E tudo começou no aparelho de waffle da esposa. | 9 | 49.8 a 53.6 s | Fecho, só repete fato confirmado |
 | 11 | Salva e comenta: qual empresa você quer ver aqui? | 9 | 53.6 a 56.7 s | CTA do Original (aprovado) |
 
-Total: 162 palavras. Narração termina perto de 56,7 s. Card final: Nike + Chuta a Empresa, a partir de 57,5 s.
+Total: 157 palavras (cortei 5 depois de medir a voz real: 162 palavras davam 57,8 s e invadiam o card final). Narração termina perto de 56,6 s. Card final: Nike + Chuta a Empresa, a partir de 57,5 s.
