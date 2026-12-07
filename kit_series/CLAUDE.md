@@ -74,9 +74,12 @@ Ordem de postagem: os formatos de adivinhar (Anônima, Real ou Falsa, Pistas) sa
 
 ## Pasta no Drive (entrega)
 
-- Pasta principal `Chuta a Empresa`, uma subpasta por vídeo. Nomes só com o nome da empresa e o formato, sem número de episódio: pasta `Haagen-Dazs_Anonima`, arquivos `Haagen-Dazs_Anonima_video.mp4`, `_capa.png`, `_legenda.txt` e `_resposta_direct.txt`.
-- O conector do Drive aceita até 10 MB por arquivo. O vídeo (uns 25 MB) o usuário sobe na mão, e eu mando o arquivo pelo chat.
-- O Drive não troca o conteúdo de um arquivo: para atualizar, criar o novo e mandar o antigo para a lixeira.
+- Pasta principal `Chuta a Empresa` (id 1L3LTT7j28TeYqexQTT48Difi27GwRC5c) com 3 pastas de fluxo: `Para revisar` (onde eu entrego), `Aprovados` (o Muse só posta daqui; só movo depois do OK explícito do usuário) e `Postados` (o Muse move para lá depois de postar). Ids: Aprovados 1LhGC9okCI1cnxBi6HF67p9EvjWriIHCJ, Postados 1J2u_GzLfjyAUO-xgEn70ql7ftShWFPJU, Para revisar 14jYkwaRUQVh0fIFVLhQBDA8iYODgsqaW. A planilha `Formatos_por_historia` fica na raiz.
+- Uma subpasta por post, com nomes só de empresa e formato, sem número de episódio: pasta `Haagen-Dazs_Anonima`, arquivos `Haagen-Dazs_Anonima_video.mp4`, `_capa.png`, `_legenda.txt` e `_resposta_direct.txt`. O Original não tem `_resposta_direct.txt`. No Pistas, no lugar do vídeo e da capa ficam `_slide1.png` a `_slide5.png`.
+- `_resposta_direct.txt`: mensagens separadas por uma linha com 10 traços (`----------`), sem rótulos "MENSAGEM 1". Cada mensagem tem até uns 1.000 caracteres.
+- O conector do Drive aceita até 10 MB por arquivo. Para subir o vídeo, comprimir com `npx remotion ffmpeg -i in.mp4 -c:v libx264 -preset slow -crf 29 -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart out.mp4` (uns 5,5 MB, sem perda visível em ilustração plana). A versão de qualidade (CRF 18) fica só local em `out/`.
+- O Drive não troca o conteúdo de um arquivo: para atualizar, criar o novo e mandar o antigo para a lixeira. Só consigo renomear, mover ou apagar arquivos que o conector criou (arquivo subido na mão pelo usuário é só leitura para mim).
+- Prompt do Muse em `prompt_muse.md`.
 
 ## Formatos
 
