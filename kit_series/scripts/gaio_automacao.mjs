@@ -59,7 +59,8 @@ if (texto.includes("----------")) falha("resposta_direct tem separador: precisa 
 if (/[{}]/.test(texto)) falha("resposta_direct tem chaves, que a Gaio lê como variável");
 
 // 2. achar o post pela legenda
-const busca = await api("GET", `/v1/instagram/posts?limit=20&search=${encodeURIComponent(frase)}`);
+// lista os mais recentes e filtra aqui (a busca por texto da Gaio demora a indexar posts novos)
+const busca = await api("GET", "/v1/instagram/posts?limit=30");
 if (busca.status !== 200) falha("não consegui listar os posts", busca);
 const achados = busca.json.data.filter((p) => (p.caption || "").includes(frase.replace(/…$/, "")));
 if (achados.length !== 1) falha(`esperava 1 post com essa legenda, achei ${achados.length}`, busca.json.data.map((p) => ({id: p.id, caption: (p.caption || "").slice(0, 80), published_at: p.published_at})));
@@ -72,8 +73,9 @@ if (listas.status !== 200) falha("não consegui listar as listas de respostas", 
 let lista = listas.json.data.find((l) => l.name.toLowerCase() === LISTA.toLowerCase());
 if (!lista && PUBLICAR) {
 	const c = await api("POST", "/v1/replies-lists", {name: LISTA, replies: RESPOSTAS});
-	if (c.status !== 201) falha("não criei a lista de respostas", c);
-	lista = c.json;
+	if (c.status === 201) lista = c.json;
+	else if (c.status === 409 && c.json?.context?.replies_list_id) lista = {id: c.json.context.replies_list_id};
+	else falha("não criei a lista de respostas", c);
 }
 console.log("Lista de respostas:", lista ? lista.id : "(será criada ao publicar)");
 
