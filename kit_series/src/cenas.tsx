@@ -34,20 +34,22 @@ export const Legenda: React.FC<{antes?: string; destaque: string; depois?: strin
 			left: 80,
 			right: 140,
 			bottom: 470,
-			background: COR.navy,
-			color: COR.branco,
+			background: "#FFF6E3",
+			color: COR.navy,
 			fontFamily: FONTE,
-			fontWeight: 600,
-			fontSize: 60,
-			lineHeight: 1.18,
+			fontWeight: 700,
+			fontSize: 62,
+			lineHeight: 1.2,
 			textAlign: "center",
 			textTransform: "uppercase",
 			padding: "28px 36px",
-			borderRadius: 36,
+			borderRadius: 6,
+			transform: "rotate(-1.5deg)",
+			boxShadow: "0 14px 22px rgba(0,0,0,0.35)",
 		}}
 	>
 		{antes}
-		<span style={{color: COR.amarelo}}>{destaque}</span>
+		<span style={{background: `linear-gradient(transparent 52%, ${COR.amarelo} 52%)`, padding: "0 6px"}}>{destaque}</span>
 		{depois}
 	</div>
 	);

@@ -40,16 +40,18 @@ const LegendaVideo: React.FC = () => {
 				left: 80,
 				right: 140,
 				bottom: 470,
-				background: COR.navy,
-				color: COR.branco,
+				background: "#FFF6E3",
+				color: COR.navy,
 				fontFamily: FONTE,
-				fontWeight: 600,
-				fontSize: 60,
-				lineHeight: 1.18,
+				fontWeight: 700,
+				fontSize: 62,
+				lineHeight: 1.2,
 				textAlign: "center",
 				textTransform: "uppercase",
 				padding: "28px 36px",
-				borderRadius: 36,
+				borderRadius: 6,
+				transform: "rotate(-1.5deg)",
+				boxShadow: "0 14px 22px rgba(0,0,0,0.35)",
 			}}
 		>
 			{atual.map((p, i) => {
@@ -65,7 +67,8 @@ const LegendaVideo: React.FC = () => {
 								display: "inline-block",
 								opacity: idade >= 0 ? 1 : 0,
 								transform: `scale(${escala})`,
-								color: p.destaque ? COR.amarelo : COR.branco,
+								background: p.destaque ? `linear-gradient(transparent 52%, ${COR.amarelo} 52%)` : undefined,
+								padding: "0 6px",
 							}}
 						>
 							{p.texto}
