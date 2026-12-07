@@ -23,6 +23,8 @@ Cada etapa só avança com o OK explícito do usuário, que pode voltar a qualqu
 5. Legenda do post: chamada, CTA, hashtags e crédito ao livro (não é a legenda da tela). O usuário aprova.
 6. Prévia (vídeo ou slides) e depois a versão final, com capa e legenda. A entrega é o arquivo pronto, e quem publica é o usuário.
 
+Classificação das 148 histórias por formato (principal e segundo): `formatos.json` e `formatos_por_historia.xlsx` (também no Drive, em Chuta a Empresa). Critérios: Anônima = marca muito conhecida + virada ou ideia que parece falsa + material para 1 min; Pistas = feito curto e forte, produto ou marca fácil de dar pista; Original = resposta que não é empresa, reconhecimento médio ou baixo, reputação com contexto ou história longa. Só 45 histórias têm pistas prontas no livro; nas outras, reescrever as pistas a partir do material. Real ou Falso ficou fora da conta.
+
 Ordem de postagem: os formatos de adivinhar (Anônima, Real ou Falsa, Pistas) saem antes do Original da mesma empresa, que funciona como a revelação.
 
 ## Padrão técnico
