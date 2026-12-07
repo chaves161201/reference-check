@@ -82,151 +82,79 @@ const Chao: React.FC<{y: number; cor: string; linha: string}> = ({y, cor, linha}
 	</svg>
 );
 
-// ---------- Slide 1: feito + gancho + seta ----------
-const Loja: React.FC<{x: number; ligada?: boolean; cor: string}> = ({x, ligada, cor}) => (
-	<g transform={`translate(${x},650)`}>
-		<rect width={300} height={380} rx={10} fill={cor} />
-		<rect x={0} y={0} width={300} height={56} fill={ligada ? COR.coral : "#3A3C66"} />
-		{Array.from({length: 7}).map((_, i) => (
-			<rect key={i} x={i * 43} y={0} width={21} height={56} fill={ligada ? "#fff" : "#4A4D80"} />
-		))}
-		<rect x={30} y={110} width={110} height={150} rx={8} fill={ligada ? "#FFE9A8" : "#2A2C52"} />
-		<rect x={166} y={110} width={104} height={270} rx={8} fill={ligada ? "#FFD35C" : "#202244"} />
-		{!ligada && (
-			<g transform="translate(40,262)">
-				<rect width={100} height={44} rx={4} fill={PAPEL} stroke={COR.navy} strokeWidth={4} />
-				<text x={50} y={32} textAnchor="middle" fontFamily={FONTE} fontWeight={700} fontSize={26} fill={COR.coral}>
-					FECHADO
-				</text>
-			</g>
-		)}
-	</g>
-);
-
-const Deslize: React.FC = () => (
-	<div
-		style={{
-			position: "absolute",
-			right: 60,
-			bottom: 36,
-			display: "flex",
-			alignItems: "center",
-			gap: 14,
-			color: COR.amarelo,
-			fontWeight: 700,
-			fontSize: 44,
-			letterSpacing: 4,
-			textTransform: "uppercase",
-		}}
-	>
-		Deslize
-		<svg width={110} height={60} viewBox="0 0 110 60">
-			<path d="M6 30 H90 M62 6 L96 30 L62 54" stroke={COR.amarelo} strokeWidth={12} fill="none" strokeLinecap="round" strokeLinejoin="round" />
-		</svg>
-	</div>
-);
-
-const CenaLojas: React.FC = () => (
-	<>
-		<svg width={SW} height={SH} style={{position: "absolute", inset: 0}}>
-			<Loja x={20} cor="#34376E" />
-			<Loja x={390} ligada cor="#5A5FA8" />
-			<Loja x={760} cor="#34376E" />
-		</svg>
-		<Chao y={980} cor="#1E2047" linha="#2B2D5B" />
-		<div style={{position: "absolute", left: 540 - 105, top: 640}}>
-			<Personagem tipo="cliente" expr="feliz" largura={210} camisaCor={COR.coral} />
+// Slide 1 limpo: só texto. O 80% é o herói, o gancho é uma linha simples e a seta convida a deslizar.
+const Slide1Limpo: React.FC<{fundo: string; cor1: string; cor2: string; corNum: string; corGancho: string; corDestaque: string}> = ({
+	fundo,
+	cor1,
+	cor2,
+	corNum,
+	corGancho,
+	corDestaque,
+}) => (
+	<Slide fundo={fundo}>
+		<div
+			style={{
+				position: "absolute",
+				left: 70,
+				right: 70,
+				top: 190,
+				textAlign: "center",
+				fontWeight: 700,
+				textTransform: "uppercase",
+			}}
+		>
+			<div style={{fontSize: 68, lineHeight: 1.12, color: cor1}}>Todo mundo abandonou esse mercado.</div>
+			<div style={{fontSize: 68, lineHeight: 1.12, color: cor2, marginTop: 40}}>Ela entrou e ficou com</div>
+			<div style={{fontSize: 330, lineHeight: 1, color: corNum, marginTop: 4}}>80%</div>
+			<div style={{fontSize: 68, lineHeight: 1.1, color: cor2}}>dele.</div>
 		</div>
-	</>
+		<div
+			style={{
+				position: "absolute",
+				left: 90,
+				right: 90,
+				top: 1020,
+				textAlign: "center",
+				fontWeight: 600,
+				fontSize: 48,
+				lineHeight: 1.2,
+				textTransform: "uppercase",
+				color: corGancho,
+			}}
+		>
+			Aposto que você não acerta essa empresa nem com <span style={{color: corDestaque, fontWeight: 700}}>três dicas</span>.
+		</div>
+		<div
+			style={{
+				position: "absolute",
+				right: 60,
+				bottom: 40,
+				display: "flex",
+				alignItems: "center",
+				gap: 14,
+				color: corDestaque,
+				fontWeight: 700,
+				fontSize: 42,
+				letterSpacing: 4,
+				textTransform: "uppercase",
+			}}
+		>
+			Deslize
+			<svg width={100} height={56} viewBox="0 0 110 60">
+				<path d="M6 30 H90 M62 6 L96 30 L62 54" stroke={corDestaque} strokeWidth={12} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+			</svg>
+		</div>
+	</Slide>
 );
 
-// Gancho fixo em pílula amarela (diferente da tira de papel do feito, para não parecer repetido).
-const GanchoPilula: React.FC = () => (
-	<div
-		style={{
-			position: "absolute",
-			left: 70,
-			right: 70,
-			top: 1075,
-			background: COR.amarelo,
-			border: `6px solid ${COR.navy}`,
-			color: COR.navy,
-			fontWeight: 700,
-			fontSize: 50,
-			lineHeight: 1.2,
-			textAlign: "center",
-			textTransform: "uppercase",
-			padding: "22px 34px",
-			borderRadius: 44,
-			transform: "rotate(1deg)",
-			boxShadow: "0 12px 0 rgba(0,0,0,0.3)",
-		}}
-	>
-		Aposto que você não acerta essa empresa nem com três dicas.
-	</div>
-);
-
-// Opção A: feito numa tira de papel, com o 80% como herói.
+// Opção A: fundo azul-marinho.
 export const PistaSlide1: React.FC = () => (
-	<Slide fundo="#2B2D5B">
-		<CenaLojas />
-		<div
-			style={{
-				position: "absolute",
-				left: 70,
-				right: 70,
-				top: 135,
-				background: PAPEL,
-				color: COR.navy,
-				fontWeight: 700,
-				textTransform: "uppercase",
-				textAlign: "center",
-				padding: "30px 30px 26px",
-				borderRadius: 6,
-				transform: "rotate(-1.5deg)",
-				boxShadow: "0 14px 22px rgba(0,0,0,0.4)",
-			}}
-		>
-			<div style={{fontSize: 74, lineHeight: 1.08}}>Todo mundo abandonou esse mercado.</div>
-			<div style={{fontSize: 74, lineHeight: 1.08, marginTop: 10}}>Ela entrou e ficou com</div>
-			<div style={{fontSize: 74, lineHeight: 1.1}}>
-				<span style={{fontSize: 170, color: COR.coral, background: `linear-gradient(transparent 55%, ${COR.amarelo} 55%)`, padding: "0 12px"}}>80%</span> dele.
-			</div>
-		</div>
-		<GanchoPilula />
-		<Deslize />
-	</Slide>
+	<Slide1Limpo fundo={COR.navy} cor1="#fff" cor2="#fff" corNum={COR.amarelo} corGancho="#fff" corDestaque={COR.amarelo} />
 );
 
-// Opção B: faixa amarela de cartaz no topo, texto navy e coral, sem tira de papel.
+// Opção B: fundo amarelo.
 export const PistaSlide1B: React.FC = () => (
-	<Slide fundo="#2B2D5B">
-		<CenaLojas />
-		<div style={{position: "absolute", left: 0, right: 0, top: 0, height: 600, background: COR.amarelo, borderBottom: `10px solid ${COR.navy}`}} />
-		<div
-			style={{
-				position: "absolute",
-				left: 70,
-				right: 70,
-				top: 160,
-				textAlign: "center",
-				fontWeight: 700,
-				textTransform: "uppercase",
-				lineHeight: 1.1,
-				color: COR.navy,
-			}}
-		>
-			<div style={{fontSize: 80}}>Todo mundo abandonou esse mercado.</div>
-			<div style={{fontSize: 80, color: COR.coral, marginTop: 22, lineHeight: 1.45}}>
-				Ela entrou e ficou com <span style={{background: COR.navy, color: COR.amarelo, padding: "0 16px", borderRadius: 10}}>80%</span> dele.
-			</div>
-		</div>
-		<div style={{position: "absolute", top: 48, left: 48, opacity: MARCA_OPACIDADE}}>
-			<MarcaDagua Icone={IconeBalao} altura={56} />
-		</div>
-		<GanchoPilula />
-		<Deslize />
-	</Slide>
+	<Slide1Limpo fundo={COR.amarelo} cor1={COR.navy} cor2={COR.navy} corNum={COR.coral} corGancho={COR.navy} corDestaque={COR.coral} />
 );
 
 // ---------- Slide 2: pista 1 (EUA, anos 1980, entretenimento eletrônico) ----------
