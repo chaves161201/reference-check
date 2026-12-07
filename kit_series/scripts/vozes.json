@@ -1,0 +1,11 @@
+{
+  "narrador": {
+    "id": "7lu3ze7orhWaNeSPowWx",
+    "nome": "Lucas - Engaging, Captivating and Kind",
+    "modelo": "eleven_multilingual_v2",
+    "idioma": "pt",
+    "velocidade": 0.9,
+    "estabilidade": 0.45,
+    "similaridade": 0.75
+  }
+}

@@ -29,7 +29,7 @@ Ordem de postagem: os formatos de adivinhar (Anônima, Real ou Falsa, Pistas) sa
 
 - Formato Reels: proporção 9:16, 1080x1920 px (tela cheia), 30 fps.
 - Duração: todos os vídeos têm 1,02 min (1:02, 62 s), sem exceção. A narração, gancho incluído, termina perto de 56,7 s, seguida de 0,8 s + 4,5 s de card final.
-- Narração em 3ª pessoa, no passado, números por extenso. Cerca de 180 a 210 palavras, gancho incluído (estimativa, confirmar com a voz real).
+- Narração em 3ª pessoa, no passado, números por extenso. Cerca de 150 a 165 palavras, gancho incluído (medido com a voz Lucas a 0,9; confirmar no primeiro roteiro real).
 - Variar fórmulas e vocabulário entre episódios, exceto o gancho (ver "Gancho e capa fixos").
 - Estilo: história ilustrada com personagens animados e cenários coloridos (ilustração plana feita no Remotion). Legenda em Oswald, palavras de destaque em amarelo #FFE135. Sem música de terceiros.
 - Um plano por frase. Efeitos só de `public/sfx/`.
@@ -59,11 +59,12 @@ Ordem de postagem: os formatos de adivinhar (Anônima, Real ou Falsa, Pistas) sa
 
 ## Voz (ElevenLabs)
 
-- Narrador: voice ID `plASsyS7JE6GCAvx9uIc` (em `scripts/vozes.json`).
-- `node --env-file=.env scripts/vozes.mjs roteiros/<formato>_epN-falas.txt <formato>_epN`
-- `node scripts/acelera.mjs public/voz/<formato>_epN.mp3 src/data/<formato>_epN.json`
+- Narrador: Lucas (Engaging, Captivating and Kind), voice ID `7lu3ze7orhWaNeSPowWx`, velocidade 0,9, modelo `eleven_multilingual_v2`. Tudo em `scripts/vozes.json`.
+- Plano Starter (40 mil caracteres por mês, uso comercial liberado). Um vídeo gasta uns 1.000 a 1.200 caracteres.
+- `NODE_USE_ENV_PROXY=1 node scripts/vozes.mjs roteiros/<formato>_epN-falas.txt <formato>_epN` gera `public/voz/<formato>_epN.mp3` e `src/data/<formato>_epN.json` (tempo de cada palavra, lido da própria voz, serve de base para a legenda da tela).
 - Arquivo de falas: uma linha só, `NARRADOR: <narração inteira>`.
-- Plano grátis não permite uso comercial.
+- Chave: na sessão na nuvem o proxy injeta a chave, não precisa de `.env`. Fora dela, usar `node --env-file=.env` com `ELEVENLABS_API_KEY`. Nunca abrir nem mostrar a chave.
+- Ritmo medido com essa voz a 0,9: cerca de 2,9 palavras por segundo. Em 56,7 s de narração isso dá uns 150 a 165 palavras, menos que a estimativa anterior. Confirmar no primeiro roteiro real.
 
 ## Formatos
 
