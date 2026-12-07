@@ -248,3 +248,20 @@ export const FotoPerfil: React.FC = () => {
 		</AbsoluteFill>
 	);
 };
+
+export const FotoPerfilMarinho: React.FC = () => {
+	useOswald();
+	return (
+		<AbsoluteFill style={{background: NV, alignItems: "center", justifyContent: "center"}}>
+			<svg width={900} height={900} viewBox="0 0 200 200">
+				<path
+					d="M30 52 H170 a22 22 0 0 1 22 22 V122 a22 22 0 0 1 -22 22 H112 L72 178 V144 H30 a22 22 0 0 1 -22 -22 V74 a22 22 0 0 1 22 -22 Z"
+					fill={AM}
+				/>
+				<text x={100} y={125} textAnchor="middle" fontFamily={FONTE} fontWeight={700} fontSize={84} fill={NV}>
+					?
+				</text>
+			</svg>
+		</AbsoluteFill>
+	);
+};
