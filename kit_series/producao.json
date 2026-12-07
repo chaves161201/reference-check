@@ -35,8 +35,9 @@
       "empresa": "Nike",
       "formatos": {
         "original": {
-          "etapa": "legenda",
-          "obs": "Roteiro e storyboard (12 quadros, out/original/storyboard/) aprovados. Legenda do post em roteiros/original_nike_legenda.md, opções A e B aguardando escolha."
+          "etapa": "final",
+          "capa_pista": "Nike e o waffle",
+          "obs": "Versão final: vídeo 1:02 (out/original/original_nike.mp4, voz Lucas, 157 palavras), capa (original_nike_capa.png e _capa_grade.png) e legenda opção A. Capa e legenda no Drive em Chuta a Empresa/Nike_Original; o vídeo o usuário sobe na mão. Falta o usuário publicar. Postar o Pistas da Nintendo e a Anônima antes não se aplica aqui: a Nike só tem o Original por enquanto."
         }
       }
     }
