@@ -127,9 +127,11 @@ const grafo = {
 		n4: {type: "tags", data: {operation: "add", tags: [tag], next: [null]}, position: {x: 2186, y: 0}},
 		n5: {
 			type: "buttons",
-			data: {subtitle: PEDIDO_SEGUIR, buttons: [{id: "b1", title: "Já segui!"}], next: ["n2", null, null, null, null]},
+			data: {subtitle: PEDIDO_SEGUIR, buttons: [{id: "b1", title: "Já segui!"}], next: ["n2", null, null, "n6", null]},
 			position: {x: 1646, y: 365},
 		},
+		// quem recebeu o pedido para seguir também ganha a etiqueta: se comentar de novo, não recebe nada outra vez
+		n6: {type: "tags", data: {operation: "add", tags: [tag], next: [null]}, position: {x: 2186, y: 365}},
 	},
 };
 const definicao = {channel: {type: "instagram"}, trigger: gatilho, graph: grafo};

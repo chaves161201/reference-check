@@ -35,3 +35,4 @@ Nos posts de Anônima e Pistas (o Original não usa):
 1. Gatilho: comentário no Feed/Reels, post específico, qualquer comentário, com a lista de respostas públicas.
 2. Sem a etiqueta do post? Se já tem, encerra.
 3. É seguidor? Sim: envia a história completa (1 mensagem) e põe a etiqueta. Não: envia "Pra liberar a resposta no direct, me segue aqui e toca no botão. Se já segue, é só tocar 😉" com o botão "Já segui!", que volta para a checagem de seguidor.
+4. Quem recebeu o pedido para seguir também ganha a etiqueta do post (saída "logo depois do envio" do bloco de botões). Assim, quem comentar de novo não recebe direct nem resposta pública outra vez (a resposta pública só sai quando o fluxo manda mensagem).
