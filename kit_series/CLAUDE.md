@@ -57,7 +57,7 @@ Ordem de postagem: os formatos de adivinhar (Anônima, Real ou Falsa, Pistas) sa
   - Real ou Falso: "Isso aconteceu ou eu inventei?"
   - Original (personalizado, muda a cada vídeo): "Você vai se surpreender como a [empresa] fez [algo da história]."
   - Pistas (carrossel, não é vídeo): "Aposto que você não acerta essa empresa nem com três dicas."
-- A capa do Reels é sempre a mesma para todos os vídeos de um mesmo formato (ex.: todos os de Pistas têm a mesma capa).
+- A capa do Reels segue um molde fixo por formato (selo do formato, faixa com o gancho, marca no rodapé), mas o miolo muda por história: uma cena ou objeto da história e uma frase-pista curta que nunca entrega o nome da empresa. Assim a capa é reconhecível como do formato e distinguível entre vídeos.
 
 ## Voz (ElevenLabs)
 
