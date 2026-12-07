@@ -2,7 +2,7 @@ import React, {useContext} from "react";
 import {AbsoluteFill, useCurrentFrame} from "remotion";
 import {LegendaCtx, ModoVideo} from "./modo";
 import {IconeBalao, MarcaDagua} from "./Logo";
-import {COR, FONTE, H, useOswald, W} from "./base";
+import {COR, FONTE, H, MARCA_OPACIDADE, useOswald, W} from "./base";
 import {Expr, Personagem} from "./Personagem";
 
 export const Palco: React.FC<{fundo: string; children: React.ReactNode}> = ({fundo, children}) => {
@@ -17,8 +17,8 @@ export const Palco: React.FC<{fundo: string; children: React.ReactNode}> = ({fun
 
 // Marca d'água "Chuta a Empresa": dentro da área segura e do recorte 4:5 do feed.
 export const Marca: React.FC = () => (
-	<div style={{position: "absolute", top: 320, left: 80}}>
-		<MarcaDagua Icone={IconeBalao} altura={80} />
+	<div style={{position: "absolute", top: 320, left: 80, opacity: MARCA_OPACIDADE}}>
+		<MarcaDagua Icone={IconeBalao} altura={68} />
 	</div>
 );
 

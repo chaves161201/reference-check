@@ -4,6 +4,7 @@ import {FichaPersonagens} from "./cenas";
 import {FPS, TOTAL_FRAMES} from "./roteiro";
 import {PranchaA, PranchaB, QUADROS, Prancha} from "./Storyboard";
 import {QUADROS_EP18} from "./cenasEp18";
+import {EstB1, EstB7, EstB13, EstC1, EstC7, EstC13, EstD1, EstD7, EstD13, PranchaEstilos} from "./estilos";
 import {AnonimaEp} from "./VideoEp";
 import {LogoOpcoes, LogoZona} from "./Logo";
 
@@ -31,6 +32,14 @@ export const RemotionRoot: React.FC = () => {
 				width={1760}
 				height={1960}
 			/>
+			<Still id="Ep18Estilos" component={PranchaEstilos} width={1760} height={2500} />
+			{[
+				["EstB1", EstB1], ["EstB7", EstB7], ["EstB13", EstB13],
+				["EstC1", EstC1], ["EstC7", EstC7], ["EstC13", EstC13],
+				["EstD1", EstD1], ["EstD7", EstD7], ["EstD13", EstD13],
+			].map(([id, C]) => (
+				<Still key={id as string} id={id as string} component={C as React.FC} {...dim} />
+			))}
 			<Still id="PranchaA" component={PranchaA} width={1760} height={1960} />
 			<Still id="PranchaB" component={PranchaB} width={1760} height={1960} />
 			<Still id="LogoOpcoes" component={LogoOpcoes} width={1700} height={1900} />

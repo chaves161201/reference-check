@@ -45,7 +45,7 @@ Ordem de postagem: os formatos de adivinhar (Anônima, Real ou Falsa, Pistas) sa
 ## Marca
 
 - Logo e marca d'água "Chuta a Empresa" em todos os posts, vídeos e carrosséis.
-- A marca d'água fica dentro da área segura, nunca colada na borda.
+- A marca d'água fica dentro da área segura, nunca colada na borda. Discreta: 50% de opacidade e tamanho menor (`MARCA_OPACIDADE` em `src/base.ts`).
 - Logo escolhida: opção A, balão amarelo com interrogação (código em `src/Logo.tsx`). Falta aplicar a marca d'água nas cenas e criar as capas.
 
 ## Gancho e capa fixos

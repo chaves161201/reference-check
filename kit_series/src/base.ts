@@ -18,6 +18,9 @@ export const COR = {
 
 export const FONTE = "Oswald, sans-serif";
 
+// Marca d'água discreta: não pode roubar a atenção da história.
+export const MARCA_OPACIDADE = 0.5;
+
 // Zona segura para TikTok e Reels: UI cobre topo, rodapé e lateral direita.
 export const SEGURA = {top: 220, bottom: 460, left: 80, right: 140} as const;
 
