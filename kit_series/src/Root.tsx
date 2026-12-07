@@ -9,6 +9,7 @@ import {AnonimaEp} from "./VideoEp";
 import {AnonimaEp18, FPS_EP18, TOTAL_EP18} from "./VideoEp18";
 import {CapaAnonimaEp18, CapaAnonimaEp18Grade} from "./Capas";
 import {LogoOpcoes, LogoZona} from "./Logo";
+import {HibBiblioteca, HibRua, HibSorveteria} from "./Hibrido";
 
 export const RemotionRoot: React.FC = () => {
 	const dim = {width: W, height: H};
@@ -18,6 +19,9 @@ export const RemotionRoot: React.FC = () => {
 			<Composition id="AnonimaEp18" component={AnonimaEp18} durationInFrames={TOTAL_EP18} fps={FPS_EP18} {...dim} />
 			<Still id="CapaAnonimaEp18" component={CapaAnonimaEp18} {...dim} />
 			<Still id="CapaAnonimaEp18Grade" component={CapaAnonimaEp18Grade} width={W} height={1350} />
+			<Still id="HibSorveteria" component={HibSorveteria} {...dim} />
+			<Still id="HibRua" component={HibRua} {...dim} />
+			<Still id="HibBiblioteca" component={HibBiblioteca} {...dim} />
 			<Still id="FichaPersonagens" component={FichaPersonagens} {...dim} />
 			{QUADROS.map((q) => (
 				<Still key={q.n} id={`Quadro${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
