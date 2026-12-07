@@ -81,6 +81,7 @@ Ordem de postagem: os formatos de adivinhar (Anônima, Real ou Falsa, Pistas) sa
 - O conector do Drive aceita até 10 MB por arquivo. Para subir o vídeo, comprimir com `npx remotion ffmpeg -i in.mp4 -c:v libx264 -preset slow -crf 29 -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart out.mp4` (uns 5,5 MB, sem perda visível em ilustração plana). A versão de qualidade (CRF 18) fica só local em `out/`.
 - O Drive não troca o conteúdo de um arquivo: para atualizar, criar o novo e mandar o antigo para a lixeira. Só consigo renomear, mover ou apagar arquivos que o conector criou (arquivo subido na mão pelo usuário é só leitura para mim).
 - Prompt do Muse em `prompt_muse.md`.
+- Ao entregar um post, copiar também `legenda.txt` e `resposta_direct.txt` (Anônima e Pistas; o Original só tem a legenda) para `kit_series/posts/<Empresa_Formato>/`, commitar e enviar. A tarefa agendada (`scripts/gaio_rotina.mjs`, roda 5 minutos depois dos horários do Muse) lê dali e cria sozinha a automação da Gaio de cada post novo, sem precisar do Drive nem de aviso. Sem essa pasta no repositório, o post não ganha automação.
 
 ## Formatos
 

@@ -18,6 +18,6 @@ do {
 } while (cursor);
 const desde = Date.now() - HORAS * 3600 * 1000;
 const pendentes = posts
-	.filter((p) => p.published_at && Date.parse(p.published_at) >= desde && !cobertos.has(p.id))
+	.filter((p) => p.published_at && Date.parse(p.published_at) >= desde && (process.env.GAIO_IGNORAR_COBERTOS || !cobertos.has(p.id)))
 	.map((p) => ({id: p.id, published_at: p.published_at, is_reel: p.is_reel, inicio_legenda: (p.caption || "").split("\n")[0].replace(/…$/, "").slice(0, 80)}));
 console.log(JSON.stringify(pendentes, null, 1));
