@@ -1,0 +1,15 @@
+{
+  "etapas": ["roteiro", "storyboard", "legenda", "previa", "final", "postado"],
+  "producao": [
+    {
+      "id": "18",
+      "empresa": "Häagen-Dazs",
+      "formatos": {
+        "anonima": {
+          "etapa": "roteiro",
+          "obs": "Rascunho de 228 palavras e storyboard de 15 quadros feitos no padrão antigo. Falta reescrever para 62 s com o gancho novo e o CTA novo, decidir o quadro 13 (marcas citadas) e aplicar a logo A."
+        }
+      }
+    }
+  ]
+}

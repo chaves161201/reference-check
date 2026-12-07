@@ -12,6 +12,19 @@ Vídeos verticais animados (Reels e TikTok) e carrosséis. Remotion, história i
 - Antes do render: um still por plano e aprovação do usuário.
 - Confirmar com o usuário antes de decisões grandes (tema, visual, formato).
 
+## Processo de criação
+
+Cada etapa só avança com o OK explícito do usuário, que pode voltar a qualquer etapa. O andamento fica em `producao.json`, por história e por formato.
+
+1. Escolher a história: mostrar uma seleção filtrada (potencial Instagram, reconhecimento no Brasil, "passa como ideia falsa", quantidade de material) e o status por formato. O usuário escolhe.
+2. Escolher o formato: sugerir com o motivo e checar se o material da história dá para o tempo. O usuário escolhe.
+3. Roteiro: enviar com cada frase ligada à seção do `.md` de origem, contagem de palavras e tempo estimado. O usuário valida.
+4. Storyboard visual, cena a cena. O usuário valida.
+5. Legenda do post: chamada, CTA, hashtags e crédito ao livro (não é a legenda da tela). O usuário aprova.
+6. Prévia (vídeo ou slides) e depois a versão final, com capa e legenda. A entrega é o arquivo pronto, e quem publica é o usuário.
+
+Ordem de postagem: os formatos de adivinhar (Anônima, Real ou Falsa, Pistas) saem antes do Original da mesma empresa, que funciona como a revelação.
+
 ## Padrão técnico
 
 - Formato Reels: proporção 9:16, 1080x1920 px (tela cheia), 30 fps.
@@ -32,7 +45,7 @@ Vídeos verticais animados (Reels e TikTok) e carrosséis. Remotion, história i
 
 - Logo e marca d'água "Chuta a Empresa" em todos os posts, vídeos e carrosséis.
 - A marca d'água fica dentro da área segura, nunca colada na borda.
-- Logo em criação: versão principal, foto de perfil, marca d'água e capas.
+- Logo escolhida: opção A, balão amarelo com interrogação (código em `src/Logo.tsx`). Falta aplicar a marca d'água nas cenas e criar as capas.
 
 ## Gancho e capa fixos
 
