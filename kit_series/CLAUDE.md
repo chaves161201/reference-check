@@ -47,7 +47,7 @@ Ordem de postagem: os formatos de adivinhar (Anônima, Real ou Falsa, Pistas) sa
 - Logo e marca d'água "Chuta a Empresa" em todos os posts, vídeos e carrosséis.
 - A marca d'água fica dentro da área segura, nunca colada na borda. Discreta: 50% de opacidade e tamanho menor (`MARCA_OPACIDADE` em `src/base.ts`).
 - Logo escolhida: opção A, balão amarelo com interrogação (código em `src/Logo.tsx`). Marca d'água já aplicada nas cenas (`Marca` em `src/cenas.tsx`).
-- Capas: modelo V1 (ver "Gancho e capa fixos"). Anônima pronta. Falta Real ou Falso, Original e Pistas.
+- Capas: modelo V1 (ver "Gancho e capa fixos"). Anônima pronta. No Pistas (carrossel), o slide 1 é a capa. Falta Real ou Falso e Original.
 
 ## Gancho e capa fixos
 

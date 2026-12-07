@@ -165,7 +165,7 @@ export const PistaSlide2: React.FC = () => (
 		<Chao y={900} cor="#E8C99A" linha="#D9B986" />
 		<svg width={SW} height={SH} style={{position: "absolute", inset: 0}}>
 			{/* calendário */}
-			<g transform="translate(70,330) rotate(-6 110 150)">
+			<g transform="translate(70,420) rotate(-6 110 150)">
 				<rect width={290} height={340} rx={18} fill="#fff" stroke={COR.navy} strokeWidth={6} />
 				<rect width={290} height={80} rx={18} fill={COR.coral} />
 				<rect y={50} width={290} height={30} fill={COR.coral} />
@@ -177,7 +177,7 @@ export const PistaSlide2: React.FC = () => (
 				</text>
 			</g>
 			{/* TV de tubo com interrogação */}
-			<g transform="translate(400,380)">
+			<g transform="translate(400,470)">
 				<line x1={110} y1={0} x2={60} y2={-70} stroke={COR.navy} strokeWidth={8} strokeLinecap="round" />
 				<line x1={190} y1={0} x2={240} y2={-70} stroke={COR.navy} strokeWidth={8} strokeLinecap="round" />
 				<rect width={300} height={250} rx={28} fill="#C8845A" stroke={COR.navy} strokeWidth={8} />
@@ -188,7 +188,7 @@ export const PistaSlide2: React.FC = () => (
 				<circle cx={256} cy={70} r={16} fill={COR.navy} />
 				<circle cx={256} cy={120} r={16} fill={COR.navy} />
 			</g>
-			<BandeiraEUA x={770} y={420} w={250} />
+			<BandeiraEUA x={770} y={520} w={250} />
 		</svg>
 		<Tira top={960} size={56}>
 			Aconteceu nos EUA, nos anos 1980, no setor de <Destaque>entretenimento eletrônico</Destaque>.
@@ -255,7 +255,7 @@ const Encanador: React.FC = () => (
 		{/* cabeça */}
 		<circle cx={0} cy={0} r={96} />
 		{/* nariz */}
-		<circle cx={0} cy={26} r={38} stroke="#FFF3A8" strokeWidth={6} />
+		<circle cx={0} cy={26} r={38} />
 		{/* bigode */}
 		<path d="M-130 70 Q-70 30 0 62 Q70 30 130 70 Q70 118 0 86 Q-70 118 -130 70 Z" stroke="#FFF3A8" strokeWidth={6} strokeLinejoin="round" />
 		{/* corpo e macacão */}
@@ -281,10 +281,10 @@ export const PistaSlide4: React.FC = () => (
 				<g transform="translate(0,-60) scale(0.95)">
 					<Encanador />
 				</g>
-				<text x={-230} y={-260} fontFamily={FONTE} fontWeight={700} fontSize={110} fill={COR.coral}>
+				<text x={-235} y={-215} fontFamily={FONTE} fontWeight={700} fontSize={110} fill={COR.coral}>
 					?
 				</text>
-				<text x={190} y={-250} fontFamily={FONTE} fontWeight={700} fontSize={90} fill={COR.coral}>
+				<text x={185} y={-215} fontFamily={FONTE} fontWeight={700} fontSize={90} fill={COR.coral}>
 					?
 				</text>
 			</g>
@@ -320,7 +320,7 @@ export const PistaSlide5: React.FC = () => (
 			}}
 		>
 			<div style={{fontSize: 140, lineHeight: 1.05}}>Comenta aí!</div>
-			<div style={{fontSize: 52, lineHeight: 1.15, fontWeight: 600}}>que eu te conto a resposta no direct</div>
+			<div style={{fontSize: 46, lineHeight: 1.15, fontWeight: 600}}>que eu te conto a resposta no direct</div>
 		</div>
 		<div style={{position: "absolute", left: 120, top: 700}}>
 			<Personagem tipo="cliente" expr="pensando" largura={330} camisaCor={COR.coral} />

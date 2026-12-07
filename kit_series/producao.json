@@ -24,9 +24,9 @@
       "empresa": "Nintendo",
       "formatos": {
         "pistas": {
-          "etapa": "storyboard",
+          "etapa": "final",
           "feito": "Todo mundo abandonou esse mercado. Ela entrou e ficou com 80% dele.",
-          "obs": "Storyboard em out/pistas/storyboard/ (prancha + 5 slides), aguardando validação. Roteiro em roteiros/pistas_nintendo.md."
+          "obs": "Versão final entregue na pasta Chuta a Empresa/Nintendo_Pistas do Drive: 5 slides 1080x1350 (o slide 1 é a capa), legenda do post (opção B) e resposta do direct em 2 mensagens com a história completa. Falta o usuário publicar. Postar o Pistas antes do Original da Nintendo."
         }
       }
     }
