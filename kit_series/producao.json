@@ -18,6 +18,16 @@
           "capa_pista": "O sorvete dinamarquês"
         }
       }
+    },
+    {
+      "id": "05",
+      "empresa": "Nintendo",
+      "formatos": {
+        "pistas": {
+          "etapa": "roteiro",
+          "obs": "Roteiro em roteiros/pistas_nintendo.md, aguardando validação do usuário. Teste do formato Pistas antes de automatizar."
+        }
+      }
     }
   ]
 }
