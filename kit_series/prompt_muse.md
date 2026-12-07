@@ -11,6 +11,8 @@ Confirme comigo o que você consegue fazer, uma resposta curta para cada item:
 - Mover pastas no Drive.
 Se algum item não for possível, diga qual e pare. Não improvise outra forma de fazer.
 
+Nesta fase de teste, depois de me responder, NÃO publique nada ainda. Antes da primeira publicação, me mostre o que vai publicar (pasta, arquivos, legenda e horário) e espere meu OK por escrito.
+
 ## 2. Onde ficam os arquivos
 No Google Drive, pasta "Chuta a Empresa":
 - `Aprovados`: o único lugar de onde você pode publicar. Tudo aqui já foi revisado por mim.
