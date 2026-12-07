@@ -1,5 +1,6 @@
-import React from "react";
-import {AbsoluteFill} from "remotion";
+import React, {useContext} from "react";
+import {AbsoluteFill, useCurrentFrame} from "remotion";
+import {ModoVideo} from "./modo";
 import {COR, FONTE, H, useOswald, W} from "./base";
 import {Expr, Personagem} from "./Personagem";
 
@@ -37,7 +38,10 @@ export const Legenda: React.FC<{antes?: string; destaque: string; depois?: strin
 	antes = "",
 	destaque,
 	depois = "",
-}) => (
+}) => {
+	const video = useContext(ModoVideo);
+	if (video) return null;
+	return (
 	<div
 		style={{
 			position: "absolute",
@@ -60,7 +64,8 @@ export const Legenda: React.FC<{antes?: string; destaque: string; depois?: strin
 		<span style={{color: COR.amarelo}}>{destaque}</span>
 		{depois}
 	</div>
-);
+	);
+};
 
 export const Pos: React.FC<{x: number; pesY: number; largura: number; children: React.ReactNode}> = ({
 	x,
@@ -269,11 +274,21 @@ const FundoMercado: React.FC = () => {
 	);
 };
 
-export const Estrela: React.FC<{x: number; y: number; s: number}> = ({x, y, s}) => (
-	<svg width={s} height={s} viewBox="0 0 24 24" style={{position: "absolute", left: x, top: y}}>
+export const Estrela: React.FC<{x: number; y: number; s: number}> = ({x, y, s}) => {
+	const video = useContext(ModoVideo);
+	const frame = useCurrentFrame();
+	const pulso = video ? 1 + 0.15 * Math.sin(frame / 5 + x / 50) : 1;
+	return (
+	<svg
+		width={s}
+		height={s}
+		viewBox="0 0 24 24"
+		style={{position: "absolute", left: x, top: y, transform: `scale(${pulso})`}}
+	>
 		<path d="M12 1l3 8 8 .8-6 5.4 1.8 8L12 18.9 5.2 23.2 7 15.2 1 9.8 9 9z" fill={COR.amarelo} stroke="#E0B800" strokeWidth={0.6} />
 	</svg>
-);
+	);
+};
 
 export const CenaSupermercado: React.FC<{expr?: Expr}> = ({expr = "feliz"}) => (
 	<Palco fundo="#E3F4F7">

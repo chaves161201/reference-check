@@ -1,4 +1,6 @@
-import React from "react";
+import React, {useContext} from "react";
+import {interpolate, spring, useCurrentFrame, useVideoConfig} from "remotion";
+import {ModoVideo} from "./modo";
 
 export type Expr = "neutro" | "feliz" | "triste" | "pensando" | "surpreso";
 export type Item = "cone" | "livro" | "pote" | "nenhum";
@@ -7,7 +9,7 @@ export type Tipo = "fabricante" | "cliente";
 const TRACO = "#2B2B3A";
 const PELE: Record<Tipo, string> = {fabricante: "#F2C6A0", cliente: "#B97A56"};
 
-const Rosto: React.FC<{expr: Expr}> = ({expr}) => {
+const Rosto: React.FC<{expr: Expr; piscando?: boolean}> = ({expr, piscando = false}) => {
 	const dx = expr === "pensando" ? 8 : 0;
 	const dy = expr === "pensando" ? -6 : 0;
 	const brow = {stroke: TRACO, strokeWidth: 8, fill: "none", strokeLinecap: "round"} as const;
@@ -30,10 +32,16 @@ const Rosto: React.FC<{expr: Expr}> = ({expr}) => {
 					<circle cx={235} cy={165} r={7} fill={TRACO} />
 				</>
 			)}
-			{(expr === "neutro" || expr === "triste" || expr === "pensando") && (
+			{(expr === "neutro" || expr === "triste" || expr === "pensando") && !piscando && (
 				<>
 					<circle cx={165 + dx} cy={165 + dy} r={10} fill={TRACO} />
 					<circle cx={235 + dx} cy={165 + dy} r={10} fill={TRACO} />
+				</>
+			)}
+			{(expr === "neutro" || expr === "triste" || expr === "pensando") && piscando && (
+				<>
+					<path d={`M${153 + dx} ${167 + dy} L${177 + dx} ${167 + dy}`} {...brow} />
+					<path d={`M${223 + dx} ${167 + dy} L${247 + dx} ${167 + dy}`} {...brow} />
 				</>
 			)}
 
@@ -124,6 +132,13 @@ export const Personagem: React.FC<{
 	peleCor,
 	cabeloCor,
 }) => {
+	const video = useContext(ModoVideo);
+	const frame = useCurrentFrame();
+	const {fps} = useVideoConfig();
+	const fase = tipo === "fabricante" ? 20 : espelhar ? 70 : 45;
+	const ent = video ? spring({frame: frame - 3, fps, config: {damping: 11, stiffness: 120}}) : 1;
+	const respira = video ? Math.sin((frame + fase) / 11) * 0.012 : 0;
+	const piscando = video && (frame + fase) % 100 < 4;
 	const f = tipo === "fabricante";
 	const pele = peleCor ?? PELE[tipo];
 	const camisa = camisaCor ?? (f ? "#3B6EA5" : "#E8553D");
@@ -157,7 +172,12 @@ export const Personagem: React.FC<{
 			width={largura}
 			height={(largura * 720) / 400}
 			viewBox="0 0 400 720"
-			style={{transform: espelhar ? "scaleX(-1)" : undefined, overflow: "visible"}}
+			style={{
+				transform: `${espelhar ? "scaleX(-1) " : ""}translateY(${(1 - ent) * 90}px) scaleY(${1 + respira})`,
+				transformOrigin: "50% 90%",
+				opacity: interpolate(ent, [0, 0.35], [0, 1], {extrapolateRight: "clamp"}),
+				overflow: "visible",
+			}}
 		>
 			{!f && <rect x={102} y={70} width={196} height={200} rx={90} fill={cabelo} />}
 
@@ -216,7 +236,7 @@ export const Personagem: React.FC<{
 				</>
 			)}
 
-			<Rosto expr={expr} />
+			<Rosto expr={expr} piscando={piscando} />
 			{f && (
 				<path
 					d="M164 206 Q182 192 200 202 Q218 192 236 206 Q218 220 200 211 Q182 220 164 206 Z"
