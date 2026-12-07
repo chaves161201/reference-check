@@ -105,7 +105,8 @@ Cada saída tem `<prefixo>NN.mp4`, `_roteiro.md` e `_capa.png`. No Pistas, que �
 ### Pistas
 
 - Formato carrossel de imagens, não é vídeo. As regras de Reels, duração de 62 s, MP4, voz e card final não valem para este formato.
-- Estrutura: slide de abertura com o gancho, uma pista por slide (três pistas, em sequência) e slide final com o CTA.
+- Estrutura: slide de abertura com o feito da empresa e o gancho, uma pista por slide (três pistas, em sequência) e slide final com o CTA.
+- Todo Pistas abre com um feito da empresa (uma ideia só: contexto, ação e resultado, sem nomear a empresa nem o setor de forma óbvia), em letra grande, antes do gancho fixo. O feito de cada história fica registrado em `producao.json` (`feito`). As pistas sobem de dificuldade e nenhuma repete o que o feito já disse.
 - O slide de abertura tem um elemento visual indicando para deslizar para o lado.
 - CTA final: "Comenta que eu te conto a resposta no direct."
 - Tamanho: 1080x1350 px (4:5). Cinco slides: abertura com o gancho, três pistas e CTA.
