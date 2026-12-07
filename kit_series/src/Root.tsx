@@ -9,7 +9,7 @@ import {AnonimaEp} from "./VideoEp";
 import {AnonimaEp18, FPS_EP18, TOTAL_EP18} from "./VideoEp18";
 import {CapaAnonimaEp18, CapaAnonimaEp18Grade} from "./Capas";
 import {LogoOpcoes, LogoZona} from "./Logo";
-import {PistaSlide1, PistaSlide2, PistaSlide3, PistaSlide4, PistaSlide5, PranchaPistasNintendo, SH, SW} from "./PistasNintendo";
+import {PistaSlide1, PistaSlide1B, PistaSlide2, PistaSlide3, PistaSlide4, PistaSlide5, PranchaPistasNintendo, SH, SW} from "./PistasNintendo";
 
 export const RemotionRoot: React.FC = () => {
 	const dim = {width: W, height: H};
@@ -20,6 +20,7 @@ export const RemotionRoot: React.FC = () => {
 			<Still id="CapaAnonimaEp18" component={CapaAnonimaEp18} {...dim} />
 			<Still id="CapaAnonimaEp18Grade" component={CapaAnonimaEp18Grade} width={W} height={1350} />
 			<Still id="PistasNintendo1" component={PistaSlide1} width={SW} height={SH} />
+			<Still id="PistasNintendo1B" component={PistaSlide1B} width={SW} height={SH} />
 			<Still id="PistasNintendo2" component={PistaSlide2} width={SW} height={SH} />
 			<Still id="PistasNintendo3" component={PistaSlide3} width={SW} height={SH} />
 			<Still id="PistasNintendo4" component={PistaSlide4} width={SW} height={SH} />
