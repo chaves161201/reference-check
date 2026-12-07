@@ -30,3 +30,8 @@ Nos posts de Anônima e Pistas (o Original não usa):
 - Responde o comentário em público com variações?
 - Usa a API oficial da Meta (sem risco para a conta)?
 - Preço e limite de mensagens por mês.
+
+## Desenho do fluxo na Gaio (padrão, igual ao da Häagen-Dazs)
+1. Gatilho: comentário no Feed/Reels, post específico, qualquer comentário, com a lista de respostas públicas.
+2. Sem a etiqueta do post? Se já tem, encerra.
+3. É seguidor? Sim: envia a história completa (1 mensagem) e põe a etiqueta. Não: envia "Pra liberar a resposta no direct, me segue aqui e toca no botão. Se já segue, é só tocar 😉" com o botão "Já segui!", que volta para a checagem de seguidor.

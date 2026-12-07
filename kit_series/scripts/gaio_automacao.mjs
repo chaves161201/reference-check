@@ -5,12 +5,14 @@
 import {readFileSync} from "node:fs";
 import {randomUUID} from "node:crypto";
 
-const [slug, frase, arquivo, flag] = process.argv.slice(2);
+const [slug, frase, arquivo, ...flags] = process.argv.slice(2);
+const flag = flags.includes("--publicar") ? "--publicar" : "";
+const ATUALIZAR = (flags.find((f) => f.startsWith("--atualizar=")) || "").split("=")[1];
 if (!slug || !frase || !arquivo) {
 	console.error('Uso: node scripts/gaio_automacao.mjs <slug> "<frase da legenda>" <resposta_direct.txt> [--publicar]');
 	process.exit(1);
 }
-const PUBLICAR = flag === "--publicar";
+const PUBLICAR = flag === "--publicar" || !!ATUALIZAR;
 const BASE = "https://api.gaio.social";
 const KEY = process.env.GAIO_API_KEY || "proxy";
 const LISTA = "Olha o direct";
@@ -88,27 +90,39 @@ if (!tagOk && PUBLICAR) {
 	if (c.status !== 201 && c.status !== 409) falha("não criei a etiqueta", c);
 }
 
-// 5. definição da automação
-const definicao = {
-	channel: {type: "instagram"},
-	trigger: {
-		events: ["comment"],
-		match: "any",
-		posts: [{type: "feed", id: post.id}],
-		...(lista ? {replies_list_id: lista.id} : {}),
-	},
-	graph: {
-		nodes: {
-			root: {type: "root", data: {next: ["checa"]}},
-			checa: {
-				type: "conditional",
-				data: {conditions: [{field_type: "tag", field_name: tag, operator: "has_tag"}], next: [null, "resposta"]},
-			},
-			resposta: {type: "message", data: {text: texto, next: ["marcar"]}},
-			marcar: {type: "tags", data: {operation: "add", tags: [tag], next: [null]}},
+// 5. definição da automação (mesmo desenho da primeira automação feita à mão, a da Häagen-Dazs):
+//   sem etiqueta -> é seguidor? sim: manda a história e etiqueta | não: pede para seguir, botão "Já segui!" volta a checar
+const PEDIDO_SEGUIR = "Pra liberar a resposta no direct, me segue aqui e toca no botão. Se já segue, é só tocar 😉";
+const gatilho = {
+	events: ["comment"],
+	match: "any",
+	posts: [{type: "feed", id: post.id}],
+	...(lista ? {replies_list_id: lista.id} : {}),
+};
+const configuracoes = {allow_concurrency: false, keep_run_in_progress: false, start_on_media: true};
+const grafo = {
+	nodes: {
+		root: {type: "root", data: {next: ["n1"]}, position: {x: 0, y: 192.5}},
+		n1: {
+			type: "conditional",
+			data: {field_type: "tag", field_name: tag, operator: "not_has_tag", next: ["n2", null]},
+			position: {x: 566, y: 192.5},
+		},
+		n2: {
+			type: "conditional",
+			data: {field_type: "follower_status", field_name: "follower", operator: "is_follower", next: ["n3", "n5"]},
+			position: {x: 1106, y: 0},
+		},
+		n3: {type: "message", data: {text: texto, next: ["n4"]}, position: {x: 1646, y: 0}},
+		n4: {type: "tags", data: {operation: "add", tags: [tag], next: [null]}, position: {x: 2186, y: 0}},
+		n5: {
+			type: "buttons",
+			data: {subtitle: PEDIDO_SEGUIR, buttons: [{id: "b1", title: "Já segui!"}], next: ["n2", null, null, null, null]},
+			position: {x: 1646, y: 365},
 		},
 	},
 };
+const definicao = {channel: {type: "instagram"}, trigger: gatilho, graph: grafo};
 
 const val = await api("POST", "/v1/workflows/validate", definicao);
 console.log("Validação:", JSON.stringify(val.json));
@@ -120,8 +134,19 @@ if (!PUBLICAR) {
 	process.exit(0);
 }
 
-// 6. criar e publicar
-const criada = await api("POST", "/v1/workflows", {title: `${slug} (comentário para direct)`, ...definicao});
+// 6. criar (ou atualizar) e publicar
+if (ATUALIZAR) {
+	const atual = await api("GET", `/v1/workflows/${ATUALIZAR}`);
+	if (atual.status !== 200) falha("não achei a automação para atualizar", atual);
+	if (atual.json.trigger?.posts?.[0]?.id !== post.id) falha("a automação a atualizar é de outro post", atual.json.trigger);
+	const up = await api("PATCH", `/v1/workflows/${ATUALIZAR}`, {trigger: gatilho, graph: grafo, settings: configuracoes}, {"If-Match": atual.etag});
+	if (up.status !== 200) falha("não atualizei", up);
+	const pub2 = await api("POST", `/v1/workflows/${ATUALIZAR}/publish`, undefined, {"If-Match": up.etag});
+	if (pub2.status !== 200) falha("não publiquei a atualização", pub2);
+	console.log("ATUALIZADA E PUBLICADA:", ATUALIZAR, "| status:", pub2.json.status);
+	process.exit(0);
+}
+const criada = await api("POST", "/v1/workflows", {title: `${slug} (comentário para direct)`, ...definicao, settings: configuracoes});
 if (criada.status !== 201) falha("não criei a automação", criada);
 const pub = await api("POST", `/v1/workflows/${criada.json.id}/publish`, undefined, {"If-Match": criada.etag});
 if (pub.status !== 200) falha("não publiquei", pub);
