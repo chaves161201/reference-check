@@ -47,7 +47,7 @@ Ordem de postagem: os formatos de adivinhar (Anônima, Real ou Falsa, Pistas) sa
 - Logo e marca d'água "Chuta a Empresa" em todos os posts, vídeos e carrosséis.
 - A marca d'água fica dentro da área segura, nunca colada na borda. Discreta: 50% de opacidade e tamanho menor (`MARCA_OPACIDADE` em `src/base.ts`).
 - Logo escolhida: opção A, balão amarelo com interrogação (código em `src/Logo.tsx`). Marca d'água já aplicada nas cenas (`Marca` em `src/cenas.tsx`).
-- Capas (código em `src/Capas.tsx`): fundo marinho, círculo amarelo com "?", gancho do formato em texto grande, selo do formato no topo e a marca no rodapé, tudo dentro do recorte 4:5. Anônima pronta (`CapaAnonima`). Falta Real ou Falso, Original e Pistas.
+- Capas: modelo V1 (ver "Gancho e capa fixos"). Anônima pronta. Falta Real ou Falso, Original e Pistas.
 
 ## Gancho e capa fixos
 
@@ -57,7 +57,7 @@ Ordem de postagem: os formatos de adivinhar (Anônima, Real ou Falsa, Pistas) sa
   - Real ou Falso: "Isso aconteceu ou eu inventei?"
   - Original (personalizado, muda a cada vídeo): "Você vai se surpreender como a [empresa] fez [algo da história]."
   - Pistas (carrossel, não é vídeo): "Aposto que você não acerta essa empresa nem com três dicas."
-- A capa do Reels segue um molde fixo por formato (selo do formato, faixa com o gancho, marca no rodapé), mas o miolo muda por história: uma cena ou objeto da história e uma frase-pista curta que nunca entrega o nome da empresa. Assim a capa é reconhecível como do formato e distinguível entre vídeos.
+- Capa do Reels, modelo V1 (cena): molde fixo por formato (selo do formato no topo, frase-pista grande, faixa de papel com o gancho e a marca no rodapé) e miolo por história (a cena da história, com o personagem no cenário principal). A frase-pista tem até 4 palavras, sai da história e nunca entrega o nome da empresa. Tudo dentro do recorte 4:5. Código em `src/Capas.tsx` (exemplo: `CapaAnonimaEp18`). A frase-pista de cada capa fica registrada em `producao.json`.
 
 ## Voz (ElevenLabs)
 
@@ -77,7 +77,7 @@ Ordem de postagem: os formatos de adivinhar (Anônima, Real ou Falsa, Pistas) sa
 | Real ou Falso | `realfalso_ep` | `RealFalsoEp` | Versão Real ou Falsa | `out/realfalso/` |
 | Pistas | `pistas_ep` | carrossel | Pistas Progressivas | `out/pistas/` |
 
-Cada saída tem `<prefixo>NN.mp4`, `_roteiro.md` e `_capa.png`. No Pistas, que é carrossel, as imagens dos slides entram no lugar do `.mp4`. A capa é a mesma para todos os vídeos do formato.
+Cada saída tem `<prefixo>NN.mp4`, `_roteiro.md` e `_capa.png`. No Pistas, que é carrossel, as imagens dos slides entram no lugar do `.mp4`. A capa segue o molde fixo do formato, com cena e frase-pista da história.
 
 ### Anônima
 
