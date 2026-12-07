@@ -1,6 +1,8 @@
 # kit_series: Oportunidades Disfarçadas
 
-Vídeos verticais animados (Reels e TikTok) baseados no livro de Carlos Domingos. Remotion, história ilustrada com personagens.
+Perfil: Chuta a Empresa. Série: Oportunidades Disfarçadas, baseada no livro de Carlos Domingos (crédito na bio).
+
+Vídeos verticais animados (Reels e TikTok) e carrosséis. Remotion, história ilustrada com personagens.
 
 ## Regras
 
@@ -26,9 +28,15 @@ Vídeos verticais animados (Reels e TikTok) baseados no livro de Carlos Domingos
 - Área segura: não colocar textos, logos ou elementos importantes nas bordas superior, inferior e laterais, onde ficam os botões e as legendas da interface. Margens do projeto em `src/base.ts` (`SEGURA`).
 - Prévia no feed e no perfil: a grade pode recortar o vídeo em retrato 4:5 (1080x1350 px). Manter o assunto principal e a capa bem centralizados.
 
+## Marca
+
+- Logo e marca d'água "Chuta a Empresa" em todos os posts, vídeos e carrosséis.
+- A marca d'água fica dentro da área segura, nunca colada na borda.
+- Logo em criação: versão principal, foto de perfil, marca d'água e capas.
+
 ## Gancho e capa fixos
 
-- Todos os vídeos de um mesmo formato começam com o mesmo gancho, igual em todos os episódios (ex.: todos os de Anônima começam igual). Exceção: o Original tem gancho personalizado. O gancho conta dentro dos 62 s.
+- Todos os vídeos de um mesmo formato começam com o mesmo gancho, igual em todos os episódios (ex.: todos os de Anônima começam igual). Exceção: o Original tem gancho personalizado a cada vídeo, mas sempre mantendo o template abaixo. O gancho conta dentro dos 62 s.
 - Ganchos por formato:
   - Anônima: "Dúvido você adivinhar o nome dessa empresa."
   - Real ou Falso: "Isso aconteceu ou eu inventei?"
@@ -58,7 +66,7 @@ Cada saída tem `<prefixo>NN.mp4`, `_roteiro.md` e `_capa.png`. No Pistas, que �
 ### Anônima
 
 - Nunca revelar o nome da empresa, do produto ou marcas identificáveis em nenhum frame.
-- CTA final em destaque: "💬 Qual empresa é essa?"
+- CTA final em destaque, igual ao do Pistas: "Comenta que eu te conto a resposta no direct."
 - Card final: "Oportunidades Disfarçadas, Você sabe qual é?"
 
 ### Original
@@ -69,7 +77,7 @@ Cada saída tem `<prefixo>NN.mp4`, `_roteiro.md` e `_capa.png`. No Pistas, que �
 ### Real ou Falso
 
 - Nada no vídeo pode entregar a resposta.
-- CTA: "Isso é real, ou inventei? 💬 Comenta: REAL ou FALSO"
+- CTA: "Isso é real, ou inventei? Comenta: REAL ou FALSO que te falo no direct!"
 
 ### Pistas
 
