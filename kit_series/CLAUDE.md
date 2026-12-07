@@ -51,7 +51,7 @@ Ordem de postagem: os formatos de adivinhar (Anônima, Real ou Falsa, Pistas) sa
 
 - Todos os vídeos de um mesmo formato começam com o mesmo gancho, igual em todos os episódios (ex.: todos os de Anônima começam igual). Exceção: o Original tem gancho personalizado a cada vídeo, mas sempre mantendo o template abaixo. O gancho conta dentro dos 62 s.
 - Ganchos por formato:
-  - Anônima: "Dúvido você adivinhar o nome dessa empresa."
+  - Anônima: "Duvido você adivinhar o nome dessa empresa."
   - Real ou Falso: "Isso aconteceu ou eu inventei?"
   - Original (personalizado, muda a cada vídeo): "Você vai se surpreender como a [empresa] fez [algo da história]."
   - Pistas (carrossel, não é vídeo): "Aposto que você não acerta essa empresa nem com três dicas."
