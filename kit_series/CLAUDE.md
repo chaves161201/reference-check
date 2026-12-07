@@ -1,6 +1,6 @@
 # kit_series: Oportunidades Disfarçadas
 
-Vídeos verticais animados (TikTok e Reels) baseados no livro de Carlos Domingos. Remotion, kinetic typography.
+Vídeos verticais animados (Reels e TikTok) baseados no livro de Carlos Domingos. Remotion, história ilustrada com personagens.
 
 ## Regras
 
@@ -12,12 +12,29 @@ Vídeos verticais animados (TikTok e Reels) baseados no livro de Carlos Domingos
 
 ## Padrão técnico
 
-- 1080x1920, 30 fps, de 66 a 80 s. Narração termina entre ~60,7 e ~74,7 s, seguida de 0,8 s + 4,5 s de card final.
-- Narração em 3ª pessoa, no passado. 225 a 235 palavras, números por extenso.
-- Variar fórmulas e vocabulário entre episódios.
-- Estilo kinetic typography: fundo #080808, texto branco e amarelo #FFE135, fonte Oswald, sem personagens, sem música de terceiros.
+- Formato Reels: proporção 9:16, 1080x1920 px (tela cheia), 30 fps.
+- Duração: todos os vídeos têm 1,02 min (1:02, 62 s), sem exceção. A narração, gancho incluído, termina perto de 56,7 s, seguida de 0,8 s + 4,5 s de card final.
+- Narração em 3ª pessoa, no passado, números por extenso. Cerca de 180 a 210 palavras, gancho incluído (estimativa, confirmar com a voz real).
+- Variar fórmulas e vocabulário entre episódios, exceto o gancho (ver "Gancho e capa fixos").
+- Estilo: história ilustrada com personagens animados e cenários coloridos (ilustração plana feita no Remotion). Legenda em Oswald, palavras de destaque em amarelo #FFE135. Sem música de terceiros.
 - Um plano por frase. Efeitos só de `public/sfx/`.
-- Render: `npx remotion render src/index.ts <Composicao> out/<nome>.mp4 --concurrency=1 --crf=18`, depois loudnorm.
+- Arquivo: MP4, codec H.264, áudio AAC, para evitar perda de qualidade na compressão do app.
+- Render: `npx remotion render src/index.ts <Composicao> out/<nome>.mp4 --concurrency=1 --crf=18 --codec=h264 --audio-codec=aac`, depois loudnorm.
+
+## Reels: enquadramento e área segura
+
+- Área segura: não colocar textos, logos ou elementos importantes nas bordas superior, inferior e laterais, onde ficam os botões e as legendas da interface. Margens do projeto em `src/base.ts` (`SEGURA`).
+- Prévia no feed e no perfil: a grade pode recortar o vídeo em retrato 4:5 (1080x1350 px). Manter o assunto principal e a capa bem centralizados.
+
+## Gancho e capa fixos
+
+- Todos os vídeos de um mesmo formato começam com o mesmo gancho, igual em todos os episódios (ex.: todos os de Pistas começam igual). O gancho conta dentro dos 62 s.
+- Ganchos por formato:
+  - Pistas: "Todo mundo conhece essa empresa, com três dicas você sabe qual é?"
+  - Original: a definir.
+  - Anônima: a definir.
+  - Real ou Falso: a definir.
+- A capa do Reels é sempre a mesma para todos os vídeos de um mesmo formato (ex.: todos os de Pistas têm a mesma capa).
 
 ## Voz (ElevenLabs)
 
@@ -36,7 +53,7 @@ Vídeos verticais animados (TikTok e Reels) baseados no livro de Carlos Domingos
 | Real ou Falso | `realfalso_ep` | `RealFalsoEp` | Versão Real ou Falsa | `out/realfalso/` |
 | Pistas | `pistas_ep` | `PistasEp` | Pistas Progressivas | `out/pistas/` |
 
-Cada saída tem `<prefixo>NN.mp4`, `_roteiro.md` e `_capa.png` (Pistas: `_p1`, `_p2`, `_p3`).
+Cada saída tem `<prefixo>NN.mp4`, `_roteiro.md` e `_capa.png` (Pistas: `_p1`, `_p2`, `_p3`). A capa é a mesma para todos os vídeos do formato.
 
 ### Anônima
 
