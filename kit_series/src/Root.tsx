@@ -1,0 +1,83 @@
+import {Composition, Still} from "remotion";
+import {H, W} from "./base";
+import {FichaPersonagens} from "./cenas";
+import {FPS, TOTAL_FRAMES} from "./roteiro";
+import {PranchaA, PranchaB, QUADROS, Prancha} from "./Storyboard";
+import {QUADROS_EP18} from "./cenasEp18";
+import {QUADROS_NIKE} from "./cenasNike";
+import {EstB1, EstB7, EstB13, EstC1, EstC7, EstC13, EstD1, EstD7, EstD13, PranchaEstilos} from "./estilos";
+import {AnonimaEp} from "./VideoEp";
+import {AnonimaEp18, FPS_EP18, TOTAL_EP18} from "./VideoEp18";
+import {OriginalNike, FPS_NIKE, TOTAL_NIKE} from "./VideoNike";
+import {CapaAnonimaEp18, CapaAnonimaEp18Grade, CapaOriginalNike, CapaOriginalNikeGrade} from "./Capas";
+import {FotoPerfil, FotoPerfilMarinho, LogoOpcoes, LogoZona} from "./Logo";
+import {PistaSlide1, PistaSlide2, PistaSlide3, PistaSlide4, PistaSlide5, PranchaPistasNintendo, SH, SW} from "./PistasNintendo";
+
+export const RemotionRoot: React.FC = () => {
+	const dim = {width: W, height: H};
+	return (
+		<>
+			<Composition id="AnonimaEp" component={AnonimaEp} durationInFrames={TOTAL_FRAMES} fps={FPS} {...dim} />
+			<Composition id="AnonimaEp18" component={AnonimaEp18} durationInFrames={TOTAL_EP18} fps={FPS_EP18} {...dim} />
+			<Composition id="OriginalNike" component={OriginalNike} durationInFrames={TOTAL_NIKE} fps={FPS_NIKE} {...dim} />
+			<Still id="CapaOriginalNike" component={CapaOriginalNike} {...dim} />
+			<Still id="CapaOriginalNikeGrade" component={CapaOriginalNikeGrade} width={W} height={1350} />
+			<Still id="CapaAnonimaEp18" component={CapaAnonimaEp18} {...dim} />
+			<Still id="CapaAnonimaEp18Grade" component={CapaAnonimaEp18Grade} width={W} height={1350} />
+			<Still id="PistasNintendo1" component={PistaSlide1} width={SW} height={SH} />
+			<Still id="PistasNintendo2" component={PistaSlide2} width={SW} height={SH} />
+			<Still id="PistasNintendo3" component={PistaSlide3} width={SW} height={SH} />
+			<Still id="PistasNintendo4" component={PistaSlide4} width={SW} height={SH} />
+			<Still id="PistasNintendo5" component={PistaSlide5} width={SW} height={SH} />
+			<Still id="PistasNintendoPrancha" component={PranchaPistasNintendo} width={2600} height={920} />
+			<Still id="FichaPersonagens" component={FichaPersonagens} {...dim} />
+			{QUADROS.map((q) => (
+				<Still key={q.n} id={`Quadro${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
+			))}
+			{QUADROS_EP18.map((q) => (
+				<Still key={q.n} id={`Ep18Q${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
+			))}
+			<Still
+				id="Ep18PranchaA"
+				component={() => <Prancha titulo="Anônima · roteiro v3" parte="parte 1 de 2" quadros={QUADROS_EP18.slice(0, 8)} />}
+				width={1760}
+				height={1960}
+			/>
+			<Still
+				id="Ep18PranchaB"
+				component={() => <Prancha titulo="Anônima · roteiro v3" parte="parte 2 de 2" quadros={QUADROS_EP18.slice(8)} />}
+				width={1760}
+				height={1960}
+			/>
+			{QUADROS_NIKE.map((q) => (
+				<Still key={q.n} id={`NikeQ${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
+			))}
+			<Still
+				id="NikePranchaA"
+				component={() => <Prancha titulo="Original Nike · roteiro aprovado" parte="parte 1 de 2" quadros={QUADROS_NIKE.slice(0, 8)} />}
+				width={1760}
+				height={1960}
+			/>
+			<Still
+				id="NikePranchaB"
+				component={() => <Prancha titulo="Original Nike · roteiro aprovado" parte="parte 2 de 2" quadros={QUADROS_NIKE.slice(8)} />}
+				width={1760}
+				height={1960}
+			/>
+			<Still id="Ep18Estilos" component={PranchaEstilos} width={1760} height={2500} />
+			{[
+				["EstB1", EstB1], ["EstB7", EstB7], ["EstB13", EstB13],
+				["EstC1", EstC1], ["EstC7", EstC7], ["EstC13", EstC13],
+				["EstD1", EstD1], ["EstD7", EstD7], ["EstD13", EstD13],
+			].map(([id, C]) => (
+				<Still key={id as string} id={id as string} component={C as React.FC} {...dim} />
+			))}
+			<Still id="PranchaA" component={PranchaA} width={1760} height={1960} />
+			<Still id="PranchaB" component={PranchaB} width={1760} height={1960} />
+			<Still id="LogoOpcoes" component={LogoOpcoes} width={1700} height={1900} />
+			<Still id="LogoZona" component={LogoZona} {...dim} />
+			<Still id="FotoPerfil" component={FotoPerfil} width={1080} height={1080} />
+			<Still id="FotoPerfilMarinho" component={FotoPerfilMarinho} width={1080} height={1080} />
+		</>
+	);
+};

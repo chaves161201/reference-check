@@ -1,0 +1,790 @@
+{
+  "duracao": 56.703,
+  "palavras": [
+    {
+      "palavra": "Você",
+      "inicio": 0,
+      "fim": 0.267
+    },
+    {
+      "palavra": "vai",
+      "inicio": 0.337,
+      "fim": 0.441
+    },
+    {
+      "palavra": "se",
+      "inicio": 0.464,
+      "fim": 0.534
+    },
+    {
+      "palavra": "surpreender",
+      "inicio": 0.58,
+      "fim": 1.115
+    },
+    {
+      "palavra": "como",
+      "inicio": 1.161,
+      "fim": 1.335
+    },
+    {
+      "palavra": "a",
+      "inicio": 1.358,
+      "fim": 1.382
+    },
+    {
+      "palavra": "Nike",
+      "inicio": 1.451,
+      "fim": 1.718
+    },
+    {
+      "palavra": "criou",
+      "inicio": 1.753,
+      "fim": 2.032
+    },
+    {
+      "palavra": "o",
+      "inicio": 2.055,
+      "fim": 2.078
+    },
+    {
+      "palavra": "solado",
+      "inicio": 2.125,
+      "fim": 2.531
+    },
+    {
+      "palavra": "do",
+      "inicio": 2.577,
+      "fim": 2.647
+    },
+    {
+      "palavra": "tênis",
+      "inicio": 2.717,
+      "fim": 3.03
+    },
+    {
+      "palavra": "num",
+      "inicio": 3.077,
+      "fim": 3.158
+    },
+    {
+      "palavra": "aparelho",
+      "inicio": 3.181,
+      "fim": 3.622
+    },
+    {
+      "palavra": "de",
+      "inicio": 3.657,
+      "fim": 3.727
+    },
+    {
+      "palavra": "waffle.",
+      "inicio": 3.796,
+      "fim": 4.423
+    },
+    {
+      "palavra": "Bill",
+      "inicio": 4.853,
+      "fim": 5.132
+    },
+    {
+      "palavra": "Bowerman,",
+      "inicio": 5.236,
+      "fim": 5.782
+    },
+    {
+      "palavra": "treinador",
+      "inicio": 5.805,
+      "fim": 6.223
+    },
+    {
+      "palavra": "de",
+      "inicio": 6.246,
+      "fim": 6.293
+    },
+    {
+      "palavra": "atletismo",
+      "inicio": 6.316,
+      "fim": 6.873
+    },
+    {
+      "palavra": "da",
+      "inicio": 6.908,
+      "fim": 6.954
+    },
+    {
+      "palavra": "Universidade",
+      "inicio": 6.989,
+      "fim": 7.628
+    },
+    {
+      "palavra": "de",
+      "inicio": 7.697,
+      "fim": 7.767
+    },
+    {
+      "palavra": "Oregon,",
+      "inicio": 7.837,
+      "fim": 8.336
+    },
+    {
+      "palavra": "achava",
+      "inicio": 8.417,
+      "fim": 8.8
+    },
+    {
+      "palavra": "os",
+      "inicio": 8.824,
+      "fim": 8.882
+    },
+    {
+      "palavra": "calçados",
+      "inicio": 8.928,
+      "fim": 9.439
+    },
+    {
+      "palavra": "da",
+      "inicio": 9.485,
+      "fim": 9.567
+    },
+    {
+      "palavra": "época",
+      "inicio": 9.659,
+      "fim": 9.868
+    },
+    {
+      "palavra": "pesados",
+      "inicio": 9.938,
+      "fim": 10.472
+    },
+    {
+      "palavra": "demais.",
+      "inicio": 10.507,
+      "fim": 11.076
+    },
+    {
+      "palavra": "Numa",
+      "inicio": 11.273,
+      "fim": 11.505
+    },
+    {
+      "palavra": "manhã,",
+      "inicio": 11.552,
+      "fim": 11.854
+    },
+    {
+      "palavra": "durante",
+      "inicio": 11.877,
+      "fim": 12.156
+    },
+    {
+      "palavra": "o",
+      "inicio": 12.179,
+      "fim": 12.202
+    },
+    {
+      "palavra": "café",
+      "inicio": 12.225,
+      "fim": 12.469
+    },
+    {
+      "palavra": "com",
+      "inicio": 12.516,
+      "fim": 12.597
+    },
+    {
+      "palavra": "a",
+      "inicio": 12.632,
+      "fim": 12.655
+    },
+    {
+      "palavra": "família,",
+      "inicio": 12.702,
+      "fim": 13.236
+    },
+    {
+      "palavra": "os",
+      "inicio": 13.282,
+      "fim": 13.421
+    },
+    {
+      "palavra": "olhos",
+      "inicio": 13.503,
+      "fim": 13.723
+    },
+    {
+      "palavra": "dele",
+      "inicio": 13.77,
+      "fim": 13.956
+    },
+    {
+      "palavra": "pararam",
+      "inicio": 14.002,
+      "fim": 14.408
+    },
+    {
+      "palavra": "num",
+      "inicio": 14.443,
+      "fim": 14.582
+    },
+    {
+      "palavra": "waffle",
+      "inicio": 14.675,
+      "fim": 15.035
+    },
+    {
+      "palavra": "no",
+      "inicio": 15.082,
+      "fim": 15.163
+    },
+    {
+      "palavra": "prato",
+      "inicio": 15.209,
+      "fim": 15.488
+    },
+    {
+      "palavra": "da",
+      "inicio": 15.523,
+      "fim": 15.581
+    },
+    {
+      "palavra": "esposa.",
+      "inicio": 15.616,
+      "fim": 16.301
+    },
+    {
+      "palavra": "A",
+      "inicio": 16.37,
+      "fim": 16.44
+    },
+    {
+      "palavra": "textura",
+      "inicio": 16.533,
+      "fim": 16.974
+    },
+    {
+      "palavra": "era",
+      "inicio": 17.009,
+      "fim": 17.113
+    },
+    {
+      "palavra": "interessante:",
+      "inicio": 17.137,
+      "fim": 18.089
+    },
+    {
+      "palavra": "grossa",
+      "inicio": 18.182,
+      "fim": 18.541
+    },
+    {
+      "palavra": "nas",
+      "inicio": 18.588,
+      "fim": 18.75
+    },
+    {
+      "palavra": "bordas,",
+      "inicio": 18.843,
+      "fim": 19.493
+    },
+    {
+      "palavra": "fina",
+      "inicio": 19.517,
+      "fim": 19.807
+    },
+    {
+      "palavra": "no",
+      "inicio": 19.853,
+      "fim": 19.911
+    },
+    {
+      "palavra": "meio,",
+      "inicio": 19.981,
+      "fim": 20.434
+    },
+    {
+      "palavra": "larga",
+      "inicio": 20.573,
+      "fim": 21.072
+    },
+    {
+      "palavra": "e",
+      "inicio": 21.177,
+      "fim": 21.305
+    },
+    {
+      "palavra": "leve.",
+      "inicio": 21.386,
+      "fim": 21.978
+    },
+    {
+      "palavra": "Ele",
+      "inicio": 22.048,
+      "fim": 22.28
+    },
+    {
+      "palavra": "fez",
+      "inicio": 22.326,
+      "fim": 22.5
+    },
+    {
+      "palavra": "algo",
+      "inicio": 22.593,
+      "fim": 22.744
+    },
+    {
+      "palavra": "maluco.",
+      "inicio": 22.791,
+      "fim": 23.534
+    },
+    {
+      "palavra": "Despejou",
+      "inicio": 23.696,
+      "fim": 24.265
+    },
+    {
+      "palavra": "o",
+      "inicio": 24.288,
+      "fim": 24.312
+    },
+    {
+      "palavra": "material",
+      "inicio": 24.335,
+      "fim": 24.741
+    },
+    {
+      "palavra": "do",
+      "inicio": 24.776,
+      "fim": 24.834
+    },
+    {
+      "palavra": "solado",
+      "inicio": 24.904,
+      "fim": 25.345
+    },
+    {
+      "palavra": "no",
+      "inicio": 25.38,
+      "fim": 25.449
+    },
+    {
+      "palavra": "aparelho",
+      "inicio": 25.473,
+      "fim": 25.914
+    },
+    {
+      "palavra": "de",
+      "inicio": 25.937,
+      "fim": 26.018
+    },
+    {
+      "palavra": "waffle",
+      "inicio": 26.088,
+      "fim": 26.436
+    },
+    {
+      "palavra": "da",
+      "inicio": 26.459,
+      "fim": 26.518
+    },
+    {
+      "palavra": "esposa,",
+      "inicio": 26.552,
+      "fim": 27.191
+    },
+    {
+      "palavra": "mas",
+      "inicio": 27.272,
+      "fim": 27.435
+    },
+    {
+      "palavra": "esqueceu",
+      "inicio": 27.504,
+      "fim": 27.957
+    },
+    {
+      "palavra": "de",
+      "inicio": 27.992,
+      "fim": 28.039
+    },
+    {
+      "palavra": "untar,",
+      "inicio": 28.108,
+      "fim": 28.619
+    },
+    {
+      "palavra": "e",
+      "inicio": 28.642,
+      "fim": 28.747
+    },
+    {
+      "palavra": "o",
+      "inicio": 28.793,
+      "fim": 28.816
+    },
+    {
+      "palavra": "aparelho",
+      "inicio": 28.851,
+      "fim": 29.316
+    },
+    {
+      "palavra": "grudou",
+      "inicio": 29.35,
+      "fim": 29.71
+    },
+    {
+      "palavra": "e",
+      "inicio": 29.757,
+      "fim": 29.78
+    },
+    {
+      "palavra": "estragou.",
+      "inicio": 29.815,
+      "fim": 30.511
+    },
+    {
+      "palavra": "Mas",
+      "inicio": 30.639,
+      "fim": 30.79
+    },
+    {
+      "palavra": "o",
+      "inicio": 30.871,
+      "fim": 30.895
+    },
+    {
+      "palavra": "que",
+      "inicio": 30.929,
+      "fim": 30.999
+    },
+    {
+      "palavra": "saiu",
+      "inicio": 31.022,
+      "fim": 31.255
+    },
+    {
+      "palavra": "da",
+      "inicio": 31.301,
+      "fim": 31.382
+    },
+    {
+      "palavra": "máquina",
+      "inicio": 31.452,
+      "fim": 31.928
+    },
+    {
+      "palavra": "era",
+      "inicio": 31.998,
+      "fim": 32.16
+    },
+    {
+      "palavra": "exatamente",
+      "inicio": 32.288,
+      "fim": 33.042
+    },
+    {
+      "palavra": "o",
+      "inicio": 33.066,
+      "fim": 33.089
+    },
+    {
+      "palavra": "solado",
+      "inicio": 33.159,
+      "fim": 33.704
+    },
+    {
+      "palavra": "que",
+      "inicio": 33.751,
+      "fim": 33.82
+    },
+    {
+      "palavra": "ele",
+      "inicio": 33.844,
+      "fim": 33.948
+    },
+    {
+      "palavra": "procurava:",
+      "inicio": 33.983,
+      "fim": 34.796
+    },
+    {
+      "palavra": "leve,",
+      "inicio": 34.993,
+      "fim": 35.515
+    },
+    {
+      "palavra": "resistente",
+      "inicio": 35.562,
+      "fim": 36.305
+    },
+    {
+      "palavra": "e",
+      "inicio": 36.351,
+      "fim": 36.479
+    },
+    {
+      "palavra": "com",
+      "inicio": 36.549,
+      "fim": 36.688
+    },
+    {
+      "palavra": "mais",
+      "inicio": 36.723,
+      "fim": 36.897
+    },
+    {
+      "palavra": "tração.",
+      "inicio": 36.932,
+      "fim": 37.582
+    },
+    {
+      "palavra": "Mesmo",
+      "inicio": 37.652,
+      "fim": 38.012
+    },
+    {
+      "palavra": "assim,",
+      "inicio": 38.035,
+      "fim": 38.337
+    },
+    {
+      "palavra": "ele",
+      "inicio": 38.36,
+      "fim": 38.464
+    },
+    {
+      "palavra": "continuou",
+      "inicio": 38.499,
+      "fim": 38.929
+    },
+    {
+      "palavra": "testando,",
+      "inicio": 38.975,
+      "fim": 39.695
+    },
+    {
+      "palavra": "e",
+      "inicio": 39.718,
+      "fim": 39.858
+    },
+    {
+      "palavra": "em",
+      "inicio": 39.904,
+      "fim": 39.985
+    },
+    {
+      "palavra": "1971",
+      "inicio": 40.02,
+      "fim": 41.309
+    },
+    {
+      "palavra": "atletas",
+      "inicio": 41.436,
+      "fim": 42.005
+    },
+    {
+      "palavra": "de",
+      "inicio": 42.052,
+      "fim": 42.11
+    },
+    {
+      "palavra": "Oregon",
+      "inicio": 42.191,
+      "fim": 42.609
+    },
+    {
+      "palavra": "usaram",
+      "inicio": 42.702,
+      "fim": 43.143
+    },
+    {
+      "palavra": "os",
+      "inicio": 43.166,
+      "fim": 43.213
+    },
+    {
+      "palavra": "primeiros",
+      "inicio": 43.259,
+      "fim": 43.665
+    },
+    {
+      "palavra": "pares",
+      "inicio": 43.758,
+      "fim": 44.165
+    },
+    {
+      "palavra": "e",
+      "inicio": 44.258,
+      "fim": 44.304
+    },
+    {
+      "palavra": "ganharam",
+      "inicio": 44.385,
+      "fim": 44.838
+    },
+    {
+      "palavra": "o",
+      "inicio": 44.884,
+      "fim": 44.919
+    },
+    {
+      "palavra": "título",
+      "inicio": 44.943,
+      "fim": 45.372
+    },
+    {
+      "palavra": "nacional.",
+      "inicio": 45.419,
+      "fim": 46.162
+    },
+    {
+      "palavra": "Esse",
+      "inicio": 46.231,
+      "fim": 46.498
+    },
+    {
+      "palavra": "solado",
+      "inicio": 46.533,
+      "fim": 47.009
+    },
+    {
+      "palavra": "virou",
+      "inicio": 47.044,
+      "fim": 47.334
+    },
+    {
+      "palavra": "o",
+      "inicio": 47.369,
+      "fim": 47.392
+    },
+    {
+      "palavra": "Waffle",
+      "inicio": 47.427,
+      "fim": 47.799
+    },
+    {
+      "palavra": "Trainer,",
+      "inicio": 47.833,
+      "fim": 48.379
+    },
+    {
+      "palavra": "o",
+      "inicio": 48.46,
+      "fim": 48.542
+    },
+    {
+      "palavra": "primeiro",
+      "inicio": 48.588,
+      "fim": 48.96
+    },
+    {
+      "palavra": "grande",
+      "inicio": 49.006,
+      "fim": 49.285
+    },
+    {
+      "palavra": "sucesso",
+      "inicio": 49.308,
+      "fim": 49.807
+    },
+    {
+      "palavra": "da",
+      "inicio": 49.842,
+      "fim": 49.923
+    },
+    {
+      "palavra": "Nike.",
+      "inicio": 50.016,
+      "fim": 50.492
+    },
+    {
+      "palavra": "E",
+      "inicio": 50.585,
+      "fim": 50.678
+    },
+    {
+      "palavra": "tudo",
+      "inicio": 50.782,
+      "fim": 50.98
+    },
+    {
+      "palavra": "começou",
+      "inicio": 51.015,
+      "fim": 51.433
+    },
+    {
+      "palavra": "no",
+      "inicio": 51.479,
+      "fim": 51.525
+    },
+    {
+      "palavra": "aparelho",
+      "inicio": 51.549,
+      "fim": 51.99
+    },
+    {
+      "palavra": "de",
+      "inicio": 52.025,
+      "fim": 52.094
+    },
+    {
+      "palavra": "waffle",
+      "inicio": 52.176,
+      "fim": 52.559
+    },
+    {
+      "palavra": "da",
+      "inicio": 52.582,
+      "fim": 52.652
+    },
+    {
+      "palavra": "esposa.",
+      "inicio": 52.686,
+      "fim": 53.429
+    },
+    {
+      "palavra": "Salva",
+      "inicio": 53.499,
+      "fim": 53.975
+    },
+    {
+      "palavra": "e",
+      "inicio": 54.045,
+      "fim": 54.114
+    },
+    {
+      "palavra": "comenta:",
+      "inicio": 54.196,
+      "fim": 54.857
+    },
+    {
+      "palavra": "qual",
+      "inicio": 54.927,
+      "fim": 55.101
+    },
+    {
+      "palavra": "empresa",
+      "inicio": 55.136,
+      "fim": 55.531
+    },
+    {
+      "palavra": "você",
+      "inicio": 55.577,
+      "fim": 55.751
+    },
+    {
+      "palavra": "quer",
+      "inicio": 55.821,
+      "fim": 55.937
+    },
+    {
+      "palavra": "ver",
+      "inicio": 56.007,
+      "fim": 56.158
+    },
+    {
+      "palavra": "aqui?",
+      "inicio": 56.227,
+      "fim": 56.703
+    }
+  ]
+}

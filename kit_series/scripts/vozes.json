@@ -1,0 +1,20 @@
+{
+  "narrador": {
+    "id": "7lu3ze7orhWaNeSPowWx",
+    "nome": "Lucas - Engaging, Captivating and Kind",
+    "modelo": "eleven_multilingual_v2",
+    "idioma": "pt",
+    "velocidade": 0.9,
+    "estabilidade": 0.45,
+    "similaridade": 0.75
+  },
+  "arthur": {
+    "id": "eTxp2FOHNjXvgZ72PPrt",
+    "nome": "Voz Arthur Chaves (clone instantâneo)",
+    "modelo": "eleven_multilingual_v2",
+    "idioma": "pt",
+    "velocidade": 1.0,
+    "estabilidade": 0.5,
+    "similaridade": 0.8
+  }
+}

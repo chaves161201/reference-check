@@ -1,0 +1,1334 @@
+[
+ {
+  "id": "01",
+  "empresa": "Xerox",
+  "principal": "Pistas",
+  "segundo": "Anônima",
+  "porque": "Feito curto e forte, marca conhecida, pistas prontas no livro",
+  "pistas_prontas_no_livro": true,
+  "feito": null
+ },
+ {
+  "id": "02",
+  "empresa": "Charles Darrow / Parker Brothers",
+  "principal": "Anônima",
+  "segundo": "Pistas",
+  "porque": "Marca muito conhecida, ideia que parece falsa, dá para contar sem citar o nome",
+  "pistas_prontas_no_livro": true,
+  "feito": null
+ },
+ {
+  "id": "03",
+  "empresa": "Philip J. Kaplan / FuckedCompany.com",
+  "principal": "Original",
+  "segundo": null,
+  "porque": "Site pouco conhecido, ninguém chuta",
+  "pistas_prontas_no_livro": true,
+  "feito": null
+ },
+ {
+  "id": "04",
+  "empresa": "Gol Linhas Aéreas",
+  "principal": "Pistas",
+  "segundo": "Anônima",
+  "porque": "Feito curto e forte, marca conhecida, pistas prontas no livro",
+  "pistas_prontas_no_livro": true,
+  "feito": null
+ },
+ {
+  "id": "05",
+  "empresa": "Nintendo",
+  "principal": "Pistas",
+  "segundo": "Anônima",
+  "porque": "Feito curto e forte, marca conhecida, pistas prontas no livro",
+  "pistas_prontas_no_livro": true,
+  "feito": "Pistas"
+ },
+ {
+  "id": "06",
+  "empresa": "Fortune Magazine / Time Inc.",
+  "principal": "Pistas",
+  "segundo": "Original",
+  "porque": "Feito curto e forte, três pistas ajudam a chutar, pistas prontas no livro",
+  "pistas_prontas_no_livro": true,
+  "feito": null
+ },
+ {
+  "id": "07",
+  "empresa": "Cadillac",
+  "principal": "Pistas",
+  "segundo": "Anônima",
+  "porque": "Feito curto e forte, marca conhecida, pistas prontas no livro",
+  "pistas_prontas_no_livro": true,
+  "feito": null
+ },
+ {
+  "id": "08",
+  "empresa": "Sony / Komashio",
+  "principal": "Pistas",
+  "segundo": "Anônima",
+  "porque": "Feito curto e forte, marca conhecida, pistas prontas no livro",
+  "pistas_prontas_no_livro": true,
+  "feito": null
+ },
+ {
+  "id": "09",
+  "empresa": "David McConnell / Avon",
+  "principal": "Anônima",
+  "segundo": "Pistas",
+  "porque": "Marca muito conhecida, ideia que parece falsa, dá para contar sem citar o nome",
+  "pistas_prontas_no_livro": true,
+  "feito": null
+ },
+ {
+  "id": "10",
+  "empresa": "Rolim Adolfo Amaro / TAM",
+  "principal": "Anônima",
+  "segundo": "Pistas",
+  "porque": "Marca muito conhecida, virada clara, dá para contar sem citar o nome",
+  "pistas_prontas_no_livro": true,
+  "feito": null
+ },
+ {
+  "id": "11",
+  "empresa": "Amazon / Jeff Bezos",
+  "principal": "Pistas",
+  "segundo": "Anônima",
+  "porque": "Feito curto e forte, marca conhecida, pistas prontas no livro",
+  "pistas_prontas_no_livro": true,
+  "feito": null
+ },
+ {
+  "id": "12",
+  "empresa": "Açúcar União",
+  "principal": "Pistas",
+  "segundo": "Anônima",
+  "porque": "Feito curto e forte, marca conhecida, pistas prontas no livro",
+  "pistas_prontas_no_livro": true,
+  "feito": null
+ },
+ {
+  "id": "13",
+  "empresa": "Swatch (General Company of Swiss Watchmaking + Societé Suisse pour l'Industrie Horlogère)",
+  "principal": "Pistas",
+  "segundo": "Anônima",
+  "porque": "Feito curto e forte, marca conhecida, pistas prontas no livro",
+  "pistas_prontas_no_livro": true,
+  "feito": null
+ },
+ {
+  "id": "14",
+  "empresa": "Richard e Maurice McDonald",
+  "principal": "Pistas",
+  "segundo": "Anônima",
+  "porque": "Feito curto e forte, marca conhecida, pistas prontas no livro",
+  "pistas_prontas_no_livro": true,
+  "feito": null
+ },
+ {
+  "id": "15",
+  "empresa": "Intel / Andy Grove e Gordon Moore",
+  "principal": "Pistas",
+  "segundo": "Anônima",
+  "porque": "Feito curto e forte, marca conhecida, pistas prontas no livro",
+  "pistas_prontas_no_livro": true,
+  "feito": null
+ },
+ {
+  "id": "16",
+  "empresa": "Miuccia Prada / Prada",
+  "principal": "Anônima",
+  "segundo": "Pistas",
+  "porque": "Marca muito conhecida, ideia que parece falsa, dá para contar sem citar o nome",
+  "pistas_prontas_no_livro": true,
+  "feito": null
+ },
+ {
+  "id": "17",
+  "empresa": "Natura",
+  "principal": "Pistas",
+  "segundo": "Anônima",
+  "porque": "Feito curto e forte, marca conhecida, pistas prontas no livro",
+  "pistas_prontas_no_livro": true,
+  "feito": null
+ },
+ {
+  "id": "18",
+  "empresa": "Reuben Mattus / Häagen-Dazs",
+  "principal": "Anônima",
+  "segundo": "Pistas",
+  "porque": "Marca muito conhecida, ideia que parece falsa, dá para contar sem citar o nome",
+  "pistas_prontas_no_livro": true,
+  "feito": "Anônima"
+ },
+ {
+  "id": "19",
+  "empresa": "Louis Réard",
+  "principal": "Original",
+  "segundo": null,
+  "porque": "A resposta é um produto (biquíni), não uma empresa",
+  "pistas_prontas_no_livro": true,
+  "feito": null
+ },
+ {
+  "id": "20",
+  "empresa": "Lacta / Leônidas da Silva (Diamante Negro)",
+  "principal": "Pistas",
+  "segundo": "Anônima",
+  "porque": "Feito curto e forte, marca conhecida, pistas prontas no livro",
+  "pistas_prontas_no_livro": true,
+  "feito": null
+ },
+ {
+  "id": "21",
+  "empresa": "Cândido Fontoura / Biotônico Fontoura",
+  "principal": "Pistas",
+  "segundo": "Original",
+  "porque": "Feito curto e forte, três pistas ajudam a chutar, pistas prontas no livro",
+  "pistas_prontas_no_livro": true,
+  "feito": null
+ },
+ {
+  "id": "22",
+  "empresa": "KLM Airlines",
+  "principal": "Pistas",
+  "segundo": "Original",
+  "porque": "Feito curto e forte, três pistas ajudam a chutar, pistas prontas no livro",
+  "pistas_prontas_no_livro": true,
+  "feito": null
+ },
+ {
+  "id": "23",
+  "empresa": "Perfumaria Stern&Cia / Eucalol",
+  "principal": "Original",
+  "segundo": null,
+  "porque": "Pouco conhecida no Brasil: ninguém chutaria, o nome é a revelação",
+  "pistas_prontas_no_livro": true,
+  "feito": null
+ },
+ {
+  "id": "24",
+  "empresa": "Lojas Clipper / João Dória (publicitário)",
+  "principal": "Original",
+  "segundo": null,
+  "porque": "A resposta é uma data (dia dos namorados)",
+  "pistas_prontas_no_livro": true,
+  "feito": null
+ },
+ {
+  "id": "25",
+  "empresa": "Brinquedos Estrela e Johnson&Johnson",
+  "principal": "Original",
+  "segundo": null,
+  "porque": "A resposta é uma data (dia das crianças)",
+  "pistas_prontas_no_livro": true,
+  "feito": null
+ },
+ {
+  "id": "26",
+  "empresa": "Inal / Olla / Agência age",
+  "principal": "Original",
+  "segundo": null,
+  "porque": "A resposta é uma data (dia do sexo), marca pouco conhecida",
+  "pistas_prontas_no_livro": true,
+  "feito": null
+ },
+ {
+  "id": "27",
+  "empresa": "Fabricante americano de pasta de dentes (não identificado)",
+  "principal": "Original",
+  "segundo": null,
+  "porque": "Fabricante nem é nomeado no livro",
+  "pistas_prontas_no_livro": true,
+  "feito": null
+ },
+ {
+  "id": "28",
+  "empresa": "General Motors + Toyota / Fábrica NUMMI (Fremont, Califórnia)",
+  "principal": "Original",
+  "segundo": "Pistas",
+  "porque": "Conhecida pela metade do público: adivinhar é difícil, melhor contar com o nome",
+  "pistas_prontas_no_livro": true,
+  "feito": null
+ },
+ {
+  "id": "29",
+  "empresa": "Airbus (Aerospatiale + Daimer-Benz Aerospace + Casa + British Aerospace)",
+  "principal": "Pistas",
+  "segundo": "Anônima",
+  "porque": "Feito curto e forte, marca conhecida, pistas prontas no livro",
+  "pistas_prontas_no_livro": true,
+  "feito": null
+ },
+ {
+  "id": "30",
+  "empresa": "Target",
+  "principal": "Pistas",
+  "segundo": "Original",
+  "porque": "Feito curto e forte, três pistas ajudam a chutar, pistas prontas no livro",
+  "pistas_prontas_no_livro": true,
+  "feito": null
+ },
+ {
+  "id": "31",
+  "empresa": "Disney",
+  "principal": "Anônima",
+  "segundo": "Original",
+  "porque": "Marca muito conhecida, virada clara, material de sobra para 1 min",
+  "pistas_prontas_no_livro": true,
+  "feito": null
+ },
+ {
+  "id": "32",
+  "empresa": "Apple / Steve Jobs",
+  "principal": "Anônima",
+  "segundo": "Original",
+  "porque": "Marca muito conhecida, virada clara, muito material para 1 min",
+  "pistas_prontas_no_livro": true,
+  "feito": null
+ },
+ {
+  "id": "33",
+  "empresa": "Charles Lazarus / Toys \"R\" Us",
+  "principal": "Pistas",
+  "segundo": "Original",
+  "porque": "Feito curto e forte, três pistas ajudam a chutar, pistas prontas no livro",
+  "pistas_prontas_no_livro": true,
+  "feito": null
+ },
+ {
+  "id": "34",
+  "empresa": "Samuel Klein / Casas Bahia",
+  "principal": "Anônima",
+  "segundo": "Original",
+  "porque": "Marca muito conhecida, virada clara, muito material para 1 min",
+  "pistas_prontas_no_livro": true,
+  "feito": null
+ },
+ {
+  "id": "35",
+  "empresa": "Honda",
+  "principal": "Anônima",
+  "segundo": "Pistas",
+  "porque": "Marca muito conhecida, ideia que parece falsa, material de sobra para 1 min",
+  "pistas_prontas_no_livro": true,
+  "feito": null
+ },
+ {
+  "id": "36",
+  "empresa": "Richard Blychenden",
+  "principal": "Original",
+  "segundo": null,
+  "porque": "A resposta é uma bebida/inventor, não uma empresa",
+  "pistas_prontas_no_livro": true,
+  "feito": null
+ },
+ {
+  "id": "37",
+  "empresa": "Levi Strauss",
+  "principal": "Anônima",
+  "segundo": "Original",
+  "porque": "Marca muito conhecida, ideia que parece falsa, muito material para 1 min",
+  "pistas_prontas_no_livro": true,
+  "feito": null
+ },
+ {
+  "id": "38",
+  "empresa": "Max Factor",
+  "principal": "Original",
+  "segundo": "Pistas",
+  "porque": "Conhecida pela metade do público: adivinhar é difícil, melhor contar com o nome",
+  "pistas_prontas_no_livro": true,
+  "feito": null
+ },
+ {
+  "id": "39",
+  "empresa": "Anita e Gordon Roddick / The Body Shop",
+  "principal": "Original",
+  "segundo": "Pistas",
+  "porque": "História de valores e contexto (the body shop)",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "40",
+  "empresa": "Victorinox",
+  "principal": "Pistas",
+  "segundo": "Original",
+  "porque": "Feito curto e forte, três pistas ajudam a chutar, pistas prontas no livro",
+  "pistas_prontas_no_livro": true,
+  "feito": null
+ },
+ {
+  "id": "41",
+  "empresa": "Procter & Gamble",
+  "principal": "Original",
+  "segundo": "Pistas",
+  "porque": "Conhecida pela metade do público: adivinhar é difícil, melhor contar com o nome",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "42",
+  "empresa": "Harley-Davidson / Vaughn Beals",
+  "principal": "Anônima",
+  "segundo": "Pistas",
+  "porque": "Marca muito conhecida, virada clara, muito material para 1 min",
+  "pistas_prontas_no_livro": true,
+  "feito": null
+ },
+ {
+  "id": "43",
+  "empresa": "William Russell / Wham-o Company",
+  "principal": "Anônima",
+  "segundo": "Pistas",
+  "porque": "Marca muito conhecida, ideia que parece falsa, dá para contar sem citar o nome",
+  "pistas_prontas_no_livro": true,
+  "feito": null
+ },
+ {
+  "id": "44",
+  "empresa": "Virgin Atlantic",
+  "principal": "Original",
+  "segundo": "Pistas",
+  "porque": "Conhecida pela metade do público: adivinhar é difícil, melhor contar com o nome",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "45",
+  "empresa": "McDonald's / Ray Kroc / Harry Sonneborn",
+  "principal": "Anônima",
+  "segundo": "Original",
+  "porque": "Marca muito conhecida, ideia que parece falsa, muito material para 1 min",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "46",
+  "empresa": "Roberto Sampaio Ferreira / Bombril",
+  "principal": "Anônima",
+  "segundo": "Original",
+  "porque": "Marca muito conhecida, ideia que parece falsa, muito material para 1 min",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "47",
+  "empresa": "Miguel Krigsner / O Boticário",
+  "principal": "Anônima",
+  "segundo": "Original",
+  "porque": "Marca muito conhecida, virada clara, muito material para 1 min",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "48",
+  "empresa": "Luiza Helena Rodrigues / Magazine Luiza",
+  "principal": "Anônima",
+  "segundo": "Original",
+  "porque": "Marca muito conhecida, ideia que parece falsa, material de sobra para 1 min",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "49",
+  "empresa": "Luís Carlos Batista / Insinuante",
+  "principal": "Original",
+  "segundo": "Pistas",
+  "porque": "Conhecida pela metade do público: adivinhar é difícil, melhor contar com o nome",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "50",
+  "empresa": "CSN / Daniel Cohen / Breathe Right",
+  "principal": "Original",
+  "segundo": null,
+  "porque": "Pouco conhecida no Brasil: ninguém chutaria, o nome é a revelação",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "51",
+  "empresa": "McDonald's / Willard Scott",
+  "principal": "Anônima",
+  "segundo": "Original",
+  "porque": "Marca muito conhecida, ideia que parece falsa, muito material para 1 min",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "52",
+  "empresa": "Thomas Sullivan",
+  "principal": "Original",
+  "segundo": null,
+  "porque": "A resposta é uma invenção (saquinho de chá)",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "53",
+  "empresa": "Leon e Max Feffer / Suzano Papel e Celulose",
+  "principal": "Original",
+  "segundo": "Pistas",
+  "porque": "Conhecida pela metade do público: adivinhar é difícil, melhor contar com o nome",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "54",
+  "empresa": "Coca-Cola / filial alemã",
+  "principal": "Anônima",
+  "segundo": "Original",
+  "porque": "Marca muito conhecida, ideia que parece falsa, material de sobra para 1 min",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "55",
+  "empresa": "Harry Selfridge / Marshall Fields / Selfridges",
+  "principal": "Original",
+  "segundo": null,
+  "porque": "Pouco conhecida no Brasil: ninguém chutaria, o nome é a revelação",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "56",
+  "empresa": "Soraya Bittencourt / Microsoft / Expedia",
+  "principal": "Original",
+  "segundo": "Pistas",
+  "porque": "Conhecida pela metade do público: adivinhar é difícil, melhor contar com o nome e história longa",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "57",
+  "empresa": "3M / assistente de laboratório",
+  "principal": "Pistas",
+  "segundo": "Original",
+  "porque": "Feito curto e forte, três pistas ajudam a chutar, pistas precisam ser reescritas",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "58",
+  "empresa": "John Dickson / Henkel",
+  "principal": "Original",
+  "segundo": "Pistas",
+  "porque": "Conhecida pela metade do público: adivinhar é difícil, melhor contar com o nome e história longa",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "59",
+  "empresa": "Spencer Silver / Art Fry / 3M",
+  "principal": "Anônima",
+  "segundo": "Original",
+  "porque": "Marca muito conhecida, ideia que parece falsa, muito material para 1 min",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "60",
+  "empresa": "Delta Air Lines",
+  "principal": "Original",
+  "segundo": "Pistas",
+  "porque": "Crise de reputação (delta), precisa de contexto",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "61",
+  "empresa": "Earl Silas Tupper / Du Pont / Tupperware",
+  "principal": "Anônima",
+  "segundo": "Original",
+  "porque": "Marca muito conhecida, ideia que parece falsa, muito material para 1 min",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "62",
+  "empresa": "Alfred Nobel / Prêmio Nobel",
+  "principal": "Original",
+  "segundo": null,
+  "porque": "A resposta é um prêmio e uma pessoa (nobel)",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "63",
+  "empresa": "Procter & Gamble / Ivory Soap",
+  "principal": "Original",
+  "segundo": "Pistas",
+  "porque": "Conhecida pela metade do público: adivinhar é difícil, melhor contar com o nome e história longa",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "64",
+  "empresa": "Albino Ongaratto / Fogo de Chão",
+  "principal": "Original",
+  "segundo": null,
+  "porque": "A resposta é um sistema (rodízio), história de pessoa",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "65",
+  "empresa": "Root Glass Company / Coca-Cola",
+  "principal": "Anônima",
+  "segundo": "Original",
+  "porque": "Marca muito conhecida, ideia que parece falsa, muito material para 1 min",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "66",
+  "empresa": "Alexander Fleming",
+  "principal": "Original",
+  "segundo": null,
+  "porque": "A resposta é uma descoberta e um cientista (fleming)",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "67",
+  "empresa": "Jean Carruthers / Alastair Carruthers / Botox",
+  "principal": "Anônima",
+  "segundo": "Original",
+  "porque": "Marca muito conhecida, ideia que parece falsa, muito material para 1 min",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "68",
+  "empresa": "Pfizer / Viagra",
+  "principal": "Anônima",
+  "segundo": "Pistas",
+  "porque": "Marca muito conhecida, ideia que parece falsa, dá para contar sem citar o nome",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "69",
+  "empresa": "Samsung",
+  "principal": "Anônima",
+  "segundo": "Original",
+  "porque": "Marca muito conhecida, ideia que parece falsa, material de sobra para 1 min",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "70",
+  "empresa": "Coca-Cola / Douglas Ivester / Revista Veja",
+  "principal": "Original",
+  "segundo": null,
+  "porque": "Crise de reputação longa, precisa de contexto",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "71",
+  "empresa": "Paulo Fabra / Sérgio Cassettari / Protec Bag",
+  "principal": "Original",
+  "segundo": "Pistas",
+  "porque": "Conhecida pela metade do público: adivinhar é difícil, melhor contar com o nome e história longa",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "72",
+  "empresa": "Charles Wilson / Holiday Inn",
+  "principal": "Anônima",
+  "segundo": "Original",
+  "porque": "Marca muito conhecida, ideia que parece falsa, material de sobra para 1 min",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "73",
+  "empresa": "King Camp Gillette / Gillette",
+  "principal": "Anônima",
+  "segundo": "Original",
+  "porque": "Marca muito conhecida, ideia que parece falsa, muito material para 1 min",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "74",
+  "empresa": "Frank MacNamara / Diners Club",
+  "principal": "Original",
+  "segundo": "Pistas",
+  "porque": "Conhecida pela metade do público: adivinhar é difícil, melhor contar com o nome e história longa",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "75",
+  "empresa": "Nina e Tim Zagat / Zagat Guide",
+  "principal": "Original",
+  "segundo": "Pistas",
+  "porque": "Conhecida pela metade do público: adivinhar é difícil, melhor contar com o nome e história longa",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "76",
+  "empresa": "Melitta Bentz / Melitta",
+  "principal": "Anônima",
+  "segundo": "Pistas",
+  "porque": "Marca muito conhecida, ideia que parece falsa, material de sobra para 1 min",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "77",
+  "empresa": "Jerry Baldwin, Gordon Bowker, Zev Siegl / Starbucks",
+  "principal": "Anônima",
+  "segundo": "Original",
+  "porque": "Marca muito conhecida, ideia que parece falsa, muito material para 1 min",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "78",
+  "empresa": "Hugh Hefner / Playboy",
+  "principal": "Anônima",
+  "segundo": "Original",
+  "porque": "Marca muito conhecida, ideia que parece falsa, muito material para 1 min",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "79",
+  "empresa": "Assistente anônimo / Revista Fortune",
+  "principal": "Original",
+  "segundo": "Pistas",
+  "porque": "Conhecida pela metade do público: adivinhar é difícil, melhor contar com o nome",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "80",
+  "empresa": "Leslie Wexner / Victoria's Secret",
+  "principal": "Anônima",
+  "segundo": "Original",
+  "porque": "Marca muito conhecida, ideia que parece falsa, muito material para 1 min",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "81",
+  "empresa": "José Carlos Fontes / Atualiza",
+  "principal": "Original",
+  "segundo": "Pistas",
+  "porque": "Conhecida pela metade do público: adivinhar é difícil, melhor contar com o nome",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "82",
+  "empresa": "Bette Graham / Liquid Paper (Mistake Out Company)",
+  "principal": "Anônima",
+  "segundo": "Original",
+  "porque": "Marca muito conhecida, ideia que parece falsa, muito material para 1 min",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "83",
+  "empresa": "Chester Carlson / Xerox (Haloid Company)",
+  "principal": "Anônima",
+  "segundo": "Original",
+  "porque": "Marca muito conhecida, ideia que parece falsa, muito material para 1 min",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "84",
+  "empresa": "László Biró / Marcel Bich / Bic",
+  "principal": "Anônima",
+  "segundo": "Original",
+  "porque": "Marca muito conhecida, ideia que parece falsa, muito material para 1 min",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "85",
+  "empresa": "Ford",
+  "principal": "Anônima",
+  "segundo": "Pistas",
+  "porque": "Marca muito conhecida, virada clara, muito material para 1 min",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "86",
+  "empresa": "Toyota",
+  "principal": "Anônima",
+  "segundo": "Original",
+  "porque": "Marca muito conhecida, virada clara, muito material para 1 min",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "87",
+  "empresa": "Hugh Moore / Dixie Cup",
+  "principal": "Original",
+  "segundo": "Pistas",
+  "porque": "Conhecida pela metade do público: adivinhar é difícil, melhor contar com o nome e história longa",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "88",
+  "empresa": "Kimberly-Clark / Kleenex",
+  "principal": "Anônima",
+  "segundo": "Original",
+  "porque": "Marca muito conhecida, ideia que parece falsa, muito material para 1 min",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "89",
+  "empresa": "Chad Hurley e Steven Chen / YouTube",
+  "principal": "Anônima",
+  "segundo": "Pistas",
+  "porque": "Marca muito conhecida, ideia que parece falsa, dá para contar sem citar o nome",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "90",
+  "empresa": "Starbucks / Howard Schultz",
+  "principal": "Anônima",
+  "segundo": "Pistas",
+  "porque": "Marca muito conhecida, ideia que parece falsa, material de sobra para 1 min",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "91",
+  "empresa": "Steve Jobs / Apple / Pixar / NeXT",
+  "principal": "Anônima",
+  "segundo": "Original",
+  "porque": "Marca muito conhecida, virada clara, muito material para 1 min",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "92",
+  "empresa": "J.K. Rowling / Harry Potter",
+  "principal": "Original",
+  "segundo": null,
+  "porque": "A resposta é uma autora e um livro (harry potter)",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "93",
+  "empresa": "Henry Ford / Ford Motor Company",
+  "principal": "Anônima",
+  "segundo": "Pistas",
+  "porque": "Marca muito conhecida, ideia que parece falsa, dá para contar sem citar o nome",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "94",
+  "empresa": "Ruth Handler / Barbie / Mattel",
+  "principal": "Anônima",
+  "segundo": "Original",
+  "porque": "Marca muito conhecida, virada clara, muito material para 1 min",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "95",
+  "empresa": "Bill Bowerman e Phil Knight / Nike",
+  "principal": "Anônima",
+  "segundo": "Original",
+  "porque": "Marca muito conhecida, ideia que parece falsa, muito material para 1 min",
+  "pistas_prontas_no_livro": false,
+  "feito": "Original"
+ },
+ {
+  "id": "96",
+  "empresa": "Alpargatas / Havaianas",
+  "principal": "Pistas",
+  "segundo": "Anônima",
+  "porque": "Feito curto e forte, marca conhecida, pistas precisam ser reescritas",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "97",
+  "empresa": "Joshua Lionel / Lionel Manufacturing Company",
+  "principal": "Original",
+  "segundo": null,
+  "porque": "Pouco conhecida no Brasil: ninguém chutaria, o nome é a revelação",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "98",
+  "empresa": "Richard James / Slinky",
+  "principal": "Original",
+  "segundo": "Pistas",
+  "porque": "Conhecida pela metade do público: adivinhar é difícil, melhor contar com o nome",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "99",
+  "empresa": "Percy Spencer / Raytheon / Forno de Microondas",
+  "principal": "Original",
+  "segundo": null,
+  "porque": "A resposta é uma invenção (micro-ondas)",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "100",
+  "empresa": "Howard Schultz / Starbucks / Hammarplast",
+  "principal": "Anônima",
+  "segundo": "Original",
+  "porque": "Marca muito conhecida, ideia que parece falsa, muito material para 1 min",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "101",
+  "empresa": "Warren Avis / Avis Rent A Car System",
+  "principal": "Pistas",
+  "segundo": "Original",
+  "porque": "Feito curto e forte, três pistas ajudam a chutar, pistas precisam ser reescritas",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "102",
+  "empresa": "Salim Mattar / Localiza Rent a Car",
+  "principal": "Anônima",
+  "segundo": "Original",
+  "porque": "Marca muito conhecida, virada clara, muito material para 1 min",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "103",
+  "empresa": "Adriano Sabino / Toy Power",
+  "principal": "Original",
+  "segundo": null,
+  "porque": "Produto genérico (macarrão de piscina) e história de pessoa",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "104",
+  "empresa": "George de Mestral / Velcro",
+  "principal": "Anônima",
+  "segundo": "Pistas",
+  "porque": "Marca muito conhecida, ideia que parece falsa, dá para contar sem citar o nome",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "105",
+  "empresa": "Jean René Lacoste / Lacoste",
+  "principal": "Anônima",
+  "segundo": "Original",
+  "porque": "Marca muito conhecida, ideia que parece falsa, material de sobra para 1 min",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "106",
+  "empresa": "Horace Wells / Anestesia / Óxido Nitroso",
+  "principal": "Original",
+  "segundo": null,
+  "porque": "A resposta é uma descoberta (anestesia)",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "107",
+  "empresa": "Thomas Adams / Goma de Mascar",
+  "principal": "Original",
+  "segundo": null,
+  "porque": "A resposta é uma invenção (goma de mascar)",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "108",
+  "empresa": "Clarence Birdseye / General Seafoods (Bird's Eye)",
+  "principal": "Original",
+  "segundo": null,
+  "porque": "Pouco conhecida no Brasil: ninguém chutaria, o nome é a revelação",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "109",
+  "empresa": "Hub Beardsley / Alka-Seltzer",
+  "principal": "Anônima",
+  "segundo": "Pistas",
+  "porque": "Marca muito conhecida, ideia que parece falsa, material de sobra para 1 min",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "110",
+  "empresa": "Louis Vuitton",
+  "principal": "Anônima",
+  "segundo": "Original",
+  "porque": "Marca muito conhecida, ideia que parece falsa, muito material para 1 min",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "111",
+  "empresa": "Karl Elsener / Victorinox",
+  "principal": "Anônima",
+  "segundo": "Pistas",
+  "porque": "Marca muito conhecida, ideia que parece falsa, material de sobra para 1 min",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "112",
+  "empresa": "Bill Gates / Paul Allen / Microsoft",
+  "principal": "Anônima",
+  "segundo": "Original",
+  "porque": "Marca muito conhecida, ideia que parece falsa, muito material para 1 min",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "113",
+  "empresa": "Theodore Roosevelt / Urso de Pelúcia (Teddy Bear)",
+  "principal": "Original",
+  "segundo": null,
+  "porque": "A resposta é um produto genérico (ursinho de pelúcia)",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "114",
+  "empresa": "Max Huber / La Mer",
+  "principal": "Original",
+  "segundo": "Pistas",
+  "porque": "Conhecida pela metade do público: adivinhar é difícil, melhor contar com o nome",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "115",
+  "empresa": "Família Jacuzzi",
+  "principal": "Anônima",
+  "segundo": "Pistas",
+  "porque": "Marca muito conhecida, ideia que parece falsa, material de sobra para 1 min",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "116",
+  "empresa": "Alintor Fiorenzano / Sterilair / Yashica",
+  "principal": "Original",
+  "segundo": "Pistas",
+  "porque": "Conhecida pela metade do público: adivinhar é difícil, melhor contar com o nome e história longa",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "117",
+  "empresa": "Asa Griggs Candler / Coca-Cola Company",
+  "principal": "Anônima",
+  "segundo": "Pistas",
+  "porque": "Marca muito conhecida, ideia que parece falsa, material de sobra para 1 min",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "118",
+  "empresa": "Dona Jolinda / APAE (Associação de Pais e Amigos dos Excepcionais)",
+  "principal": "Original",
+  "segundo": null,
+  "porque": "A resposta é uma instituição (apae), história emocional longa",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "119",
+  "empresa": "Antônio / Habib's",
+  "principal": "Anônima",
+  "segundo": "Original",
+  "porque": "Marca muito conhecida, virada clara, muito material para 1 min",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "120",
+  "empresa": "Dr. Robert Cade / Gatorade / Florida Gators",
+  "principal": "Anônima",
+  "segundo": "Original",
+  "porque": "Marca muito conhecida, ideia que parece falsa, muito material para 1 min",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "121",
+  "empresa": "Luiz Eduardo Falco / TAM",
+  "principal": "Original",
+  "segundo": null,
+  "porque": "Crise de reputação longa (acidente), precisa de contexto e do nome",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "122",
+  "empresa": "Joseph Pilates / Studio Pilates",
+  "principal": "Original",
+  "segundo": null,
+  "porque": "A resposta é um método e uma pessoa (pilates)",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "123",
+  "empresa": "Robert Woodruff / Coca-Cola / Eisenhower",
+  "principal": "Anônima",
+  "segundo": "Original",
+  "porque": "Marca muito conhecida, ideia que parece falsa, muito material para 1 min",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "124",
+  "empresa": "Enrico Piaggio / Vespa",
+  "principal": "Anônima",
+  "segundo": "Pistas",
+  "porque": "Marca muito conhecida, ideia que parece falsa, muito material para 1 min",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "125",
+  "empresa": "Ford / Willis / Jeep",
+  "principal": "Pistas",
+  "segundo": "Anônima",
+  "porque": "Feito curto e forte, marca conhecida, pistas precisam ser reescritas",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "126",
+  "empresa": "Vladimir Gnezdilov / Pax",
+  "principal": "Original",
+  "segundo": null,
+  "porque": "Pouco conhecida no Brasil: ninguém chutaria, o nome é a revelação",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "127",
+  "empresa": "Francisco de Assis Chateaubriand (Chatô) / MASP",
+  "principal": "Original",
+  "segundo": null,
+  "porque": "A resposta é um museu (masp), história de pessoa",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "128",
+  "empresa": "Michelangelo Buonarroti",
+  "principal": "Original",
+  "segundo": null,
+  "porque": "A resposta é uma obra e um artista (capela sistina)",
+  "pistas_prontas_no_livro": true,
+  "feito": null
+ },
+ {
+  "id": "129",
+  "empresa": "Walt Disney / Mickey Mouse",
+  "principal": "Anônima",
+  "segundo": "Original",
+  "porque": "Marca muito conhecida, virada clara, material de sobra para 1 min",
+  "pistas_prontas_no_livro": true,
+  "feito": null
+ },
+ {
+  "id": "130",
+  "empresa": "Isael Pinto / General Brands / Camp vs. Philip Morris / Tang",
+  "principal": "Original",
+  "segundo": "Pistas",
+  "porque": "Conhecida pela metade do público: adivinhar é difícil, melhor contar com o nome",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "131",
+  "empresa": "Alan Webber e Bill Taylor / Fast Company",
+  "principal": "Original",
+  "segundo": "Pistas",
+  "porque": "Conhecida pela metade do público: adivinhar é difícil, melhor contar com o nome",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "132",
+  "empresa": "Ferrucio Lamborghini / Ferrari (Enzo Ferrari)",
+  "principal": "Anônima",
+  "segundo": "Pistas",
+  "porque": "Marca muito conhecida, virada clara, material de sobra para 1 min",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "133",
+  "empresa": "Jacob Davis e Levi Strauss",
+  "principal": "Anônima",
+  "segundo": "Pistas",
+  "porque": "Marca muito conhecida, ideia que parece falsa, material de sobra para 1 min",
+  "pistas_prontas_no_livro": true,
+  "feito": null
+ },
+ {
+  "id": "134",
+  "empresa": "George Crum (chef) / Cornelius Vanderbilt",
+  "principal": "Original",
+  "segundo": null,
+  "porque": "A resposta é um alimento e um chef (batata chips)",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "135",
+  "empresa": "TAM / Comandante Rolim",
+  "principal": "Anônima",
+  "segundo": "Pistas",
+  "porque": "Marca muito conhecida, virada clara, dá para contar sem citar o nome",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "136",
+  "empresa": "Sony / Akio Morita",
+  "principal": "Anônima",
+  "segundo": "Pistas",
+  "porque": "Marca muito conhecida, virada clara, material de sobra para 1 min",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "137",
+  "empresa": "Coca-Cola Company",
+  "principal": "Anônima",
+  "segundo": "Pistas",
+  "porque": "Marca muito conhecida, virada clara, dá para contar sem citar o nome",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "138",
+  "empresa": "Harvey Ball / Smiley Face",
+  "principal": "Original",
+  "segundo": null,
+  "porque": "A resposta é um símbolo (smiley), história de artista",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "139",
+  "empresa": "Toyota Motor",
+  "principal": "Anônima",
+  "segundo": "Original",
+  "porque": "Marca muito conhecida, virada clara, material de sobra para 1 min",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "140",
+  "empresa": "Lee Iacocca / Chrysler / Ford",
+  "principal": "Original",
+  "segundo": "Pistas",
+  "porque": "Conhecida pela metade do público: adivinhar é difícil, melhor contar com o nome e história longa",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "141",
+  "empresa": "Steve Jobs / Apple / Michael Dell",
+  "principal": "Anônima",
+  "segundo": "Pistas",
+  "porque": "Marca muito conhecida, virada clara, material de sobra para 1 min",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "142",
+  "empresa": "Sadia / Transbrasil / Família Fontana",
+  "principal": "Anônima",
+  "segundo": "Original",
+  "porque": "Marca muito conhecida, ideia que parece falsa, material de sobra para 1 min",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "143",
+  "empresa": "Steve Jobs / Apple / iTunes",
+  "principal": "Anônima",
+  "segundo": "Original",
+  "porque": "Marca muito conhecida, virada clara, muito material para 1 min",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "144",
+  "empresa": "Bill Gates / Microsoft / IBM",
+  "principal": "Anônima",
+  "segundo": "Original",
+  "porque": "Marca muito conhecida, ideia que parece falsa, muito material para 1 min",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "145",
+  "empresa": "Edson Bueno / Amil / Casa de Saúde São José",
+  "principal": "Anônima",
+  "segundo": "Pistas",
+  "porque": "Marca muito conhecida, virada clara, material de sobra para 1 min",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "146",
+  "empresa": "Lucky Strike / Edward Bernays / British American Tobacco",
+  "principal": "Original",
+  "segundo": "Pistas",
+  "porque": "Conhecida pela metade do público: adivinhar é difícil, melhor contar com o nome e história longa",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "147",
+  "empresa": "Toyota / Lexus",
+  "principal": "Anônima",
+  "segundo": "Original",
+  "porque": "Marca muito conhecida, virada clara, muito material para 1 min",
+  "pistas_prontas_no_livro": false,
+  "feito": null
+ },
+ {
+  "id": "148",
+  "empresa": "Empresa japonesa de alimentos infantis (não identificada no livro)",
+  "principal": "Original",
+  "segundo": null,
+  "porque": "Empresa japonesa sem nome no livro",
+  "pistas_prontas_no_livro": true,
+  "feito": null
+ }
+]

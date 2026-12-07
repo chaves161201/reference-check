@@ -1,0 +1,57 @@
+# Prompt para o Gaio IA: automação do post da Häagen-Dazs
+
+Onde colar: Automações > Criar automação > "Criar com o Gaio IA".
+Depois de montar, conferir os 6 itens da lista no fim antes de publicar.
+
+---
+
+Crie uma automação de comentário para Instagram chamada "Häagen-Dazs Anônima".
+
+GATILHO
+- Evento: comentário no Feed ou Reels.
+- Vale só para um post específico: o Reels da Häagen-Dazs (legenda começa com "Um imigrante inventou uma palavra e mudou o destino do negócio dele."). Me mostre a lista de posts para eu escolher.
+- Condição: qualquer comentário (qualquer palavra-chave). Não filtre por palavra.
+
+RESPOSTA PÚBLICA NO COMENTÁRIO
+Crie um grupo de respostas chamado "Olha o direct" com estas 9 variações, exatamente como escritas:
+1. Te mandei no direct! 📩
+2. Olha seu direct, a resposta já está lá! 👀
+3. Confere o direct, mandei pra você! 📬
+4. Resposta enviada no seu direct! 🎯
+5. Dá uma olhada no direct, já te respondi! 😉
+6. Mandei a resposta no direct, vai lá ver! 🔥
+7. Seu direct já tem a resposta! 📩
+8. Direct enviado! Vai lá conferir 👀
+9. Corre no direct, te contei tudo! 🏃
+
+FLUXO
+1. Condicional: se o contato já tem a etiqueta "haagen-respondido", encerre sem enviar nada. Se não tem, siga.
+2. Envie UMA mensagem, sem botão e sem link, com este texto, sem mudar nenhuma palavra:
+
+Era a Häagen-Dazs! 🍦
+
+E aqui vai a curiosidade: o nome não significa absolutamente nada em dinamarquês! Foi inventado por Reuben Mattus, em 1961, enquanto buscava um nome que soasse europeu e sofisticado.
+
+Agora que você já sabe, compartilhe essa história com aquele amigo que também não fazia ideia e siga para mais desafios. Até a próxima!
+
+3. Depois da mensagem, adicione a etiqueta "haagen-respondido" ao contato.
+
+REGRAS
+- Não coloque nenhum link nem botão.
+- Só uma mensagem no direct (o Instagram só libera uma depois de um comentário).
+- Ignore comentários feitos pela própria conta.
+- Tom: direto e simples, sem inventar nenhum texto além do que escrevi aqui.
+
+Quando terminar, rode a validação, me mostre os avisos e só publique depois que eu confirmar.
+
+---
+
+## Conferir antes de publicar (5 itens)
+1. Gatilho é "Comentário no Feed ou Reels" e o post escolhido é o da Häagen (não "Qualquer post").
+2. Condição está em "Qualquer palavra-chave".
+3. O grupo "Olha o direct" tem as 9 respostas.
+4. Só existe UMA mensagem, sem botão, idêntica ao texto acima.
+5. A etiqueta "haagen-respondido" é adicionada depois da mensagem.
+
+## Como testar
+Depois de publicar, comente no post com OUTRA conta do Instagram (a Gaio ignora comentários do próprio perfil). Deve chegar no direct dessa conta a resposta completa. E uma resposta pública deve aparecer sob o comentário. Comentários feitos antes de publicar a automação não recebem nada.

@@ -1,0 +1,45 @@
+{
+  "etapas": [
+    "roteiro",
+    "storyboard",
+    "legenda",
+    "previa",
+    "final",
+    "postado"
+  ],
+  "producao": [
+    {
+      "id": "18",
+      "empresa": "Häagen-Dazs",
+      "formatos": {
+        "anonima": {
+          "etapa": "final",
+          "obs": "Versão final entregue em out/anonima/: anonima_ep18.mp4, capa no modelo V1 (cena da sorveteria, pista 'O sorvete dinamarquês'), capa na grade 4:5 e anonima_ep18_roteiro.md (com legenda do post e resposta do direct). Em Aprovados no Drive para o teste do Muse.",
+          "capa_pista": "O sorvete dinamarquês"
+        }
+      }
+    },
+    {
+      "id": "05",
+      "empresa": "Nintendo",
+      "formatos": {
+        "pistas": {
+          "etapa": "final",
+          "feito": "Todo mundo abandonou esse mercado. Ela entrou e ficou com 80% dele.",
+          "obs": "Versão final entregue na pasta Chuta a Empresa/Nintendo_Pistas do Drive: 5 slides 1080x1350 (o slide 1 é a capa), legenda do post (opção B) e resposta do direct em 2 mensagens com a história completa. Falta o usuário publicar. Postar o Pistas antes do Original da Nintendo."
+        }
+      }
+    },
+    {
+      "id": "95",
+      "empresa": "Nike",
+      "formatos": {
+        "original": {
+          "etapa": "final",
+          "capa_pista": "Nike e o waffle",
+          "obs": "Versão final: vídeo 1:02 (out/original/original_nike.mp4, voz Lucas, 157 palavras), capa (original_nike_capa.png e _capa_grade.png) e legenda opção A. Capa e legenda no Drive em Chuta a Empresa/Nike_Original; o vídeo o usuário sobe na mão. Falta o usuário publicar. Postar o Pistas da Nintendo e a Anônima antes não se aplica aqui: a Nike só tem o Original por enquanto."
+        }
+      }
+    }
+  ]
+}
