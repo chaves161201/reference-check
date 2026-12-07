@@ -30,6 +30,7 @@ Ordem de postagem: os formatos de adivinhar (Anônima, Real ou Falsa, Pistas) sa
 - Formato Reels: proporção 9:16, 1080x1920 px (tela cheia), 30 fps.
 - Duração: todos os vídeos têm 1,02 min (1:02, 62 s), sem exceção. A narração, gancho incluído, termina perto de 56,7 s, seguida de 0,8 s + 4,5 s de card final.
 - Narração em 3ª pessoa, no passado, números sempre em algarismos, inclusive anos (ex.: 1961, 30 anos, 50 países). A voz lê certo, testado com 1961. Cerca de 150 a 165 palavras, gancho incluído (medido com a voz Lucas a 0,9; confirmar no primeiro roteiro real).
+- Cadência da voz: usar conectivos na parte descritiva (abertura e contexto), como "No início dos anos 60, em Nova York, um imigrante fazia...". Frase curta e seca só nas viradas, como "Era a origem dele." e "Fez o contrário.". Fragmentos soltos tipo "Anos 60, Nova York." saem picotados na voz.
 - Variar fórmulas e vocabulário entre episódios, exceto o gancho (ver "Gancho e capa fixos").
 - Estilo: história ilustrada com personagens animados e cenários coloridos (ilustração plana feita no Remotion). Legenda em Oswald, palavras de destaque em amarelo #FFE135. Sem música de terceiros.
 - Um plano por frase. Efeitos só de `public/sfx/`.
