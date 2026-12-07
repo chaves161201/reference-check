@@ -61,8 +61,8 @@ Ordem de postagem: os formatos de adivinhar (Anônima, Real ou Falsa, Pistas) sa
 
 ## Voz (ElevenLabs)
 
-- Voz final dos vídeos: a do Arthur (clone instantâneo, voice ID `eTxp2FOHNjXvgZ72PPrt`, em `scripts/vozes.json` como `arthur`). A clonagem direta soou robótica, então o fluxo é em 2 passos: (1) gerar a narração com o Lucas (ritmo aprovado) com `vozes.mjs`, (2) converter o timbre para a voz do Arthur com `NODE_USE_ENV_PROXY=1 node scripts/converter.mjs <lucas.mp3> <saida.mp3>` (speech-to-speech, mantém ritmo e duração). A saída substitui `public/voz/<formato>_epN.mp3`; os tempos das palavras (json) continuam os da geração com o Lucas.
-- Narrador base: Lucas (Engaging, Captivating and Kind), voice ID `7lu3ze7orhWaNeSPowWx`, velocidade 0,9, modelo `eleven_multilingual_v2`. Tudo em `scripts/vozes.json`. O `vozes.mjs` aceita VOZ, VELOCIDADE, ESTABILIDADE, SIMILARIDADE, ESTILO e MODELO por variável de ambiente, para testes.
+- Voz final dos vídeos: Lucas, direto do `vozes.mjs`. A voz clonada do Arthur (`arthur` em `scripts/vozes.json`, conversão com `scripts/converter.mjs`) foi testada e o usuário preferiu o Lucas. Fica disponível, mas não é a padrão.
+- Narrador: Lucas (Engaging, Captivating and Kind), voice ID `7lu3ze7orhWaNeSPowWx`, velocidade 0,9, modelo `eleven_multilingual_v2`. Tudo em `scripts/vozes.json`. O `vozes.mjs` aceita VOZ, VELOCIDADE, ESTABILIDADE, SIMILARIDADE, ESTILO e MODELO por variável de ambiente, para testes.
 - Plano Starter (40 mil caracteres por mês, uso comercial liberado). Um vídeo gasta uns 1.000 a 1.200 caracteres.
 - `NODE_USE_ENV_PROXY=1 node scripts/vozes.mjs roteiros/<formato>_epN-falas.txt <formato>_epN` gera `public/voz/<formato>_epN.mp3` e `src/data/<formato>_epN.json` (tempo de cada palavra, lido da própria voz, serve de base para a legenda da tela).
 - Arquivo de falas: uma linha só, `NARRADOR: <narração inteira>`.
