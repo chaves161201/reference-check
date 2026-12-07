@@ -69,6 +69,12 @@ Ordem de postagem: os formatos de adivinhar (Anônima, Real ou Falsa, Pistas) sa
 - Chave: na sessão na nuvem o proxy injeta a chave, não precisa de `.env`. Fora dela, usar `node --env-file=.env` com `ELEVENLABS_API_KEY`. Nunca abrir nem mostrar a chave.
 - Ritmo medido com essa voz a 0,9: cerca de 2,9 palavras por segundo. Em 56,7 s de narração isso dá uns 150 a 165 palavras, menos que a estimativa anterior. Confirmar no primeiro roteiro real.
 
+## Pasta no Drive (entrega)
+
+- Pasta principal `Chuta a Empresa`, uma subpasta por vídeo. Nomes só com o nome da empresa e o formato, sem número de episódio: pasta `Haagen-Dazs_Anonima`, arquivos `Haagen-Dazs_Anonima_video.mp4`, `_capa.png`, `_legenda.txt` e `_resposta_direct.txt`.
+- O conector do Drive aceita até 10 MB por arquivo. O vídeo (uns 25 MB) o usuário sobe na mão, e eu mando o arquivo pelo chat.
+- O Drive não troca o conteúdo de um arquivo: para atualizar, criar o novo e mandar o antigo para a lixeira.
+
 ## Formatos
 
 | Formato | Prefixo | Composição | Seção da história | Saída |
