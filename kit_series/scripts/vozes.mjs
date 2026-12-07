@@ -10,7 +10,10 @@ if (!arquivo || !nome) {
   process.exit(1);
 }
 
-const voz = JSON.parse(readFileSync(new URL("./vozes.json", import.meta.url))).narrador;
+const vozes = JSON.parse(readFileSync(new URL("./vozes.json", import.meta.url)));
+const voz = { ...vozes[process.env.VOZ || "narrador"] };
+if (process.env.VELOCIDADE) voz.velocidade = Number(process.env.VELOCIDADE);
+if (process.env.ESTABILIDADE) voz.estabilidade = Number(process.env.ESTABILIDADE);
 const linha = readFileSync(arquivo, "utf8").trim();
 const texto = linha.replace(/^NARRADOR:\s*/i, "");
 
