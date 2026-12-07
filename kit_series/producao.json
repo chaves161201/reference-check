@@ -1,5 +1,12 @@
 {
-  "etapas": ["roteiro", "storyboard", "legenda", "previa", "final", "postado"],
+  "etapas": [
+    "roteiro",
+    "storyboard",
+    "legenda",
+    "previa",
+    "final",
+    "postado"
+  ],
   "producao": [
     {
       "id": "18",
@@ -7,7 +14,7 @@
       "formatos": {
         "anonima": {
           "etapa": "roteiro",
-          "obs": "Rascunho de 228 palavras e storyboard de 15 quadros feitos no padrão antigo. Falta reescrever para 62 s com o gancho novo e o CTA novo, decidir o quadro 13 (marcas citadas) e aplicar a logo A."
+          "obs": "Etapa 3: roteiro novo de 157 palavras (voz Lucas, 0,9) em roteiros/anonima_ep18-falas.txt, aguardando validação. Estimativa de 55,8 s de narração. Sem nome da marca, do fundador nem das marcas da citação."
         }
       }
     }
