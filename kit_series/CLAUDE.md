@@ -28,12 +28,12 @@ Vídeos verticais animados (Reels e TikTok) baseados no livro de Carlos Domingos
 
 ## Gancho e capa fixos
 
-- Todos os vídeos de um mesmo formato começam com o mesmo gancho, igual em todos os episódios (ex.: todos os de Pistas começam igual). O gancho conta dentro dos 62 s.
+- Todos os vídeos de um mesmo formato começam com o mesmo gancho, igual em todos os episódios (ex.: todos os de Anônima começam igual). Exceção: o Original tem gancho personalizado. O gancho conta dentro dos 62 s.
 - Ganchos por formato:
-  - Pistas: "Todo mundo conhece essa empresa, com três dicas você sabe qual é?"
-  - Original: a definir.
-  - Anônima: a definir.
-  - Real ou Falso: a definir.
+  - Anônima: "Dúvido você adivinhar o nome dessa empresa."
+  - Real ou Falso: "Isso aconteceu ou eu inventei?"
+  - Original (personalizado, muda a cada vídeo): "Você sabia que essa é a história da [empresa]?" ou "Você vai se surpreender como a [empresa] fez [algo da história]."
+  - Pistas (carrossel, não é vídeo): "Aposto que você não acerta essa empresa nem com três dicas."
 - A capa do Reels é sempre a mesma para todos os vídeos de um mesmo formato (ex.: todos os de Pistas têm a mesma capa).
 
 ## Voz (ElevenLabs)
@@ -51,9 +51,9 @@ Vídeos verticais animados (Reels e TikTok) baseados no livro de Carlos Domingos
 | Original | `original_ep` | `OriginalEp` | Versão Original | `out/original/` |
 | Anônima | `anonima_ep` | `AnonimaEp` | Versão Anônima | `out/anonima/` |
 | Real ou Falso | `realfalso_ep` | `RealFalsoEp` | Versão Real ou Falsa | `out/realfalso/` |
-| Pistas | `pistas_ep` | `PistasEp` | Pistas Progressivas | `out/pistas/` |
+| Pistas | `pistas_ep` | carrossel, a definir | Pistas Progressivas | `out/pistas/` |
 
-Cada saída tem `<prefixo>NN.mp4`, `_roteiro.md` e `_capa.png` (Pistas: `_p1`, `_p2`, `_p3`). A capa é a mesma para todos os vídeos do formato.
+Cada saída tem `<prefixo>NN.mp4`, `_roteiro.md` e `_capa.png`. No Pistas, que é carrossel, as imagens dos slides entram no lugar do `.mp4`. A capa é a mesma para todos os vídeos do formato.
 
 ### Anônima
 
@@ -73,5 +73,8 @@ Cada saída tem `<prefixo>NN.mp4`, `_roteiro.md` e `_capa.png` (Pistas: `_p1`, `
 
 ### Pistas
 
-- Estrutura: Pista 1, CTA, Pista 2, CTA, Pista 3, Reveal.
-- CTA após cada pista: "Conseguiu? Comenta antes de ver a próxima."
+- Formato carrossel de imagens, não é vídeo. As regras de Reels, duração de 62 s, MP4, voz e card final não valem para este formato.
+- Estrutura: slide de abertura com o gancho, uma pista por slide (três pistas, em sequência) e slide final com o CTA.
+- O slide de abertura tem um elemento visual indicando para deslizar para o lado.
+- CTA final: "Comenta que eu te conto a resposta no direct."
+- Tamanho e número de slides: a definir (sugestão: 1080x1350 px, 4:5).
