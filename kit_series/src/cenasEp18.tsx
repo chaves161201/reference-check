@@ -1,7 +1,7 @@
 import React from "react";
 import {COR, FONTE} from "./base";
 import {Personagem} from "./Personagem";
-import {IconeBalao, MarcaDagua} from "./Logo";
+import {IconeBalao} from "./Logo";
 import {LegendaCtx, LegendaTexto} from "./modo";
 import {Balao, Balcao, CenaBiblioteca, CenaSorveteria, Estrela, FundoSorveteria, Legenda, Marca, Palco, Pos} from "./cenas";
 import {
@@ -215,13 +215,10 @@ const CenaCardEp18: React.FC = () => (
 		>
 			<IconeBalao size={230} redondo />
 			<div style={{width: 160, height: 10, background: COR.amarelo, margin: "50px 0"}} />
-			<div style={{fontSize: 118, fontWeight: 700, color: COR.branco, lineHeight: 1.15}}>Oportunidades</div>
-			<div style={{fontSize: 118, fontWeight: 700, color: COR.amarelo, lineHeight: 1.15}}>Disfarçadas</div>
+			<div style={{fontSize: 150, fontWeight: 700, color: COR.branco, lineHeight: 1.1, letterSpacing: 4}}>Chuta a</div>
+			<div style={{fontSize: 150, fontWeight: 700, color: COR.amarelo, lineHeight: 1.1, letterSpacing: 4}}>Empresa</div>
 			<div style={{fontSize: 76, fontWeight: 300, color: COR.branco, marginTop: 56, letterSpacing: 4}}>
 				Você sabe qual é?
-			</div>
-			<div style={{marginTop: 70, background: "#2A2A44", borderRadius: 999, padding: 6}}>
-				<MarcaDagua Icone={IconeBalao} altura={80} />
 			</div>
 		</div>
 	</Palco>
@@ -252,5 +249,5 @@ export const QUADROS_EP18: Quadro[] = [
 	{n: 13, tempo: "40,3 s", titulo: "1961", texto: "E foi assim que, em 1961, nasceu a grife dos sorvetes finos.", Cena: com({antes: "Em ", destaque: "1961", depois: ", nasceu a grife dos sorvetes finos"}, Cena1961)},
 	{n: 14, tempo: "45,3 s", titulo: "Mundo afora", texto: "Hoje, essa marca é sinônimo de sorvete premium em mais de 50 países, com um nome que não existe em idioma nenhum.", Cena: com({antes: "Sorvete ", destaque: "premium", depois: " em mais de 50 países"}, CenaGloboPremium)},
 	{n: 15, tempo: "52,3 s", titulo: "CTA", texto: "Comenta que eu te conto a resposta no direct.", Cena: CenaCtaDireto},
-	{n: 16, tempo: "≈ 56 s", titulo: "Card final", texto: "Oportunidades Disfarçadas, Você sabe qual é? (4,5 s)", Cena: CenaCardEp18},
+	{n: 16, tempo: "≈ 56 s", titulo: "Card final", texto: "Chuta a Empresa, Você sabe qual é? (4,5 s)", Cena: CenaCardEp18},
 ];

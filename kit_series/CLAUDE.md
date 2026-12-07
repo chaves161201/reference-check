@@ -82,12 +82,12 @@ Cada saída tem `<prefixo>NN.mp4`, `_roteiro.md` e `_capa.png`. No Pistas, que �
 
 - Nunca revelar o nome da empresa, do produto ou marcas identificáveis em nenhum frame.
 - CTA final em destaque, igual ao do Pistas: "Comenta que eu te conto a resposta no direct."
-- Card final: "Oportunidades Disfarçadas, Você sabe qual é?"
+- Card final: logo A + "Chuta a Empresa" + "Você sabe qual é?" (assinatura é o nome do perfil, não o da série).
 
 ### Original
 
 - CTA: "Qual foi a oportunidade disfarçada que você viu aqui?" ou variação.
-- Card final: nome da empresa + "Oportunidades Disfarçadas".
+- Card final: nome da empresa + "Chuta a Empresa" (assinatura é o nome do perfil).
 
 ### Real ou Falso
 
