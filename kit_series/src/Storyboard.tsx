@@ -47,7 +47,7 @@ const FW = 360;
 const FH = 640;
 const ESC = FW / W;
 
-const Moldura: React.FC<{q: Quadro}> = ({q}) => (
+export const Moldura: React.FC<{q: Quadro}> = ({q}) => (
 	<div style={{width: FW, fontFamily: FONTE, color: COR.navy}}>
 		<div
 			style={{
@@ -94,7 +94,12 @@ const Moldura: React.FC<{q: Quadro}> = ({q}) => (
 	</div>
 );
 
-const Prancha: React.FC<{parte: string; quadros: Quadro[]; extra?: React.ReactNode}> = ({parte, quadros, extra}) => {
+export const Prancha: React.FC<{parte: string; quadros: Quadro[]; extra?: React.ReactNode; titulo?: string}> = ({
+	parte,
+	quadros,
+	extra,
+	titulo = "Anônima ep. 1",
+}) => {
 	useOswald();
 	return (
 		<AbsoluteFill style={{background: "#FFF6E3", fontFamily: FONTE}}>
@@ -111,7 +116,7 @@ const Prancha: React.FC<{parte: string; quadros: Quadro[]; extra?: React.ReactNo
 				}}
 			>
 				<div style={{fontSize: 64, fontWeight: 700, letterSpacing: 3}}>STORYBOARD</div>
-				<div style={{fontSize: 34, fontWeight: 400}}>Anônima ep. 1 · {parte}</div>
+				<div style={{fontSize: 34, fontWeight: 400}}>{titulo} · {parte}</div>
 			</div>
 			<div
 				style={{

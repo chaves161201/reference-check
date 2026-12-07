@@ -13,8 +13,8 @@
       "empresa": "Häagen-Dazs",
       "formatos": {
         "anonima": {
-          "etapa": "roteiro",
-          "obs": "Etapa 3: roteiro v3 (v2 com conectivos) em roteiros/anonima_ep18_v3-falas.txt, 161 palavras, estimativa de 54,7 s de narração, aguardando aprovação. v1 e v2 ficam de reserva. Números em algarismos. Sem nome da marca, do fundador nem das marcas da citação."
+          "etapa": "storyboard",
+          "obs": "Etapa 4: roteiro v3 aprovado. Storyboard de 16 quadros (15 cenas + card final) em out/storyboard/ep18/, aguardando validação. Marca d'água da logo A já aplicada nas cenas. Falta decidir: card final com nome da série (Oportunidades Disfarçadas) ou do perfil."
         }
       }
     }

@@ -1,6 +1,7 @@
 import React, {useContext} from "react";
 import {AbsoluteFill, useCurrentFrame} from "remotion";
-import {ModoVideo} from "./modo";
+import {LegendaCtx, ModoVideo} from "./modo";
+import {IconeBalao, MarcaDagua} from "./Logo";
 import {COR, FONTE, H, useOswald, W} from "./base";
 import {Expr, Personagem} from "./Personagem";
 
@@ -14,33 +15,18 @@ export const Palco: React.FC<{fundo: string; children: React.ReactNode}> = ({fun
 	);
 };
 
+// Marca d'água "Chuta a Empresa": dentro da área segura e do recorte 4:5 do feed.
 export const Marca: React.FC = () => (
-	<div
-		style={{
-			position: "absolute",
-			top: 120,
-			left: 80,
-			background: COR.navy,
-			color: COR.amarelo,
-			fontFamily: FONTE,
-			fontWeight: 500,
-			fontSize: 32,
-			letterSpacing: 7,
-			padding: "14px 28px",
-			borderRadius: 40,
-		}}
-	>
-		OPORTUNIDADES DISFARÇADAS
+	<div style={{position: "absolute", top: 320, left: 80}}>
+		<MarcaDagua Icone={IconeBalao} altura={80} />
 	</div>
 );
 
-export const Legenda: React.FC<{antes?: string; destaque: string; depois?: string}> = ({
-	antes = "",
-	destaque,
-	depois = "",
-}) => {
+export const Legenda: React.FC<{antes?: string; destaque: string; depois?: string}> = (props) => {
 	const video = useContext(ModoVideo);
+	const troca = useContext(LegendaCtx);
 	if (video) return null;
+	const {antes = "", destaque, depois = ""} = troca ?? props;
 	return (
 	<div
 		style={{
@@ -173,7 +159,7 @@ export const CenaSorveteria: React.FC = () => (
 		<Pos x={290} pesY={1235} largura={440}>
 			<Personagem tipo="cliente" expr="triste" item="cone" largura={440} />
 		</Pos>
-		<Balao x={60} y={330} w={560}>
+		<Balao x={60} y={440} w={560}>
 			Jurava que era dinamarquês!
 		</Balao>
 		<Marca />
@@ -181,7 +167,7 @@ export const CenaSorveteria: React.FC = () => (
 	</Palco>
 );
 
-const FundoBiblioteca: React.FC = () => {
+export const FundoBiblioteca: React.FC = () => {
 	const cores = ["#C84B4B", "#3B6EA5", "#E5B93C", "#4E9A6B", "#8E5BB5", "#E8864A"];
 	return (
 		<svg width={W} height={H} style={{position: "absolute", inset: 0}}>

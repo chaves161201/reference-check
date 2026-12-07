@@ -3,13 +3,13 @@ import {COR, FONTE, H, W} from "./base";
 import {Personagem} from "./Personagem";
 import {Balao, Balcao, Estrela, FundoSorveteria, Legenda, Marca, Palco, Pos} from "./cenas";
 
-const Bg: React.FC<{children: React.ReactNode}> = ({children}) => (
+export const Bg: React.FC<{children: React.ReactNode}> = ({children}) => (
 	<svg width={W} height={H} style={{position: "absolute", inset: 0}}>
 		{children}
 	</svg>
 );
 
-const Piso: React.FC<{y: number; cor: string; linha: string}> = ({y, cor, linha}) => (
+export const Piso: React.FC<{y: number; cor: string; linha: string}> = ({y, cor, linha}) => (
 	<>
 		<rect x={0} y={y} width={W} height={H - y} fill={cor} />
 		{Array.from({length: 5}).map((_, i) => (
@@ -18,7 +18,7 @@ const Piso: React.FC<{y: number; cor: string; linha: string}> = ({y, cor, linha}
 	</>
 );
 
-const Nuvem: React.FC<{cx: number; cy: number; rx: number; ry: number; rastro: [number, number, number][]}> = ({
+export const Nuvem: React.FC<{cx: number; cy: number; rx: number; ry: number; rastro: [number, number, number][]}> = ({
 	cx,
 	cy,
 	rx,
@@ -33,7 +33,7 @@ const Nuvem: React.FC<{cx: number; cy: number; rx: number; ry: number; rastro: [
 	</>
 );
 
-const Chale: React.FC<{x: number; y: number}> = ({x, y}) => (
+export const Chale: React.FC<{x: number; y: number}> = ({x, y}) => (
 	<g transform={`translate(${x},${y})`}>
 		<rect x={0} y={60} width={150} height={100} fill="#D9534F" />
 		<polygon points="-15,66 75,0 165,66" fill="#8A3B2E" />
@@ -43,13 +43,25 @@ const Chale: React.FC<{x: number; y: number}> = ({x, y}) => (
 	</g>
 );
 
-const ConeSvg: React.FC<{x: number; y: number}> = ({x, y}) => (
+export const ConeSvg: React.FC<{x: number; y: number}> = ({x, y}) => (
 	<g transform={`translate(${x},${y})`}>
 		<path d="M0 80 L56 80 L28 168 Z" fill="#E0A458" />
 		<circle cx={28} cy={58} r={38} fill="#F7A8C4" />
 		<circle cx={14} cy={46} r={9} fill="#fff" opacity={0.5} />
 	</g>
 );
+
+export const BandeiraDK: React.FC<{x: number; y: number; w: number}> = ({x, y, w}) => {
+	const h = w * 0.74;
+	return (
+		<g transform={`translate(${x},${y})`}>
+			<rect x={-6} y={-6} width={w + 12} height={h + 12} rx={8} fill="#fff" stroke={COR.navy} strokeWidth={4} />
+			<rect width={w} height={h} fill="#C8102E" />
+			<rect x={w * 0.3} y={0} width={w * 0.12} height={h} fill="#fff" />
+			<rect x={0} y={h * 0.42} width={w} height={h * 0.16} fill="#fff" />
+		</g>
+	);
+};
 
 export const CenaGancho: React.FC = () => (
 	<Palco fundo="#CDB8F5">
@@ -110,8 +122,8 @@ export const CenaNovaYork: React.FC = () => (
 		<div
 			style={{
 				position: "absolute",
-				left: 730,
-				top: 300,
+				left: 650,
+				top: 420,
 				width: 260,
 				borderRadius: 22,
 				overflow: "hidden",
@@ -136,7 +148,7 @@ export const CenaNovaYork: React.FC = () => (
 	</Palco>
 );
 
-const BandeiraEUA: React.FC<{x: number; y: number; w: number}> = ({x, y, w}) => {
+export const BandeiraEUA: React.FC<{x: number; y: number; w: number}> = ({x, y, w}) => {
 	const h = w * 0.6;
 	return (
 		<g transform={`translate(${x},${y})`}>
@@ -181,7 +193,8 @@ export const CenaSonho: React.FC = () => (
 					[470, 905, 18],
 				]}
 			/>
-			<Chale x={380} y={460} />
+			<Chale x={380} y={480} />
+			<BandeiraDK x={500} y={380} w={150} />
 			<ConeSvg x={610} y={440} />
 		</Bg>
 		<Estrela x={640} y={400} s={70} />
@@ -240,6 +253,7 @@ export const CenaInventada: React.FC = () => {
 	return (
 		<Palco fundo="#E8D5B5">
 			<Bg>
+				<g transform="translate(0,150)">
 				<rect x={70} y={250} width={940} height={470} rx={16} fill="#2F5D50" stroke="#8A5A3C" strokeWidth={24} />
 				{letras.map(([l, x, y, r]) => (
 					<text
@@ -271,6 +285,7 @@ export const CenaInventada: React.FC = () => {
 						INVENTADA
 					</text>
 				</g>
+				</g>
 				<Piso y={1190} cor="#8A5A3C" linha="#774C31" />
 			</Bg>
 			<Pos x={260} pesY={1235} largura={380}>
@@ -282,7 +297,7 @@ export const CenaInventada: React.FC = () => {
 	);
 };
 
-const Ondas: React.FC<{x: number; y: number; lado: 1 | -1}> = ({x, y, lado}) => (
+export const Ondas: React.FC<{x: number; y: number; lado: 1 | -1}> = ({x, y, lado}) => (
 	<g fill="none" stroke={COR.coral} strokeWidth={10} strokeLinecap="round">
 		{[40, 80, 120].map((r) => (
 			<path key={r} d={`M${x + lado * r * 0.5} ${y - r * 0.6} Q${x + lado * r} ${y} ${x + lado * r * 0.5} ${y + r * 0.6}`} />
@@ -293,7 +308,7 @@ const Ondas: React.FC<{x: number; y: number; lado: 1 | -1}> = ({x, y, lado}) => 
 export const CenaSoouCerto: React.FC = () => (
 	<Palco fundo="#FFE9C7">
 		<FundoSorveteria />
-		<Pos x={540} pesY={820 + 160} largura={430}>
+		<Pos x={580} pesY={820 + 160} largura={430}>
 			<Personagem tipo="fabricante" expr="feliz" largura={430} />
 		</Pos>
 		<Balcao />
@@ -366,13 +381,14 @@ export const Cena1961: React.FC = () => (
 	</Palco>
 );
 
-const Globo: React.FC = () => {
+export const Globo: React.FC = () => {
 	const pinos: [number, number][] = [
 		[-120, -80], [-40, -140], [60, -110], [130, -30], [90, 70], [-20, 40],
 		[-110, 60], [10, -30], [-60, -30], [150, -90], [40, 130], [-150, -10], [100, -160],
 	];
 	return (
 		<Bg>
+			<g transform="translate(0,110)">
 			<defs>
 				<clipPath id="globo">
 					<circle cx={400} cy={520} r={230} />
@@ -396,6 +412,7 @@ const Globo: React.FC = () => {
 			<text x={400} y={836} textAnchor="middle" fontFamily={FONTE} fontWeight={700} fontSize={58} fill={COR.amarelo}>
 				50+ PAÍSES
 			</text>
+			</g>
 			<Piso y={1190} cor="#B8D8E8" linha="#A5C6D8" />
 		</Bg>
 	);
@@ -404,8 +421,8 @@ const Globo: React.FC = () => {
 export const CenaGlobo: React.FC = () => (
 	<Palco fundo="#D9F0FF">
 		<Globo />
-		<Pos x={810} pesY={1235} largura={380}>
-			<Personagem tipo="fabricante" expr="feliz" item="pote" largura={380} />
+		<Pos x={770} pesY={1235} largura={360}>
+			<Personagem tipo="fabricante" expr="feliz" item="pote" largura={360} />
 		</Pos>
 		<Estrela x={40} y={300} s={80} />
 		<Estrela x={880} y={400} s={90} />
