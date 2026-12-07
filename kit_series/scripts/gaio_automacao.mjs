@@ -69,6 +69,16 @@ if (achados.length !== 1) falha(`esperava 1 post com essa legenda, achei ${achad
 const post = achados[0];
 console.log("Post:", post.id, "|", (post.caption || "").slice(0, 70), "|", post.published_at);
 
+// 2b. não duplicar: se o post já tem automação publicada, parar (a não ser com --atualizar)
+if (PUBLICAR && !ATUALIZAR) {
+	const w = await api("GET", "/v1/workflows?limit=100&channel=instagram&trigger_event=comment&status=published");
+	const ja = (w.json?.data || []).find((f) => (f.trigger.posts || []).some((p) => p.id === post.id));
+	if (ja) {
+		console.log("JÁ EXISTE automação publicada para este post:", ja.id, "-", ja.title);
+		process.exit(0);
+	}
+}
+
 // 3. lista de respostas públicas (cria uma vez, reaproveita)
 const listas = await api("GET", "/v1/replies-lists");
 if (listas.status !== 200) falha("não consegui listar as listas de respostas", listas);
