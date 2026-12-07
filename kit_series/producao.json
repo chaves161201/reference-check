@@ -29,6 +29,16 @@
           "obs": "Versão final entregue na pasta Chuta a Empresa/Nintendo_Pistas do Drive: 5 slides 1080x1350 (o slide 1 é a capa), legenda do post (opção B) e resposta do direct em 2 mensagens com a história completa. Falta o usuário publicar. Postar o Pistas antes do Original da Nintendo."
         }
       }
+    },
+    {
+      "id": "95",
+      "empresa": "Nike",
+      "formatos": {
+        "original": {
+          "etapa": "roteiro",
+          "obs": "Roteiro em roteiros/original_nike.md aguardando validação. Teste do formato Original."
+        }
+      }
     }
   ]
 }
