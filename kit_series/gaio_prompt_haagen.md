@@ -26,10 +26,7 @@ Crie um grupo de respostas chamado "Olha o direct" com estas 9 variações, exat
 
 FLUXO
 1. Condicional: se o contato já tem a etiqueta "haagen-respondido", encerre sem enviar nada. Se não tem, siga.
-2. Mensagem 1, com um botão SEM link:
-   Texto: "Oi! 🍦 Você comentou, então a resposta é sua. Toca no botão aqui embaixo que eu te conto qual era a empresa."
-   Botão: "Quero a resposta"
-3. Quando a pessoa tocar no botão, envie a Mensagem 2 com este texto, sem mudar nenhuma palavra:
+2. Envie UMA mensagem, sem botão e sem link, com este texto, sem mudar nenhuma palavra:
 
 Era a Häagen-Dazs! 🍦
 
@@ -37,11 +34,11 @@ E aqui vai a curiosidade: o nome não significa absolutamente nada em dinamarqu�
 
 Agora que você já sabe, compartilhe essa história com aquele amigo que também não fazia ideia e siga para mais desafios. Até a próxima!
 
-4. Depois da Mensagem 2, adicione a etiqueta "haagen-respondido" ao contato.
+3. Depois da mensagem, adicione a etiqueta "haagen-respondido" ao contato.
 
 REGRAS
-- Não coloque nenhum link.
-- Não use a saída "Sem resposta" para mandar outra mensagem (o Instagram bloqueia). Se quiser, só etiquete o contato como "haagen-nao-clicou".
+- Não coloque nenhum link nem botão.
+- Só uma mensagem no direct (o Instagram só libera uma depois de um comentário).
 - Ignore comentários feitos pela própria conta.
 - Tom: direto e simples, sem inventar nenhum texto além do que escrevi aqui.
 
@@ -49,13 +46,12 @@ Quando terminar, rode a validação, me mostre os avisos e só publique depois q
 
 ---
 
-## Conferir antes de publicar (6 itens)
+## Conferir antes de publicar (5 itens)
 1. Gatilho é "Comentário no Feed ou Reels" e o post escolhido é o da Häagen (não "Qualquer post").
 2. Condição está em "Qualquer palavra-chave".
 3. O grupo "Olha o direct" tem as 9 respostas.
-4. A Mensagem 1 tem o botão "Quero a resposta" SEM link.
-5. A Mensagem 2 está ligada ao botão (não ao "próximo passo" direto).
-6. A Mensagem 2 está idêntica ao texto acima.
+4. Só existe UMA mensagem, sem botão, idêntica ao texto acima.
+5. A etiqueta "haagen-respondido" é adicionada depois da mensagem.
 
 ## Como testar
-Depois de publicar, comente no post com OUTRA conta do Instagram (a Gaio ignora comentários do próprio perfil). Deve chegar no direct dessa conta a Mensagem 1; ao tocar no botão, a Mensagem 2. E uma resposta pública deve aparecer sob o comentário. Comentários feitos antes de publicar a automação não recebem nada.
+Depois de publicar, comente no post com OUTRA conta do Instagram (a Gaio ignora comentários do próprio perfil). Deve chegar no direct dessa conta a resposta completa. E uma resposta pública deve aparecer sob o comentário. Comentários feitos antes de publicar a automação não recebem nada.
