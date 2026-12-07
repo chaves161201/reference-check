@@ -32,7 +32,7 @@ Ordem de postagem: os formatos de adivinhar (Anônima, Real ou Falsa, Pistas) sa
 - Narração em 3ª pessoa, no passado, números sempre em algarismos, inclusive anos (ex.: 1961, 30 anos, 50 países). A voz lê certo, testado com 1961. Cerca de 150 a 165 palavras, gancho incluído (medido com a voz Lucas a 0,9; confirmar no primeiro roteiro real).
 - Cadência da voz: usar conectivos na parte descritiva (abertura e contexto), como "No início dos anos 60, em Nova York, um imigrante fazia...". Frase curta e seca só nas viradas, como "Era a origem dele." e "Fez o contrário.". Fragmentos soltos tipo "Anos 60, Nova York." saem picotados na voz.
 - Variar fórmulas e vocabulário entre episódios, exceto o gancho (ver "Gancho e capa fixos").
-- Estilo: história ilustrada com personagens animados e cenários coloridos (ilustração plana feita no Remotion). Fundo: ilustração plana com cenário (estilo A). Legenda da tela em Oswald dentro de uma tira de papel creme levemente inclinada, texto marinho e palavras de destaque com marca-texto amarelo #FFE135 (estilo C). Sem música de terceiros.
+- Design decidido: ilustração plana (testes com fundo realista e híbrido foram descartados pelo usuário). Estilo: história ilustrada com personagens animados e cenários coloridos (ilustração plana feita no Remotion). Fundo: ilustração plana com cenário (estilo A). Legenda da tela em Oswald dentro de uma tira de papel creme levemente inclinada, texto marinho e palavras de destaque com marca-texto amarelo #FFE135 (estilo C). Sem música de terceiros.
 - Um plano por frase. Efeitos só de `public/sfx/`.
 - Arquivo: MP4, codec H.264, áudio AAC, para evitar perda de qualidade na compressão do app.
 - Render: `npx remotion render src/index.ts <Composicao> out/<nome>.mp4 --concurrency=1 --crf=18 --codec=h264 --audio-codec=aac`, depois loudnorm.
@@ -61,7 +61,8 @@ Ordem de postagem: os formatos de adivinhar (Anônima, Real ou Falsa, Pistas) sa
 
 ## Voz (ElevenLabs)
 
-- Narrador: Lucas (Engaging, Captivating and Kind), voice ID `7lu3ze7orhWaNeSPowWx`, velocidade 0,9, modelo `eleven_multilingual_v2`. Tudo em `scripts/vozes.json`.
+- Voz final dos vídeos: a do Arthur (clone instantâneo, voice ID `eTxp2FOHNjXvgZ72PPrt`, em `scripts/vozes.json` como `arthur`). A clonagem direta soou robótica, então o fluxo é em 2 passos: (1) gerar a narração com o Lucas (ritmo aprovado) com `vozes.mjs`, (2) converter o timbre para a voz do Arthur com `NODE_USE_ENV_PROXY=1 node scripts/converter.mjs <lucas.mp3> <saida.mp3>` (speech-to-speech, mantém ritmo e duração). A saída substitui `public/voz/<formato>_epN.mp3`; os tempos das palavras (json) continuam os da geração com o Lucas.
+- Narrador base: Lucas (Engaging, Captivating and Kind), voice ID `7lu3ze7orhWaNeSPowWx`, velocidade 0,9, modelo `eleven_multilingual_v2`. Tudo em `scripts/vozes.json`. O `vozes.mjs` aceita VOZ, VELOCIDADE, ESTABILIDADE, SIMILARIDADE, ESTILO e MODELO por variável de ambiente, para testes.
 - Plano Starter (40 mil caracteres por mês, uso comercial liberado). Um vídeo gasta uns 1.000 a 1.200 caracteres.
 - `NODE_USE_ENV_PROXY=1 node scripts/vozes.mjs roteiros/<formato>_epN-falas.txt <formato>_epN` gera `public/voz/<formato>_epN.mp3` e `src/data/<formato>_epN.json` (tempo de cada palavra, lido da própria voz, serve de base para a legenda da tela).
 - Arquivo de falas: uma linha só, `NARRADOR: <narração inteira>`.
