@@ -14,6 +14,9 @@ const vozes = JSON.parse(readFileSync(new URL("./vozes.json", import.meta.url)))
 const voz = { ...vozes[process.env.VOZ || "narrador"] };
 if (process.env.VELOCIDADE) voz.velocidade = Number(process.env.VELOCIDADE);
 if (process.env.ESTABILIDADE) voz.estabilidade = Number(process.env.ESTABILIDADE);
+if (process.env.SIMILARIDADE) voz.similaridade = Number(process.env.SIMILARIDADE);
+if (process.env.ESTILO) voz.estilo = Number(process.env.ESTILO);
+if (process.env.MODELO) voz.modelo = process.env.MODELO;
 const linha = readFileSync(arquivo, "utf8").trim();
 const texto = linha.replace(/^NARRADOR:\s*/i, "");
 
@@ -32,6 +35,7 @@ const resp = await fetch(url, {
       stability: voz.estabilidade,
       similarity_boost: voz.similaridade,
       speed: voz.velocidade,
+      ...(voz.estilo !== undefined ? { style: voz.estilo, use_speaker_boost: true } : {}),
     },
   }),
 });
