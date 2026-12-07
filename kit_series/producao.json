@@ -35,8 +35,8 @@
       "empresa": "Nike",
       "formatos": {
         "original": {
-          "etapa": "roteiro",
-          "obs": "Roteiro ajustado (fatos checados) em roteiros/original_nike.md, aguardando validação. CTA em escolha. Teste do formato Original."
+          "etapa": "storyboard",
+          "obs": "Roteiro aprovado (fatos checados, CTA novo: Salva e comenta). Storyboard de 12 quadros em out/original/storyboard/ (prancha_A.png, prancha_B.png e q01 a q12), aguardando validação."
         }
       }
     }

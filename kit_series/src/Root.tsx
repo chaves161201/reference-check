@@ -4,6 +4,7 @@ import {FichaPersonagens} from "./cenas";
 import {FPS, TOTAL_FRAMES} from "./roteiro";
 import {PranchaA, PranchaB, QUADROS, Prancha} from "./Storyboard";
 import {QUADROS_EP18} from "./cenasEp18";
+import {QUADROS_NIKE} from "./cenasNike";
 import {EstB1, EstB7, EstB13, EstC1, EstC7, EstC13, EstD1, EstD7, EstD13, PranchaEstilos} from "./estilos";
 import {AnonimaEp} from "./VideoEp";
 import {AnonimaEp18, FPS_EP18, TOTAL_EP18} from "./VideoEp18";
@@ -41,6 +42,21 @@ export const RemotionRoot: React.FC = () => {
 			<Still
 				id="Ep18PranchaB"
 				component={() => <Prancha titulo="Anônima · roteiro v3" parte="parte 2 de 2" quadros={QUADROS_EP18.slice(8)} />}
+				width={1760}
+				height={1960}
+			/>
+			{QUADROS_NIKE.map((q) => (
+				<Still key={q.n} id={`NikeQ${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
+			))}
+			<Still
+				id="NikePranchaA"
+				component={() => <Prancha titulo="Original Nike · roteiro aprovado" parte="parte 1 de 2" quadros={QUADROS_NIKE.slice(0, 8)} />}
+				width={1760}
+				height={1960}
+			/>
+			<Still
+				id="NikePranchaB"
+				component={() => <Prancha titulo="Original Nike · roteiro aprovado" parte="parte 2 de 2" quadros={QUADROS_NIKE.slice(8)} />}
 				width={1760}
 				height={1960}
 			/>

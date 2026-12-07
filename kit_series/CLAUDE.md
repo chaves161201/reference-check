@@ -95,7 +95,7 @@ Cada saída tem `<prefixo>NN.mp4`, `_roteiro.md` e `_capa.png`. No Pistas, que �
 
 ### Original
 
-- CTA: "Qual foi a oportunidade disfarçada que você viu aqui?" ou variação.
+- CTA fixo: "Salva e comenta: qual empresa você quer ver aqui?" (substitui o antigo "Qual foi a oportunidade disfarçada que você viu aqui?", que gerava pouco comentário). Na tela, quadro de CTA em destaque com ícones de salvar e comentar.
 - Card final: nome da empresa + "Chuta a Empresa" (assinatura é o nome do perfil).
 
 ### Real ou Falso
