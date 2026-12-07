@@ -1,11 +1,11 @@
 # Especificação da automação de comentários e direct
 
-Ferramenta que cuida disso: a definir (o Muse não faz). Serve para qualquer ferramenta de comentário para direct.
+Ferramenta que cuida disso: Gaio (plano Pro), criada por API com `scripts/gaio_automacao.mjs` depois que o Muse posta. Testada com a Häagen-Dazs. Serve para qualquer ferramenta de comentário para direct.
 
 ## O que precisa fazer
 Nos posts de Anônima e Pistas (o Original não usa):
 1. Quando alguém comentar no post (qualquer comentário, menos os da própria conta), enviar por direct o texto de `<Empresa>_<Formato>_resposta_direct.txt` daquela publicação.
-2. O texto tem 1 ou 2 mensagens, separadas por uma linha com 10 traços (`----------`). Enviar cada parte como uma mensagem, na ordem.
+2. O texto é UMA mensagem (até 1.000 caracteres, sem `----------`). O Instagram só libera uma mensagem depois de um comentário.
 3. Responder em público no comentário da pessoa com UMA frase curta, alternando as variações abaixo, sem repetir a mesma duas vezes seguidas no mesmo post.
 4. Um direct e uma resposta pública por pessoa por post.
 5. Intervalo mínimo de 1 minuto entre respostas. Se o Instagram limitar, parar e avisar.

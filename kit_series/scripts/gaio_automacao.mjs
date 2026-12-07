@@ -1,0 +1,126 @@
+// Cria (e publica) na Gaio a automação de comentário -> direct de UM post.
+// Uso:
+//   NODE_USE_ENV_PROXY=1 node scripts/gaio_automacao.mjs <slug> "<frase da legenda>" <resposta_direct.txt> [--publicar]
+// Sem --publicar só valida (nada é criado). A chave vem do proxy da sessão (GAIO_API_KEY só fora da nuvem).
+import {readFileSync} from "node:fs";
+import {randomUUID} from "node:crypto";
+
+const [slug, frase, arquivo, flag] = process.argv.slice(2);
+if (!slug || !frase || !arquivo) {
+	console.error('Uso: node scripts/gaio_automacao.mjs <slug> "<frase da legenda>" <resposta_direct.txt> [--publicar]');
+	process.exit(1);
+}
+const PUBLICAR = flag === "--publicar";
+const BASE = "https://api.gaio.social";
+const KEY = process.env.GAIO_API_KEY || "proxy";
+const LISTA = "Olha o direct";
+const RESPOSTAS = [
+	"Te mandei no direct! 📩",
+	"Olha seu direct, a resposta já está lá! 👀",
+	"Confere o direct, mandei pra você! 📬",
+	"Resposta enviada no seu direct! 🎯",
+	"Dá uma olhada no direct, já te respondi! 😉",
+	"Mandei a resposta no direct, vai lá ver! 🔥",
+	"Seu direct já tem a resposta! 📩",
+	"Direct enviado! Vai lá conferir 👀",
+	"Corre no direct, te contei tudo! 🏃",
+];
+
+const api = async (metodo, caminho, corpo, extra = {}) => {
+	const r = await fetch(BASE + caminho, {
+		method: metodo,
+		headers: {
+			Authorization: `Bearer ${KEY}`,
+			"Content-Type": "application/json",
+			...(metodo === "POST" || metodo === "PATCH" ? {"Idempotency-Key": randomUUID()} : {}),
+			...extra,
+		},
+		body: corpo ? JSON.stringify(corpo) : undefined,
+	});
+	const txt = await r.text();
+	let json;
+	try {
+		json = txt ? JSON.parse(txt) : null;
+	} catch {
+		json = txt;
+	}
+	return {status: r.status, json, etag: r.headers.get("etag")};
+};
+const falha = (msg, d) => {
+	console.error("ERRO:", msg, d ? JSON.stringify(d, null, 1) : "");
+	process.exit(2);
+};
+
+// 1. texto da resposta (uma mensagem só, até 1000 caracteres, sem chaves)
+const texto = readFileSync(arquivo, "utf8").trim();
+if (!texto) falha("resposta_direct vazia");
+if (texto.length > 1000) falha(`resposta_direct tem ${texto.length} caracteres (máximo 1000 no Instagram)`);
+if (texto.includes("----------")) falha("resposta_direct tem separador: precisa ser um bloco só");
+if (/[{}]/.test(texto)) falha("resposta_direct tem chaves, que a Gaio lê como variável");
+
+// 2. achar o post pela legenda
+const busca = await api("GET", `/v1/instagram/posts?limit=20&search=${encodeURIComponent(frase)}`);
+if (busca.status !== 200) falha("não consegui listar os posts", busca);
+const achados = busca.json.data.filter((p) => (p.caption || "").includes(frase.replace(/…$/, "")));
+if (achados.length !== 1) falha(`esperava 1 post com essa legenda, achei ${achados.length}`, busca.json.data.map((p) => ({id: p.id, caption: (p.caption || "").slice(0, 80), published_at: p.published_at})));
+const post = achados[0];
+console.log("Post:", post.id, "|", (post.caption || "").slice(0, 70), "|", post.published_at);
+
+// 3. lista de respostas públicas (cria uma vez, reaproveita)
+const listas = await api("GET", "/v1/replies-lists");
+if (listas.status !== 200) falha("não consegui listar as listas de respostas", listas);
+let lista = listas.json.data.find((l) => l.name.toLowerCase() === LISTA.toLowerCase());
+if (!lista && PUBLICAR) {
+	const c = await api("POST", "/v1/replies-lists", {name: LISTA, replies: RESPOSTAS});
+	if (c.status !== 201) falha("não criei a lista de respostas", c);
+	lista = c.json;
+}
+console.log("Lista de respostas:", lista ? lista.id : "(será criada ao publicar)");
+
+// 4. etiqueta do post (evita mandar duas vezes para a mesma pessoa)
+const tag = `${slug.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-respondido`;
+const tags = await api("GET", "/v1/tags?limit=100");
+let tagOk = tags.status === 200 && (tags.json.data || []).some((t) => t.name === tag);
+if (!tagOk && PUBLICAR) {
+	const c = await api("POST", "/v1/tags", {name: tag});
+	if (c.status !== 201 && c.status !== 409) falha("não criei a etiqueta", c);
+}
+
+// 5. definição da automação
+const definicao = {
+	channel: {type: "instagram"},
+	trigger: {
+		events: ["comment"],
+		match: "any",
+		posts: [{type: "feed", id: post.id}],
+		...(lista ? {replies_list_id: lista.id} : {}),
+	},
+	graph: {
+		nodes: {
+			root: {type: "root", data: {next: ["checa"]}},
+			checa: {
+				type: "conditional",
+				data: {conditions: [{field_type: "tag", field_name: tag, operator: "has_tag"}], next: [null, "resposta"]},
+			},
+			resposta: {type: "message", data: {text: texto, next: ["marcar"]}},
+			marcar: {type: "tags", data: {operation: "add", tags: [tag], next: [null]}},
+		},
+	},
+};
+
+const val = await api("POST", "/v1/workflows/validate", definicao);
+console.log("Validação:", JSON.stringify(val.json));
+// na simulação a etiqueta ainda não existe: esse erro é esperado
+const erros = (val.json.errors || []).filter((e) => !(!PUBLICAR && !tagOk && e.code === "tag_not_found"));
+if (val.status !== 200 || erros.length) falha("definição inválida", val.json);
+if (!PUBLICAR) {
+	console.log("Só validei. Rode com --publicar para criar e publicar.");
+	process.exit(0);
+}
+
+// 6. criar e publicar
+const criada = await api("POST", "/v1/workflows", {title: `${slug} (comentário para direct)`, ...definicao});
+if (criada.status !== 201) falha("não criei a automação", criada);
+const pub = await api("POST", `/v1/workflows/${criada.json.id}/publish`, undefined, {"If-Match": criada.etag});
+if (pub.status !== 200) falha("não publiquei", pub);
+console.log("PUBLICADA:", criada.json.id, "| status:", pub.json.status, "| post:", post.id);
