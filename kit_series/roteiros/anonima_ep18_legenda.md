@@ -16,4 +16,8 @@ Crédito ao livro: entra como hashtags (#oportunidadesdisfarcadas, #carlosdoming
 
 ## Resposta pronta para o direct
 
-Era a Häagen-Dazs! O nome não significa nada em dinamarquês. Foi inventado numa biblioteca por Reuben Mattus, em 1961. Quer chutar a próxima?
+Era a Häagen-Dazs! 🍦
+
+E aqui vai a curiosidade: o nome não significa absolutamente nada em dinamarquês! Foi inventado por Reuben Mattus, em 1961, enquanto buscava um nome que soasse europeu e sofisticado.
+
+Agora que você já sabe, compartilhe essa história com aquele amigo que também não fazia ideia e siga para mais desafios. Até a próxima!
