@@ -287,17 +287,38 @@ const FundoPista: React.FC = () => (
 const CenaGanchoNike: React.FC = () => (
 	<Palco fundo="#FFF0B8">
 		<Bg>
-			<circle cx={540} cy={880} r={470} fill="#FFE98A" />
-			<circle cx={540} cy={880} r={340} fill="#FFF0B8" />
+			<circle cx={540} cy={900} r={470} fill="#FFE98A" />
+			<circle cx={540} cy={900} r={340} fill="#FFF0B8" />
 		</Bg>
-		<div style={{position: "absolute", left: 250, top: 430}}>
-			<Tenis w={640} waffle />
+		<div
+			style={{
+				position: "absolute",
+				left: 60,
+				right: 60,
+				top: 405,
+				textAlign: "center",
+				fontFamily: FONTE,
+				fontWeight: 700,
+				fontSize: 230,
+				lineHeight: 1,
+				letterSpacing: 10,
+				textTransform: "uppercase",
+				color: COR.amarelo,
+				WebkitTextStroke: `20px ${COR.navy}`,
+				paintOrder: "stroke fill",
+				textShadow: `0 10px 0 ${COR.navy}`,
+			}}
+		>
+			Nike
 		</div>
-		<div style={{position: "absolute", left: 160, top: 720}}>
-			<Aparelho w={700} />
+		<div style={{position: "absolute", left: 250, top: 820}}>
+			<Aparelho w={580} />
 		</div>
-		<Estrela x={110} y={500} s={90} />
-		<Estrela x={900} y={430} s={70} />
+		<div style={{position: "absolute", left: 300, top: 655}}>
+			<Tenis w={480} waffle />
+		</div>
+		<Estrela x={110} y={640} s={90} />
+		<Estrela x={900} y={560} s={70} />
 		<Marca />
 		<Legenda destaque="" />
 	</Palco>
@@ -614,7 +635,7 @@ const com = (t: LegendaTexto, Cena: React.FC): React.FC => {
 };
 
 export const QUADROS_NIKE: Quadro[] = [
-	{n: 1, tempo: "0,5 s", titulo: "Gancho", texto: "Você vai se surpreender como a Nike criou o solado do tênis num aparelho de waffle.", Cena: com({antes: "O solado nasceu num aparelho de ", destaque: "waffle"}, CenaGanchoNike)},
+	{n: 1, tempo: "0,5 s", titulo: "Gancho", texto: "Você vai se surpreender como a Nike criou o solado do tênis num aparelho de waffle.", Cena: com({antes: "Você vai se surpreender como a ", destaque: "Nike"}, CenaGanchoNike)},
 	{n: 2, tempo: "6,1 s", titulo: "O problema", texto: "Bill Bowerman, treinador de atletismo da Universidade de Oregon, achava os calçados da época pesados demais.", Cena: com({antes: "Os calçados eram ", destaque: "pesados demais"}, CenaProblema)},
 	{n: 3, tempo: "11,6 s", titulo: "O café da manhã", texto: "Numa manhã, durante o café com a família, os olhos dele pararam num waffle no prato da esposa.", Cena: com({antes: "Os olhos dele pararam num ", destaque: "waffle"}, CenaCafe)},
 	{n: 4, tempo: "17,9 s", titulo: "A textura", texto: "A textura era interessante: grossa nas bordas, fina no meio, larga e leve.", Cena: com({antes: "Grossa nas bordas, ", destaque: "fina no meio"}, CenaTextura)},
