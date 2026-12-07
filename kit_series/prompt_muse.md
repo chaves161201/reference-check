@@ -42,7 +42,7 @@ Pistas (carrossel):
 ## 5. Ordem e horário
 - Fuso: horário de Brasília.
 - Máximo de 5 publicações por dia. Se já houver 5 no dia, o resto vai para o dia seguinte.
-- Horários: 08:00, 11:30, 14:00, 17:30 e 20:00 (podem ser ajustados por mim).
+- Horários: 08:00, 11:00, 14:00, 17:00 e 20:00 (horas cheias, porque a automação de comentários da Gaio roda 5 minutos depois de cada um).
 - Ordem: pela data de criação da pasta, da mais antiga para a mais nova. Não reordene.
 - Nunca publique duas coisas ao mesmo tempo.
 
