@@ -10,7 +10,7 @@ import {AnonimaEp} from "./VideoEp";
 import {AnonimaEp18, FPS_EP18, TOTAL_EP18} from "./VideoEp18";
 import {OriginalNike, FPS_NIKE, TOTAL_NIKE} from "./VideoNike";
 import {CapaAnonimaEp18, CapaAnonimaEp18Grade, CapaOriginalNike, CapaOriginalNikeGrade} from "./Capas";
-import {LogoOpcoes, LogoZona} from "./Logo";
+import {FotoPerfil, LogoOpcoes, LogoZona} from "./Logo";
 import {PistaSlide1, PistaSlide2, PistaSlide3, PistaSlide4, PistaSlide5, PranchaPistasNintendo, SH, SW} from "./PistasNintendo";
 
 export const RemotionRoot: React.FC = () => {
@@ -76,6 +76,7 @@ export const RemotionRoot: React.FC = () => {
 			<Still id="PranchaB" component={PranchaB} width={1760} height={1960} />
 			<Still id="LogoOpcoes" component={LogoOpcoes} width={1700} height={1900} />
 			<Still id="LogoZona" component={LogoZona} {...dim} />
+			<Still id="FotoPerfil" component={FotoPerfil} width={1080} height={1080} />
 		</>
 	);
 };
