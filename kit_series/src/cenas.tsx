@@ -3,7 +3,7 @@ import {AbsoluteFill} from "remotion";
 import {COR, FONTE, H, useOswald, W} from "./base";
 import {Expr, Personagem} from "./Personagem";
 
-const Palco: React.FC<{fundo: string; children: React.ReactNode}> = ({fundo, children}) => {
+export const Palco: React.FC<{fundo: string; children: React.ReactNode}> = ({fundo, children}) => {
 	useOswald();
 	return (
 		<AbsoluteFill style={{background: fundo, fontFamily: FONTE}}>
@@ -13,7 +13,7 @@ const Palco: React.FC<{fundo: string; children: React.ReactNode}> = ({fundo, chi
 	);
 };
 
-const Marca: React.FC = () => (
+export const Marca: React.FC = () => (
 	<div
 		style={{
 			position: "absolute",
@@ -33,7 +33,7 @@ const Marca: React.FC = () => (
 	</div>
 );
 
-const Legenda: React.FC<{antes?: string; destaque: string; depois?: string}> = ({
+export const Legenda: React.FC<{antes?: string; destaque: string; depois?: string}> = ({
 	antes = "",
 	destaque,
 	depois = "",
@@ -62,7 +62,7 @@ const Legenda: React.FC<{antes?: string; destaque: string; depois?: string}> = (
 	</div>
 );
 
-const Pos: React.FC<{x: number; pesY: number; largura: number; children: React.ReactNode}> = ({
+export const Pos: React.FC<{x: number; pesY: number; largura: number; children: React.ReactNode}> = ({
 	x,
 	pesY,
 	largura,
@@ -73,7 +73,7 @@ const Pos: React.FC<{x: number; pesY: number; largura: number; children: React.R
 	</div>
 );
 
-const Balao: React.FC<{x: number; y: number; w: number; children: React.ReactNode}> = ({
+export const Balao: React.FC<{x: number; y: number; w: number; children: React.ReactNode}> = ({
 	x,
 	y,
 	w,
@@ -126,7 +126,7 @@ const Balao: React.FC<{x: number; y: number; w: number; children: React.ReactNod
 	</div>
 );
 
-const FundoSorveteria: React.FC = () => (
+export const FundoSorveteria: React.FC = () => (
 	<svg width={W} height={H} style={{position: "absolute", inset: 0}}>
 		<rect width={W} height={H} fill="#FFE9C7" />
 		{Array.from({length: 9}).map((_, i) => (
@@ -145,7 +145,7 @@ const FundoSorveteria: React.FC = () => (
 	</svg>
 );
 
-const Balcao: React.FC = () => (
+export const Balcao: React.FC = () => (
 	<svg width={W} height={H} style={{position: "absolute", inset: 0}}>
 		<g transform="translate(0,-180)">
 		<rect x={0} y={1000} width={W} height={34} fill="#FFFFFF" />
@@ -269,7 +269,7 @@ const FundoMercado: React.FC = () => {
 	);
 };
 
-const Estrela: React.FC<{x: number; y: number; s: number}> = ({x, y, s}) => (
+export const Estrela: React.FC<{x: number; y: number; s: number}> = ({x, y, s}) => (
 	<svg width={s} height={s} viewBox="0 0 24 24" style={{position: "absolute", left: x, top: y}}>
 		<path d="M12 1l3 8 8 .8-6 5.4 1.8 8L12 18.9 5.2 23.2 7 15.2 1 9.8 9 9z" fill={COR.amarelo} stroke="#E0B800" strokeWidth={0.6} />
 	</svg>

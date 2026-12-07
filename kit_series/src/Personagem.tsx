@@ -110,10 +110,24 @@ export const Personagem: React.FC<{
 	bracoAlto?: boolean;
 	espelhar?: boolean;
 	largura?: number;
-}> = ({tipo, expr = "neutro", item = "nenhum", bracoAlto = false, espelhar = false, largura = 400}) => {
+	camisaCor?: string;
+	peleCor?: string;
+	cabeloCor?: string;
+}> = ({
+	tipo,
+	expr = "neutro",
+	item = "nenhum",
+	bracoAlto = false,
+	espelhar = false,
+	largura = 400,
+	camisaCor,
+	peleCor,
+	cabeloCor,
+}) => {
 	const f = tipo === "fabricante";
-	const pele = PELE[tipo];
-	const camisa = f ? "#3B6EA5" : "#E8553D";
+	const pele = peleCor ?? PELE[tipo];
+	const camisa = camisaCor ?? (f ? "#3B6EA5" : "#E8553D");
+	const cabelo = cabeloCor ?? "#2B1B17";
 	const calca = f ? "#2F3E55" : "#3A3F5C";
 	const livro = item === "livro";
 
@@ -145,7 +159,7 @@ export const Personagem: React.FC<{
 			viewBox="0 0 400 720"
 			style={{transform: espelhar ? "scaleX(-1)" : undefined, overflow: "visible"}}
 		>
-			{!f && <rect x={102} y={70} width={196} height={200} rx={90} fill="#2B1B17" />}
+			{!f && <rect x={102} y={70} width={196} height={200} rx={90} fill={cabelo} />}
 
 			<rect x={148} y={450} width={46} height={190} rx={20} fill={calca} />
 			<rect x={206} y={450} width={46} height={190} rx={20} fill={calca} />
@@ -188,7 +202,7 @@ export const Personagem: React.FC<{
 			{!f && (
 				<path
 					d="M114 152 Q120 76 200 72 Q282 76 286 152 Q250 112 200 118 Q150 112 114 152 Z"
-					fill="#2B1B17"
+					fill={cabelo}
 				/>
 			)}
 			{f && (

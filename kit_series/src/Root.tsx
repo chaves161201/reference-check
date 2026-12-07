@@ -1,15 +1,18 @@
 import {Still} from "remotion";
 import {H, W} from "./base";
-import {CenaBiblioteca, CenaSorveteria, CenaSupermercado, FichaPersonagens} from "./cenas";
+import {FichaPersonagens} from "./cenas";
+import {PranchaA, PranchaB, QUADROS} from "./Storyboard";
 
 export const RemotionRoot: React.FC = () => {
 	const dim = {width: W, height: H};
 	return (
 		<>
 			<Still id="FichaPersonagens" component={FichaPersonagens} {...dim} />
-			<Still id="CenaSorveteria" component={CenaSorveteria} {...dim} />
-			<Still id="CenaBiblioteca" component={CenaBiblioteca} {...dim} />
-			<Still id="CenaSupermercado" component={CenaSupermercado} {...dim} />
+			{QUADROS.map((q) => (
+				<Still key={q.n} id={`Quadro${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
+			))}
+			<Still id="PranchaA" component={PranchaA} width={1760} height={1960} />
+			<Still id="PranchaB" component={PranchaB} width={1760} height={1960} />
 		</>
 	);
 };
