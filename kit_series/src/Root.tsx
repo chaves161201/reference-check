@@ -19,6 +19,7 @@ import {CapaAnonimaToyota, CapaAnonimaToyotaGrade} from "./CapasNovas";
 import {FotoPerfil, FotoPerfilMarinho, LogoOpcoes, LogoZona} from "./Logo";
 import {PistaSlide1, PistaSlide2, PistaSlide3, PistaSlide4, PistaSlide5, PranchaPistasNintendo, SH, SW} from "./PistasNintendo";
 import {PistaSlide1 as HavSlide1, PistaSlide2 as HavSlide2, PistaSlide3 as HavSlide3, PistaSlide4 as HavSlide4, PistaSlide5 as HavSlide5} from "./PistasHavaianas";
+import {PistaSlide1 as JeepSlide1, PistaSlide2 as JeepSlide2, PistaSlide3 as JeepSlide3, PistaSlide4 as JeepSlide4, PistaSlide5 as JeepSlide5} from "./PistasJeep";
 
 export const RemotionRoot: React.FC = () => {
 	const dim = {width: W, height: H};
@@ -53,6 +54,11 @@ export const RemotionRoot: React.FC = () => {
 			<Still id="PistasHavaianas3" component={HavSlide3} width={SW} height={SH} />
 			<Still id="PistasHavaianas4" component={HavSlide4} width={SW} height={SH} />
 			<Still id="PistasHavaianas5" component={HavSlide5} width={SW} height={SH} />
+			<Still id="PistasJeep1" component={JeepSlide1} width={SW} height={SH} />
+			<Still id="PistasJeep2" component={JeepSlide2} width={SW} height={SH} />
+			<Still id="PistasJeep3" component={JeepSlide3} width={SW} height={SH} />
+			<Still id="PistasJeep4" component={JeepSlide4} width={SW} height={SH} />
+			<Still id="PistasJeep5" component={JeepSlide5} width={SW} height={SH} />
 			<Still id="PistasNintendoPrancha" component={PranchaPistasNintendo} width={2600} height={920} />
 			<Still id="FichaPersonagens" component={FichaPersonagens} {...dim} />
 			{QUADROS.map((q) => (
