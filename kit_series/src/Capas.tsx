@@ -10,7 +10,7 @@ import {Bg} from "./cenasHistoria";
 // (cena da história + frase-pista de até 4 palavras, sem nunca entregar o nome da empresa).
 // Tudo dentro do recorte 4:5 da grade do perfil (y de 285 a 1635).
 
-const FaixaGancho: React.FC = () => (
+export const FaixaGancho: React.FC = () => (
 	<div
 		style={{
 			position: "absolute",
@@ -36,7 +36,7 @@ const FaixaGancho: React.FC = () => (
 	</div>
 );
 
-const Rodape: React.FC = () => (
+export const Rodape: React.FC = () => (
 	<div style={{position: "absolute", left: 0, right: 0, top: 1540, display: "flex", justifyContent: "center"}}>
 		<div style={{background: COR.navy, borderRadius: 999}}>
 			<MarcaDagua Icone={IconeBalao} altura={78} />
@@ -44,7 +44,7 @@ const Rodape: React.FC = () => (
 	</div>
 );
 
-const Pista: React.FC<{linhas: [string, string]}> = ({linhas}) => (
+export const Pista: React.FC<{linhas: [string, string]}> = ({linhas}) => (
 	<div
 		style={{
 			position: "absolute",
