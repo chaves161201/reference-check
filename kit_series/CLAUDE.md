@@ -14,13 +14,15 @@ Vídeos verticais animados (Reels e TikTok) e carrosséis. Remotion, história i
 
 ## Processo de criação
 
-Cada etapa só avança com o OK explícito do usuário, que pode voltar a qualquer etapa. O andamento fica em `producao.json`, por história e por formato.
+Produção noturna automática: todo dia 3 sessões agendadas (Original 22:17, Anônima 00:23, Pistas 02:11, horário de Brasília) produzem 1 post de cada formato sem pedir OK por etapa, seguindo `PRODUCAO_NOTURNA.md`, e entregam na branch `producao`, pasta `entregas/`. O usuário revisa de manhã (eu subo para `Para revisar` no Drive quando ele pedir "sobe a noite"). O resumo geral do sistema está em `RESUMO_DO_SISTEMA.md`.
+
+Nas sessões interativas (com o usuário), cada etapa só avança com o OK explícito, que pode voltar a qualquer etapa. O andamento fica em `producao.json`, por história e por formato.
 
 1. Escolher a história: mostrar uma seleção filtrada (potencial Instagram, reconhecimento no Brasil, "passa como ideia falsa", quantidade de material) e o status por formato. O usuário escolhe.
 2. Escolher o formato: sugerir com o motivo e checar se o material da história dá para o tempo. O usuário escolhe.
 3. Roteiro: enviar com cada frase ligada à seção do `.md` de origem, contagem de palavras e tempo estimado. O usuário valida.
 4. Storyboard visual, cena a cena. O usuário valida.
-5. Legenda do post: chamada, CTA, hashtags e crédito ao livro (não é a legenda da tela). O usuário aprova.
+5. Legenda do post: chamada, CTA e hashtags (não é a legenda da tela). O usuário aprova. NUNCA escrever "livro", "Oportunidades Disfarçadas" ou "Carlos Domingos" no texto da legenda (nem em frase de crédito). A série e o autor aparecem só nas hashtags fixas `#oportunidadesdisfarcadas #carlosdomingos`.
 6. Prévia (vídeo ou slides) e depois a versão final, com capa e legenda. A entrega é o arquivo pronto, e quem publica é o usuário.
 
 Classificação das 148 histórias por formato (principal e segundo): `formatos.json` e `formatos_por_historia.xlsx` (também no Drive, em Chuta a Empresa). Critérios: Anônima = marca muito conhecida + virada ou ideia que parece falsa + material para 1 min; Pistas = feito curto e forte, produto ou marca fácil de dar pista; Original = resposta que não é empresa, reconhecimento médio ou baixo, reputação com contexto ou história longa. Só 45 histórias têm pistas prontas no livro; nas outras, reescrever as pistas a partir do material. Real ou Falso ficou fora da conta.
@@ -66,7 +68,7 @@ Ordem de postagem: os formatos de adivinhar (Anônima, Real ou Falsa, Pistas) sa
 
 - Voz final dos vídeos: Lucas, direto do `vozes.mjs`. A voz clonada do Arthur (`arthur` em `scripts/vozes.json`, conversão com `scripts/converter.mjs`) foi testada e o usuário preferiu o Lucas. Fica disponível, mas não é a padrão.
 - Narrador: Lucas (Engaging, Captivating and Kind), voice ID `7lu3ze7orhWaNeSPowWx`, velocidade 0,9, modelo `eleven_multilingual_v2`. Tudo em `scripts/vozes.json`. O `vozes.mjs` aceita VOZ, VELOCIDADE, ESTABILIDADE, SIMILARIDADE, ESTILO e MODELO por variável de ambiente, para testes.
-- Plano Starter (40 mil caracteres por mês, uso comercial liberado). Um vídeo gasta uns 1.000 a 1.200 caracteres.
+- Plano Creator (a API informa 155.671 caracteres por mês; renova em 07/01/2027). Um vídeo gasta uns 1.000 a 1.200 caracteres. Saldo: `NODE_USE_ENV_PROXY=1 node scripts/credito_elevenlabs.mjs`.
 - `NODE_USE_ENV_PROXY=1 node scripts/vozes.mjs roteiros/<formato>_epN-falas.txt <formato>_epN` gera `public/voz/<formato>_epN.mp3` e `src/data/<formato>_epN.json` (tempo de cada palavra, lido da própria voz, serve de base para a legenda da tela).
 - Arquivo de falas: uma linha só, `NARRADOR: <narração inteira>`.
 - Chave: na sessão na nuvem o proxy injeta a chave, não precisa de `.env`. Fora dela, usar `node --env-file=.env` com `ELEVENLABS_API_KEY`. Nunca abrir nem mostrar a chave.

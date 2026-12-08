@@ -6,7 +6,10 @@
   "segundo": "Anônima",
   "porque": "Feito curto e forte, marca conhecida, pistas prontas no livro",
   "pistas_prontas_no_livro": true,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 105
  },
  {
   "id": "02",
@@ -15,7 +18,10 @@
   "segundo": "Pistas",
   "porque": "Marca muito conhecida, ideia que parece falsa, dá para contar sem citar o nome",
   "pistas_prontas_no_livro": true,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 123
  },
  {
   "id": "03",
@@ -24,7 +30,10 @@
   "segundo": null,
   "porque": "Site pouco conhecido, ninguém chuta",
   "pistas_prontas_no_livro": true,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "baixo",
+  "potencial": "médio",
+  "material": 84
  },
  {
   "id": "04",
@@ -33,7 +42,10 @@
   "segundo": "Anônima",
   "porque": "Feito curto e forte, marca conhecida, pistas prontas no livro",
   "pistas_prontas_no_livro": true,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 93
  },
  {
   "id": "05",
@@ -42,7 +54,10 @@
   "segundo": "Anônima",
   "porque": "Feito curto e forte, marca conhecida, pistas prontas no livro",
   "pistas_prontas_no_livro": true,
-  "feito": "Pistas"
+  "feito": "Pistas",
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 111
  },
  {
   "id": "06",
@@ -51,7 +66,10 @@
   "segundo": "Original",
   "porque": "Feito curto e forte, três pistas ajudam a chutar, pistas prontas no livro",
   "pistas_prontas_no_livro": true,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "médio",
+  "potencial": "alto",
+  "material": 101
  },
  {
   "id": "07",
@@ -60,7 +78,10 @@
   "segundo": "Anônima",
   "porque": "Feito curto e forte, marca conhecida, pistas prontas no livro",
   "pistas_prontas_no_livro": true,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 103
  },
  {
   "id": "08",
@@ -69,7 +90,10 @@
   "segundo": "Anônima",
   "porque": "Feito curto e forte, marca conhecida, pistas prontas no livro",
   "pistas_prontas_no_livro": true,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 117
  },
  {
   "id": "09",
@@ -78,7 +102,10 @@
   "segundo": "Pistas",
   "porque": "Marca muito conhecida, ideia que parece falsa, dá para contar sem citar o nome",
   "pistas_prontas_no_livro": true,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 101
  },
  {
   "id": "10",
@@ -87,7 +114,10 @@
   "segundo": "Pistas",
   "porque": "Marca muito conhecida, virada clara, dá para contar sem citar o nome",
   "pistas_prontas_no_livro": true,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 145
  },
  {
   "id": "11",
@@ -96,7 +126,10 @@
   "segundo": "Anônima",
   "porque": "Feito curto e forte, marca conhecida, pistas prontas no livro",
   "pistas_prontas_no_livro": true,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 115
  },
  {
   "id": "12",
@@ -105,7 +138,10 @@
   "segundo": "Anônima",
   "porque": "Feito curto e forte, marca conhecida, pistas prontas no livro",
   "pistas_prontas_no_livro": true,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "baixo",
+  "material": 105
  },
  {
   "id": "13",
@@ -114,7 +150,10 @@
   "segundo": "Anônima",
   "porque": "Feito curto e forte, marca conhecida, pistas prontas no livro",
   "pistas_prontas_no_livro": true,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 139
  },
  {
   "id": "14",
@@ -123,7 +162,10 @@
   "segundo": "Anônima",
   "porque": "Feito curto e forte, marca conhecida, pistas prontas no livro",
   "pistas_prontas_no_livro": true,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 124
  },
  {
   "id": "15",
@@ -132,7 +174,10 @@
   "segundo": "Anônima",
   "porque": "Feito curto e forte, marca conhecida, pistas prontas no livro",
   "pistas_prontas_no_livro": true,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 150
  },
  {
   "id": "16",
@@ -141,7 +186,10 @@
   "segundo": "Pistas",
   "porque": "Marca muito conhecida, ideia que parece falsa, dá para contar sem citar o nome",
   "pistas_prontas_no_livro": true,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 136
  },
  {
   "id": "17",
@@ -150,7 +198,10 @@
   "segundo": "Anônima",
   "porque": "Feito curto e forte, marca conhecida, pistas prontas no livro",
   "pistas_prontas_no_livro": true,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 125
  },
  {
   "id": "18",
@@ -159,7 +210,10 @@
   "segundo": "Pistas",
   "porque": "Marca muito conhecida, ideia que parece falsa, dá para contar sem citar o nome",
   "pistas_prontas_no_livro": true,
-  "feito": "Anônima"
+  "feito": "Anônima",
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 112
  },
  {
   "id": "19",
@@ -168,7 +222,10 @@
   "segundo": null,
   "porque": "A resposta é um produto (biquíni), não uma empresa",
   "pistas_prontas_no_livro": true,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 136
  },
  {
   "id": "20",
@@ -177,7 +234,10 @@
   "segundo": "Anônima",
   "porque": "Feito curto e forte, marca conhecida, pistas prontas no livro",
   "pistas_prontas_no_livro": true,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 115
  },
  {
   "id": "21",
@@ -186,7 +246,10 @@
   "segundo": "Original",
   "porque": "Feito curto e forte, três pistas ajudam a chutar, pistas prontas no livro",
   "pistas_prontas_no_livro": true,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "médio",
+  "potencial": "médio",
+  "material": 114
  },
  {
   "id": "22",
@@ -195,7 +258,10 @@
   "segundo": "Original",
   "porque": "Feito curto e forte, três pistas ajudam a chutar, pistas prontas no livro",
   "pistas_prontas_no_livro": true,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "médio",
+  "potencial": "alto",
+  "material": 141
  },
  {
   "id": "23",
@@ -204,7 +270,10 @@
   "segundo": null,
   "porque": "Pouco conhecida no Brasil: ninguém chutaria, o nome é a revelação",
   "pistas_prontas_no_livro": true,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "baixo",
+  "potencial": "médio",
+  "material": 123
  },
  {
   "id": "24",
@@ -213,7 +282,10 @@
   "segundo": null,
   "porque": "A resposta é uma data (dia dos namorados)",
   "pistas_prontas_no_livro": true,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 173
  },
  {
   "id": "25",
@@ -222,7 +294,10 @@
   "segundo": null,
   "porque": "A resposta é uma data (dia das crianças)",
   "pistas_prontas_no_livro": true,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "médio",
+  "material": 123
  },
  {
   "id": "26",
@@ -231,7 +306,10 @@
   "segundo": null,
   "porque": "A resposta é uma data (dia do sexo), marca pouco conhecida",
   "pistas_prontas_no_livro": true,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "médio",
+  "potencial": "médio",
+  "material": 105
  },
  {
   "id": "27",
@@ -240,7 +318,10 @@
   "segundo": null,
   "porque": "Fabricante nem é nomeado no livro",
   "pistas_prontas_no_livro": true,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "médio",
+  "material": 105
  },
  {
   "id": "28",
@@ -249,7 +330,10 @@
   "segundo": "Pistas",
   "porque": "Conhecida pela metade do público: adivinhar é difícil, melhor contar com o nome",
   "pistas_prontas_no_livro": true,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "médio",
+  "potencial": "alto",
+  "material": 152
  },
  {
   "id": "29",
@@ -258,7 +342,10 @@
   "segundo": "Anônima",
   "porque": "Feito curto e forte, marca conhecida, pistas prontas no livro",
   "pistas_prontas_no_livro": true,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "médio",
+  "material": 146
  },
  {
   "id": "30",
@@ -267,7 +354,10 @@
   "segundo": "Original",
   "porque": "Feito curto e forte, três pistas ajudam a chutar, pistas prontas no livro",
   "pistas_prontas_no_livro": true,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "médio",
+  "potencial": "alto",
+  "material": 120
  },
  {
   "id": "31",
@@ -276,7 +366,10 @@
   "segundo": "Original",
   "porque": "Marca muito conhecida, virada clara, material de sobra para 1 min",
   "pistas_prontas_no_livro": true,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 159
  },
  {
   "id": "32",
@@ -285,7 +378,10 @@
   "segundo": "Original",
   "porque": "Marca muito conhecida, virada clara, muito material para 1 min",
   "pistas_prontas_no_livro": true,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 194
  },
  {
   "id": "33",
@@ -294,7 +390,10 @@
   "segundo": "Original",
   "porque": "Feito curto e forte, três pistas ajudam a chutar, pistas prontas no livro",
   "pistas_prontas_no_livro": true,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "médio",
+  "potencial": "alto",
+  "material": 128
  },
  {
   "id": "34",
@@ -303,7 +402,10 @@
   "segundo": "Original",
   "porque": "Marca muito conhecida, virada clara, muito material para 1 min",
   "pistas_prontas_no_livro": true,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 193
  },
  {
   "id": "35",
@@ -312,7 +414,10 @@
   "segundo": "Pistas",
   "porque": "Marca muito conhecida, ideia que parece falsa, material de sobra para 1 min",
   "pistas_prontas_no_livro": true,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 165
  },
  {
   "id": "36",
@@ -321,7 +426,10 @@
   "segundo": null,
   "porque": "A resposta é uma bebida/inventor, não uma empresa",
   "pistas_prontas_no_livro": true,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 164
  },
  {
   "id": "37",
@@ -330,7 +438,10 @@
   "segundo": "Original",
   "porque": "Marca muito conhecida, ideia que parece falsa, muito material para 1 min",
   "pistas_prontas_no_livro": true,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 191
  },
  {
   "id": "38",
@@ -339,7 +450,10 @@
   "segundo": "Pistas",
   "porque": "Conhecida pela metade do público: adivinhar é difícil, melhor contar com o nome",
   "pistas_prontas_no_livro": true,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "médio",
+  "potencial": "alto",
+  "material": 167
  },
  {
   "id": "39",
@@ -348,7 +462,10 @@
   "segundo": "Pistas",
   "porque": "História de valores e contexto (the body shop)",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "médio",
+  "potencial": "alto",
+  "material": 199
  },
  {
   "id": "40",
@@ -357,7 +474,10 @@
   "segundo": "Original",
   "porque": "Feito curto e forte, três pistas ajudam a chutar, pistas prontas no livro",
   "pistas_prontas_no_livro": true,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "médio",
+  "potencial": "alto",
+  "material": 139
  },
  {
   "id": "41",
@@ -366,7 +486,10 @@
   "segundo": "Pistas",
   "porque": "Conhecida pela metade do público: adivinhar é difícil, melhor contar com o nome",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "médio",
+  "potencial": "alto",
+  "material": 173
  },
  {
   "id": "42",
@@ -375,7 +498,10 @@
   "segundo": "Pistas",
   "porque": "Marca muito conhecida, virada clara, muito material para 1 min",
   "pistas_prontas_no_livro": true,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 201
  },
  {
   "id": "43",
@@ -384,7 +510,10 @@
   "segundo": "Pistas",
   "porque": "Marca muito conhecida, ideia que parece falsa, dá para contar sem citar o nome",
   "pistas_prontas_no_livro": true,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 126
  },
  {
   "id": "44",
@@ -393,7 +522,10 @@
   "segundo": "Pistas",
   "porque": "Conhecida pela metade do público: adivinhar é difícil, melhor contar com o nome",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "médio",
+  "potencial": "alto",
+  "material": 160
  },
  {
   "id": "45",
@@ -402,7 +534,10 @@
   "segundo": "Original",
   "porque": "Marca muito conhecida, ideia que parece falsa, muito material para 1 min",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 197
  },
  {
   "id": "46",
@@ -411,7 +546,10 @@
   "segundo": "Original",
   "porque": "Marca muito conhecida, ideia que parece falsa, muito material para 1 min",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 191
  },
  {
   "id": "47",
@@ -420,7 +558,10 @@
   "segundo": "Original",
   "porque": "Marca muito conhecida, virada clara, muito material para 1 min",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 213
  },
  {
   "id": "48",
@@ -429,7 +570,10 @@
   "segundo": "Original",
   "porque": "Marca muito conhecida, ideia que parece falsa, material de sobra para 1 min",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 182
  },
  {
   "id": "49",
@@ -438,7 +582,10 @@
   "segundo": "Pistas",
   "porque": "Conhecida pela metade do público: adivinhar é difícil, melhor contar com o nome",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "médio",
+  "potencial": "alto",
+  "material": 177
  },
  {
   "id": "50",
@@ -447,7 +594,10 @@
   "segundo": null,
   "porque": "Pouco conhecida no Brasil: ninguém chutaria, o nome é a revelação",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "baixo",
+  "potencial": "alto",
+  "material": 234
  },
  {
   "id": "51",
@@ -456,7 +606,10 @@
   "segundo": "Original",
   "porque": "Marca muito conhecida, ideia que parece falsa, muito material para 1 min",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 208
  },
  {
   "id": "52",
@@ -465,7 +618,10 @@
   "segundo": null,
   "porque": "A resposta é uma invenção (saquinho de chá)",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "médio",
+  "potencial": "alto",
+  "material": 214
  },
  {
   "id": "53",
@@ -474,7 +630,10 @@
   "segundo": "Pistas",
   "porque": "Conhecida pela metade do público: adivinhar é difícil, melhor contar com o nome",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "médio",
+  "potencial": "médio",
+  "material": 180
  },
  {
   "id": "54",
@@ -483,7 +642,10 @@
   "segundo": "Original",
   "porque": "Marca muito conhecida, ideia que parece falsa, material de sobra para 1 min",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 161
  },
  {
   "id": "55",
@@ -492,7 +654,10 @@
   "segundo": null,
   "porque": "Pouco conhecida no Brasil: ninguém chutaria, o nome é a revelação",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "baixo",
+  "potencial": "alto",
+  "material": 183
  },
  {
   "id": "56",
@@ -501,7 +666,10 @@
   "segundo": "Pistas",
   "porque": "Conhecida pela metade do público: adivinhar é difícil, melhor contar com o nome e história longa",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "médio",
+  "potencial": "alto",
+  "material": 225
  },
  {
   "id": "57",
@@ -510,7 +678,10 @@
   "segundo": "Original",
   "porque": "Feito curto e forte, três pistas ajudam a chutar, pistas precisam ser reescritas",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "médio",
+  "potencial": "médio",
+  "material": 144
  },
  {
   "id": "58",
@@ -519,7 +690,10 @@
   "segundo": "Pistas",
   "porque": "Conhecida pela metade do público: adivinhar é difícil, melhor contar com o nome e história longa",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "médio",
+  "potencial": "alto",
+  "material": 200
  },
  {
   "id": "59",
@@ -528,7 +702,10 @@
   "segundo": "Original",
   "porque": "Marca muito conhecida, ideia que parece falsa, muito material para 1 min",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 224
  },
  {
   "id": "60",
@@ -537,7 +714,10 @@
   "segundo": "Pistas",
   "porque": "Crise de reputação (delta), precisa de contexto",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "médio",
+  "potencial": "alto",
+  "material": 226
  },
  {
   "id": "61",
@@ -546,7 +726,10 @@
   "segundo": "Original",
   "porque": "Marca muito conhecida, ideia que parece falsa, muito material para 1 min",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 222
  },
  {
   "id": "62",
@@ -555,7 +738,10 @@
   "segundo": null,
   "porque": "A resposta é um prêmio e uma pessoa (nobel)",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 212
  },
  {
   "id": "63",
@@ -564,7 +750,10 @@
   "segundo": "Pistas",
   "porque": "Conhecida pela metade do público: adivinhar é difícil, melhor contar com o nome e história longa",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "médio",
+  "potencial": "alto",
+  "material": 242
  },
  {
   "id": "64",
@@ -573,7 +762,10 @@
   "segundo": null,
   "porque": "A resposta é um sistema (rodízio), história de pessoa",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 171
  },
  {
   "id": "65",
@@ -582,7 +774,10 @@
   "segundo": "Original",
   "porque": "Marca muito conhecida, ideia que parece falsa, muito material para 1 min",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 233
  },
  {
   "id": "66",
@@ -591,7 +786,10 @@
   "segundo": null,
   "porque": "A resposta é uma descoberta e um cientista (fleming)",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 144
  },
  {
   "id": "67",
@@ -600,7 +798,10 @@
   "segundo": "Original",
   "porque": "Marca muito conhecida, ideia que parece falsa, muito material para 1 min",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 216
  },
  {
   "id": "68",
@@ -609,7 +810,10 @@
   "segundo": "Pistas",
   "porque": "Marca muito conhecida, ideia que parece falsa, dá para contar sem citar o nome",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 120
  },
  {
   "id": "69",
@@ -618,7 +822,10 @@
   "segundo": "Original",
   "porque": "Marca muito conhecida, ideia que parece falsa, material de sobra para 1 min",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 154
  },
  {
   "id": "70",
@@ -627,7 +834,10 @@
   "segundo": null,
   "porque": "Crise de reputação longa, precisa de contexto",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 258
  },
  {
   "id": "71",
@@ -636,7 +846,10 @@
   "segundo": "Pistas",
   "porque": "Conhecida pela metade do público: adivinhar é difícil, melhor contar com o nome e história longa",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "médio",
+  "potencial": "alto",
+  "material": 214
  },
  {
   "id": "72",
@@ -645,7 +858,10 @@
   "segundo": "Original",
   "porque": "Marca muito conhecida, ideia que parece falsa, material de sobra para 1 min",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 189
  },
  {
   "id": "73",
@@ -654,7 +870,10 @@
   "segundo": "Original",
   "porque": "Marca muito conhecida, ideia que parece falsa, muito material para 1 min",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 212
  },
  {
   "id": "74",
@@ -663,7 +882,10 @@
   "segundo": "Pistas",
   "porque": "Conhecida pela metade do público: adivinhar é difícil, melhor contar com o nome e história longa",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "médio",
+  "potencial": "alto",
+  "material": 221
  },
  {
   "id": "75",
@@ -672,7 +894,10 @@
   "segundo": "Pistas",
   "porque": "Conhecida pela metade do público: adivinhar é difícil, melhor contar com o nome e história longa",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "médio",
+  "potencial": "alto",
+  "material": 217
  },
  {
   "id": "76",
@@ -681,7 +906,10 @@
   "segundo": "Pistas",
   "porque": "Marca muito conhecida, ideia que parece falsa, material de sobra para 1 min",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 160
  },
  {
   "id": "77",
@@ -690,7 +918,10 @@
   "segundo": "Original",
   "porque": "Marca muito conhecida, ideia que parece falsa, muito material para 1 min",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 225
  },
  {
   "id": "78",
@@ -699,7 +930,10 @@
   "segundo": "Original",
   "porque": "Marca muito conhecida, ideia que parece falsa, muito material para 1 min",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 227
  },
  {
   "id": "79",
@@ -708,7 +942,10 @@
   "segundo": "Pistas",
   "porque": "Conhecida pela metade do público: adivinhar é difícil, melhor contar com o nome",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "médio",
+  "potencial": "médio",
+  "material": 151
  },
  {
   "id": "80",
@@ -717,7 +954,10 @@
   "segundo": "Original",
   "porque": "Marca muito conhecida, ideia que parece falsa, muito material para 1 min",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 239
  },
  {
   "id": "81",
@@ -726,7 +966,10 @@
   "segundo": "Pistas",
   "porque": "Conhecida pela metade do público: adivinhar é difícil, melhor contar com o nome",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "médio",
+  "potencial": "médio",
+  "material": 188
  },
  {
   "id": "82",
@@ -735,7 +978,10 @@
   "segundo": "Original",
   "porque": "Marca muito conhecida, ideia que parece falsa, muito material para 1 min",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 198
  },
  {
   "id": "83",
@@ -744,7 +990,10 @@
   "segundo": "Original",
   "porque": "Marca muito conhecida, ideia que parece falsa, muito material para 1 min",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 195
  },
  {
   "id": "84",
@@ -753,7 +1002,10 @@
   "segundo": "Original",
   "porque": "Marca muito conhecida, ideia que parece falsa, muito material para 1 min",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 226
  },
  {
   "id": "85",
@@ -762,7 +1014,10 @@
   "segundo": "Pistas",
   "porque": "Marca muito conhecida, virada clara, muito material para 1 min",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 205
  },
  {
   "id": "86",
@@ -771,7 +1026,10 @@
   "segundo": "Original",
   "porque": "Marca muito conhecida, virada clara, muito material para 1 min",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 273
  },
  {
   "id": "87",
@@ -780,7 +1038,10 @@
   "segundo": "Pistas",
   "porque": "Conhecida pela metade do público: adivinhar é difícil, melhor contar com o nome e história longa",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "médio",
+  "potencial": "alto",
+  "material": 205
  },
  {
   "id": "88",
@@ -789,7 +1050,10 @@
   "segundo": "Original",
   "porque": "Marca muito conhecida, ideia que parece falsa, muito material para 1 min",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 203
  },
  {
   "id": "89",
@@ -798,7 +1062,10 @@
   "segundo": "Pistas",
   "porque": "Marca muito conhecida, ideia que parece falsa, dá para contar sem citar o nome",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 140
  },
  {
   "id": "90",
@@ -807,7 +1074,10 @@
   "segundo": "Pistas",
   "porque": "Marca muito conhecida, ideia que parece falsa, material de sobra para 1 min",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 156
  },
  {
   "id": "91",
@@ -816,7 +1086,10 @@
   "segundo": "Original",
   "porque": "Marca muito conhecida, virada clara, muito material para 1 min",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 258
  },
  {
   "id": "92",
@@ -825,7 +1098,10 @@
   "segundo": null,
   "porque": "A resposta é uma autora e um livro (harry potter)",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 176
  },
  {
   "id": "93",
@@ -834,7 +1110,10 @@
   "segundo": "Pistas",
   "porque": "Marca muito conhecida, ideia que parece falsa, dá para contar sem citar o nome",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 142
  },
  {
   "id": "94",
@@ -843,7 +1122,10 @@
   "segundo": "Original",
   "porque": "Marca muito conhecida, virada clara, muito material para 1 min",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 242
  },
  {
   "id": "95",
@@ -852,7 +1134,10 @@
   "segundo": "Original",
   "porque": "Marca muito conhecida, ideia que parece falsa, muito material para 1 min",
   "pistas_prontas_no_livro": false,
-  "feito": "Original"
+  "feito": "Original",
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 212
  },
  {
   "id": "96",
@@ -861,7 +1146,10 @@
   "segundo": "Anônima",
   "porque": "Feito curto e forte, marca conhecida, pistas precisam ser reescritas",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 167
  },
  {
   "id": "97",
@@ -870,7 +1158,10 @@
   "segundo": null,
   "porque": "Pouco conhecida no Brasil: ninguém chutaria, o nome é a revelação",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "baixo",
+  "potencial": "médio",
+  "material": 198
  },
  {
   "id": "98",
@@ -879,7 +1170,10 @@
   "segundo": "Pistas",
   "porque": "Conhecida pela metade do público: adivinhar é difícil, melhor contar com o nome",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "médio",
+  "potencial": "alto",
+  "material": 184
  },
  {
   "id": "99",
@@ -888,7 +1182,10 @@
   "segundo": null,
   "porque": "A resposta é uma invenção (micro-ondas)",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 146
  },
  {
   "id": "100",
@@ -897,7 +1194,10 @@
   "segundo": "Original",
   "porque": "Marca muito conhecida, ideia que parece falsa, muito material para 1 min",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 232
  },
  {
   "id": "101",
@@ -906,7 +1206,10 @@
   "segundo": "Original",
   "porque": "Feito curto e forte, três pistas ajudam a chutar, pistas precisam ser reescritas",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "médio",
+  "potencial": "médio",
+  "material": 123
  },
  {
   "id": "102",
@@ -915,7 +1218,10 @@
   "segundo": "Original",
   "porque": "Marca muito conhecida, virada clara, muito material para 1 min",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 256
  },
  {
   "id": "103",
@@ -924,7 +1230,10 @@
   "segundo": null,
   "porque": "Produto genérico (macarrão de piscina) e história de pessoa",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "médio",
+  "material": 189
  },
  {
   "id": "104",
@@ -933,7 +1242,10 @@
   "segundo": "Pistas",
   "porque": "Marca muito conhecida, ideia que parece falsa, dá para contar sem citar o nome",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 131
  },
  {
   "id": "105",
@@ -942,7 +1254,10 @@
   "segundo": "Original",
   "porque": "Marca muito conhecida, ideia que parece falsa, material de sobra para 1 min",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 189
  },
  {
   "id": "106",
@@ -951,7 +1266,10 @@
   "segundo": null,
   "porque": "A resposta é uma descoberta (anestesia)",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "médio",
+  "potencial": "alto",
+  "material": 190
  },
  {
   "id": "107",
@@ -960,7 +1278,10 @@
   "segundo": null,
   "porque": "A resposta é uma invenção (goma de mascar)",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "médio",
+  "potencial": "médio",
+  "material": 120
  },
  {
   "id": "108",
@@ -969,7 +1290,10 @@
   "segundo": null,
   "porque": "Pouco conhecida no Brasil: ninguém chutaria, o nome é a revelação",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "baixo",
+  "potencial": "médio",
+  "material": 133
  },
  {
   "id": "109",
@@ -978,7 +1302,10 @@
   "segundo": "Pistas",
   "porque": "Marca muito conhecida, ideia que parece falsa, material de sobra para 1 min",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 179
  },
  {
   "id": "110",
@@ -987,7 +1314,10 @@
   "segundo": "Original",
   "porque": "Marca muito conhecida, ideia que parece falsa, muito material para 1 min",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 203
  },
  {
   "id": "111",
@@ -996,7 +1326,10 @@
   "segundo": "Pistas",
   "porque": "Marca muito conhecida, ideia que parece falsa, material de sobra para 1 min",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 163
  },
  {
   "id": "112",
@@ -1005,7 +1338,10 @@
   "segundo": "Original",
   "porque": "Marca muito conhecida, ideia que parece falsa, muito material para 1 min",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 190
  },
  {
   "id": "113",
@@ -1014,7 +1350,10 @@
   "segundo": null,
   "porque": "A resposta é um produto genérico (ursinho de pelúcia)",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 134
  },
  {
   "id": "114",
@@ -1023,7 +1362,10 @@
   "segundo": "Pistas",
   "porque": "Conhecida pela metade do público: adivinhar é difícil, melhor contar com o nome",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "médio",
+  "potencial": "alto",
+  "material": 184
  },
  {
   "id": "115",
@@ -1032,7 +1374,10 @@
   "segundo": "Pistas",
   "porque": "Marca muito conhecida, ideia que parece falsa, material de sobra para 1 min",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 178
  },
  {
   "id": "116",
@@ -1041,7 +1386,10 @@
   "segundo": "Pistas",
   "porque": "Conhecida pela metade do público: adivinhar é difícil, melhor contar com o nome e história longa",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "médio",
+  "potencial": "médio",
+  "material": 215
  },
  {
   "id": "117",
@@ -1050,7 +1398,10 @@
   "segundo": "Pistas",
   "porque": "Marca muito conhecida, ideia que parece falsa, material de sobra para 1 min",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 151
  },
  {
   "id": "118",
@@ -1059,7 +1410,10 @@
   "segundo": null,
   "porque": "A resposta é uma instituição (apae), história emocional longa",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 258
  },
  {
   "id": "119",
@@ -1068,7 +1422,10 @@
   "segundo": "Original",
   "porque": "Marca muito conhecida, virada clara, muito material para 1 min",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 262
  },
  {
   "id": "120",
@@ -1077,7 +1434,10 @@
   "segundo": "Original",
   "porque": "Marca muito conhecida, ideia que parece falsa, muito material para 1 min",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 298
  },
  {
   "id": "121",
@@ -1086,7 +1446,10 @@
   "segundo": null,
   "porque": "Crise de reputação longa (acidente), precisa de contexto e do nome",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 301
  },
  {
   "id": "122",
@@ -1095,7 +1458,10 @@
   "segundo": null,
   "porque": "A resposta é um método e uma pessoa (pilates)",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 280
  },
  {
   "id": "123",
@@ -1104,7 +1470,10 @@
   "segundo": "Original",
   "porque": "Marca muito conhecida, ideia que parece falsa, muito material para 1 min",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 220
  },
  {
   "id": "124",
@@ -1113,7 +1482,10 @@
   "segundo": "Pistas",
   "porque": "Marca muito conhecida, ideia que parece falsa, muito material para 1 min",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 205
  },
  {
   "id": "125",
@@ -1122,7 +1494,10 @@
   "segundo": "Anônima",
   "porque": "Feito curto e forte, marca conhecida, pistas precisam ser reescritas",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 151
  },
  {
   "id": "126",
@@ -1131,7 +1506,10 @@
   "segundo": null,
   "porque": "Pouco conhecida no Brasil: ninguém chutaria, o nome é a revelação",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "baixo",
+  "potencial": "alto",
+  "material": 116
  },
  {
   "id": "127",
@@ -1140,7 +1518,10 @@
   "segundo": null,
   "porque": "A resposta é um museu (masp), história de pessoa",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 275
  },
  {
   "id": "128",
@@ -1149,7 +1530,10 @@
   "segundo": null,
   "porque": "A resposta é uma obra e um artista (capela sistina)",
   "pistas_prontas_no_livro": true,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 138
  },
  {
   "id": "129",
@@ -1158,7 +1542,10 @@
   "segundo": "Original",
   "porque": "Marca muito conhecida, virada clara, material de sobra para 1 min",
   "pistas_prontas_no_livro": true,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 182
  },
  {
   "id": "130",
@@ -1167,7 +1554,10 @@
   "segundo": "Pistas",
   "porque": "Conhecida pela metade do público: adivinhar é difícil, melhor contar com o nome",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "médio",
+  "potencial": "alto",
+  "material": 173
  },
  {
   "id": "131",
@@ -1176,7 +1566,10 @@
   "segundo": "Pistas",
   "porque": "Conhecida pela metade do público: adivinhar é difícil, melhor contar com o nome",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "médio",
+  "potencial": "alto",
+  "material": 170
  },
  {
   "id": "132",
@@ -1185,7 +1578,10 @@
   "segundo": "Pistas",
   "porque": "Marca muito conhecida, virada clara, material de sobra para 1 min",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 153
  },
  {
   "id": "133",
@@ -1194,7 +1590,10 @@
   "segundo": "Pistas",
   "porque": "Marca muito conhecida, ideia que parece falsa, material de sobra para 1 min",
   "pistas_prontas_no_livro": true,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 169
  },
  {
   "id": "134",
@@ -1203,7 +1602,10 @@
   "segundo": null,
   "porque": "A resposta é um alimento e um chef (batata chips)",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 152
  },
  {
   "id": "135",
@@ -1212,7 +1614,10 @@
   "segundo": "Pistas",
   "porque": "Marca muito conhecida, virada clara, dá para contar sem citar o nome",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "médio",
+  "material": 142
  },
  {
   "id": "136",
@@ -1221,7 +1626,10 @@
   "segundo": "Pistas",
   "porque": "Marca muito conhecida, virada clara, material de sobra para 1 min",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 151
  },
  {
   "id": "137",
@@ -1230,7 +1638,10 @@
   "segundo": "Pistas",
   "porque": "Marca muito conhecida, virada clara, dá para contar sem citar o nome",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 144
  },
  {
   "id": "138",
@@ -1239,7 +1650,10 @@
   "segundo": null,
   "porque": "A resposta é um símbolo (smiley), história de artista",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 128
  },
  {
   "id": "139",
@@ -1248,7 +1662,10 @@
   "segundo": "Original",
   "porque": "Marca muito conhecida, virada clara, material de sobra para 1 min",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 170
  },
  {
   "id": "140",
@@ -1257,7 +1674,10 @@
   "segundo": "Pistas",
   "porque": "Conhecida pela metade do público: adivinhar é difícil, melhor contar com o nome e história longa",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "médio",
+  "potencial": "alto",
+  "material": 247
  },
  {
   "id": "141",
@@ -1266,7 +1686,10 @@
   "segundo": "Pistas",
   "porque": "Marca muito conhecida, virada clara, material de sobra para 1 min",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 166
  },
  {
   "id": "142",
@@ -1275,7 +1698,10 @@
   "segundo": "Original",
   "porque": "Marca muito conhecida, ideia que parece falsa, material de sobra para 1 min",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 181
  },
  {
   "id": "143",
@@ -1284,7 +1710,10 @@
   "segundo": "Original",
   "porque": "Marca muito conhecida, virada clara, muito material para 1 min",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 245
  },
  {
   "id": "144",
@@ -1293,7 +1722,10 @@
   "segundo": "Original",
   "porque": "Marca muito conhecida, ideia que parece falsa, muito material para 1 min",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 195
  },
  {
   "id": "145",
@@ -1302,7 +1734,10 @@
   "segundo": "Pistas",
   "porque": "Marca muito conhecida, virada clara, material de sobra para 1 min",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 175
  },
  {
   "id": "146",
@@ -1311,7 +1746,10 @@
   "segundo": "Pistas",
   "porque": "Conhecida pela metade do público: adivinhar é difícil, melhor contar com o nome e história longa",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "médio",
+  "potencial": "alto",
+  "material": 241
  },
  {
   "id": "147",
@@ -1320,7 +1758,10 @@
   "segundo": "Original",
   "porque": "Marca muito conhecida, virada clara, muito material para 1 min",
   "pistas_prontas_no_livro": false,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "alto",
+  "potencial": "alto",
+  "material": 232
  },
  {
   "id": "148",
@@ -1329,6 +1770,9 @@
   "segundo": null,
   "porque": "Empresa japonesa sem nome no livro",
   "pistas_prontas_no_livro": true,
-  "feito": null
+  "feito": null,
+  "reconhecimento": "baixo",
+  "potencial": "médio",
+  "material": 179
  }
 ]

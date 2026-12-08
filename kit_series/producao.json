@@ -40,6 +40,49 @@
           "obs": "Versão final: vídeo 1:02 (out/original/original_nike.mp4, voz Lucas, 157 palavras), capa (original_nike_capa.png e _capa_grade.png) e legenda opção A. Capa e legenda no Drive em Chuta a Empresa/Nike_Original; o vídeo o usuário sobe na mão. Falta o usuário publicar. Postar o Pistas da Nintendo e a Anônima antes não se aplica aqui: a Nike só tem o Original por enquanto."
         }
       }
+    },
+    {
+      "id": "96",
+      "empresa": "Alpargatas / Havaianas",
+      "formatos": {
+        "pistas": {
+          "etapa": "final",
+          "feito": "Os clientes viraram o produto de cabeça para baixo. A empresa levou 10 anos para entender. As vendas mais que dobraram.",
+          "obs": "Entregue em entregas/2026-12-08_Havaianas_Pistas: 5 slides 1080x1350, legenda e resposta do direct (901 caracteres). Aprovado em 2026-12-08, na pasta Aprovados do Drive. Falta publicar. Postar antes do Original."
+        }
+      }
+    },
+    {
+      "id": "86",
+      "empresa": "Toyota",
+      "formatos": {
+        "anonima": {
+          "etapa": "final",
+          "capa_pista": "Carro que virou chacota",
+          "obs": "Entregue em entregas/2026-12-08_Toyota_Anonima: vídeo 62 s (voz Lucas, 149 palavras, termina em 56,0 s), capa, legenda e resposta do direct (931 caracteres). Aprovado em 2026-12-08, na pasta Aprovados do Drive. Falta publicar."
+        }
+      }
+    },
+    {
+      "id": "122",
+      "empresa": "Pilates",
+      "formatos": {
+        "original": {
+          "etapa": "final",
+          "capa_pista": "Pilates nasceu na guerra",
+          "obs": "Entregue em entregas/2026-12-08_Pilates_Original: vídeo 62 s, capa e legenda (Original não tem direct). Voz desacelerada 5,5% para fechar o tempo. Alegação de influenza omitida. Aprovado em 2026-12-08, na pasta Aprovados do Drive. Falta publicar."
+        }
+      }
+    },
+    {
+      "id": "120",
+      "empresa": "Gatorade",
+      "formatos": {
+        "original": {
+          "etapa": "descartada",
+          "obs": "Descartada na produção de 2026-12-08 pelas regras de descarte da produção noturna."
+        }
+      }
     }
   ]
 }

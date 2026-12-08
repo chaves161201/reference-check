@@ -1,0 +1,740 @@
+{
+  "duracao": 55.961,
+  "palavras": [
+    {
+      "palavra": "Duvido",
+      "inicio": 0,
+      "fim": 0.476
+    },
+    {
+      "palavra": "você",
+      "inicio": 0.511,
+      "fim": 0.72
+    },
+    {
+      "palavra": "adivinhar",
+      "inicio": 0.743,
+      "fim": 1.161
+    },
+    {
+      "palavra": "o",
+      "inicio": 1.196,
+      "fim": 1.219
+    },
+    {
+      "palavra": "nome",
+      "inicio": 1.265,
+      "fim": 1.451
+    },
+    {
+      "palavra": "dessa",
+      "inicio": 1.486,
+      "fim": 1.66
+    },
+    {
+      "palavra": "empresa.",
+      "inicio": 1.683,
+      "fim": 2.276
+    },
+    {
+      "palavra": "Em",
+      "inicio": 2.473,
+      "fim": 2.647
+    },
+    {
+      "palavra": "1959,",
+      "inicio": 2.694,
+      "fim": 4.331
+    },
+    {
+      "palavra": "uma",
+      "inicio": 4.354,
+      "fim": 4.458
+    },
+    {
+      "palavra": "montadora",
+      "inicio": 4.505,
+      "fim": 4.981
+    },
+    {
+      "palavra": "japonesa",
+      "inicio": 5.027,
+      "fim": 5.55
+    },
+    {
+      "palavra": "levou",
+      "inicio": 5.596,
+      "fim": 5.909
+    },
+    {
+      "palavra": "aos",
+      "inicio": 5.944,
+      "fim": 6.084
+    },
+    {
+      "palavra": "Estados",
+      "inicio": 6.107,
+      "fim": 6.409
+    },
+    {
+      "palavra": "Unidos",
+      "inicio": 6.444,
+      "fim": 6.78
+    },
+    {
+      "palavra": "o",
+      "inicio": 6.85,
+      "fim": 6.92
+    },
+    {
+      "palavra": "carro",
+      "inicio": 6.989,
+      "fim": 7.21
+    },
+    {
+      "palavra": "favorito",
+      "inicio": 7.279,
+      "fim": 7.837
+    },
+    {
+      "palavra": "dos",
+      "inicio": 7.883,
+      "fim": 7.988
+    },
+    {
+      "palavra": "taxistas",
+      "inicio": 8.034,
+      "fim": 8.591
+    },
+    {
+      "palavra": "japoneses.",
+      "inicio": 8.638,
+      "fim": 9.392
+    },
+    {
+      "palavra": "Só",
+      "inicio": 9.474,
+      "fim": 9.636
+    },
+    {
+      "palavra": "que",
+      "inicio": 9.683,
+      "fim": 9.752
+    },
+    {
+      "palavra": "ele",
+      "inicio": 9.776,
+      "fim": 9.903
+    },
+    {
+      "palavra": "tremia",
+      "inicio": 9.95,
+      "fim": 10.356
+    },
+    {
+      "palavra": "nas",
+      "inicio": 10.391,
+      "fim": 10.519
+    },
+    {
+      "palavra": "estradas",
+      "inicio": 10.588,
+      "fim": 10.937
+    },
+    {
+      "palavra": "americanas,",
+      "inicio": 10.983,
+      "fim": 11.749
+    },
+    {
+      "palavra": "perdia",
+      "inicio": 11.819,
+      "fim": 12.202
+    },
+    {
+      "palavra": "potência",
+      "inicio": 12.249,
+      "fim": 12.806
+    },
+    {
+      "palavra": "e",
+      "inicio": 12.829,
+      "fim": 12.899
+    },
+    {
+      "palavra": "queimava",
+      "inicio": 12.945,
+      "fim": 13.398
+    },
+    {
+      "palavra": "óleo.",
+      "inicio": 13.526,
+      "fim": 13.874
+    },
+    {
+      "palavra": "Virou",
+      "inicio": 13.897,
+      "fim": 14.176
+    },
+    {
+      "palavra": "motivo",
+      "inicio": 14.223,
+      "fim": 14.629
+    },
+    {
+      "palavra": "de",
+      "inicio": 14.675,
+      "fim": 14.733
+    },
+    {
+      "palavra": "chacota.",
+      "inicio": 14.768,
+      "fim": 15.535
+    },
+    {
+      "palavra": "O",
+      "inicio": 15.581,
+      "fim": 15.662
+    },
+    {
+      "palavra": "representante",
+      "inicio": 15.709,
+      "fim": 16.347
+    },
+    {
+      "palavra": "pediu",
+      "inicio": 16.394,
+      "fim": 16.649
+    },
+    {
+      "palavra": "para",
+      "inicio": 16.696,
+      "fim": 16.8
+    },
+    {
+      "palavra": "a",
+      "inicio": 16.823,
+      "fim": 16.847
+    },
+    {
+      "palavra": "matriz",
+      "inicio": 16.893,
+      "fim": 17.276
+    },
+    {
+      "palavra": "abandonar",
+      "inicio": 17.323,
+      "fim": 17.822
+    },
+    {
+      "palavra": "o",
+      "inicio": 17.845,
+      "fim": 17.868
+    },
+    {
+      "palavra": "mercado",
+      "inicio": 17.903,
+      "fim": 18.472
+    },
+    {
+      "palavra": "antes",
+      "inicio": 18.507,
+      "fim": 18.669
+    },
+    {
+      "palavra": "de",
+      "inicio": 18.693,
+      "fim": 18.762
+    },
+    {
+      "palavra": "queimar",
+      "inicio": 18.832,
+      "fim": 19.157
+    },
+    {
+      "palavra": "a",
+      "inicio": 19.192,
+      "fim": 19.215
+    },
+    {
+      "palavra": "marca.",
+      "inicio": 19.285,
+      "fim": 19.842
+    },
+    {
+      "palavra": "A",
+      "inicio": 19.888,
+      "fim": 19.958
+    },
+    {
+      "palavra": "matriz",
+      "inicio": 20.039,
+      "fim": 20.434
+    },
+    {
+      "palavra": "discordou.",
+      "inicio": 20.469,
+      "fim": 21.189
+    },
+    {
+      "palavra": "Respondeu",
+      "inicio": 21.258,
+      "fim": 21.839
+    },
+    {
+      "palavra": "que",
+      "inicio": 21.908,
+      "fim": 21.978
+    },
+    {
+      "palavra": "era",
+      "inicio": 22.001,
+      "fim": 22.083
+    },
+    {
+      "palavra": "uma",
+      "inicio": 22.106,
+      "fim": 22.187
+    },
+    {
+      "palavra": "oportunidade",
+      "inicio": 22.21,
+      "fim": 22.965
+    },
+    {
+      "palavra": "excepcional:",
+      "inicio": 22.988,
+      "fim": 23.789
+    },
+    {
+      "palavra": "cada",
+      "inicio": 23.917,
+      "fim": 24.23
+    },
+    {
+      "palavra": "carro",
+      "inicio": 24.277,
+      "fim": 24.532
+    },
+    {
+      "palavra": "rodando",
+      "inicio": 24.602,
+      "fim": 24.973
+    },
+    {
+      "palavra": "nos",
+      "inicio": 25.02,
+      "fim": 25.124
+    },
+    {
+      "palavra": "Estados",
+      "inicio": 25.206,
+      "fim": 25.531
+    },
+    {
+      "palavra": "Unidos",
+      "inicio": 25.577,
+      "fim": 25.867
+    },
+    {
+      "palavra": "mostrava",
+      "inicio": 25.949,
+      "fim": 26.39
+    },
+    {
+      "palavra": "o",
+      "inicio": 26.413,
+      "fim": 26.436
+    },
+    {
+      "palavra": "que",
+      "inicio": 26.471,
+      "fim": 26.564
+    },
+    {
+      "palavra": "precisava",
+      "inicio": 26.599,
+      "fim": 27.11
+    },
+    {
+      "palavra": "melhorar.",
+      "inicio": 27.156,
+      "fim": 27.702
+    },
+    {
+      "palavra": "Os",
+      "inicio": 27.737,
+      "fim": 27.911
+    },
+    {
+      "palavra": "engenheiros",
+      "inicio": 27.98,
+      "fim": 28.468
+    },
+    {
+      "palavra": "fizeram",
+      "inicio": 28.514,
+      "fim": 28.886
+    },
+    {
+      "palavra": "uma",
+      "inicio": 28.909,
+      "fim": 29.037
+    },
+    {
+      "palavra": "autópsia",
+      "inicio": 29.06,
+      "fim": 29.583
+    },
+    {
+      "palavra": "do",
+      "inicio": 29.617,
+      "fim": 29.687
+    },
+    {
+      "palavra": "fracasso",
+      "inicio": 29.722,
+      "fim": 30.349
+    },
+    {
+      "palavra": "e",
+      "inicio": 30.395,
+      "fim": 30.535
+    },
+    {
+      "palavra": "descobriram",
+      "inicio": 30.581,
+      "fim": 31.15
+    },
+    {
+      "palavra": "três",
+      "inicio": 31.196,
+      "fim": 31.463
+    },
+    {
+      "palavra": "razões.",
+      "inicio": 31.498,
+      "fim": 32.172
+    },
+    {
+      "palavra": "Ele",
+      "inicio": 32.299,
+      "fim": 32.497
+    },
+    {
+      "palavra": "foi",
+      "inicio": 32.543,
+      "fim": 32.671
+    },
+    {
+      "palavra": "feito",
+      "inicio": 32.741,
+      "fim": 33.008
+    },
+    {
+      "palavra": "para",
+      "inicio": 33.031,
+      "fim": 33.17
+    },
+    {
+      "palavra": "ruas",
+      "inicio": 33.217,
+      "fim": 33.449
+    },
+    {
+      "palavra": "estreitas,",
+      "inicio": 33.53,
+      "fim": 34.319
+    },
+    {
+      "palavra": "não",
+      "inicio": 34.412,
+      "fim": 34.61
+    },
+    {
+      "palavra": "para",
+      "inicio": 34.645,
+      "fim": 34.807
+    },
+    {
+      "palavra": "as",
+      "inicio": 34.83,
+      "fim": 34.9
+    },
+    {
+      "palavra": "longas",
+      "inicio": 34.981,
+      "fim": 35.33
+    },
+    {
+      "palavra": "estradas",
+      "inicio": 35.399,
+      "fim": 35.829
+    },
+    {
+      "palavra": "americanas.",
+      "inicio": 35.875,
+      "fim": 36.723
+    },
+    {
+      "palavra": "Para",
+      "inicio": 36.746,
+      "fim": 36.955
+    },
+    {
+      "palavra": "o",
+      "inicio": 36.978,
+      "fim": 37.001
+    },
+    {
+      "palavra": "corpo",
+      "inicio": 37.048,
+      "fim": 37.35
+    },
+    {
+      "palavra": "menor",
+      "inicio": 37.384,
+      "fim": 37.675
+    },
+    {
+      "palavra": "dos",
+      "inicio": 37.721,
+      "fim": 37.849
+    },
+    {
+      "palavra": "japoneses,",
+      "inicio": 37.872,
+      "fim": 38.685
+    },
+    {
+      "palavra": "não",
+      "inicio": 38.731,
+      "fim": 38.905
+    },
+    {
+      "palavra": "dos",
+      "inicio": 38.94,
+      "fim": 39.033
+    },
+    {
+      "palavra": "americanos.",
+      "inicio": 39.103,
+      "fim": 39.962
+    },
+    {
+      "palavra": "E",
+      "inicio": 39.985,
+      "fim": 40.078
+    },
+    {
+      "palavra": "os",
+      "inicio": 40.148,
+      "fim": 40.206
+    },
+    {
+      "palavra": "americanos",
+      "inicio": 40.276,
+      "fim": 40.81
+    },
+    {
+      "palavra": "preferiam",
+      "inicio": 40.856,
+      "fim": 41.367
+    },
+    {
+      "palavra": "marcas",
+      "inicio": 41.437,
+      "fim": 41.82
+    },
+    {
+      "palavra": "que",
+      "inicio": 41.866,
+      "fim": 41.936
+    },
+    {
+      "palavra": "passavam",
+      "inicio": 41.982,
+      "fim": 42.424
+    },
+    {
+      "palavra": "confiança.",
+      "inicio": 42.47,
+      "fim": 43.271
+    },
+    {
+      "palavra": "Com",
+      "inicio": 43.538,
+      "fim": 43.759
+    },
+    {
+      "palavra": "isso,",
+      "inicio": 43.863,
+      "fim": 44.142
+    },
+    {
+      "palavra": "criou",
+      "inicio": 44.165,
+      "fim": 44.374
+    },
+    {
+      "palavra": "modelos",
+      "inicio": 44.42,
+      "fim": 44.85
+    },
+    {
+      "palavra": "pensados",
+      "inicio": 44.92,
+      "fim": 45.419
+    },
+    {
+      "palavra": "para",
+      "inicio": 45.465,
+      "fim": 45.593
+    },
+    {
+      "palavra": "o",
+      "inicio": 45.616,
+      "fim": 45.64
+    },
+    {
+      "palavra": "mercado",
+      "inicio": 45.663,
+      "fim": 46.116
+    },
+    {
+      "palavra": "americano.",
+      "inicio": 46.139,
+      "fim": 46.975
+    },
+    {
+      "palavra": "Em",
+      "inicio": 47.009,
+      "fim": 47.172
+    },
+    {
+      "palavra": "1967,",
+      "inicio": 47.242,
+      "fim": 48.821
+    },
+    {
+      "palavra": "vendia",
+      "inicio": 48.867,
+      "fim": 49.239
+    },
+    {
+      "palavra": "cerca",
+      "inicio": 49.273,
+      "fim": 49.564
+    },
+    {
+      "palavra": "de",
+      "inicio": 49.599,
+      "fim": 49.668
+    },
+    {
+      "palavra": "38",
+      "inicio": 49.761,
+      "fim": 50.318
+    },
+    {
+      "palavra": "mil",
+      "inicio": 50.423,
+      "fim": 50.551
+    },
+    {
+      "palavra": "unidades",
+      "inicio": 50.574,
+      "fim": 51.038
+    },
+    {
+      "palavra": "por",
+      "inicio": 51.108,
+      "fim": 51.328
+    },
+    {
+      "palavra": "ano,",
+      "inicio": 51.398,
+      "fim": 51.688
+    },
+    {
+      "palavra": "e",
+      "inicio": 51.735,
+      "fim": 51.816
+    },
+    {
+      "palavra": "o",
+      "inicio": 51.862,
+      "fim": 51.897
+    },
+    {
+      "palavra": "número",
+      "inicio": 51.944,
+      "fim": 52.269
+    },
+    {
+      "palavra": "nunca",
+      "inicio": 52.315,
+      "fim": 52.559
+    },
+    {
+      "palavra": "parou",
+      "inicio": 52.606,
+      "fim": 52.838
+    },
+    {
+      "palavra": "de",
+      "inicio": 52.884,
+      "fim": 52.942
+    },
+    {
+      "palavra": "crescer.",
+      "inicio": 52.977,
+      "fim": 53.581
+    },
+    {
+      "palavra": "Comenta",
+      "inicio": 53.627,
+      "fim": 54.045
+    },
+    {
+      "palavra": "que",
+      "inicio": 54.08,
+      "fim": 54.15
+    },
+    {
+      "palavra": "eu",
+      "inicio": 54.173,
+      "fim": 54.231
+    },
+    {
+      "palavra": "te",
+      "inicio": 54.266,
+      "fim": 54.347
+    },
+    {
+      "palavra": "conto",
+      "inicio": 54.417,
+      "fim": 54.626
+    },
+    {
+      "palavra": "a",
+      "inicio": 54.649,
+      "fim": 54.672
+    },
+    {
+      "palavra": "resposta",
+      "inicio": 54.695,
+      "fim": 55.136
+    },
+    {
+      "palavra": "no",
+      "inicio": 55.183,
+      "fim": 55.253
+    },
+    {
+      "palavra": "direct.",
+      "inicio": 55.299,
+      "fim": 55.961
+    }
+  ]
+}

@@ -10,8 +10,15 @@ import {AnonimaEp} from "./VideoEp";
 import {AnonimaEp18, FPS_EP18, TOTAL_EP18} from "./VideoEp18";
 import {OriginalNike, FPS_NIKE, TOTAL_NIKE} from "./VideoNike";
 import {CapaAnonimaEp18, CapaAnonimaEp18Grade, CapaOriginalNike, CapaOriginalNikeGrade} from "./Capas";
+import {OriginalPilates, FPS_PILATES, TOTAL_PILATES} from "./VideoPilates";
+import {QUADROS_PILATES} from "./cenasPilates";
+import {CapaOriginalPilates, CapaOriginalPilatesGrade} from "./CapasNovas";
+import {AnonimaToyota, FPS_TOYOTA, TOTAL_TOYOTA} from "./VideoToyota";
+import {QUADROS_TOYOTA} from "./cenasToyota";
+import {CapaAnonimaToyota, CapaAnonimaToyotaGrade} from "./CapasNovas";
 import {FotoPerfil, FotoPerfilMarinho, LogoOpcoes, LogoZona} from "./Logo";
 import {PistaSlide1, PistaSlide2, PistaSlide3, PistaSlide4, PistaSlide5, PranchaPistasNintendo, SH, SW} from "./PistasNintendo";
+import {PistaSlide1 as HavSlide1, PistaSlide2 as HavSlide2, PistaSlide3 as HavSlide3, PistaSlide4 as HavSlide4, PistaSlide5 as HavSlide5} from "./PistasHavaianas";
 
 export const RemotionRoot: React.FC = () => {
 	const dim = {width: W, height: H};
@@ -20,6 +27,18 @@ export const RemotionRoot: React.FC = () => {
 			<Composition id="AnonimaEp" component={AnonimaEp} durationInFrames={TOTAL_FRAMES} fps={FPS} {...dim} />
 			<Composition id="AnonimaEp18" component={AnonimaEp18} durationInFrames={TOTAL_EP18} fps={FPS_EP18} {...dim} />
 			<Composition id="OriginalNike" component={OriginalNike} durationInFrames={TOTAL_NIKE} fps={FPS_NIKE} {...dim} />
+			<Composition id="AnonimaToyota" component={AnonimaToyota} durationInFrames={TOTAL_TOYOTA} fps={FPS_TOYOTA} {...dim} />
+			<Still id="CapaAnonimaToyota" component={CapaAnonimaToyota} {...dim} />
+			<Still id="CapaAnonimaToyotaGrade" component={CapaAnonimaToyotaGrade} width={W} height={1350} />
+			{QUADROS_TOYOTA.map((q) => (
+				<Still key={q.n} id={`ToyotaQ${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
+			))}
+			<Composition id="OriginalPilates" component={OriginalPilates} durationInFrames={TOTAL_PILATES} fps={FPS_PILATES} {...dim} />
+			<Still id="CapaOriginalPilates" component={CapaOriginalPilates} {...dim} />
+			<Still id="CapaOriginalPilatesGrade" component={CapaOriginalPilatesGrade} width={W} height={1350} />
+			{QUADROS_PILATES.map((q) => (
+				<Still key={q.n} id={`PilatesQ${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
+			))}
 			<Still id="CapaOriginalNike" component={CapaOriginalNike} {...dim} />
 			<Still id="CapaOriginalNikeGrade" component={CapaOriginalNikeGrade} width={W} height={1350} />
 			<Still id="CapaAnonimaEp18" component={CapaAnonimaEp18} {...dim} />
@@ -29,6 +48,11 @@ export const RemotionRoot: React.FC = () => {
 			<Still id="PistasNintendo3" component={PistaSlide3} width={SW} height={SH} />
 			<Still id="PistasNintendo4" component={PistaSlide4} width={SW} height={SH} />
 			<Still id="PistasNintendo5" component={PistaSlide5} width={SW} height={SH} />
+			<Still id="PistasHavaianas1" component={HavSlide1} width={SW} height={SH} />
+			<Still id="PistasHavaianas2" component={HavSlide2} width={SW} height={SH} />
+			<Still id="PistasHavaianas3" component={HavSlide3} width={SW} height={SH} />
+			<Still id="PistasHavaianas4" component={HavSlide4} width={SW} height={SH} />
+			<Still id="PistasHavaianas5" component={HavSlide5} width={SW} height={SH} />
 			<Still id="PistasNintendoPrancha" component={PranchaPistasNintendo} width={2600} height={920} />
 			<Still id="FichaPersonagens" component={FichaPersonagens} {...dim} />
 			{QUADROS.map((q) => (
