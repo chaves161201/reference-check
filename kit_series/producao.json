@@ -94,6 +94,17 @@
           "obs": "Entregue em entregas/2026-12-08_Jeep_Pistas: 5 slides 1080x1350, legenda e resposta do direct (828 caracteres). Pistas reescritas (as do livro vazavam o nome). Falta revisar e publicar. Postar antes do Original."
         }
       }
+    },
+    {
+      "id": "121",
+      "empresa": "Luiz Eduardo Falco / TAM",
+      "formatos": {
+        "original": {
+          "etapa": "final",
+          "obs": "Produção noturna 2026-12-08: entregas/2026-12-08_TAM_Original/",
+          "capa_pista": "TAM e a crise"
+        }
+      }
     }
   ]
 }

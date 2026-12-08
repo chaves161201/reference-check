@@ -5,6 +5,9 @@ import {FPS, TOTAL_FRAMES} from "./roteiro";
 import {PranchaA, PranchaB, QUADROS, Prancha} from "./Storyboard";
 import {QUADROS_EP18} from "./cenasEp18";
 import {QUADROS_NIKE} from "./cenasNike";
+import {QUADROS_TAM} from "./cenasTam";
+import {OriginalTam, FPS_TAM, TOTAL_TAM} from "./VideoTam";
+import {CapaOriginalTam, CapaOriginalTamGrade} from "./CapasTam";
 import {EstB1, EstB7, EstB13, EstC1, EstC7, EstC13, EstD1, EstD7, EstD13, PranchaEstilos} from "./estilos";
 import {AnonimaEp} from "./VideoEp";
 import {AnonimaEp18, FPS_EP18, TOTAL_EP18} from "./VideoEp18";
@@ -27,6 +30,12 @@ export const RemotionRoot: React.FC = () => {
 		<>
 			<Composition id="AnonimaEp" component={AnonimaEp} durationInFrames={TOTAL_FRAMES} fps={FPS} {...dim} />
 			<Composition id="AnonimaEp18" component={AnonimaEp18} durationInFrames={TOTAL_EP18} fps={FPS_EP18} {...dim} />
+			<Composition id="OriginalTam" component={OriginalTam} durationInFrames={TOTAL_TAM} fps={FPS_TAM} {...dim} />
+			<Still id="CapaOriginalTam" component={CapaOriginalTam} {...dim} />
+			<Still id="CapaOriginalTamGrade" component={CapaOriginalTamGrade} width={W} height={1350} />
+			{QUADROS_TAM.map((q) => (
+				<Still key={q.n} id={`TamQ${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
+			))}
 			<Composition id="OriginalNike" component={OriginalNike} durationInFrames={TOTAL_NIKE} fps={FPS_NIKE} {...dim} />
 			<Composition id="AnonimaToyota" component={AnonimaToyota} durationInFrames={TOTAL_TOYOTA} fps={FPS_TOYOTA} {...dim} />
 			<Still id="CapaAnonimaToyota" component={CapaAnonimaToyota} {...dim} />
