@@ -4,7 +4,7 @@
 //   <nome> = o mesmo de scripts/vozes.mjs (ex.: anonima_toyota). Lê public/voz/<nome>.mp3 e src/data/<nome>.json.
 //   Gera public/voz/<nome>_tt.mp3 e src/data/<nome>_tt.json (gasta ~50 caracteres de voz).
 //   --atempo: se a voz original foi acelerada/desacelerada (AJUSTE DE DURAÇÃO), passe o mesmo fator para a frase nova.
-import {readFileSync, writeFileSync, unlinkSync} from "node:fs";
+import {readFileSync, writeFileSync, unlinkSync, existsSync} from "node:fs";
 import {spawnSync} from "node:child_process";
 
 const nome = process.argv[2];
@@ -24,17 +24,23 @@ const ffmpeg = (args) => {
 const orig = JSON.parse(readFileSync(`src/data/${nome}.json`, "utf8"));
 const p = orig.palavras;
 const ant = p[p.length - N - 1];
-const corte = ant.fim + 0.35; // pausa curta antes da frase nova
+const prox = p[p.length - N]; // primeira palavra do CTA original
+// Corta no meio do vão entre a última palavra do roteiro e o "Comenta" original (nunca dentro dele, senão sobra eco do CTA antigo).
+const corte = Math.min(ant.fim + 0.35, (ant.fim + prox.inicio) / 2);
+const PAUSA = 0.3; // silêncio antes da frase nova
 
-const tmpFalas = `roteiros/_tmp_${nome}_ctatt.txt`;
-writeFileSync(tmpFalas, `NARRADOR: ${FRASE}\n`);
-const g = spawnSync("node", ["scripts/vozes.mjs", tmpFalas, `${nome}_ctatt`], {stdio: "inherit", env: {...process.env, NODE_USE_ENV_PROXY: "1"}});
-unlinkSync(tmpFalas);
-if (g.status !== 0) process.exit(g.status || 1);
+// O clipe da frase nova fica guardado (public/voz/<nome>_ctatt.mp3); com --reusar não gasta voz de novo.
+if (!(process.argv.includes("--reusar") && existsSync(`public/voz/${nome}_ctatt.mp3`))) {
+	const tmpFalas = `roteiros/_tmp_${nome}_ctatt.txt`;
+	writeFileSync(tmpFalas, `NARRADOR: ${FRASE}\n`);
+	const g = spawnSync("node", ["scripts/vozes.mjs", tmpFalas, `${nome}_ctatt`], {stdio: "inherit", env: {...process.env, NODE_USE_ENV_PROXY: "1"}});
+	unlinkSync(tmpFalas);
+	if (g.status !== 0) process.exit(g.status || 1);
+}
 
 const clipe = JSON.parse(readFileSync(`src/data/${nome}_ctatt.json`, "utf8"));
-const filtroClipe = fator !== 1 ? `[1:a]atempo=${fator}[c];` : "";
-const entradaClipe = fator !== 1 ? "[c]" : "[1:a]";
+const filtroClipe = `[1:a]atempo=${fator},adelay=${Math.round(PAUSA * 1000)}|${Math.round(PAUSA * 1000)}[c];`;
+const entradaClipe = "[c]";
 ffmpeg([
 	"-i", `public/voz/${nome}.mp3`,
 	"-i", `public/voz/${nome}_ctatt.mp3`,
@@ -42,11 +48,9 @@ ffmpeg([
 	"-map", "[o]", "-c:a", "libmp3lame", "-b:a", "192k", `public/voz/${nome}_tt.mp3`,
 ]);
 
-const novas = clipe.palavras.map((w) => ({palavra: w.palavra, inicio: +(corte + w.inicio / fator).toFixed(3), fim: +(corte + w.fim / fator).toFixed(3)}));
+const novas = clipe.palavras.map((w) => ({palavra: w.palavra, inicio: +(corte + PAUSA + w.inicio / fator).toFixed(3), fim: +(corte + PAUSA + w.fim / fator).toFixed(3)}));
 const palavras = [...p.slice(0, p.length - N), ...novas];
 const duracao = palavras[palavras.length - 1].fim;
 writeFileSync(`src/data/${nome}_tt.json`, JSON.stringify({duracao, palavras}, null, 2));
-unlinkSync(`public/voz/${nome}_ctatt.mp3`);
-unlinkSync(`src/data/${nome}_ctatt.json`);
 console.log(`${nome}_tt: ${palavras.length} palavras (CTA novo: ${novas.length}), narração termina em ${duracao.toFixed(2)} s`);
 if (duracao > 56.7) console.log("ATENÇÃO: passou de 56,7 s. Acelere a voz inteira (AJUSTE DE DURAÇÃO) ou encurte o roteiro.");
