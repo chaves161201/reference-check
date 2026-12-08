@@ -16,6 +16,9 @@ import {CapaAnonimaEp18, CapaAnonimaEp18Grade, CapaOriginalNike, CapaOriginalNik
 import {OriginalPilates, FPS_PILATES, TOTAL_PILATES} from "./VideoPilates";
 import {QUADROS_PILATES} from "./cenasPilates";
 import {CapaOriginalPilates, CapaOriginalPilatesGrade} from "./CapasNovas";
+import {AnonimaGatorade, FPS_GATORADE, TOTAL_GATORADE} from "./VideoGatorade";
+import {QUADROS_GATORADE} from "./cenasGatorade";
+import {CapaAnonimaGatorade, CapaAnonimaGatoradeGrade} from "./CapasGatorade";
 import {AnonimaToyota, FPS_TOYOTA, TOTAL_TOYOTA} from "./VideoToyota";
 import {QUADROS_TOYOTA} from "./cenasToyota";
 import {CapaAnonimaToyota, CapaAnonimaToyotaGrade} from "./CapasNovas";
@@ -42,6 +45,12 @@ export const RemotionRoot: React.FC = () => {
 			<Still id="CapaAnonimaToyotaGrade" component={CapaAnonimaToyotaGrade} width={W} height={1350} />
 			{QUADROS_TOYOTA.map((q) => (
 				<Still key={q.n} id={`ToyotaQ${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
+			))}
+			<Composition id="AnonimaGatorade" component={AnonimaGatorade} durationInFrames={TOTAL_GATORADE} fps={FPS_GATORADE} {...dim} />
+			<Still id="CapaAnonimaGatorade" component={CapaAnonimaGatorade} {...dim} />
+			<Still id="CapaAnonimaGatoradeGrade" component={CapaAnonimaGatoradeGrade} width={W} height={1350} />
+			{QUADROS_GATORADE.map((q) => (
+				<Still key={q.n} id={`GatoradeQ${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
 			))}
 			<Composition id="OriginalPilates" component={OriginalPilates} durationInFrames={TOTAL_PILATES} fps={FPS_PILATES} {...dim} />
 			<Still id="CapaOriginalPilates" component={CapaOriginalPilates} {...dim} />
