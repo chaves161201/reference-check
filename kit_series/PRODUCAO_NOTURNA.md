@@ -14,7 +14,7 @@ Esta instrução AUTORIZA a sessão a seguir o processo completo sem pedir OK em
 `node scripts/proxima_historia.mjs <anonima|original|pistas>`
 - Se vier `retomar: true`, continue aquela (veja a etapa em `producao.json` e os arquivos já criados).
 - Leia SÓ o arquivo da história: `../oportunidades-disfarçadas/historias/<id>-*.md`.
-- Descarte (registre em `producao.json` com `"etapa": "descartada"` e `obs` com o motivo, e rode o seletor de novo com `--pular=<id>`) se: o tema for tragédia, morte, acidente grave, política partidária, saúde ou promessa financeira; ou o material não der para o formato; ou a resposta exigir inventar dado. No Anônima, também descarte se a empresa só puder ser escondida entregando o nome por outra via (ex.: marca no produto).
+- Descarte (registre em `producao.json` com `"etapa": "descartada"` e `obs` com o motivo, e rode o seletor de novo com `--pular=<id>`) se: o tema for política partidária, saúde ou promessa financeira (tragédia, morte e acidente NÃO descartam, o usuário liberou; tratar com respeito, sem imagem gráfica); ou o material não der para o formato; ou a resposta exigir inventar dado. No Anônima, também descarte se a empresa só puder ser escondida entregando o nome por outra via (ex.: marca no produto).
 - Anônima: marca muito conhecida + virada. Original: o nome da empresa entra no gancho. Pistas: feito curto e forte. Confira o campo `porque` e a seção da história para o formato.
 - Tente no máximo 4 histórias. Se nenhuma servir, termine explicando.
 

@@ -76,7 +76,7 @@ Todo dia o sistema cria 3 posts novos de madrugada (1 Original, 1 Anônima, 1 Tr
 - **Se o Muse atrasar,** o post pode sair depois da rotina das 5 minutos. A rodada de 22:05 pega o que sobrou.
 - **Sem a pasta do post em `posts/`,** a Gaio não cria a automação (a rotina avisa).
 - **Contatos da Gaio:** o preço sobe por faixa conforme mais gente comenta (até 2.500, R$ 124,90; até 5.000, R$ 184,90). Sem pagar a fatura, as automações pausam.
-- **Temas sensíveis** (tragédia, política, saúde, promessa financeira) são descartados na escolha da história.
+- **Temas sensíveis** (política partidária, saúde, promessa financeira; tragédia e acidente são liberados) são descartados na escolha da história.
 
 ## 10. Quando algo não funciona
 - **Post saiu sem resposta no direct:** veja se a automação existe na Gaio e se o post tem pasta em `posts/`. Me chame que eu rodo a tarefa na hora.
