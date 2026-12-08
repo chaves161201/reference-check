@@ -83,6 +83,17 @@
           "obs": "Descartada na produção de 2026-12-08 pelas regras de descarte da produção noturna."
         }
       }
+    },
+    {
+      "id": "125",
+      "empresa": "Ford / Willis / Jeep",
+      "formatos": {
+        "pistas": {
+          "etapa": "final",
+          "feito": "Criado para o Exército, ficou sem uso quando a guerra acabou. Vendido como ex-combatente, virou sucesso mundial.",
+          "obs": "Entregue em entregas/2026-12-08_Jeep_Pistas: 5 slides 1080x1350, legenda e resposta do direct (828 caracteres). Pistas reescritas (as do livro vazavam o nome). Falta revisar e publicar. Postar antes do Original."
+        }
+      }
     }
   ]
 }
