@@ -1,5 +1,7 @@
 # kit_series: Oportunidades Disfarçadas
 
+> **MUDANÇA DE ESTRATÉGIA (08/12/2026): só existe o formato Anônima.** Original e Pistas (Três Dicas) foram desativados e as rotinas de produção deles foram apagadas. O que já foi postado no Instagram fica. Instagram: só Reels Anônima levando para o direct (fluxo da Gaio igual). TikTok: só vídeos, e cada Anônima ganha uma Parte 2 que revela a empresa e conta a história, postada junto com a Parte 1 (formato da Parte 2 em definição). `formatos.json` foi recategorizado: todas as histórias viram Anônima, com faixa A (melhor), B, C (só com adaptação) e D (reserva). O seletor `scripts/proxima_historia.mjs anonima` já segue isso e pula qualquer história já produzida em outro formato. Onde este documento falar de Original e Pistas, vale só como histórico.
+
 Perfil: Chuta a Empresa. Série: Oportunidades Disfarçadas, baseada no livro de Carlos Domingos (crédito na bio).
 
 Vídeos verticais animados (Reels e TikTok) e carrosséis. Remotion, história ilustrada com personagens.
