@@ -30,7 +30,8 @@ Esta instrução AUTORIZA a sessão a seguir o processo completo sem pedir OK em
 - `NODE_USE_ENV_PROXY=1 node scripts/credito_elevenlabs.mjs <nº de caracteres do falas.txt + 200>`.
   - Código 4 (SEM CRÉDITO): PARE tudo, sem produzir nada pela metade. Faça commit só do que existir, registre em `producao.json` a etapa atual e termine a sessão avisando "sem crédito, renova em <data>". A sessão da noite seguinte tenta de novo sozinha, e o seletor retoma a mesma história.
 - `NODE_USE_ENV_PROXY=1 node scripts/vozes.mjs roteiros/<formato>_<slug>-falas.txt <formato>_<slug>` gera `public/voz/<...>.mp3` e `src/data/<...>.json`.
-- A narração (último `fim` do json) tem que ficar até 56,7 s. Se passar, corte palavras do roteiro e gere de novo. No máximo 2 gerações por vídeo (cada uma custa uns 1.000 caracteres).
+- A narração (último `fim` do json) tem que ficar entre 52 e 56,7 s. No máximo 2 gerações por vídeo (cada uma custa uns 1.000 caracteres). Se já existir voz commitada desta história em `public/voz/` e `src/data/`, REUTILIZE (não gere de novo).
+- AJUSTE DE DURAÇÃO SEM GERAR DE NOVO (use sempre antes de gastar outra geração): se a narração ficar até 8% acima de 56,7 s, acelere o áudio; se ficar até 8% abaixo de 52 s, desacelere. Fator = fim_atual / alvo (alvo 55,5 s), entre 0,92 e 1,08. Comandos: `npx remotion ffmpeg -y -i public/voz/<nome>.mp3 -filter:a atempo=<fator> -c:a libmp3lame -b:a 192k public/voz/<nome>_novo.mp3 && mv public/voz/<nome>_novo.mp3 public/voz/<nome>.mp3` (guarde antes uma cópia do original fora de `public/`) e reescale todos os tempos (`inicio`, `fim`, `duracao`) do json dividindo por `<fator>` (python). Voz acelerada ou desacelerada em até 8% soa natural. Só corte palavras e gere de novo se passar de 8%, e só dentro do limite de 2 gerações.
 - Commit e push do progresso agora (`git add -A && git commit && git push origin HEAD:producao`), para não perder a voz se a sessão cair.
 
 ## 4. Cenas e vídeo (Anônima e Original)
