@@ -11,7 +11,7 @@ import type {Quadro} from "./Storyboard";
 
 const REP = {camisaCor: "#3B6EA5", cabeloCor: "#2B1B17", peleCor: "#F2C6A0"} as const;
 const MATRIZ = {camisaCor: "#C9432E", cabeloCor: "#1E1410", peleCor: "#F2C6A0"} as const;
-const ENG = {camisaCor: "#2E8B57", cabeloCor: "#1E1410", peleCor: "#F2C6A0"} as const;
+export const ENG = {camisaCor: "#2E8B57", cabeloCor: "#1E1410", peleCor: "#F2C6A0"} as const;
 
 const CenaGancho: React.FC = () => (
 	<Palco fundo="#FFF0B8">
@@ -69,7 +69,7 @@ const CenaEnvio: React.FC = () => (
 	</Palco>
 );
 
-const CenaEstrada: React.FC = () => (
+export const CenaEstrada: React.FC = () => (
 	<Palco fundo="#D9F0FF">
 		<FundoRua />
 		<Treme x={290} y={860} w={620} />
@@ -109,7 +109,7 @@ const CenaChacota: React.FC = () => (
 	</Palco>
 );
 
-const CenaRepresentante: React.FC = () => (
+export const CenaRepresentante: React.FC = () => (
 	<Palco fundo="#E4E7F7">
 		<FundoEscritorio />
 		<Pos x={300} pesY={1100} largura={400}>
@@ -131,7 +131,7 @@ const CenaRepresentante: React.FC = () => (
 	</Palco>
 );
 
-const CenaDiscordou: React.FC = () => (
+export const CenaDiscordou: React.FC = () => (
 	<Palco fundo="#E4E7F7">
 		<FundoEscritorio parede="#F3E3E0" />
 		<Pos x={470} pesY={1100} largura={420}>
@@ -216,7 +216,7 @@ const CenaResposta: React.FC = () => (
 	</Palco>
 );
 
-const FundoGaragem: React.FC = () => (
+export const FundoGaragem: React.FC = () => (
 	<svg width={W} height={H} style={{position: "absolute", inset: 0}}>
 		<rect width={W} height={H} fill="#DCE3F2" />
 		{[0, 1, 2, 3].map((i) => (

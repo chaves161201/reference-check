@@ -5,6 +5,7 @@ import {IconeBalao} from "./Logo";
 import {LegendaCtx, LegendaTexto} from "./modo";
 import {Marca, Palco, Pos} from "./cenas";
 import {Bg, Piso} from "./cenasHistoria";
+import type {Quadro} from "./Storyboard";
 
 // Peças compartilhadas pelos vídeos da produção noturna (Toyota, Pilates...).
 
@@ -270,6 +271,52 @@ export const CtaOriginal: React.FC<PersProps & {tipo?: "fabricante" | "cliente"}
 		<Marca />
 	</Palco>
 );
+
+// CTA da Parte 1 no TikTok: manda para a Parte 2 (no lugar do "comenta que eu te conto no direct").
+export const CtaParte2: React.FC<PersProps & {tipo?: "fabricante" | "cliente"}> = ({tipo = "cliente", ...cores}) => (
+	<Palco fundo="#7FD1C7">
+		<Bg>
+			<circle cx={540} cy={900} r={520} fill="#9BDDD4" />
+			<Piso y={1190} cor="#5DB8AD" linha="#4FA79C" />
+		</Bg>
+		<div
+			style={{
+				position: "absolute",
+				left: 80,
+				top: 420,
+				width: 860,
+				boxSizing: "border-box",
+				background: COR.amarelo,
+				border: `8px solid ${COR.navy}`,
+				borderRadius: 60,
+				padding: "26px 30px",
+				textAlign: "center",
+				fontFamily: FONTE,
+				fontWeight: 700,
+				color: COR.navy,
+				textTransform: "uppercase",
+			}}
+		>
+			<div style={{fontSize: 128, lineHeight: 1.08}}>Parte 2!</div>
+			<div style={{fontSize: 44, lineHeight: 1.15, fontWeight: 600}}>a resposta e a história completa</div>
+		</div>
+		<Pos x={330} pesY={1235} largura={330}>
+			<Personagem tipo={tipo} expr="feliz" bracoAlto largura={330} {...cores} />
+		</Pos>
+		<svg width={260} height={200} viewBox="0 0 130 100" style={{position: "absolute", left: 640, top: 960}}>
+			<path d="M10 50 L84 50 M60 18 L100 50 L60 82" fill="none" stroke={COR.navy} strokeWidth={12} strokeLinecap="round" strokeLinejoin="round" />
+		</svg>
+		<Marca />
+	</Palco>
+);
+
+// Troca o CTA do Instagram (direct) pelo CTA da Parte 2, para a versão TikTok da Parte 1.
+export const comCtaParte2 = (quadros: Quadro[], pers: PersProps & {tipo?: "fabricante" | "cliente"} = {}): Quadro[] =>
+	quadros.map((q) =>
+		q.titulo === "CTA"
+			? {...q, texto: "A resposta está na Parte 2.", Cena: () => <CtaParte2 {...pers} />}
+			: q,
+	);
 
 // Card final do Anônima.
 export const CardAnonima: React.FC = () => (

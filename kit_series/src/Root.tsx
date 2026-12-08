@@ -13,9 +13,11 @@ import {CapaAnonimaEp18, CapaAnonimaEp18Grade, CapaOriginalNike, CapaOriginalNik
 import {OriginalPilates, FPS_PILATES, TOTAL_PILATES} from "./VideoPilates";
 import {QUADROS_PILATES} from "./cenasPilates";
 import {CapaOriginalPilates, CapaOriginalPilatesGrade} from "./CapasNovas";
-import {AnonimaToyota, FPS_TOYOTA, TOTAL_TOYOTA} from "./VideoToyota";
+import {AnonimaToyota, AnonimaToyotaTT, FPS_TOYOTA, TOTAL_TOYOTA} from "./VideoToyota";
 import {QUADROS_TOYOTA} from "./cenasToyota";
 import {CapaAnonimaToyota, CapaAnonimaToyotaGrade} from "./CapasNovas";
+import {Parte2Toyota, FPS_TOYOTA_P2, TOTAL_TOYOTA_P2} from "./VideoToyotaP2";
+import {QUADROS_TOYOTA_P2} from "./cenasToyotaP2";
 import {FotoPerfil, FotoPerfilMarinho, LogoOpcoes, LogoZona} from "./Logo";
 import {PistaSlide1, PistaSlide2, PistaSlide3, PistaSlide4, PistaSlide5, PranchaPistasNintendo, SH, SW} from "./PistasNintendo";
 import {PistaSlide1 as HavSlide1, PistaSlide2 as HavSlide2, PistaSlide3 as HavSlide3, PistaSlide4 as HavSlide4, PistaSlide5 as HavSlide5} from "./PistasHavaianas";
@@ -28,10 +30,15 @@ export const RemotionRoot: React.FC = () => {
 			<Composition id="AnonimaEp18" component={AnonimaEp18} durationInFrames={TOTAL_EP18} fps={FPS_EP18} {...dim} />
 			<Composition id="OriginalNike" component={OriginalNike} durationInFrames={TOTAL_NIKE} fps={FPS_NIKE} {...dim} />
 			<Composition id="AnonimaToyota" component={AnonimaToyota} durationInFrames={TOTAL_TOYOTA} fps={FPS_TOYOTA} {...dim} />
+			<Composition id="AnonimaToyotaTT" component={AnonimaToyotaTT} durationInFrames={TOTAL_TOYOTA} fps={FPS_TOYOTA} {...dim} />
 			<Still id="CapaAnonimaToyota" component={CapaAnonimaToyota} {...dim} />
 			<Still id="CapaAnonimaToyotaGrade" component={CapaAnonimaToyotaGrade} width={W} height={1350} />
 			{QUADROS_TOYOTA.map((q) => (
 				<Still key={q.n} id={`ToyotaQ${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
+			))}
+			<Composition id="Parte2Toyota" component={Parte2Toyota} durationInFrames={TOTAL_TOYOTA_P2} fps={FPS_TOYOTA_P2} {...dim} />
+			{QUADROS_TOYOTA_P2.map((q) => (
+				<Still key={q.n} id={`Toyota2Q${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
 			))}
 			<Composition id="OriginalPilates" component={OriginalPilates} durationInFrames={TOTAL_PILATES} fps={FPS_PILATES} {...dim} />
 			<Still id="CapaOriginalPilates" component={CapaOriginalPilates} {...dim} />
