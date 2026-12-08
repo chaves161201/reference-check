@@ -22,7 +22,7 @@ Nas sessões interativas (com o usuário), cada etapa só avança com o OK expl�
 2. Escolher o formato: sugerir com o motivo e checar se o material da história dá para o tempo. O usuário escolhe.
 3. Roteiro: enviar com cada frase ligada à seção do `.md` de origem, contagem de palavras e tempo estimado. O usuário valida.
 4. Storyboard visual, cena a cena. O usuário valida.
-5. Legenda do post: chamada, CTA, hashtags e crédito ao livro (não é a legenda da tela). O usuário aprova.
+5. Legenda do post: chamada, CTA e hashtags (não é a legenda da tela). O usuário aprova. NUNCA escrever "livro", "Oportunidades Disfarçadas" ou "Carlos Domingos" no texto da legenda (nem em frase de crédito). A série e o autor aparecem só nas hashtags fixas `#oportunidadesdisfarcadas #carlosdomingos`.
 6. Prévia (vídeo ou slides) e depois a versão final, com capa e legenda. A entrega é o arquivo pronto, e quem publica é o usuário.
 
 Classificação das 148 histórias por formato (principal e segundo): `formatos.json` e `formatos_por_historia.xlsx` (também no Drive, em Chuta a Empresa). Critérios: Anônima = marca muito conhecida + virada ou ideia que parece falsa + material para 1 min; Pistas = feito curto e forte, produto ou marca fácil de dar pista; Original = resposta que não é empresa, reconhecimento médio ou baixo, reputação com contexto ou história longa. Só 45 histórias têm pistas prontas no livro; nas outras, reescrever as pistas a partir do material. Real ou Falso ficou fora da conta.

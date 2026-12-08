@@ -82,7 +82,7 @@ const Chao: React.FC<{y: number; cor: string; linha: string}> = ({y, cor, linha}
 );
 
 // ---------- Slide 1: feito + gancho + seta ----------
-// O feito é uma ideia só (clientes viraram o produto de cabeça para baixo, a empresa demorou 10 anos, vendas mais que dobraram).
+// O feito é uma ideia só (clientes passaram a usar o produto do avesso de propósito, a empresa demorou 10 anos, vendas mais que dobraram).
 export const PistaSlide1: React.FC = () => (
 	<Slide fundo="#2B2D5B">
 		<svg width={SW} height={SH} style={{position: "absolute", inset: 0}}>
@@ -114,10 +114,10 @@ export const PistaSlide1: React.FC = () => (
 				lineHeight: 1.1,
 				WebkitTextStroke: `10px ${COR.navy}`,
 				paintOrder: "stroke fill",
-				fontSize: 72,
+				fontSize: 64,
 			}}
 		>
-			<span style={{color: "#fff"}}>Os clientes viraram o produto de cabeça para baixo.</span>{" "}
+			<span style={{color: "#fff"}}>Os clientes passaram a usar o produto do avesso, de propósito.</span>{" "}
 			<span style={{color: COR.amarelo}}>A empresa levou 10&nbsp;anos para entender. As vendas mais que&nbsp;dobraram.</span>
 		</div>
 		<Tira top={1070} size={50}>
@@ -238,10 +238,18 @@ export const PistaSlide4: React.FC = () => (
 		<svg width={SW} height={SH} style={{position: "absolute", inset: 0}}>
 			<rect x={0} y={900} width={SW} height={SH - 900} fill="#C9432E" />
 			<circle cx={540} cy={640} r={340} fill="#F07A64" />
-			<Sola x={215} y={740} cor="#2B4BC7" rot={-14} />
-			<Sola x={405} y={760} cor="#B79AE6" rot={-5} />
-			<Sola x={600} y={760} cor="#1B1B26" rot={5} />
-			<Sola x={790} y={740} cor="#FF4FA3" rot={14} />
+			{/* amostras de cor (leque de paleta), sem forma de produto */}
+			{[
+				{x: 215, y: 800, c: "#2B4BC7", r: -16},
+				{x: 405, y: 780, c: "#B79AE6", r: -5},
+				{x: 600, y: 780, c: "#1B1B26", r: 5},
+				{x: 790, y: 800, c: "#FF4FA3", r: 16},
+			].map((a, i) => (
+				<g key={i} transform={`translate(${a.x},${a.y}) rotate(${a.r})`}>
+					<rect x={-80} y={-150} width={160} height={300} rx={22} fill="#fff" stroke={COR.navy} strokeWidth={8} />
+					<rect x={-64} y={-134} width={128} height={210} rx={12} fill={a.c} stroke={COR.navy} strokeWidth={6} />
+				</g>
+			))}
 			{/* selo 1994 */}
 			<g transform="translate(540,440)">
 				<circle r={134} fill={COR.amarelo} stroke={COR.navy} strokeWidth={10} />

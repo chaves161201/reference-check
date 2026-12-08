@@ -1,4 +1,5 @@
 import React from "react";
+import {Easing, interpolate, useCurrentFrame} from "remotion";
 import {COR, FONTE, H, W} from "./base";
 import {Personagem} from "./Personagem";
 import {Balao, Estrela, Legenda, Marca, Palco, Pos} from "./cenas";
@@ -246,45 +247,57 @@ const CenaEngenheiros: React.FC = () => (
 	</Palco>
 );
 
-const CartaoIcone: React.FC<{x: number; titulo: string; children: React.ReactNode}> = ({x, titulo, children}) => (
-	<div
-		style={{
-			position: "absolute",
-			left: x,
-			top: 470,
-			width: 310,
-			height: 560,
-			borderRadius: 24,
-			overflow: "hidden",
-			background: "#fff",
-			border: `6px solid ${COR.navy}`,
-			fontFamily: FONTE,
-			fontWeight: 700,
-			color: COR.navy,
-			textAlign: "center",
-		}}
-	>
-		<div style={{height: 420, display: "flex", alignItems: "center", justifyContent: "center"}}>{children}</div>
-		<div style={{background: COR.coral, color: "#fff", fontSize: 50, lineHeight: 1.05, height: 134, display: "flex", alignItems: "center", justifyContent: "center", padding: "0 10px", textTransform: "uppercase"}}>
-			{titulo}
+const CartaoIcone: React.FC<{x: number; titulo: string; sub: string; delay: number; children: React.ReactNode}> = ({x, titulo, sub, delay, children}) => {
+	const f = useCurrentFrame();
+	const t = interpolate(f, [delay, delay + 10], [0, 1], {extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.out(Easing.cubic)});
+	return (
+		<div
+			style={{
+				position: "absolute",
+				left: x,
+				top: 440 + (1 - t) * 40,
+				opacity: t,
+				width: 310,
+				height: 640,
+				borderRadius: 24,
+				overflow: "hidden",
+				background: "#fff",
+				border: `6px solid ${COR.navy}`,
+				fontFamily: FONTE,
+				fontWeight: 700,
+				color: COR.navy,
+				textAlign: "center",
+			}}
+		>
+			<div style={{height: 400, display: "flex", alignItems: "center", justifyContent: "center"}}>{children}</div>
+			<div style={{background: COR.coral, color: "#fff", height: 234, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "0 12px", textTransform: "uppercase"}}>
+				<div style={{fontSize: 50, lineHeight: 1.05}}>{titulo}</div>
+				<div style={{fontSize: 34, lineHeight: 1.1, fontWeight: 600, marginTop: 10, color: "#FFE135"}}>{sub}</div>
+			</div>
 		</div>
-	</div>
-);
+	);
+};
 
 const CenaRazoes: React.FC = () => (
 	<Palco fundo="#FFE9C7">
 		<Bg>
 			<circle cx={540} cy={850} r={470} fill="#FFD9A0" />
 		</Bg>
-		<CartaoIcone x={50} titulo="Ruas estreitas">
+		<CartaoIcone x={50} titulo="Ruas estreitas" sub="e não estradas longas" delay={0}>
 			<svg width={240} height={300} viewBox="0 0 240 300">
-				<polygon points="20,290 220,290 150,20 90,20" fill="#6E6E84" stroke={COR.navy} strokeWidth={7} strokeLinejoin="round" />
-				<line x1={120} y1={280} x2={120} y2={230} stroke="#fff" strokeWidth={9} strokeLinecap="round" />
-				<line x1={120} y1={200} x2={120} y2={160} stroke="#fff" strokeWidth={8} strokeLinecap="round" />
-				<line x1={120} y1={134} x2={120} y2={104} stroke="#fff" strokeWidth={6} strokeLinecap="round" />
+				<rect x={10} y={30} width={80} height={260} rx={8} fill="#B8B8CC" stroke={COR.navy} strokeWidth={7} />
+				<rect x={150} y={30} width={80} height={260} rx={8} fill="#B8B8CC" stroke={COR.navy} strokeWidth={7} />
+				<rect x={90} y={30} width={60} height={260} fill="#6E6E84" />
+				<line x1={120} y1={280} x2={120} y2={240} stroke="#fff" strokeWidth={7} strokeLinecap="round" />
+				<line x1={120} y1={210} x2={120} y2={170} stroke="#fff" strokeWidth={7} strokeLinecap="round" />
+				<line x1={120} y1={140} x2={120} y2={100} stroke="#fff" strokeWidth={7} strokeLinecap="round" />
+				<rect x={30} y={70} width={30} height={30} fill="#FFE135" stroke={COR.navy} strokeWidth={4} />
+				<rect x={30} y={140} width={30} height={30} fill="#FFE135" stroke={COR.navy} strokeWidth={4} />
+				<rect x={180} y={70} width={30} height={30} fill="#FFE135" stroke={COR.navy} strokeWidth={4} />
+				<rect x={180} y={140} width={30} height={30} fill="#FFE135" stroke={COR.navy} strokeWidth={4} />
 			</svg>
 		</CartaoIcone>
-		<CartaoIcone x={385} titulo="Estatura menor">
+		<CartaoIcone x={385} titulo="Corpo menor" sub="e não o do americano" delay={135}>
 			<svg width={250} height={300} viewBox="0 0 250 300">
 				<g stroke={COR.navy} strokeWidth={7}>
 					<circle cx={170} cy={60} r={36} fill="#B97A56" />
@@ -295,7 +308,7 @@ const CenaRazoes: React.FC = () => (
 				<path d="M20 22 L20 292 M10 40 L20 22 L30 40" stroke={COR.navy} strokeWidth={0} fill="none" />
 			</svg>
 		</CartaoIcone>
-		<CartaoIcone x={720} titulo="Confiança">
+		<CartaoIcone x={720} titulo="Confiança" sub="o que o americano queria" delay={228}>
 			<svg width={230} height={290} viewBox="0 0 230 290">
 				<path d="M115 14 L206 46 Q210 160 115 276 Q20 160 24 46 Z" fill={COR.turquesa} stroke={COR.navy} strokeWidth={9} strokeLinejoin="round" />
 				<path d="M68 148 L104 186 L164 102" fill="none" stroke="#fff" strokeWidth={22} strokeLinecap="round" strokeLinejoin="round" />
@@ -360,9 +373,9 @@ export const QUADROS_TOYOTA: Quadro[] = [
 	{n: 4, tempo: "13 s", titulo: "Chacota", texto: "Virou motivo de chacota.", Cena: com({antes: "Virou motivo de ", destaque: "chacota"}, CenaChacota)},
 	{n: 5, tempo: "15 s", titulo: "Representante", texto: "O representante nos Estados Unidos pediu para a matriz abandonar o mercado antes de queimar a marca de vez.", Cena: com({antes: "Pediu para ", destaque: "abandonar", depois: " o mercado"}, CenaRepresentante)},
 	{n: 6, tempo: "21 s", titulo: "Discordou", texto: "A matriz discordou.", Cena: com({antes: "A matriz ", destaque: "discordou"}, CenaDiscordou)},
-	{n: 7, tempo: "23 s", titulo: "A resposta", texto: "Respondeu que era uma oportunidade excepcional: os carros rodando nos Estados Unidos, envergonhando sim, apontavam as falhas.", Cena: com({antes: "Uma oportunidade ", destaque: "excepcional"}, CenaResposta)},
+	{n: 7, tempo: "23 s", titulo: "A resposta", texto: "Respondeu que era uma oportunidade excepcional: cada carro rodando nos Estados Unidos mostrava o que precisava melhorar.", Cena: com({antes: "Uma oportunidade ", destaque: "excepcional"}, CenaResposta)},
 	{n: 8, tempo: "28 s", titulo: "Engenheiros", texto: "Os engenheiros fizeram uma autópsia do fracasso e descobriram três razões.", Cena: com({antes: "Uma ", destaque: "autópsia", depois: " do fracasso"}, CenaEngenheiros)},
-	{n: 9, tempo: "32 s", titulo: "As razões", texto: "Ele foi projetado para as ruas estreitas e a estatura menor dos japoneses, e os americanos preferiam marcas que passavam confiança.", Cena: com({antes: "Os americanos preferiam ", destaque: "confiança"}, CenaRazoes)},
+	{n: 9, tempo: "32 s", titulo: "As razões", texto: "Ele foi feito para ruas estreitas, não para as longas estradas americanas. Para o corpo menor dos japoneses, não dos americanos. E os americanos preferiam marcas que passavam confiança.", Cena: com({antes: "Os americanos preferiam ", destaque: "confiança"}, CenaRazoes)},
 	{n: 10, tempo: "39 s", titulo: "Novos modelos", texto: "Com essas lições, criou novos modelos pensados para o mercado americano.", Cena: com({antes: "Criou ", destaque: "novos modelos", depois: " para os EUA"}, CenaNovosModelos)},
 	{n: 11, tempo: "43 s", titulo: "1967", texto: "Em 1967, ela vendia cerca de 38 mil unidades por ano, e o número nunca parou de crescer.", Cena: com({antes: "Em ", destaque: "1967", depois: ", cerca de 38 mil por ano"}, CenaVendas)},
 	{n: 12, tempo: "50 s", titulo: "CTA", texto: "Comenta que eu te conto a resposta no direct.", Cena: CenaCta},
