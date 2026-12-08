@@ -35,7 +35,7 @@ export const AnonimaToyotaTT = criarVideo({
 	voz: vozTT,
 	mp3: "voz/anonima_toyota_tt.mp3",
 	quadros: comCtaParte2(QUADROS_TOYOTA, {camisaCor: COR.coral}),
-	palavrasPorFrase: [7, 15, 12, 4, 14, 3, 17, 11, 29, 9, 17, 6],
+	palavrasPorFrase: [7, 15, 12, 4, 14, 3, 17, 11, 29, 9, 17, 7, 6],
 	destaque: [
 		["dessa", "empresa"],
 		["1959", "taxistas"],
@@ -48,6 +48,7 @@ export const AnonimaToyotaTT = criarVideo({
 		["confiança"],
 		["novos", "modelos"],
 		["1967", "38", "mil"],
+		["comenta", "empresa"],
 		["parte", "2"],
 	],
 });

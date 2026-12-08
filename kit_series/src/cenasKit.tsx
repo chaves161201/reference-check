@@ -273,7 +273,7 @@ export const CtaOriginal: React.FC<PersProps & {tipo?: "fabricante" | "cliente"}
 );
 
 // CTA da Parte 1 no TikTok: manda para a Parte 2 (no lugar do "comenta que eu te conto no direct").
-export const CtaParte2: React.FC<PersProps & {tipo?: "fabricante" | "cliente"}> = ({tipo = "cliente", ...cores}) => (
+export const CtaParte2: React.FC<PersProps & {tipo?: "fabricante" | "cliente"; titulo?: string; sub?: string; seta?: boolean}> = ({tipo = "cliente", titulo = "Parte 2!", sub = "a resposta e a história completa", seta = true, ...cores}) => (
 	<Palco fundo="#7FD1C7">
 		<Bg>
 			<circle cx={540} cy={900} r={520} fill="#9BDDD4" />
@@ -297,25 +297,30 @@ export const CtaParte2: React.FC<PersProps & {tipo?: "fabricante" | "cliente"}> 
 				textTransform: "uppercase",
 			}}
 		>
-			<div style={{fontSize: 128, lineHeight: 1.08}}>Parte 2!</div>
-			<div style={{fontSize: 44, lineHeight: 1.15, fontWeight: 600}}>a resposta e a história completa</div>
+			<div style={{fontSize: 128, lineHeight: 1.08}}>{titulo}</div>
+			<div style={{fontSize: 44, lineHeight: 1.15, fontWeight: 600}}>{sub}</div>
 		</div>
 		<Pos x={330} pesY={1235} largura={330}>
 			<Personagem tipo={tipo} expr="feliz" bracoAlto largura={330} {...cores} />
 		</Pos>
-		<svg width={260} height={200} viewBox="0 0 130 100" style={{position: "absolute", left: 640, top: 960}}>
-			<path d="M10 50 L84 50 M60 18 L100 50 L60 82" fill="none" stroke={COR.navy} strokeWidth={12} strokeLinecap="round" strokeLinejoin="round" />
-		</svg>
+		{seta && (
+			<svg width={260} height={200} viewBox="0 0 130 100" style={{position: "absolute", left: 640, top: 960}}>
+				<path d="M10 50 L84 50 M60 18 L100 50 L60 82" fill="none" stroke={COR.navy} strokeWidth={12} strokeLinecap="round" strokeLinejoin="round" />
+			</svg>
+		)}
 		<Marca />
 	</Palco>
 );
 
 // Troca o CTA do Instagram (direct) pelo CTA da Parte 2, para a versão TikTok da Parte 1.
 export const comCtaParte2 = (quadros: Quadro[], pers: PersProps & {tipo?: "fabricante" | "cliente"} = {}): Quadro[] =>
-	quadros.map((q) =>
+	quadros.flatMap((q) =>
 		q.titulo === "CTA"
-			? {...q, texto: "A resposta está na Parte 2.", Cena: () => <CtaParte2 {...pers} />}
-			: q,
+			? [
+					{...q, texto: "Comenta qual empresa você acha que é.", Cena: () => <CtaParte2 {...pers} titulo="Comenta aí!" sub="qual empresa você acha que é?" seta={false} />},
+					{...q, titulo: "CTA2", texto: "A resposta está na Parte 2.", Cena: () => <CtaParte2 {...pers} />},
+				]
+			: [q],
 	);
 
 // Card final do Anônima.

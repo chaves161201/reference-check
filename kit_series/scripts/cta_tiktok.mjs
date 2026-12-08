@@ -1,6 +1,6 @@
 // Cria a versão TikTok da Parte 1 (Anônima): troca só a frase final do CTA.
-// Instagram: "Comenta que eu te conto a resposta no direct." | TikTok: "A resposta está na Parte 2."
-// Uso: NODE_USE_ENV_PROXY=1 node scripts/cta_tiktok.mjs <nome> [--palavras-cta=9] [--atempo=1.027]
+// Instagram: "Comenta que eu te conto a resposta no direct." | TikTok: "Comenta qual empresa você acha que é. A resposta está na Parte 2."
+// Uso: NODE_USE_ENV_PROXY=1 node scripts/cta_tiktok.mjs <nome> [--palavras-cta=9] [--atempo=1.027] [--frase="..."]
 //   <nome> = o mesmo de scripts/vozes.mjs (ex.: anonima_toyota). Lê public/voz/<nome>.mp3 e src/data/<nome>.json.
 //   Gera public/voz/<nome>_tt.mp3 e src/data/<nome>_tt.json (gasta ~50 caracteres de voz).
 //   --atempo: se a voz original foi acelerada/desacelerada (AJUSTE DE DURAÇÃO), passe o mesmo fator para a frase nova.
@@ -15,7 +15,7 @@ if (!nome) {
 }
 const N = Number(arg("palavras-cta", 9));
 const fator = Number(arg("atempo", 1));
-const FRASE = "A resposta está na Parte 2.";
+const FRASE = arg("frase", "Comenta qual empresa você acha que é. A resposta está na Parte 2.");
 const ffmpeg = (args) => {
 	const r = spawnSync("npx", ["remotion", "ffmpeg", "-y", "-loglevel", "error", ...args], {stdio: "inherit"});
 	if (r.status !== 0) process.exit(r.status || 1);
