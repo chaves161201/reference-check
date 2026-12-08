@@ -81,6 +81,11 @@
         "original": {
           "etapa": "descartada",
           "obs": "Descartada na produção de 2026-12-08 pelas regras de descarte da produção noturna."
+        },
+        "anonima": {
+          "etapa": "final",
+          "capa_pista": "Nasceu num balde de suor",
+          "obs": "Entregue em entregas/2026-12-08_Gatorade_Anonima: vídeo 62 s, capa, legenda e resposta do direct (982 caracteres). Voz acelerada 4,4% (sem nova geração). Falta revisar e publicar."
         }
       }
     },
