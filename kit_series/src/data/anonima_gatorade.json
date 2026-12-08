@@ -1,750 +1,750 @@
 {
-  "duracao": 57.957,
-  "palavras": [
-    {
-      "palavra": "Duvido",
-      "inicio": 0,
-      "fim": 0.418
-    },
-    {
-      "palavra": "você",
-      "inicio": 0.453,
-      "fim": 0.65
-    },
-    {
-      "palavra": "adivinhar",
-      "inicio": 0.685,
-      "fim": 1.057
-    },
-    {
-      "palavra": "o",
-      "inicio": 1.08,
-      "fim": 1.103
-    },
-    {
-      "palavra": "nome",
-      "inicio": 1.149,
-      "fim": 1.347
-    },
-    {
-      "palavra": "dessa",
-      "inicio": 1.382,
-      "fim": 1.579
-    },
-    {
-      "palavra": "empresa.",
-      "inicio": 1.602,
-      "fim": 2.183
-    },
-    {
-      "palavra": "Nos",
-      "inicio": 2.229,
-      "fim": 2.426
-    },
-    {
-      "palavra": "primeiros",
-      "inicio": 2.473,
-      "fim": 2.798
-    },
-    {
-      "palavra": "5",
-      "inicio": 2.868,
-      "fim": 3.1
-    },
-    {
-      "palavra": "anos",
-      "inicio": 3.228,
-      "fim": 3.413
-    },
-    {
-      "palavra": "da",
-      "inicio": 3.46,
-      "fim": 3.529
-    },
-    {
-      "palavra": "década",
-      "inicio": 3.576,
-      "fim": 3.866
-    },
-    {
-      "palavra": "de",
-      "inicio": 3.913,
-      "fim": 3.971
-    },
-    {
-      "palavra": "1960,",
-      "inicio": 4.04,
-      "fim": 5.283
-    },
-    {
-      "palavra": "pelo",
-      "inicio": 5.306,
-      "fim": 5.526
-    },
-    {
-      "palavra": "menos",
-      "inicio": 5.561,
-      "fim": 5.735
-    },
-    {
-      "palavra": "20",
-      "inicio": 5.828,
-      "fim": 6.037
-    },
-    {
-      "palavra": "atletas",
-      "inicio": 6.13,
-      "fim": 6.525
-    },
-    {
-      "palavra": "americanos",
-      "inicio": 6.56,
-      "fim": 7.129
-    },
-    {
-      "palavra": "morreram",
-      "inicio": 7.198,
-      "fim": 7.593
-    },
-    {
-      "palavra": "de",
-      "inicio": 7.628,
-      "fim": 7.674
-    },
-    {
-      "palavra": "calor.",
-      "inicio": 7.721,
-      "fim": 8.231
-    },
-    {
-      "palavra": "Num",
-      "inicio": 8.255,
-      "fim": 8.44
-    },
-    {
-      "palavra": "único",
-      "inicio": 8.487,
-      "fim": 8.766
-    },
-    {
-      "palavra": "fim",
-      "inicio": 8.835,
-      "fim": 8.975
-    },
-    {
-      "palavra": "de",
-      "inicio": 8.998,
-      "fim": 9.044
-    },
-    {
-      "palavra": "semana,",
-      "inicio": 9.067,
-      "fim": 9.59
-    },
-    {
-      "palavra": "25",
-      "inicio": 9.659,
-      "fim": 10.089
-    },
-    {
-      "palavra": "jogadores",
-      "inicio": 10.159,
-      "fim": 10.704
-    },
-    {
-      "palavra": "foram",
-      "inicio": 10.751,
-      "fim": 10.925
-    },
-    {
-      "palavra": "hospitalizados.",
-      "inicio": 10.948,
-      "fim": 11.958
-    },
-    {
-      "palavra": "Beber",
-      "inicio": 12.028,
-      "fim": 12.388
-    },
-    {
-      "palavra": "muita",
-      "inicio": 12.458,
-      "fim": 12.771
-    },
-    {
-      "palavra": "água",
-      "inicio": 12.841,
-      "fim": 13.05
-    },
-    {
-      "palavra": "não",
-      "inicio": 13.096,
-      "fim": 13.189
-    },
-    {
-      "palavra": "resolvia:",
-      "inicio": 13.212,
-      "fim": 13.909
-    },
-    {
-      "palavra": "causava",
-      "inicio": 14.036,
-      "fim": 14.478
-    },
-    {
-      "palavra": "cólicas",
-      "inicio": 14.547,
-      "fim": 14.988
-    },
-    {
-      "palavra": "fortes.",
-      "inicio": 15.081,
-      "fim": 15.615
-    },
-    {
-      "palavra": "Numa",
-      "inicio": 15.685,
-      "fim": 15.894
-    },
-    {
-      "palavra": "universidade,",
-      "inicio": 15.929,
-      "fim": 16.707
-    },
-    {
-      "palavra": "os",
-      "inicio": 16.73,
-      "fim": 16.788
-    },
-    {
-      "palavra": "jogadores",
-      "inicio": 16.823,
-      "fim": 17.276
-    },
-    {
-      "palavra": "torciam",
-      "inicio": 17.322,
-      "fim": 17.752
-    },
-    {
-      "palavra": "as",
-      "inicio": 17.821,
-      "fim": 17.879
-    },
-    {
-      "palavra": "roupas,",
-      "inicio": 17.949,
-      "fim": 18.541
-    },
-    {
-      "palavra": "e",
-      "inicio": 18.564,
-      "fim": 18.704
-    },
-    {
-      "palavra": "o",
-      "inicio": 18.773,
-      "fim": 18.796
-    },
-    {
-      "palavra": "suor",
-      "inicio": 18.866,
-      "fim": 19.156
-    },
-    {
-      "palavra": "caía",
-      "inicio": 19.238,
-      "fim": 19.516
-    },
-    {
-      "palavra": "num",
-      "inicio": 19.563,
-      "fim": 19.69
-    },
-    {
-      "palavra": "balde.",
-      "inicio": 19.737,
-      "fim": 20.294
-    },
-    {
-      "palavra": "Os",
-      "inicio": 20.364,
-      "fim": 20.503
-    },
-    {
-      "palavra": "pesquisadores",
-      "inicio": 20.55,
-      "fim": 21.2
-    },
-    {
-      "palavra": "analisaram",
-      "inicio": 21.246,
-      "fim": 21.815
-    },
-    {
-      "palavra": "o",
-      "inicio": 21.838,
-      "fim": 21.861
-    },
-    {
-      "palavra": "suor:",
-      "inicio": 21.908,
-      "fim": 22.465
-    },
-    {
-      "palavra": "água,",
-      "inicio": 22.697,
-      "fim": 23.243
-    },
-    {
-      "palavra": "sódio,",
-      "inicio": 23.348,
-      "fim": 24.033
-    },
-    {
-      "palavra": "potássio,",
-      "inicio": 24.102,
-      "fim": 25.031
-    },
-    {
-      "palavra": "magnésio",
-      "inicio": 25.101,
-      "fim": 26.018
-    },
-    {
-      "palavra": "e",
-      "inicio": 26.285,
-      "fim": 26.413
-    },
-    {
-      "palavra": "sais.",
-      "inicio": 26.54,
-      "fim": 27.214
-    },
-    {
-      "palavra": "Criaram",
-      "inicio": 27.376,
-      "fim": 27.829
-    },
-    {
-      "palavra": "uma",
-      "inicio": 27.852,
-      "fim": 28.015
-    },
-    {
-      "palavra": "bebida",
-      "inicio": 28.061,
-      "fim": 28.491
-    },
-    {
-      "palavra": "com",
-      "inicio": 28.537,
-      "fim": 28.688
-    },
-    {
-      "palavra": "eles.",
-      "inicio": 28.816,
-      "fim": 29.164
-    },
-    {
-      "palavra": "Só",
-      "inicio": 29.245,
-      "fim": 29.431
-    },
-    {
-      "palavra": "que",
-      "inicio": 29.478,
-      "fim": 29.547
-    },
-    {
-      "palavra": "ela",
-      "inicio": 29.571,
-      "fim": 29.71
-    },
-    {
-      "palavra": "tinha",
-      "inicio": 29.745,
-      "fim": 29.954
-    },
-    {
-      "palavra": "um",
-      "inicio": 29.988,
-      "fim": 30.047
-    },
-    {
-      "palavra": "gosto",
-      "inicio": 30.128,
-      "fim": 30.569
-    },
-    {
-      "palavra": "horrível.",
-      "inicio": 30.616,
-      "fim": 31.324
-    },
-    {
-      "palavra": "Um",
-      "inicio": 31.452,
-      "fim": 31.545
-    },
-    {
-      "palavra": "jogador",
-      "inicio": 31.591,
-      "fim": 32.067
-    },
-    {
-      "palavra": "disse",
-      "inicio": 32.137,
-      "fim": 32.392
-    },
-    {
-      "palavra": "que",
-      "inicio": 32.462,
-      "fim": 32.555
-    },
-    {
-      "palavra": "o",
-      "inicio": 32.59,
-      "fim": 32.613
-    },
-    {
-      "palavra": "gosto",
-      "inicio": 32.682,
-      "fim": 33.066
-    },
-    {
-      "palavra": "poderia",
-      "inicio": 33.112,
-      "fim": 33.495
-    },
-    {
-      "palavra": "fazer",
-      "inicio": 33.565,
-      "fim": 33.89
-    },
-    {
-      "palavra": "até",
-      "inicio": 33.936,
-      "fim": 34.227
-    },
-    {
-      "palavra": "uma",
-      "inicio": 34.296,
-      "fim": 34.505
-    },
-    {
-      "palavra": "larva",
-      "inicio": 34.61,
-      "fim": 35.028
-    },
-    {
-      "palavra": "engasgar.",
-      "inicio": 35.051,
-      "fim": 35.945
-    },
-    {
-      "palavra": "A",
-      "inicio": 36.015,
-      "fim": 36.107
-    },
-    {
-      "palavra": "esposa",
-      "inicio": 36.189,
-      "fim": 36.63
-    },
-    {
-      "palavra": "do",
-      "inicio": 36.676,
-      "fim": 36.746
-    },
-    {
-      "palavra": "líder",
-      "inicio": 36.816,
-      "fim": 37.094
-    },
-    {
-      "palavra": "da",
-      "inicio": 37.141,
-      "fim": 37.234
-    },
-    {
-      "palavra": "equipe",
-      "inicio": 37.28,
-      "fim": 37.698
-    },
-    {
-      "palavra": "sugeriu",
-      "inicio": 37.744,
-      "fim": 38.162
-    },
-    {
-      "palavra": "açúcar",
-      "inicio": 38.244,
-      "fim": 38.813
-    },
-    {
-      "palavra": "e",
-      "inicio": 38.882,
-      "fim": 38.929
-    },
-    {
-      "palavra": "limões.",
-      "inicio": 38.975,
-      "fim": 39.707
-    },
-    {
-      "palavra": "Em",
-      "inicio": 39.788,
-      "fim": 39.939
-    },
-    {
-      "palavra": "1966,",
-      "inicio": 39.974,
-      "fim": 41.75
-    },
-    {
-      "palavra": "o",
-      "inicio": 41.785,
-      "fim": 41.831
-    },
-    {
-      "palavra": "time",
-      "inicio": 41.878,
-      "fim": 42.11
-    },
-    {
-      "palavra": "teve",
-      "inicio": 42.156,
-      "fim": 42.388
-    },
-    {
-      "palavra": "a",
-      "inicio": 42.412,
-      "fim": 42.435
-    },
-    {
-      "palavra": "melhor",
-      "inicio": 42.481,
-      "fim": 42.818
-    },
-    {
-      "palavra": "temporada",
-      "inicio": 42.864,
-      "fim": 43.445
-    },
-    {
-      "palavra": "em",
-      "inicio": 43.468,
-      "fim": 43.526
-    },
-    {
-      "palavra": "61",
-      "inicio": 43.596,
-      "fim": 44.397
-    },
-    {
-      "palavra": "anos.",
-      "inicio": 44.501,
-      "fim": 45.012
-    },
-    {
-      "palavra": "No",
-      "inicio": 45.105,
-      "fim": 45.244
-    },
-    {
-      "palavra": "único",
-      "inicio": 45.291,
-      "fim": 45.604
-    },
-    {
-      "palavra": "jogo",
-      "inicio": 45.651,
-      "fim": 45.895
-    },
-    {
-      "palavra": "sem",
-      "inicio": 45.941,
-      "fim": 46.092
-    },
-    {
-      "palavra": "a",
-      "inicio": 46.138,
-      "fim": 46.162
-    },
-    {
-      "palavra": "bebida,",
-      "inicio": 46.208,
-      "fim": 46.835
-    },
-    {
-      "palavra": "perdeu.",
-      "inicio": 46.998,
-      "fim": 47.741
-    },
-    {
-      "palavra": "O",
-      "inicio": 47.787,
-      "fim": 47.868
-    },
-    {
-      "palavra": "nome",
-      "inicio": 47.996,
-      "fim": 48.24
-    },
-    {
-      "palavra": "veio",
-      "inicio": 48.286,
-      "fim": 48.472
-    },
-    {
-      "palavra": "da",
-      "inicio": 48.507,
-      "fim": 48.576
-    },
-    {
-      "palavra": "mistura",
-      "inicio": 48.623,
-      "fim": 49.052
-    },
-    {
-      "palavra": "do",
-      "inicio": 49.099,
-      "fim": 49.169
-    },
-    {
-      "palavra": "nome",
-      "inicio": 49.215,
-      "fim": 49.436
-    },
-    {
-      "palavra": "do",
-      "inicio": 49.47,
-      "fim": 49.552
-    },
-    {
-      "palavra": "time",
-      "inicio": 49.621,
-      "fim": 49.946
-    },
-    {
-      "palavra": "com",
-      "inicio": 50.016,
-      "fim": 50.121
-    },
-    {
-      "palavra": "o",
-      "inicio": 50.144,
-      "fim": 50.167
-    },
-    {
-      "palavra": "sabor",
-      "inicio": 50.19,
-      "fim": 50.539
-    },
-    {
-      "palavra": "da",
-      "inicio": 50.62,
-      "fim": 50.678
-    },
-    {
-      "palavra": "bebida.",
-      "inicio": 50.748,
-      "fim": 51.456
-    },
-    {
-      "palavra": "Hoje,",
-      "inicio": 51.816,
-      "fim": 52.408
-    },
-    {
-      "palavra": "ela",
-      "inicio": 52.431,
-      "fim": 52.628
-    },
-    {
-      "palavra": "é",
-      "inicio": 52.71,
-      "fim": 52.733
-    },
-    {
-      "palavra": "a",
-      "inicio": 52.803,
-      "fim": 52.826
-    },
-    {
-      "palavra": "líder",
-      "inicio": 52.895,
-      "fim": 53.162
-    },
-    {
-      "palavra": "mundial",
-      "inicio": 53.197,
-      "fim": 53.662
-    },
-    {
-      "palavra": "entre",
-      "inicio": 53.708,
-      "fim": 53.882
-    },
-    {
-      "palavra": "as",
-      "inicio": 53.905,
-      "fim": 53.964
-    },
-    {
-      "palavra": "bebidas",
-      "inicio": 54.045,
-      "fim": 54.463
-    },
-    {
-      "palavra": "isotônicas.",
-      "inicio": 54.509,
-      "fim": 55.484
-    },
-    {
-      "palavra": "Comenta",
-      "inicio": 55.577,
-      "fim": 55.972
-    },
-    {
-      "palavra": "que",
-      "inicio": 56.007,
-      "fim": 56.077
-    },
-    {
-      "palavra": "eu",
-      "inicio": 56.1,
-      "fim": 56.158
-    },
-    {
-      "palavra": "te",
-      "inicio": 56.193,
-      "fim": 56.262
-    },
-    {
-      "palavra": "conto",
-      "inicio": 56.332,
-      "fim": 56.599
-    },
-    {
-      "palavra": "a",
-      "inicio": 56.622,
-      "fim": 56.645
-    },
-    {
-      "palavra": "resposta",
-      "inicio": 56.68,
-      "fim": 57.156
-    },
-    {
-      "palavra": "no",
-      "inicio": 57.203,
-      "fim": 57.272
-    },
-    {
-      "palavra": "direct.",
-      "inicio": 57.319,
-      "fim": 57.957
-    }
-  ]
+ "duracao": 55.498,
+ "palavras": [
+  {
+   "palavra": "Duvido",
+   "inicio": 0.0,
+   "fim": 0.4
+  },
+  {
+   "palavra": "você",
+   "inicio": 0.434,
+   "fim": 0.622
+  },
+  {
+   "palavra": "adivinhar",
+   "inicio": 0.656,
+   "fim": 1.012
+  },
+  {
+   "palavra": "o",
+   "inicio": 1.034,
+   "fim": 1.056
+  },
+  {
+   "palavra": "nome",
+   "inicio": 1.1,
+   "fim": 1.29
+  },
+  {
+   "palavra": "dessa",
+   "inicio": 1.323,
+   "fim": 1.512
+  },
+  {
+   "palavra": "empresa.",
+   "inicio": 1.534,
+   "fim": 2.09
+  },
+  {
+   "palavra": "Nos",
+   "inicio": 2.134,
+   "fim": 2.323
+  },
+  {
+   "palavra": "primeiros",
+   "inicio": 2.368,
+   "fim": 2.679
+  },
+  {
+   "palavra": "5",
+   "inicio": 2.746,
+   "fim": 2.968
+  },
+  {
+   "palavra": "anos",
+   "inicio": 3.091,
+   "fim": 3.268
+  },
+  {
+   "palavra": "da",
+   "inicio": 3.313,
+   "fim": 3.379
+  },
+  {
+   "palavra": "década",
+   "inicio": 3.424,
+   "fim": 3.702
+  },
+  {
+   "palavra": "de",
+   "inicio": 3.747,
+   "fim": 3.803
+  },
+  {
+   "palavra": "1960,",
+   "inicio": 3.869,
+   "fim": 5.059
+  },
+  {
+   "palavra": "pelo",
+   "inicio": 5.081,
+   "fim": 5.292
+  },
+  {
+   "palavra": "menos",
+   "inicio": 5.325,
+   "fim": 5.492
+  },
+  {
+   "palavra": "20",
+   "inicio": 5.581,
+   "fim": 5.781
+  },
+  {
+   "palavra": "atletas",
+   "inicio": 5.87,
+   "fim": 6.248
+  },
+  {
+   "palavra": "americanos",
+   "inicio": 6.282,
+   "fim": 6.827
+  },
+  {
+   "palavra": "morreram",
+   "inicio": 6.893,
+   "fim": 7.271
+  },
+  {
+   "palavra": "de",
+   "inicio": 7.304,
+   "fim": 7.348
+  },
+  {
+   "palavra": "calor.",
+   "inicio": 7.393,
+   "fim": 7.882
+  },
+  {
+   "palavra": "Num",
+   "inicio": 7.905,
+   "fim": 8.082
+  },
+  {
+   "palavra": "único",
+   "inicio": 8.127,
+   "fim": 8.394
+  },
+  {
+   "palavra": "fim",
+   "inicio": 8.46,
+   "fim": 8.594
+  },
+  {
+   "palavra": "de",
+   "inicio": 8.616,
+   "fim": 8.66
+  },
+  {
+   "palavra": "semana,",
+   "inicio": 8.682,
+   "fim": 9.183
+  },
+  {
+   "palavra": "25",
+   "inicio": 9.249,
+   "fim": 9.661
+  },
+  {
+   "palavra": "jogadores",
+   "inicio": 9.728,
+   "fim": 10.25
+  },
+  {
+   "palavra": "foram",
+   "inicio": 10.295,
+   "fim": 10.462
+  },
+  {
+   "palavra": "hospitalizados.",
+   "inicio": 10.484,
+   "fim": 11.451
+  },
+  {
+   "palavra": "Beber",
+   "inicio": 11.518,
+   "fim": 11.862
+  },
+  {
+   "palavra": "muita",
+   "inicio": 11.93,
+   "fim": 12.229
+  },
+  {
+   "palavra": "água",
+   "inicio": 12.296,
+   "fim": 12.496
+  },
+  {
+   "palavra": "não",
+   "inicio": 12.54,
+   "fim": 12.63
+  },
+  {
+   "palavra": "resolvia:",
+   "inicio": 12.652,
+   "fim": 13.319
+  },
+  {
+   "palavra": "causava",
+   "inicio": 13.441,
+   "fim": 13.864
+  },
+  {
+   "palavra": "cólicas",
+   "inicio": 13.93,
+   "fim": 14.352
+  },
+  {
+   "palavra": "fortes.",
+   "inicio": 14.441,
+   "fim": 14.953
+  },
+  {
+   "palavra": "Numa",
+   "inicio": 15.02,
+   "fim": 15.22
+  },
+  {
+   "palavra": "universidade,",
+   "inicio": 15.253,
+   "fim": 15.998
+  },
+  {
+   "palavra": "os",
+   "inicio": 16.02,
+   "fim": 16.076
+  },
+  {
+   "palavra": "jogadores",
+   "inicio": 16.109,
+   "fim": 16.543
+  },
+  {
+   "palavra": "torciam",
+   "inicio": 16.587,
+   "fim": 16.999
+  },
+  {
+   "palavra": "as",
+   "inicio": 17.065,
+   "fim": 17.121
+  },
+  {
+   "palavra": "roupas,",
+   "inicio": 17.188,
+   "fim": 17.754
+  },
+  {
+   "palavra": "e",
+   "inicio": 17.777,
+   "fim": 17.911
+  },
+  {
+   "palavra": "o",
+   "inicio": 17.977,
+   "fim": 17.999
+  },
+  {
+   "palavra": "suor",
+   "inicio": 18.066,
+   "fim": 18.343
+  },
+  {
+   "palavra": "caía",
+   "inicio": 18.422,
+   "fim": 18.688
+  },
+  {
+   "palavra": "num",
+   "inicio": 18.733,
+   "fim": 18.855
+  },
+  {
+   "palavra": "balde.",
+   "inicio": 18.9,
+   "fim": 19.433
+  },
+  {
+   "palavra": "Os",
+   "inicio": 19.5,
+   "fim": 19.633
+  },
+  {
+   "palavra": "pesquisadores",
+   "inicio": 19.678,
+   "fim": 20.301
+  },
+  {
+   "palavra": "analisaram",
+   "inicio": 20.345,
+   "fim": 20.89
+  },
+  {
+   "palavra": "o",
+   "inicio": 20.912,
+   "fim": 20.934
+  },
+  {
+   "palavra": "suor:",
+   "inicio": 20.979,
+   "fim": 21.512
+  },
+  {
+   "palavra": "água,",
+   "inicio": 21.734,
+   "fim": 22.257
+  },
+  {
+   "palavra": "sódio,",
+   "inicio": 22.358,
+   "fim": 23.014
+  },
+  {
+   "palavra": "potássio,",
+   "inicio": 23.08,
+   "fim": 23.969
+  },
+  {
+   "palavra": "magnésio",
+   "inicio": 24.036,
+   "fim": 24.914
+  },
+  {
+   "palavra": "e",
+   "inicio": 25.17,
+   "fim": 25.293
+  },
+  {
+   "palavra": "sais.",
+   "inicio": 25.414,
+   "fim": 26.06
+  },
+  {
+   "palavra": "Criaram",
+   "inicio": 26.215,
+   "fim": 26.648
+  },
+  {
+   "palavra": "uma",
+   "inicio": 26.67,
+   "fim": 26.827
+  },
+  {
+   "palavra": "bebida",
+   "inicio": 26.871,
+   "fim": 27.282
+  },
+  {
+   "palavra": "com",
+   "inicio": 27.326,
+   "fim": 27.471
+  },
+  {
+   "palavra": "eles.",
+   "inicio": 27.594,
+   "fim": 27.927
+  },
+  {
+   "palavra": "Só",
+   "inicio": 28.004,
+   "fim": 28.183
+  },
+  {
+   "palavra": "que",
+   "inicio": 28.228,
+   "fim": 28.294
+  },
+  {
+   "palavra": "ela",
+   "inicio": 28.317,
+   "fim": 28.45
+  },
+  {
+   "palavra": "tinha",
+   "inicio": 28.483,
+   "fim": 28.683
+  },
+  {
+   "palavra": "um",
+   "inicio": 28.716,
+   "fim": 28.772
+  },
+  {
+   "palavra": "gosto",
+   "inicio": 28.85,
+   "fim": 29.272
+  },
+  {
+   "palavra": "horrível.",
+   "inicio": 29.317,
+   "fim": 29.995
+  },
+  {
+   "palavra": "Um",
+   "inicio": 30.118,
+   "fim": 30.207
+  },
+  {
+   "palavra": "jogador",
+   "inicio": 30.251,
+   "fim": 30.707
+  },
+  {
+   "palavra": "disse",
+   "inicio": 30.774,
+   "fim": 31.018
+  },
+  {
+   "palavra": "que",
+   "inicio": 31.085,
+   "fim": 31.174
+  },
+  {
+   "palavra": "o",
+   "inicio": 31.208,
+   "fim": 31.23
+  },
+  {
+   "palavra": "gosto",
+   "inicio": 31.296,
+   "fim": 31.663
+  },
+  {
+   "palavra": "poderia",
+   "inicio": 31.707,
+   "fim": 32.074
+  },
+  {
+   "palavra": "fazer",
+   "inicio": 32.141,
+   "fim": 32.452
+  },
+  {
+   "palavra": "até",
+   "inicio": 32.496,
+   "fim": 32.775
+  },
+  {
+   "palavra": "uma",
+   "inicio": 32.841,
+   "fim": 33.041
+  },
+  {
+   "palavra": "larva",
+   "inicio": 33.142,
+   "fim": 33.542
+  },
+  {
+   "palavra": "engasgar.",
+   "inicio": 33.564,
+   "fim": 34.42
+  },
+  {
+   "palavra": "A",
+   "inicio": 34.487,
+   "fim": 34.575
+  },
+  {
+   "palavra": "esposa",
+   "inicio": 34.654,
+   "fim": 35.076
+  },
+  {
+   "palavra": "do",
+   "inicio": 35.12,
+   "fim": 35.187
+  },
+  {
+   "palavra": "líder",
+   "inicio": 35.254,
+   "fim": 35.52
+  },
+  {
+   "palavra": "da",
+   "inicio": 35.565,
+   "fim": 35.655
+  },
+  {
+   "palavra": "equipe",
+   "inicio": 35.699,
+   "fim": 36.099
+  },
+  {
+   "palavra": "sugeriu",
+   "inicio": 36.143,
+   "fim": 36.543
+  },
+  {
+   "palavra": "açúcar",
+   "inicio": 36.622,
+   "fim": 37.167
+  },
+  {
+   "palavra": "e",
+   "inicio": 37.233,
+   "fim": 37.278
+  },
+  {
+   "palavra": "limões.",
+   "inicio": 37.322,
+   "fim": 38.023
+  },
+  {
+   "palavra": "Em",
+   "inicio": 38.1,
+   "fim": 38.245
+  },
+  {
+   "palavra": "1966,",
+   "inicio": 38.278,
+   "fim": 39.979
+  },
+  {
+   "palavra": "o",
+   "inicio": 40.012,
+   "fim": 40.056
+  },
+  {
+   "palavra": "time",
+   "inicio": 40.102,
+   "fim": 40.324
+  },
+  {
+   "palavra": "teve",
+   "inicio": 40.368,
+   "fim": 40.59
+  },
+  {
+   "palavra": "a",
+   "inicio": 40.613,
+   "fim": 40.635
+  },
+  {
+   "palavra": "melhor",
+   "inicio": 40.679,
+   "fim": 41.002
+  },
+  {
+   "palavra": "temporada",
+   "inicio": 41.046,
+   "fim": 41.602
+  },
+  {
+   "palavra": "em",
+   "inicio": 41.624,
+   "fim": 41.68
+  },
+  {
+   "palavra": "61",
+   "inicio": 41.747,
+   "fim": 42.514
+  },
+  {
+   "palavra": "anos.",
+   "inicio": 42.613,
+   "fim": 43.103
+  },
+  {
+   "palavra": "No",
+   "inicio": 43.192,
+   "fim": 43.325
+  },
+  {
+   "palavra": "único",
+   "inicio": 43.37,
+   "fim": 43.669
+  },
+  {
+   "palavra": "jogo",
+   "inicio": 43.714,
+   "fim": 43.948
+  },
+  {
+   "palavra": "sem",
+   "inicio": 43.992,
+   "fim": 44.137
+  },
+  {
+   "palavra": "a",
+   "inicio": 44.181,
+   "fim": 44.204
+  },
+  {
+   "palavra": "bebida,",
+   "inicio": 44.248,
+   "fim": 44.848
+  },
+  {
+   "palavra": "perdeu.",
+   "inicio": 45.004,
+   "fim": 45.716
+  },
+  {
+   "palavra": "O",
+   "inicio": 45.76,
+   "fim": 45.837
+  },
+  {
+   "palavra": "nome",
+   "inicio": 45.96,
+   "fim": 46.194
+  },
+  {
+   "palavra": "veio",
+   "inicio": 46.238,
+   "fim": 46.416
+  },
+  {
+   "palavra": "da",
+   "inicio": 46.449,
+   "fim": 46.515
+  },
+  {
+   "palavra": "mistura",
+   "inicio": 46.56,
+   "fim": 46.971
+  },
+  {
+   "palavra": "do",
+   "inicio": 47.016,
+   "fim": 47.083
+  },
+  {
+   "palavra": "nome",
+   "inicio": 47.127,
+   "fim": 47.339
+  },
+  {
+   "palavra": "do",
+   "inicio": 47.371,
+   "fim": 47.45
+  },
+  {
+   "palavra": "time",
+   "inicio": 47.516,
+   "fim": 47.827
+  },
+  {
+   "palavra": "com",
+   "inicio": 47.894,
+   "fim": 47.995
+  },
+  {
+   "palavra": "o",
+   "inicio": 48.017,
+   "fim": 48.039
+  },
+  {
+   "palavra": "sabor",
+   "inicio": 48.061,
+   "fim": 48.395
+  },
+  {
+   "palavra": "da",
+   "inicio": 48.473,
+   "fim": 48.528
+  },
+  {
+   "palavra": "bebida.",
+   "inicio": 48.595,
+   "fim": 49.273
+  },
+  {
+   "palavra": "Hoje,",
+   "inicio": 49.618,
+   "fim": 50.185
+  },
+  {
+   "palavra": "ela",
+   "inicio": 50.207,
+   "fim": 50.395
+  },
+  {
+   "palavra": "é",
+   "inicio": 50.474,
+   "fim": 50.496
+  },
+  {
+   "palavra": "a",
+   "inicio": 50.563,
+   "fim": 50.585
+  },
+  {
+   "palavra": "líder",
+   "inicio": 50.651,
+   "fim": 50.907
+  },
+  {
+   "palavra": "mundial",
+   "inicio": 50.94,
+   "fim": 51.386
+  },
+  {
+   "palavra": "entre",
+   "inicio": 51.43,
+   "fim": 51.596
+  },
+  {
+   "palavra": "as",
+   "inicio": 51.618,
+   "fim": 51.675
+  },
+  {
+   "palavra": "bebidas",
+   "inicio": 51.752,
+   "fim": 52.153
+  },
+  {
+   "palavra": "isotônicas.",
+   "inicio": 52.197,
+   "fim": 53.13
+  },
+  {
+   "palavra": "Comenta",
+   "inicio": 53.219,
+   "fim": 53.598
+  },
+  {
+   "palavra": "que",
+   "inicio": 53.631,
+   "fim": 53.698
+  },
+  {
+   "palavra": "eu",
+   "inicio": 53.72,
+   "fim": 53.776
+  },
+  {
+   "palavra": "te",
+   "inicio": 53.809,
+   "fim": 53.875
+  },
+  {
+   "palavra": "conto",
+   "inicio": 53.942,
+   "fim": 54.198
+  },
+  {
+   "palavra": "a",
+   "inicio": 54.22,
+   "fim": 54.242
+  },
+  {
+   "palavra": "resposta",
+   "inicio": 54.276,
+   "fim": 54.731
+  },
+  {
+   "palavra": "no",
+   "inicio": 54.776,
+   "fim": 54.842
+  },
+  {
+   "palavra": "direct.",
+   "inicio": 54.887,
+   "fim": 55.498
+  }
+ ]
 }
