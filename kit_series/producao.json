@@ -123,6 +123,19 @@
           "obs": "Entregue em entregas/2026-12-09_Habibs_*; Parte 1 IG, Parte 1 TikTok e Parte 2 TikTok de 62 s."
         }
       }
+    },
+    {
+      "id": "91",
+      "empresa": "Steve Jobs / Apple / Pixar / NeXT",
+      "formatos": {
+        "anonima": {
+          "etapa": "final",
+          "capa_pista": "Demitido da própria empresa",
+          "parte2": "final",
+          "tiktok": "final",
+          "obs": "Entregue em entregas/2026-12-09_Apple_*; Parte 1 IG, Parte 1 TikTok e Parte 2 TikTok de 62 s."
+        }
+      }
     }
   ]
 }

@@ -1,0 +1,7 @@
+# Apple / Steve Jobs (história 91)
+- Escolhida: faixa A pelo seletor, marca muito conhecida, 258 palavras de material. A resposta é a Apple (a pista não cita Jobs, Pixar, NeXT, Lucasfilm nem Toy Story; "famoso cineasta" e "estúdio" ficam genéricos).
+- Parte 1: roteiros/anonima_apple-falas.txt (159 palavras, voz 53,5 s, sem ajuste). Usa: demissão em 1985, executivo contratado por ele, diretoria do lado do executivo, venda de quase todas as ações, exílio, outra empresa de computadores, 1986, braço de computação gráfica de um cineasta por US$ 10 milhões, primeiro filme todo em computador, crise da empresa, compra pelo sistema operacional, marca mais valiosa.
+- Parte 2: roteiros/parte2_apple-falas.txt (153 palavras, 53,1 s). Traz de novo: Steve Jobs, John Sculley (ex-presidente da Pepsi), 1 ação mantida, citação, leveza de iniciante, NeXT, George Lucas, Pixar e Toy Story, anos 1990, lição.
+- TikTok Parte 1: CTA reaproveitado, atempo 1, narração termina em 55,3 s.
+- Checagem de fatos: só aviso esperado (nome "Parte"/"Segundo"). Dados todos do .md. Liberdades: "quase todas as ações" (o .md diz todas menos uma); "Foi aí que" na Parte 2 liga NeXT/Lucas/Pixar sem data.
+- Dúvidas: a resposta é uma empresa ligada a uma pessoa muito famosa, então a Parte 1 pode ser adivinhada com facilidade; ouvir a pronúncia de "NeXT" e "Pixar"; as cenas usam bonecos genéricos (sem rosto do Jobs, sem logo).
