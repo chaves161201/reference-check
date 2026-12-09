@@ -8,16 +8,15 @@ import vozTT from "./data/anonima_habibs_tt.json";
 export const FPS_HABIBS = FPS_GEN;
 export const TOTAL_HABIBS = TOTAL_GEN;
 
-const PALAVRAS = [7, 17, 21, 15, 10, 14, 12, 9, 21, 13, 15, 9];
+const PALAVRAS = [7, 17, 21, 9, 15, 10, 19, 21, 13, 15, 9];
 const DESTAQUE = [
 	["dessa", "empresa"],
 	["assalto", "padaria"],
 	["assumir", "padaria"],
+	["sonho", "médico"],
 	["gosto", "comércio"],
 	["vontade", "própria"],
-	["1988", "árabe"],
-	["especializados"],
-	["esfihas", "cafezinho"],
+	["1988", "representado"],
 	["10", "mesas"],
 	["305", "bilhão"],
 	["segunda", "maior"],
@@ -31,6 +30,6 @@ export const AnonimaHabibsTT = criarVideo({
 	voz: vozTT,
 	mp3: "voz/anonima_habibs_tt.mp3",
 	quadros: comCtaParte2(QUADROS_HABIBS, {camisaCor: COR.coral}),
-	palavrasPorFrase: [...PALAVRAS.slice(0, 11), 7, 6],
-	destaque: [...DESTAQUE.slice(0, 11), ["comenta", "empresa"], ["parte", "2"]],
+	palavrasPorFrase: [...PALAVRAS.slice(0, 10), 7, 6],
+	destaque: [...DESTAQUE.slice(0, 10), ["comenta", "empresa"], ["parte", "2"]],
 });

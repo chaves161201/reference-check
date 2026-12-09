@@ -6,7 +6,7 @@ import {Bg, Piso} from "./cenasHistoria";
 import {CardAnonima, Cartao, CtaDireto, Etq, com} from "./cenasKit";
 import type {Quadro} from "./Storyboard";
 
-// Anônima | rede de fast-food árabe (história 119). Nada de nome de marca em nenhum frame da Parte 1.
+// Anônima | rede de fast-food (história 119). Nada de nome de marca em nenhum frame da Parte 1, nem esfiha, comida árabe ou cafezinho.
 
 export const EST = {camisaCor: "#FFFFFF", cabeloCor: "#2B1B17", peleCor: "#F2C6A0"} as const;
 export const COZ = {camisaCor: "#7FD1C7", cabeloCor: "#1E1410", peleCor: "#B97A56"} as const;
@@ -79,7 +79,7 @@ const CenaGancho: React.FC = () => (
 		<div style={{position: "absolute", left: 0, right: 0, top: 380, textAlign: "center", fontFamily: FONTE, fontWeight: 700, fontSize: 520, lineHeight: 1, color: COR.amarelo, WebkitTextStroke: `22px ${COR.navy}`, paintOrder: "stroke fill", textShadow: `0 12px 0 ${COR.navy}`}}>
 			?
 		</div>
-		<Esfiha x={420} y={800} s={1.2} />
+		<Loja x={400} y={820} s={1.3} />
 		<Estrela x={110} y={620} s={90} />
 		<Estrela x={900} y={560} s={70} />
 		<Marca />
@@ -121,6 +121,22 @@ const CenaObrigado: React.FC = () => (
 	</Palco>
 );
 
+const CenaSonho: React.FC = () => (
+	<Palco fundo="#E4E7F7">
+		<Bg>
+			<circle cx={540} cy={860} r={450} fill="#CFD6F0" />
+			<Piso y={1170} cor="#B7BFE0" linha="#A6AFD3" />
+		</Bg>
+		<Cruz x={600} y={560} s={1.0} />
+		<Etq x={110} y={440} texto="O sonho dele" cor="#fff" rot={-3} fonte={62} />
+		<Pos x={300} pesY={1190} largura={400}>
+			<Personagem tipo="cliente" expr="pensando" largura={400} {...EST} />
+		</Pos>
+		<Marca />
+		<Legenda destaque="" />
+	</Palco>
+);
+
 const CenaGosto: React.FC = () => (
 	<Palco fundo="#FFF0B8">
 		<Bg>
@@ -134,7 +150,7 @@ const CenaGosto: React.FC = () => (
 			Eu gosto disso!
 		</Balao>
 		<Loja x={720} y={900} s={1.0} />
-		<Xicara x={60} y={920} s={0.8} />
+		<Estrela x={110} y={980} s={80} />
 		<Marca />
 		<Legenda destaque="" />
 	</Palco>
@@ -177,45 +193,7 @@ const Cena1988: React.FC = () => (
 		<Cidade />
 		<Cartao x={80} y={440} w={420} topo="EM" num="1988" base="SÃO PAULO" numFonte={150} baseFonte={42} />
 		<Loja x={620} y={900} s={1.5} />
-		<Esfiha x={700} y={640} s={0.7} />
-		<Marca />
-		<Legenda destaque="" />
-	</Palco>
-);
-
-const CenaNicho: React.FC = () => (
-	<Palco fundo="#FFE9C7">
-		<Bg>
-			<circle cx={540} cy={860} r={450} fill="#FFD9A0" />
-			<Piso y={1170} cor="#E8C99A" linha="#D9B986" />
-		</Bg>
-		<Etq x={130} y={440} texto="Comida árabe" cor={COR.amarelo} rot={-3} fonte={70} />
-		<Etq x={190} y={580} texto="Nenhum restaurante" cor="#fff" rot={2} fonte={54} />
-		<svg width={340} height={340} viewBox="0 0 340 340" style={{position: "absolute", left: 120, top: 760}}>
-			<rect x={50} y={90} width={240} height={230} fill="#fff" stroke={COR.navy} strokeWidth={9} />
-			<path d="M40 90 L300 90 L270 30 L70 30 Z" fill={COR.coral} stroke={COR.navy} strokeWidth={9} strokeLinejoin="round" />
-			<circle cx={170} cy={200} r={70} fill="none" stroke={COR.coral} strokeWidth={18} />
-			<line x1={120} y1={250} x2={220} y2={150} stroke={COR.coral} strokeWidth={18} strokeLinecap="round" />
-		</svg>
-		<Esfiha x={620} y={860} s={1.2} />
-		<Marca />
-		<Legenda destaque="" />
-	</Palco>
-);
-
-const CenaEsfihas: React.FC = () => (
-	<Palco fundo="#7FD1C7">
-		<Bg>
-			<circle cx={540} cy={860} r={470} fill="#9BDDD4" />
-			<Piso y={1170} cor="#5DB8AD" linha="#4FA79C" />
-		</Bg>
-		<Esfiha x={80} y={640} s={1.0} />
-		<Esfiha x={280} y={720} s={1.0} />
-		<Esfiha x={160} y={880} s={1.0} />
-		<Etq x={330} y={470} texto="3 esfihas" cor="#fff" rot={-3} fonte={70} />
-		<div style={{position: "absolute", left: 500, top: 820, fontFamily: FONTE, fontWeight: 700, fontSize: 150, color: COR.navy}}>=</div>
-		<Xicara x={660} y={780} s={1.3} />
-		<Etq x={600} y={1060} texto="1 cafezinho" cor={COR.amarelo} rot={3} fonte={54} />
+		<Estrela x={800} y={620} s={80} />
 		<Marca />
 		<Legenda destaque="" />
 	</Palco>
@@ -283,23 +261,20 @@ export const QUADROS_HABIBS: Quadro[] = [
 	{n: 1, tempo: "0,5 s", titulo: "Gancho", texto: "Duvido você adivinhar o nome dessa empresa.", Cena: com({antes: "Duvido você adivinhar o nome ", destaque: "dessa empresa"}, CenaGancho)},
 	{n: 2, tempo: "3 s", titulo: "Pai", texto: "Um estudante de medicina teve o pai morto num assalto à padaria da família, em São Paulo.", Cena: com({antes: "O pai morto num ", destaque: "assalto", depois: " à padaria"}, CenaPai)},
 	{n: 3, tempo: "9 s", titulo: "Obrigado", texto: "Ele foi obrigado a largar a faculdade e assumir o negócio. O plano era provisório: manter a padaria funcionando até vender.", Cena: com({antes: "Largou a faculdade para ", destaque: "assumir a padaria"}, CenaObrigado)},
-	{n: 4, tempo: "17 s", titulo: "Gosto", texto: "Mas, com o tempo, ele percebeu que algo tinha mudado: tinha tomado gosto pelo comércio.", Cena: com({antes: "Tomou gosto pelo ", destaque: "comércio"}, CenaGosto)},
-	{n: 5, tempo: "23 s", titulo: "Segunda vez", texto: "Largou a medicina pela segunda vez, agora por vontade própria.", Cena: com({antes: "Largou a medicina ", destaque: "por vontade própria"}, CenaSegunda)},
-	{n: 6, tempo: "27 s", titulo: "1988", texto: "Em 1988, ele inaugurou em São Paulo uma lanchonete de fast-food com comida árabe.", Cena: com({antes: "Em ", destaque: "1988", depois: ", lanchonete de comida árabe"}, Cena1988)},
-	{n: 7, tempo: "32 s", titulo: "Nicho", texto: "No Brasil daquela época, não havia restaurantes especializados nesse tipo de comida.", Cena: com({antes: "Nenhum restaurante ", destaque: "especializado"}, CenaNicho)},
-	{n: 8, tempo: "36 s", titulo: "Esfihas", texto: "Lá, três esfihas custavam o mesmo que um cafezinho.", Cena: com({antes: "Três esfihas pelo preço de um ", destaque: "cafezinho"}, CenaEsfihas)},
-	{n: 9, tempo: "40 s", titulo: "Mesas", texto: "Os clientes lotaram o pequeno estabelecimento, que tinha apenas 10 mesas. O sucesso foi tão grande que ele foi inaugurando filiais.", Cena: com({antes: "Apenas ", destaque: "10 mesas", depois: " e muitas filiais"}, CenaMesas)},
-	{n: 10, tempo: "47 s", titulo: "Números", texto: "No total, são 305 lanchonetes e 1 bilhão de reais de faturamento anual.", Cena: com({antes: "", destaque: "305", depois: " lanchonetes, 1 bilhão de reais"}, CenaNumeros)},
-	{n: 11, tempo: "51 s", titulo: "Segunda maior", texto: "É a segunda maior rede de fast-food do Brasil, atrás de uma única gigante americana.", Cena: com({antes: "A ", destaque: "segunda maior", depois: " rede de fast-food"}, CenaSegundaMaior)},
-	{n: 12, tempo: "56 s", titulo: "CTA", texto: "Comenta que eu te conto a resposta no direct.", Cena: CenaCta},
-	{n: 13, tempo: "57,5 s", titulo: "Card final", texto: "Chuta a Empresa, Você sabe qual é? (4,5 s)", Cena: CardAnonima},
+	{n: 4, tempo: "16 s", titulo: "Sonho", texto: "Todos sabiam que o sonho dele era ser médico.", Cena: com({antes: "O sonho era ser ", destaque: "médico"}, CenaSonho)},
+	{n: 5, tempo: "19 s", titulo: "Gosto", texto: "Mas, com o tempo, ele percebeu que algo tinha mudado: tinha tomado gosto pelo comércio.", Cena: com({antes: "Tomou gosto pelo ", destaque: "comércio"}, CenaGosto)},
+	{n: 6, tempo: "25 s", titulo: "Segunda vez", texto: "Largou a medicina pela segunda vez, agora por vontade própria.", Cena: com({antes: "Largou a medicina ", destaque: "por vontade própria"}, CenaSegunda)},
+	{n: 7, tempo: "29 s", titulo: "1988", texto: "Em 1988, ele inaugurou em São Paulo uma lanchonete com comida de um grupo étnico pouco representado no Brasil.", Cena: com({antes: "Em ", destaque: "1988", depois: ", uma nova lanchonete"}, Cena1988)},
+	{n: 8, tempo: "36 s", titulo: "Mesas", texto: "Os clientes lotaram o pequeno estabelecimento, que tinha apenas 10 mesas. O sucesso foi tão grande que ele foi inaugurando filiais.", Cena: com({antes: "Apenas ", destaque: "10 mesas", depois: " e muitas filiais"}, CenaMesas)},
+	{n: 9, tempo: "45 s", titulo: "Números", texto: "No total, são 305 lanchonetes e 1 bilhão de reais de faturamento anual.", Cena: com({antes: "", destaque: "305", depois: " lanchonetes, 1 bilhão de reais"}, CenaNumeros)},
+	{n: 10, tempo: "50 s", titulo: "Segunda maior", texto: "É a segunda maior rede de fast-food do Brasil, atrás de uma única gigante americana.", Cena: com({antes: "A ", destaque: "segunda maior", depois: " rede de fast-food"}, CenaSegundaMaior)},
+	{n: 11, tempo: "56 s", titulo: "CTA", texto: "Comenta que eu te conto a resposta no direct.", Cena: CenaCta},
+	{n: 12, tempo: "57,5 s", titulo: "Card final", texto: "Chuta a Empresa, Você sabe qual é? (4,5 s)", Cena: CardAnonima},
 ];
 
 export const CapaFundoHabibs: React.FC = () => (
 	<>
 		<Padaria x={150} y={780} w={780} />
-		<Esfiha x={140} y={1100} s={0.8} />
-		<Xicara x={730} y={1100} s={0.8} />
 		<Estrela x={110} y={560} s={80} />
 		<Estrela x={910} y={600} s={70} />
 	</>

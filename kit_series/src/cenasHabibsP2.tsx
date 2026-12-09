@@ -35,7 +35,7 @@ const CenaRecap: React.FC = () => (
 		<Pos x={300} pesY={1190} largura={400}>
 			<Personagem tipo="cliente" expr="pensando" largura={400} {...EST} />
 		</Pos>
-		<Esfiha x={640} y={880} s={1.2} />
+		<Loja x={640} y={900} s={1.3} />
 		<Marca />
 		<Legenda destaque="" />
 	</Palco>
@@ -199,7 +199,7 @@ const CenaCta: React.FC = () => <CtaOriginal tipo="cliente" camisaCor={COR.coral
 const CenaCard: React.FC = () => <CardOriginal nome="HABIB'S" fonte={190} />;
 
 export const QUADROS_HABIBS_P2: Quadro[] = [
-	{n: 1, tempo: "0,5 s", titulo: "Recap", texto: "Parte 2. Lembra do estudante de medicina que teve o pai assassinado e abriu uma lanchonete de comida árabe?", Cena: com({antes: "", destaque: "Parte 2"}, p2(CenaRecap))},
+	{n: 1, tempo: "0,5 s", titulo: "Recap", texto: "Parte 2. Lembra do estudante de medicina que teve o pai assassinado e criou a segunda maior rede de lanchonetes do Brasil?", Cena: com({antes: "", destaque: "Parte 2"}, p2(CenaRecap))},
 	{n: 2, tempo: "7 s", titulo: "Revela", texto: "Era o Habib's.", Cena: com({antes: "Era o ", destaque: "Habib's"}, p2(CenaRevela))},
 	{n: 3, tempo: "8,5 s", titulo: "Antônio", texto: "O fundador se chamava Antônio e estudava medicina na Santa Casa de Misericórdia.", Cena: com({antes: "O fundador: ", destaque: "Antônio"}, p2(CenaAntonio))},
 	{n: 4, tempo: "13 s", titulo: "Compras", texto: "Quando largou a medicina de vez, comprou uma lanchonete, depois uma pastelaria e depois uma pizzaria.", Cena: com({antes: "Lanchonete, ", destaque: "pastelaria", depois: ", pizzaria"}, p2(CenaCompras))},

@@ -9,7 +9,7 @@ export const Parte2Habibs = criarVideo({
 	voz,
 	mp3: "voz/parte2_habibs.mp3",
 	quadros: QUADROS_HABIBS_P2,
-	palavrasPorFrase: [19, 3, 13, 16, 13, 19, 15, 10, 16, 18, 9],
+	palavrasPorFrase: [22, 3, 13, 16, 13, 19, 15, 10, 16, 18, 9],
 	destaque: [
 		["parte", "2"],
 		["habib's"],
