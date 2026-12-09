@@ -1,0 +1,785 @@
+{
+  "duracao": 56.656,
+  "palavras": [
+    {
+      "palavra": "Você",
+      "inicio": 0,
+      "fim": 0.29
+    },
+    {
+      "palavra": "vai",
+      "inicio": 0.383,
+      "fim": 0.464
+    },
+    {
+      "palavra": "se",
+      "inicio": 0.488,
+      "fim": 0.569
+    },
+    {
+      "palavra": "surpreender",
+      "inicio": 0.615,
+      "fim": 1.231
+    },
+    {
+      "palavra": "como",
+      "inicio": 1.265,
+      "fim": 1.463
+    },
+    {
+      "palavra": "a",
+      "inicio": 1.486,
+      "fim": 1.509
+    },
+    {
+      "palavra": "TAM",
+      "inicio": 1.614,
+      "fim": 1.765
+    },
+    {
+      "palavra": "reagiu",
+      "inicio": 1.8,
+      "fim": 2.136
+    },
+    {
+      "palavra": "ao",
+      "inicio": 2.171,
+      "fim": 2.218
+    },
+    {
+      "palavra": "pior",
+      "inicio": 2.299,
+      "fim": 2.519
+    },
+    {
+      "palavra": "acidente",
+      "inicio": 2.566,
+      "fim": 2.937
+    },
+    {
+      "palavra": "da",
+      "inicio": 2.984,
+      "fim": 3.053
+    },
+    {
+      "palavra": "sua",
+      "inicio": 3.088,
+      "fim": 3.204
+    },
+    {
+      "palavra": "história.",
+      "inicio": 3.239,
+      "fim": 3.762
+    },
+    {
+      "palavra": "Em",
+      "inicio": 3.808,
+      "fim": 3.936
+    },
+    {
+      "palavra": "31",
+      "inicio": 4.005,
+      "fim": 4.365
+    },
+    {
+      "palavra": "de",
+      "inicio": 4.435,
+      "fim": 4.481
+    },
+    {
+      "palavra": "outubro",
+      "inicio": 4.516,
+      "fim": 4.888
+    },
+    {
+      "palavra": "de",
+      "inicio": 4.923,
+      "fim": 4.981
+    },
+    {
+      "palavra": "1996,",
+      "inicio": 5.05,
+      "fim": 6.432
+    },
+    {
+      "palavra": "um",
+      "inicio": 6.513,
+      "fim": 6.594
+    },
+    {
+      "palavra": "Fokker",
+      "inicio": 6.641,
+      "fim": 6.989
+    },
+    {
+      "palavra": "100",
+      "inicio": 7.036,
+      "fim": 7.198
+    },
+    {
+      "palavra": "da",
+      "inicio": 7.245,
+      "fim": 7.338
+    },
+    {
+      "palavra": "TAM",
+      "inicio": 7.419,
+      "fim": 7.628
+    },
+    {
+      "palavra": "caiu",
+      "inicio": 7.674,
+      "fim": 7.883
+    },
+    {
+      "palavra": "perto",
+      "inicio": 7.953,
+      "fim": 8.231
+    },
+    {
+      "palavra": "do",
+      "inicio": 8.266,
+      "fim": 8.313
+    },
+    {
+      "palavra": "aeroporto",
+      "inicio": 8.336,
+      "fim": 8.835
+    },
+    {
+      "palavra": "de",
+      "inicio": 8.882,
+      "fim": 8.94
+    },
+    {
+      "palavra": "Congonhas",
+      "inicio": 8.986,
+      "fim": 9.648
+    },
+    {
+      "palavra": "e",
+      "inicio": 9.776,
+      "fim": 9.857
+    },
+    {
+      "palavra": "99",
+      "inicio": 9.927,
+      "fim": 10.507
+    },
+    {
+      "palavra": "pessoas",
+      "inicio": 10.588,
+      "fim": 10.971
+    },
+    {
+      "palavra": "morreram.",
+      "inicio": 11.041,
+      "fim": 11.529
+    },
+    {
+      "palavra": "A",
+      "inicio": 11.598,
+      "fim": 11.645
+    },
+    {
+      "palavra": "ocupação",
+      "inicio": 11.749,
+      "fim": 12.295
+    },
+    {
+      "palavra": "caiu",
+      "inicio": 12.33,
+      "fim": 12.55
+    },
+    {
+      "palavra": "70%,",
+      "inicio": 12.643,
+      "fim": 13.7
+    },
+    {
+      "palavra": "e",
+      "inicio": 13.781,
+      "fim": 13.886
+    },
+    {
+      "palavra": "a",
+      "inicio": 13.909,
+      "fim": 13.932
+    },
+    {
+      "palavra": "empresa",
+      "inicio": 13.955,
+      "fim": 14.327
+    },
+    {
+      "palavra": "ficou",
+      "inicio": 14.362,
+      "fim": 14.559
+    },
+    {
+      "palavra": "nas",
+      "inicio": 14.594,
+      "fim": 14.756
+    },
+    {
+      "palavra": "mãos",
+      "inicio": 14.825,
+      "fim": 15.011
+    },
+    {
+      "palavra": "do",
+      "inicio": 15.046,
+      "fim": 15.093
+    },
+    {
+      "palavra": "diretor",
+      "inicio": 15.139,
+      "fim": 15.592
+    },
+    {
+      "palavra": "Luiz",
+      "inicio": 15.627,
+      "fim": 15.905
+    },
+    {
+      "palavra": "Eduardo",
+      "inicio": 15.975,
+      "fim": 16.37
+    },
+    {
+      "palavra": "Falco.",
+      "inicio": 16.451,
+      "fim": 16.985
+    },
+    {
+      "palavra": "Ainda",
+      "inicio": 17.055,
+      "fim": 17.322
+    },
+    {
+      "palavra": "no",
+      "inicio": 17.368,
+      "fim": 17.449
+    },
+    {
+      "palavra": "carro,",
+      "inicio": 17.519,
+      "fim": 17.902
+    },
+    {
+      "palavra": "Falco",
+      "inicio": 17.949,
+      "fim": 18.239
+    },
+    {
+      "palavra": "já",
+      "inicio": 18.274,
+      "fim": 18.343
+    },
+    {
+      "palavra": "tomou",
+      "inicio": 18.413,
+      "fim": 18.715
+    },
+    {
+      "palavra": "cinco",
+      "inicio": 18.761,
+      "fim": 19.052
+    },
+    {
+      "palavra": "decisões.",
+      "inicio": 19.086,
+      "fim": 19.887
+    },
+    {
+      "palavra": "Mandou",
+      "inicio": 19.957,
+      "fim": 20.34
+    },
+    {
+      "palavra": "os",
+      "inicio": 20.375,
+      "fim": 20.445
+    },
+    {
+      "palavra": "voos",
+      "inicio": 20.514,
+      "fim": 20.758
+    },
+    {
+      "palavra": "saírem",
+      "inicio": 20.781,
+      "fim": 21.153
+    },
+    {
+      "palavra": "no",
+      "inicio": 21.176,
+      "fim": 21.257
+    },
+    {
+      "palavra": "horário",
+      "inicio": 21.292,
+      "fim": 21.78
+    },
+    {
+      "palavra": "e",
+      "inicio": 21.826,
+      "fim": 21.908
+    },
+    {
+      "palavra": "dedicou",
+      "inicio": 21.954,
+      "fim": 22.418
+    },
+    {
+      "palavra": "todas",
+      "inicio": 22.488,
+      "fim": 22.79
+    },
+    {
+      "palavra": "as",
+      "inicio": 22.836,
+      "fim": 22.894
+    },
+    {
+      "palavra": "atendentes",
+      "inicio": 22.976,
+      "fim": 23.498
+    },
+    {
+      "palavra": "do",
+      "inicio": 23.545,
+      "fim": 23.626
+    },
+    {
+      "palavra": "SAC",
+      "inicio": 23.696,
+      "fim": 24.032
+    },
+    {
+      "palavra": "às",
+      "inicio": 24.16,
+      "fim": 24.299
+    },
+    {
+      "palavra": "famílias.",
+      "inicio": 24.369,
+      "fim": 25.077
+    },
+    {
+      "palavra": "Alugou",
+      "inicio": 25.24,
+      "fim": 25.727
+    },
+    {
+      "palavra": "o",
+      "inicio": 25.774,
+      "fim": 25.797
+    },
+    {
+      "palavra": "hotel",
+      "inicio": 25.82,
+      "fim": 26.134
+    },
+    {
+      "palavra": "inteiro",
+      "inicio": 26.18,
+      "fim": 26.54
+    },
+    {
+      "palavra": "em",
+      "inicio": 26.563,
+      "fim": 26.61
+    },
+    {
+      "palavra": "frente",
+      "inicio": 26.679,
+      "fim": 26.923
+    },
+    {
+      "palavra": "ao",
+      "inicio": 26.958,
+      "fim": 27.028
+    },
+    {
+      "palavra": "aeroporto",
+      "inicio": 27.074,
+      "fim": 27.701
+    },
+    {
+      "palavra": "e",
+      "inicio": 27.747,
+      "fim": 27.794
+    },
+    {
+      "palavra": "levou",
+      "inicio": 27.829,
+      "fim": 28.107
+    },
+    {
+      "palavra": "psicólogos,",
+      "inicio": 28.142,
+      "fim": 28.99
+    },
+    {
+      "palavra": "padres,",
+      "inicio": 29.071,
+      "fim": 29.605
+    },
+    {
+      "palavra": "pastores",
+      "inicio": 29.686,
+      "fim": 30.325
+    },
+    {
+      "palavra": "e",
+      "inicio": 30.371,
+      "fim": 30.394
+    },
+    {
+      "palavra": "rabinos",
+      "inicio": 30.441,
+      "fim": 30.986
+    },
+    {
+      "palavra": "para",
+      "inicio": 31.068,
+      "fim": 31.219
+    },
+    {
+      "palavra": "confortar",
+      "inicio": 31.265,
+      "fim": 31.846
+    },
+    {
+      "palavra": "os",
+      "inicio": 31.892,
+      "fim": 31.962
+    },
+    {
+      "palavra": "parentes.",
+      "inicio": 32.043,
+      "fim": 32.705
+    },
+    {
+      "palavra": "Nos",
+      "inicio": 32.751,
+      "fim": 32.937
+    },
+    {
+      "palavra": "seguros,",
+      "inicio": 32.96,
+      "fim": 33.471
+    },
+    {
+      "palavra": "ofereceu",
+      "inicio": 33.494,
+      "fim": 34.028
+    },
+    {
+      "palavra": "10",
+      "inicio": 34.11,
+      "fim": 34.4
+    },
+    {
+      "palavra": "vezes",
+      "inicio": 34.528,
+      "fim": 34.841
+    },
+    {
+      "palavra": "o",
+      "inicio": 34.922,
+      "fim": 34.945
+    },
+    {
+      "palavra": "exigido",
+      "inicio": 34.992,
+      "fim": 35.48
+    },
+    {
+      "palavra": "por",
+      "inicio": 35.549,
+      "fim": 35.735
+    },
+    {
+      "palavra": "lei:",
+      "inicio": 35.805,
+      "fim": 36.176
+    },
+    {
+      "palavra": "US$",
+      "inicio": 36.246,
+      "fim": 36.35
+    },
+    {
+      "palavra": "150",
+      "inicio": 36.42,
+      "fim": 37.151
+    },
+    {
+      "palavra": "mil",
+      "inicio": 37.279,
+      "fim": 37.604
+    },
+    {
+      "palavra": "por",
+      "inicio": 37.674,
+      "fim": 37.802
+    },
+    {
+      "palavra": "família,",
+      "inicio": 37.871,
+      "fim": 38.463
+    },
+    {
+      "palavra": "e",
+      "inicio": 38.498,
+      "fim": 38.568
+    },
+    {
+      "palavra": "não",
+      "inicio": 38.649,
+      "fim": 38.812
+    },
+    {
+      "palavra": "US$",
+      "inicio": 38.858,
+      "fim": 39.044
+    },
+    {
+      "palavra": "15",
+      "inicio": 39.09,
+      "fim": 39.357
+    },
+    {
+      "palavra": "mil.",
+      "inicio": 39.485,
+      "fim": 40.147
+    },
+    {
+      "palavra": "Em",
+      "inicio": 40.379,
+      "fim": 40.518
+    },
+    {
+      "palavra": "3",
+      "inicio": 40.646,
+      "fim": 40.878
+    },
+    {
+      "palavra": "meses,",
+      "inicio": 41.006,
+      "fim": 41.528
+    },
+    {
+      "palavra": "a",
+      "inicio": 41.61,
+      "fim": 41.644
+    },
+    {
+      "palavra": "ocupação",
+      "inicio": 41.679,
+      "fim": 42.306
+    },
+    {
+      "palavra": "voltou",
+      "inicio": 42.329,
+      "fim": 42.736
+    },
+    {
+      "palavra": "ao",
+      "inicio": 42.771,
+      "fim": 42.829
+    },
+    {
+      "palavra": "normal.",
+      "inicio": 42.875,
+      "fim": 43.444
+    },
+    {
+      "palavra": "Em",
+      "inicio": 43.479,
+      "fim": 43.641
+    },
+    {
+      "palavra": "6",
+      "inicio": 43.769,
+      "fim": 43.966
+    },
+    {
+      "palavra": "meses,",
+      "inicio": 44.094,
+      "fim": 44.547
+    },
+    {
+      "palavra": "as",
+      "inicio": 44.57,
+      "fim": 44.721
+    },
+    {
+      "palavra": "ações",
+      "inicio": 44.802,
+      "fim": 45.127
+    },
+    {
+      "palavra": "valiam",
+      "inicio": 45.174,
+      "fim": 45.533
+    },
+    {
+      "palavra": "12%",
+      "inicio": 45.603,
+      "fim": 46.311
+    },
+    {
+      "palavra": "a",
+      "inicio": 46.439,
+      "fim": 46.462
+    },
+    {
+      "palavra": "mais",
+      "inicio": 46.555,
+      "fim": 46.822
+    },
+    {
+      "palavra": "do",
+      "inicio": 46.892,
+      "fim": 46.961
+    },
+    {
+      "palavra": "que",
+      "inicio": 47.031,
+      "fim": 47.101
+    },
+    {
+      "palavra": "no",
+      "inicio": 47.147,
+      "fim": 47.217
+    },
+    {
+      "palavra": "dia",
+      "inicio": 47.287,
+      "fim": 47.461
+    },
+    {
+      "palavra": "do",
+      "inicio": 47.507,
+      "fim": 47.577
+    },
+    {
+      "palavra": "acidente.",
+      "inicio": 47.6,
+      "fim": 48.389
+    },
+    {
+      "palavra": "Em",
+      "inicio": 48.459,
+      "fim": 48.598
+    },
+    {
+      "palavra": "8",
+      "inicio": 48.726,
+      "fim": 48.866
+    },
+    {
+      "palavra": "meses,",
+      "inicio": 48.993,
+      "fim": 49.4
+    },
+    {
+      "palavra": "a",
+      "inicio": 49.434,
+      "fim": 49.469
+    },
+    {
+      "palavra": "TAM",
+      "inicio": 49.597,
+      "fim": 49.748
+    },
+    {
+      "palavra": "foi",
+      "inicio": 49.841,
+      "fim": 50.003
+    },
+    {
+      "palavra": "eleita",
+      "inicio": 50.027,
+      "fim": 50.328
+    },
+    {
+      "palavra": "Empresa",
+      "inicio": 50.352,
+      "fim": 50.816
+    },
+    {
+      "palavra": "do",
+      "inicio": 50.862,
+      "fim": 50.979
+    },
+    {
+      "palavra": "Ano",
+      "inicio": 51.106,
+      "fim": 51.269
+    },
+    {
+      "palavra": "pela",
+      "inicio": 51.315,
+      "fim": 51.501
+    },
+    {
+      "palavra": "revista",
+      "inicio": 51.536,
+      "fim": 52.093
+    },
+    {
+      "palavra": "Exame.",
+      "inicio": 52.174,
+      "fim": 52.929
+    },
+    {
+      "palavra": "Salva",
+      "inicio": 53.498,
+      "fim": 53.986
+    },
+    {
+      "palavra": "e",
+      "inicio": 54.009,
+      "fim": 54.032
+    },
+    {
+      "palavra": "comenta:",
+      "inicio": 54.078,
+      "fim": 54.74
+    },
+    {
+      "palavra": "qual",
+      "inicio": 54.775,
+      "fim": 54.984
+    },
+    {
+      "palavra": "empresa",
+      "inicio": 55.019,
+      "fim": 55.39
+    },
+    {
+      "palavra": "você",
+      "inicio": 55.425,
+      "fim": 55.623
+    },
+    {
+      "palavra": "quer",
+      "inicio": 55.704,
+      "fim": 55.855
+    },
+    {
+      "palavra": "ver",
+      "inicio": 55.901,
+      "fim": 56.052
+    },
+    {
+      "palavra": "aqui?",
+      "inicio": 56.075,
+      "fim": 56.656
+    }
+  ]
+}

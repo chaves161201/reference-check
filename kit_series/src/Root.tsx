@@ -5,6 +5,9 @@ import {FPS, TOTAL_FRAMES} from "./roteiro";
 import {PranchaA, PranchaB, QUADROS, Prancha} from "./Storyboard";
 import {QUADROS_EP18} from "./cenasEp18";
 import {QUADROS_NIKE} from "./cenasNike";
+import {QUADROS_TAM} from "./cenasTam";
+import {OriginalTam, FPS_TAM, TOTAL_TAM} from "./VideoTam";
+import {CapaOriginalTam, CapaOriginalTamGrade} from "./CapasTam";
 import {EstB1, EstB7, EstB13, EstC1, EstC7, EstC13, EstD1, EstD7, EstD13, PranchaEstilos} from "./estilos";
 import {AnonimaEp} from "./VideoEp";
 import {AnonimaEp18, FPS_EP18, TOTAL_EP18} from "./VideoEp18";
@@ -13,6 +16,9 @@ import {CapaAnonimaEp18, CapaAnonimaEp18Grade, CapaOriginalNike, CapaOriginalNik
 import {OriginalPilates, FPS_PILATES, TOTAL_PILATES} from "./VideoPilates";
 import {QUADROS_PILATES} from "./cenasPilates";
 import {CapaOriginalPilates, CapaOriginalPilatesGrade} from "./CapasNovas";
+import {AnonimaGatorade, FPS_GATORADE, TOTAL_GATORADE} from "./VideoGatorade";
+import {QUADROS_GATORADE} from "./cenasGatorade";
+import {CapaAnonimaGatorade, CapaAnonimaGatoradeGrade} from "./CapasGatorade";
 import {AnonimaToyota, AnonimaToyotaTT, FPS_TOYOTA, TOTAL_TOYOTA} from "./VideoToyota";
 import {QUADROS_TOYOTA} from "./cenasToyota";
 import {CapaAnonimaToyota, CapaAnonimaToyotaGrade} from "./CapasNovas";
@@ -21,6 +27,7 @@ import {QUADROS_TOYOTA_P2} from "./cenasToyotaP2";
 import {FotoPerfil, FotoPerfilMarinho, LogoOpcoes, LogoZona} from "./Logo";
 import {PistaSlide1, PistaSlide2, PistaSlide3, PistaSlide4, PistaSlide5, PranchaPistasNintendo, SH, SW} from "./PistasNintendo";
 import {PistaSlide1 as HavSlide1, PistaSlide2 as HavSlide2, PistaSlide3 as HavSlide3, PistaSlide4 as HavSlide4, PistaSlide5 as HavSlide5} from "./PistasHavaianas";
+import {PistaSlide1 as JeepSlide1, PistaSlide2 as JeepSlide2, PistaSlide3 as JeepSlide3, PistaSlide4 as JeepSlide4, PistaSlide5 as JeepSlide5} from "./PistasJeep";
 
 export const RemotionRoot: React.FC = () => {
 	const dim = {width: W, height: H};
@@ -28,6 +35,12 @@ export const RemotionRoot: React.FC = () => {
 		<>
 			<Composition id="AnonimaEp" component={AnonimaEp} durationInFrames={TOTAL_FRAMES} fps={FPS} {...dim} />
 			<Composition id="AnonimaEp18" component={AnonimaEp18} durationInFrames={TOTAL_EP18} fps={FPS_EP18} {...dim} />
+			<Composition id="OriginalTam" component={OriginalTam} durationInFrames={TOTAL_TAM} fps={FPS_TAM} {...dim} />
+			<Still id="CapaOriginalTam" component={CapaOriginalTam} {...dim} />
+			<Still id="CapaOriginalTamGrade" component={CapaOriginalTamGrade} width={W} height={1350} />
+			{QUADROS_TAM.map((q) => (
+				<Still key={q.n} id={`TamQ${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
+			))}
 			<Composition id="OriginalNike" component={OriginalNike} durationInFrames={TOTAL_NIKE} fps={FPS_NIKE} {...dim} />
 			<Composition id="AnonimaToyota" component={AnonimaToyota} durationInFrames={TOTAL_TOYOTA} fps={FPS_TOYOTA} {...dim} />
 			<Composition id="AnonimaToyotaTT" component={AnonimaToyotaTT} durationInFrames={TOTAL_TOYOTA} fps={FPS_TOYOTA} {...dim} />
@@ -39,6 +52,12 @@ export const RemotionRoot: React.FC = () => {
 			<Composition id="Parte2Toyota" component={Parte2Toyota} durationInFrames={TOTAL_TOYOTA_P2} fps={FPS_TOYOTA_P2} {...dim} />
 			{QUADROS_TOYOTA_P2.map((q) => (
 				<Still key={q.n} id={`Toyota2Q${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
+			))}
+			<Composition id="AnonimaGatorade" component={AnonimaGatorade} durationInFrames={TOTAL_GATORADE} fps={FPS_GATORADE} {...dim} />
+			<Still id="CapaAnonimaGatorade" component={CapaAnonimaGatorade} {...dim} />
+			<Still id="CapaAnonimaGatoradeGrade" component={CapaAnonimaGatoradeGrade} width={W} height={1350} />
+			{QUADROS_GATORADE.map((q) => (
+				<Still key={q.n} id={`GatoradeQ${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
 			))}
 			<Composition id="OriginalPilates" component={OriginalPilates} durationInFrames={TOTAL_PILATES} fps={FPS_PILATES} {...dim} />
 			<Still id="CapaOriginalPilates" component={CapaOriginalPilates} {...dim} />
@@ -60,6 +79,11 @@ export const RemotionRoot: React.FC = () => {
 			<Still id="PistasHavaianas3" component={HavSlide3} width={SW} height={SH} />
 			<Still id="PistasHavaianas4" component={HavSlide4} width={SW} height={SH} />
 			<Still id="PistasHavaianas5" component={HavSlide5} width={SW} height={SH} />
+			<Still id="PistasJeep1" component={JeepSlide1} width={SW} height={SH} />
+			<Still id="PistasJeep2" component={JeepSlide2} width={SW} height={SH} />
+			<Still id="PistasJeep3" component={JeepSlide3} width={SW} height={SH} />
+			<Still id="PistasJeep4" component={JeepSlide4} width={SW} height={SH} />
+			<Still id="PistasJeep5" component={JeepSlide5} width={SW} height={SH} />
 			<Still id="PistasNintendoPrancha" component={PranchaPistasNintendo} width={2600} height={920} />
 			<Still id="FichaPersonagens" component={FichaPersonagens} {...dim} />
 			{QUADROS.map((q) => (
