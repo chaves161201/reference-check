@@ -110,6 +110,19 @@
           "capa_pista": "TAM e a crise"
         }
       }
+    },
+    {
+      "id": "119",
+      "empresa": "Habib's",
+      "formatos": {
+        "anonima": {
+          "etapa": "final",
+          "capa_pista": "Medicina ou padaria?",
+          "parte2": "final",
+          "tiktok": "final",
+          "obs": "Entregue em entregas/2026-12-09_Habibs_*; Parte 1 IG, Parte 1 TikTok e Parte 2 TikTok de 62 s."
+        }
+      }
     }
   ]
 }
