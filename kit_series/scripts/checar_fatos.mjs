@@ -43,6 +43,11 @@ for (const t of textos) {
 			if (w.length > 2 && /^\p{Lu}/u.test(w) && !IGNORAR.has(norm(w)) && !fonte.includes(norm(w))) faltam.push(`nome ${w}`);
 		}
 	}
+	// dado datado: o livro tem uns 15 anos, então nada de retrato atual ("hoje é", "são 305 lojas", "atualmente")
+	for (const fr of frases) {
+		if (/\b(hoje|atualmente|atual|ainda hoje)\b/i.test(fr) || /\bsão \d[\d.,]*\s+\p{L}+/iu.test(fr) || /\bé (a|o) (maior|segunda|terceira|líder|principal)/i.test(fr))
+			faltam.push(`DADO DATADO (use o ano ou "na época"): "${fr.trim().slice(0, 70)}"`);
+	}
 	const u = [...new Set(faltam)];
 	problemas += u.length;
 	console.log(`${u.length ? "ATENÇÃO" : "ok     "}  ${t}${u.length ? "\n   não achei na história: " + u.join(", ") : ""}`);

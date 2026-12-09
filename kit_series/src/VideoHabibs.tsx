@@ -8,7 +8,7 @@ import vozTT from "./data/anonima_habibs_tt.json";
 export const FPS_HABIBS = FPS_GEN;
 export const TOTAL_HABIBS = TOTAL_GEN;
 
-const PALAVRAS = [7, 17, 21, 17, 15, 10, 9, 21, 13, 15, 9];
+const PALAVRAS = [7, 17, 21, 17, 15, 10, 9, 21, 14, 17, 9];
 const DESTAQUE = [
 	["dessa", "empresa"],
 	["assalto", "padaria"],
@@ -18,7 +18,7 @@ const DESTAQUE = [
 	["vontade", "própria"],
 	["1988", "lanchonete"],
 	["10", "mesas"],
-	["305", "bilhão"],
+	["2007", "bilhão"],
 	["segunda", "maior"],
 	["comenta"],
 ];

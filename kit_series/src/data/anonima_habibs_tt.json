@@ -1,795 +1,810 @@
 {
-  "duracao": 54.224,
+  "duracao": 56.005,
   "palavras": [
     {
       "palavra": "Duvido",
       "inicio": 0,
-      "fim": 0.488
+      "fim": 0.476
     },
     {
       "palavra": "você",
-      "inicio": 0.522,
-      "fim": 0.731
+      "inicio": 0.511,
+      "fim": 0.72
     },
     {
       "palavra": "adivinhar",
-      "inicio": 0.766,
-      "fim": 1.138
+      "inicio": 0.755,
+      "fim": 1.184
     },
     {
       "palavra": "o",
-      "inicio": 1.173,
-      "fim": 1.196
+      "inicio": 1.219,
+      "fim": 1.242
     },
     {
       "palavra": "nome",
-      "inicio": 1.242,
-      "fim": 1.44
+      "inicio": 1.289,
+      "fim": 1.498
     },
     {
       "palavra": "dessa",
-      "inicio": 1.474,
-      "fim": 1.672
+      "inicio": 1.544,
+      "fim": 1.718
     },
     {
       "palavra": "empresa.",
-      "inicio": 1.695,
-      "fim": 2.322
+      "inicio": 1.741,
+      "fim": 2.345
     },
     {
       "palavra": "Um",
-      "inicio": 2.368,
-      "fim": 2.485
+      "inicio": 2.473,
+      "fim": 2.577
     },
     {
       "palavra": "estudante",
-      "inicio": 2.519,
-      "fim": 2.984
+      "inicio": 2.624,
+      "fim": 3.065
     },
     {
       "palavra": "de",
-      "inicio": 3.03,
-      "fim": 3.077
+      "inicio": 3.1,
+      "fim": 3.158
     },
     {
       "palavra": "medicina",
-      "inicio": 3.123,
-      "fim": 3.68
+      "inicio": 3.204,
+      "fim": 3.704
     },
     {
       "palavra": "teve",
-      "inicio": 3.727,
-      "fim": 3.913
+      "inicio": 3.738,
+      "fim": 3.936
     },
     {
       "palavra": "o",
-      "inicio": 3.936,
-      "fim": 3.959
+      "inicio": 3.959,
+      "fim": 3.982
     },
     {
       "palavra": "pai",
-      "inicio": 4.005,
-      "fim": 4.156
+      "inicio": 4.052,
+      "fim": 4.238
     },
     {
       "palavra": "morto",
-      "inicio": 4.226,
-      "fim": 4.551
+      "inicio": 4.284,
+      "fim": 4.632
     },
     {
       "palavra": "num",
-      "inicio": 4.586,
-      "fim": 4.69
+      "inicio": 4.679,
+      "fim": 4.795
     },
     {
       "palavra": "assalto",
-      "inicio": 4.76,
-      "fim": 5.132
+      "inicio": 4.865,
+      "fim": 5.271
     },
     {
       "palavra": "à",
-      "inicio": 5.155,
-      "fim": 5.178
+      "inicio": 5.294,
+      "fim": 5.317
     },
     {
       "palavra": "padaria",
-      "inicio": 5.213,
-      "fim": 5.642
+      "inicio": 5.352,
+      "fim": 5.793
     },
     {
       "palavra": "da",
-      "inicio": 5.689,
-      "fim": 5.759
+      "inicio": 5.828,
+      "fim": 5.898
     },
     {
       "palavra": "família,",
-      "inicio": 5.828,
-      "fim": 6.269
+      "inicio": 5.979,
+      "fim": 6.49
     },
     {
       "palavra": "em",
-      "inicio": 6.304,
-      "fim": 6.409
-    },
-    {
-      "palavra": "São",
-      "inicio": 6.455,
+      "inicio": 6.525,
       "fim": 6.629
     },
     {
+      "palavra": "São",
+      "inicio": 6.676,
+      "fim": 6.896
+    },
+    {
       "palavra": "Paulo.",
-      "inicio": 6.699,
-      "fim": 7.105
+      "inicio": 6.943,
+      "fim": 7.372
     },
     {
       "palavra": "Ele",
-      "inicio": 7.129,
-      "fim": 7.303
+      "inicio": 7.396,
+      "fim": 7.581
     },
     {
       "palavra": "foi",
-      "inicio": 7.349,
-      "fim": 7.5
+      "inicio": 7.628,
+      "fim": 7.721
     },
     {
       "palavra": "obrigado",
-      "inicio": 7.523,
-      "fim": 7.93
+      "inicio": 7.744,
+      "fim": 8.173
     },
     {
       "palavra": "a",
-      "inicio": 7.953,
-      "fim": 7.976
+      "inicio": 8.197,
+      "fim": 8.22
     },
     {
       "palavra": "largar",
-      "inicio": 8.011,
-      "fim": 8.301
+      "inicio": 8.255,
+      "fim": 8.533
     },
     {
       "palavra": "a",
-      "inicio": 8.324,
-      "fim": 8.348
+      "inicio": 8.557,
+      "fim": 8.58
     },
     {
       "palavra": "faculdade",
-      "inicio": 8.394,
-      "fim": 9.009
+      "inicio": 8.615,
+      "fim": 9.253
     },
     {
       "palavra": "e",
-      "inicio": 9.033,
-      "fim": 9.102
+      "inicio": 9.276,
+      "fim": 9.3
     },
     {
       "palavra": "assumir",
-      "inicio": 9.137,
-      "fim": 9.474
+      "inicio": 9.346,
+      "fim": 9.694
     },
     {
       "palavra": "o",
-      "inicio": 9.497,
-      "fim": 9.52
+      "inicio": 9.729,
+      "fim": 9.752
     },
     {
       "palavra": "negócio.",
-      "inicio": 9.567,
-      "fim": 10.101
+      "inicio": 9.787,
+      "fim": 10.356
     },
     {
       "palavra": "O",
-      "inicio": 10.194,
-      "fim": 10.275
+      "inicio": 10.461,
+      "fim": 10.553
     },
     {
       "palavra": "plano",
-      "inicio": 10.368,
-      "fim": 10.658
+      "inicio": 10.646,
+      "fim": 10.925
     },
     {
       "palavra": "era",
-      "inicio": 10.681,
-      "fim": 10.832
+      "inicio": 10.948,
+      "fim": 11.053
     },
     {
       "palavra": "provisório:",
-      "inicio": 10.879,
-      "fim": 11.61
+      "inicio": 11.099,
+      "fim": 11.912
     },
     {
       "palavra": "manter",
-      "inicio": 11.645,
-      "fim": 11.935
+      "inicio": 11.958,
+      "fim": 12.26
     },
     {
       "palavra": "a",
-      "inicio": 11.958,
-      "fim": 11.993
+      "inicio": 12.307,
+      "fim": 12.33
     },
     {
       "palavra": "padaria",
-      "inicio": 12.039,
-      "fim": 12.434
+      "inicio": 12.377,
+      "fim": 12.725
     },
     {
       "palavra": "funcionando",
-      "inicio": 12.48,
-      "fim": 12.98
+      "inicio": 12.771,
+      "fim": 13.352
     },
     {
       "palavra": "até",
-      "inicio": 13.003,
-      "fim": 13.212
+      "inicio": 13.375,
+      "fim": 13.526
     },
     {
       "palavra": "vender.",
-      "inicio": 13.258,
-      "fim": 13.85
+      "inicio": 13.607,
+      "fim": 14.095
     },
     {
       "palavra": "A",
-      "inicio": 13.897,
-      "fim": 13.978
+      "inicio": 14.188,
+      "fim": 14.257
     },
     {
       "palavra": "padaria",
-      "inicio": 14.071,
-      "fim": 14.547
+      "inicio": 14.35,
+      "fim": 14.792
     },
     {
       "palavra": "era",
-      "inicio": 14.593,
-      "fim": 14.721
+      "inicio": 14.826,
+      "fim": 14.977
     },
     {
       "palavra": "o",
-      "inicio": 14.744,
-      "fim": 14.768
+      "inicio": 15.001,
+      "fim": 15.024
     },
     {
       "palavra": "sustento",
-      "inicio": 14.814,
-      "fim": 15.244
+      "inicio": 15.093,
+      "fim": 15.511
     },
     {
       "palavra": "da",
-      "inicio": 15.278,
-      "fim": 15.348
+      "inicio": 15.546,
+      "fim": 15.616
     },
     {
       "palavra": "família,",
-      "inicio": 15.418,
-      "fim": 16.045
+      "inicio": 15.686,
+      "fim": 16.278
     },
     {
       "palavra": "mas",
-      "inicio": 16.068,
-      "fim": 16.265
+      "inicio": 16.312,
+      "fim": 16.475
     },
     {
       "palavra": "todos",
-      "inicio": 16.358,
-      "fim": 16.567
+      "inicio": 16.545,
+      "fim": 16.788
     },
     {
       "palavra": "sabiam",
-      "inicio": 16.59,
-      "fim": 16.985
+      "inicio": 16.812,
+      "fim": 17.206
     },
     {
       "palavra": "que",
-      "inicio": 17.032,
-      "fim": 17.101
+      "inicio": 17.253,
+      "fim": 17.323
     },
     {
       "palavra": "o",
-      "inicio": 17.124,
-      "fim": 17.148
+      "inicio": 17.346,
+      "fim": 17.381
     },
     {
       "palavra": "sonho",
-      "inicio": 17.182,
-      "fim": 17.45
+      "inicio": 17.415,
+      "fim": 17.694
     },
     {
       "palavra": "dele",
-      "inicio": 17.484,
-      "fim": 17.67
+      "inicio": 17.74,
+      "fim": 17.915
     },
     {
       "palavra": "era",
-      "inicio": 17.693,
-      "fim": 17.821
+      "inicio": 17.938,
+      "fim": 18.066
     },
     {
       "palavra": "ser",
-      "inicio": 17.867,
-      "fim": 18.018
+      "inicio": 18.112,
+      "fim": 18.286
     },
     {
       "palavra": "médico.",
-      "inicio": 18.088,
-      "fim": 18.669
+      "inicio": 18.367,
+      "fim": 19.029
     },
     {
       "palavra": "Mas,",
-      "inicio": 18.796,
-      "fim": 19.063
+      "inicio": 19.157,
+      "fim": 19.354
     },
     {
       "palavra": "com",
-      "inicio": 19.087,
-      "fim": 19.214
+      "inicio": 19.389,
+      "fim": 19.54
     },
     {
       "palavra": "o",
-      "inicio": 19.296,
-      "fim": 19.319
+      "inicio": 19.563,
+      "fim": 19.586
     },
     {
       "palavra": "tempo,",
-      "inicio": 19.365,
-      "fim": 19.679
+      "inicio": 19.656,
+      "fim": 20.039
     },
     {
       "palavra": "ele",
-      "inicio": 19.713,
-      "fim": 19.888
+      "inicio": 20.144,
+      "fim": 20.306
     },
     {
       "palavra": "percebeu",
-      "inicio": 19.922,
-      "fim": 20.375
+      "inicio": 20.341,
+      "fim": 20.794
     },
     {
       "palavra": "que",
-      "inicio": 20.422,
-      "fim": 20.515
+      "inicio": 20.864,
+      "fim": 20.968
     },
     {
       "palavra": "algo",
-      "inicio": 20.549,
-      "fim": 20.724
+      "inicio": 21.038,
+      "fim": 21.27
     },
     {
       "palavra": "tinha",
-      "inicio": 20.747,
-      "fim": 20.933
+      "inicio": 21.293,
+      "fim": 21.549
     },
     {
       "palavra": "mudado:",
-      "inicio": 20.967,
-      "fim": 21.594
+      "inicio": 21.595,
+      "fim": 22.187
     },
     {
       "palavra": "tinha",
-      "inicio": 21.699,
-      "fim": 21.954
+      "inicio": 22.222,
+      "fim": 22.454
     },
     {
       "palavra": "tomado",
-      "inicio": 22.001,
-      "fim": 22.326
+      "inicio": 22.489,
+      "fim": 22.837
     },
     {
       "palavra": "gosto",
-      "inicio": 22.372,
-      "fim": 22.651
+      "inicio": 22.884,
+      "fim": 23.162
     },
     {
       "palavra": "pelo",
-      "inicio": 22.686,
-      "fim": 22.86
+      "inicio": 23.197,
+      "fim": 23.371
     },
     {
       "palavra": "comércio.",
-      "inicio": 22.895,
-      "fim": 23.429
+      "inicio": 23.406,
+      "fim": 24.161
     },
     {
       "palavra": "Largou",
-      "inicio": 23.522,
-      "fim": 23.847
+      "inicio": 24.207,
+      "fim": 24.579
     },
     {
       "palavra": "a",
-      "inicio": 23.87,
-      "fim": 23.893
+      "inicio": 24.625,
+      "fim": 24.648
     },
     {
       "palavra": "medicina",
-      "inicio": 23.928,
-      "fim": 24.369
+      "inicio": 24.695,
+      "fim": 25.183
     },
     {
       "palavra": "pela",
-      "inicio": 24.404,
-      "fim": 24.59
+      "inicio": 25.229,
+      "fim": 25.403
     },
     {
       "palavra": "segunda",
-      "inicio": 24.66,
-      "fim": 25.054
+      "inicio": 25.45,
+      "fim": 25.879
     },
     {
       "palavra": "vez,",
-      "inicio": 25.136,
-      "fim": 25.542
+      "inicio": 25.972,
+      "fim": 26.39
     },
     {
       "palavra": "agora",
-      "inicio": 25.577,
-      "fim": 25.937
+      "inicio": 26.46,
+      "fim": 26.82
     },
     {
       "palavra": "por",
-      "inicio": 25.983,
-      "fim": 26.111
+      "inicio": 26.855,
+      "fim": 26.948
     },
     {
       "palavra": "vontade",
-      "inicio": 26.146,
-      "fim": 26.552
+      "inicio": 26.994,
+      "fim": 27.435
     },
     {
       "palavra": "própria.",
-      "inicio": 26.622,
-      "fim": 27.202
+      "inicio": 27.516,
+      "fim": 28.155
     },
     {
       "palavra": "Em",
-      "inicio": 27.307,
-      "fim": 27.469
+      "inicio": 28.468,
+      "fim": 28.643
     },
     {
       "palavra": "1988,",
-      "inicio": 27.493,
-      "fim": 28.688
+      "inicio": 28.689,
+      "fim": 30.152
     },
     {
       "palavra": "ele",
-      "inicio": 28.712,
-      "fim": 28.874
+      "inicio": 30.175,
+      "fim": 30.338
     },
     {
       "palavra": "inaugurou",
-      "inicio": 28.897,
-      "fim": 29.373
+      "inicio": 30.361,
+      "fim": 30.79
     },
     {
       "palavra": "em",
-      "inicio": 29.42,
-      "fim": 29.466
+      "inicio": 30.814,
+      "fim": 30.86
     },
     {
       "palavra": "São",
-      "inicio": 29.513,
-      "fim": 29.698
+      "inicio": 30.93,
+      "fim": 31.104
     },
     {
       "palavra": "Paulo",
-      "inicio": 29.733,
-      "fim": 30.035
+      "inicio": 31.139,
+      "fim": 31.464
     },
     {
       "palavra": "uma",
-      "inicio": 30.058,
-      "fim": 30.163
+      "inicio": 31.487,
+      "fim": 31.626
     },
     {
       "palavra": "lanchonete.",
-      "inicio": 30.232,
-      "fim": 31.034
+      "inicio": 31.673,
+      "fim": 32.474
     },
     {
       "palavra": "Os",
-      "inicio": 31.231,
-      "fim": 31.382
+      "inicio": 32.636,
+      "fim": 32.811
     },
     {
       "palavra": "clientes",
-      "inicio": 31.452,
-      "fim": 31.811
+      "inicio": 32.857,
+      "fim": 33.205
     },
     {
       "palavra": "lotaram",
-      "inicio": 31.893,
-      "fim": 32.369
+      "inicio": 33.287,
+      "fim": 33.739
     },
     {
       "palavra": "o",
-      "inicio": 32.404,
-      "fim": 32.427
+      "inicio": 33.774,
+      "fim": 33.797
     },
     {
       "palavra": "pequeno",
-      "inicio": 32.473,
-      "fim": 32.833
+      "inicio": 33.844,
+      "fim": 34.157
     },
     {
       "palavra": "estabelecimento,",
-      "inicio": 32.856,
-      "fim": 33.75
+      "inicio": 34.181,
+      "fim": 35.04
     },
     {
       "palavra": "que",
-      "inicio": 33.785,
-      "fim": 33.89
+      "inicio": 35.075,
+      "fim": 35.156
     },
     {
       "palavra": "tinha",
-      "inicio": 33.936,
-      "fim": 34.18
+      "inicio": 35.191,
+      "fim": 35.411
     },
     {
       "palavra": "apenas",
-      "inicio": 34.25,
-      "fim": 34.691
+      "inicio": 35.434,
+      "fim": 35.852
     },
     {
       "palavra": "10",
-      "inicio": 34.76,
-      "fim": 35.004
+      "inicio": 35.934,
+      "fim": 36.177
     },
     {
       "palavra": "mesas.",
-      "inicio": 35.097,
-      "fim": 35.712
+      "inicio": 36.27,
+      "fim": 36.851
     },
     {
       "palavra": "O",
-      "inicio": 35.84,
-      "fim": 35.921
+      "inicio": 36.944,
+      "fim": 37.025
     },
     {
       "palavra": "sucesso",
-      "inicio": 36.014,
-      "fim": 36.455
+      "inicio": 37.118,
+      "fim": 37.501
     },
     {
       "palavra": "foi",
-      "inicio": 36.49,
-      "fim": 36.653
+      "inicio": 37.571,
+      "fim": 37.71
     },
     {
       "palavra": "tão",
-      "inicio": 36.688,
-      "fim": 36.873
+      "inicio": 37.745,
+      "fim": 37.954
     },
     {
       "palavra": "grande",
-      "inicio": 36.92,
-      "fim": 37.315
+      "inicio": 37.989,
+      "fim": 38.36
     },
     {
       "palavra": "que",
-      "inicio": 37.361,
-      "fim": 37.431
+      "inicio": 38.43,
+      "fim": 38.499
     },
     {
       "palavra": "ele",
-      "inicio": 37.454,
-      "fim": 37.535
+      "inicio": 38.523,
+      "fim": 38.616
     },
     {
       "palavra": "foi",
-      "inicio": 37.57,
-      "fim": 37.709
+      "inicio": 38.639,
+      "fim": 38.79
     },
     {
       "palavra": "inaugurando",
-      "inicio": 37.733,
-      "fim": 38.243
+      "inicio": 38.813,
+      "fim": 39.324
     },
     {
       "palavra": "filiais.",
-      "inicio": 38.29,
-      "fim": 39.114
+      "inicio": 39.37,
+      "fim": 40.043
     },
     {
-      "palavra": "No",
-      "inicio": 39.196,
-      "fim": 39.335
+      "palavra": "Em",
+      "inicio": 40.136,
+      "fim": 40.264
     },
     {
-      "palavra": "total,",
-      "inicio": 39.382,
-      "fim": 39.811
+      "palavra": "2007,",
+      "inicio": 40.334,
+      "fim": 41.135
     },
     {
-      "palavra": "são",
-      "inicio": 39.846,
-      "fim": 40.032
+      "palavra": "eram",
+      "inicio": 41.158,
+      "fim": 41.297
     },
     {
       "palavra": "305",
-      "inicio": 40.125,
-      "fim": 40.879
+      "inicio": 41.378,
+      "fim": 42.203
     },
     {
       "palavra": "lanchonetes",
-      "inicio": 41.019,
-      "fim": 41.657
+      "inicio": 42.307,
+      "fim": 42.911
     },
     {
       "palavra": "e",
-      "inicio": 41.82,
-      "fim": 41.947
+      "inicio": 43.039,
+      "fim": 43.085
     },
     {
       "palavra": "1",
-      "inicio": 42.029,
-      "fim": 42.191
+      "inicio": 43.108,
+      "fim": 43.236
     },
     {
       "palavra": "bilhão",
-      "inicio": 42.284,
-      "fim": 42.597
+      "inicio": 43.306,
+      "fim": 43.619
     },
     {
       "palavra": "de",
-      "inicio": 42.644,
-      "fim": 42.714
+      "inicio": 43.654,
+      "fim": 43.712
     },
     {
       "palavra": "reais",
-      "inicio": 42.783,
-      "fim": 43.097
+      "inicio": 43.782,
+      "fim": 44.014
     },
     {
       "palavra": "de",
-      "inicio": 43.12,
-      "fim": 43.178
+      "inicio": 44.037,
+      "fim": 44.084
     },
     {
       "palavra": "faturamento",
-      "inicio": 43.248,
-      "fim": 43.967
+      "inicio": 44.153,
+      "fim": 44.792
     },
     {
-      "palavra": "anual.",
-      "inicio": 44.002,
-      "fim": 44.56
+      "palavra": "por",
+      "inicio": 44.861,
+      "fim": 45.082
     },
     {
-      "palavra": "É",
-      "inicio": 44.699,
-      "fim": 44.769
+      "palavra": "ano.",
+      "inicio": 45.175,
+      "fim": 45.465
+    },
+    {
+      "palavra": "Na",
+      "inicio": 45.697,
+      "fim": 45.883
+    },
+    {
+      "palavra": "época,",
+      "inicio": 45.988,
+      "fim": 46.371
+    },
+    {
+      "palavra": "era",
+      "inicio": 46.417,
+      "fim": 46.591
     },
     {
       "palavra": "a",
-      "inicio": 44.85,
-      "fim": 44.873
+      "inicio": 46.615,
+      "fim": 46.638
     },
     {
       "palavra": "segunda",
-      "inicio": 44.954,
-      "fim": 45.442
+      "inicio": 46.731,
+      "fim": 47.137
     },
     {
       "palavra": "maior",
-      "inicio": 45.512,
-      "fim": 45.802
+      "inicio": 47.183,
+      "fim": 47.474
     },
     {
       "palavra": "rede",
-      "inicio": 45.848,
-      "fim": 46.127
+      "inicio": 47.52,
+      "fim": 47.752
     },
     {
       "palavra": "de",
-      "inicio": 46.197,
-      "fim": 46.266
+      "inicio": 47.787,
+      "fim": 47.845
     },
     {
       "palavra": "fast-food",
-      "inicio": 46.348,
-      "fim": 46.847
+      "inicio": 47.915,
+      "fim": 48.426
     },
     {
       "palavra": "do",
-      "inicio": 46.94,
-      "fim": 47.021
+      "inicio": 48.553,
+      "fim": 48.611
     },
     {
       "palavra": "Brasil,",
-      "inicio": 47.067,
-      "fim": 47.601
+      "inicio": 48.646,
+      "fim": 49.262
     },
     {
       "palavra": "atrás",
-      "inicio": 47.648,
-      "fim": 48.054
+      "inicio": 49.343,
+      "fim": 49.738
     },
     {
       "palavra": "de",
-      "inicio": 48.089,
-      "fim": 48.135
+      "inicio": 49.772,
+      "fim": 49.83
     },
     {
       "palavra": "uma",
-      "inicio": 48.182,
-      "fim": 48.321
+      "inicio": 49.865,
+      "fim": 50.016
     },
     {
       "palavra": "única",
-      "inicio": 48.391,
-      "fim": 48.704
+      "inicio": 50.109,
+      "fim": 50.457
     },
     {
       "palavra": "gigante",
-      "inicio": 48.751,
-      "fim": 49.134
+      "inicio": 50.504,
+      "fim": 50.875
     },
     {
       "palavra": "americana.",
-      "inicio": 49.157,
-      "fim": 49.912
+      "inicio": 50.899,
+      "fim": 51.688
     },
     {
       "palavra": "Comenta",
-      "inicio": 50.23,
-      "fim": 50.671
+      "inicio": 52.011,
+      "fim": 52.453
     },
     {
       "palavra": "qual",
-      "inicio": 50.718,
-      "fim": 50.857
+      "inicio": 52.499,
+      "fim": 52.639
     },
     {
       "palavra": "empresa",
-      "inicio": 50.892,
-      "fim": 51.263
+      "inicio": 52.673,
+      "fim": 53.044
     },
     {
       "palavra": "você",
-      "inicio": 51.297,
-      "fim": 51.495
+      "inicio": 53.079,
+      "fim": 53.276
     },
     {
       "palavra": "acha",
-      "inicio": 51.541,
-      "fim": 51.739
+      "inicio": 53.323,
+      "fim": 53.52
     },
     {
       "palavra": "que",
-      "inicio": 51.785,
-      "fim": 51.913
+      "inicio": 53.567,
+      "fim": 53.694
     },
     {
       "palavra": "é.",
-      "inicio": 51.948,
-      "fim": 52.18
+      "inicio": 53.73,
+      "fim": 53.962
     },
     {
       "palavra": "A",
-      "inicio": 52.261,
-      "fim": 52.331
+      "inicio": 54.043,
+      "fim": 54.112
     },
     {
       "palavra": "resposta",
-      "inicio": 52.413,
-      "fim": 52.9
+      "inicio": 54.194,
+      "fim": 54.681
     },
     {
       "palavra": "está",
-      "inicio": 52.924,
-      "fim": 53.074
+      "inicio": 54.706,
+      "fim": 54.855
     },
     {
       "palavra": "na",
-      "inicio": 53.12,
-      "fim": 53.191
+      "inicio": 54.902,
+      "fim": 54.972
     },
     {
       "palavra": "Parte",
-      "inicio": 53.236,
-      "fim": 53.526
+      "inicio": 55.018,
+      "fim": 55.308
     },
     {
       "palavra": "2.",
-      "inicio": 53.62,
-      "fim": 54.224
+      "inicio": 55.401,
+      "fim": 56.005
     }
   ]
 }

@@ -7,3 +7,6 @@
 - Dúvidas: "1 bilhão de reais de faturamento anual" na Parte 1 (falado por extenso desde 09/12; voz regravada, Parte 1 acelerada 4,85% e Parte 2 sem ajuste) é dado de 2007 (a Parte 2 informa o ano); ouvir pronúncia de "Habib's" e "esfihas".
 
 - Ajuste 09/12 a pedido do usuário: Parte 1 sem esfiha, sem "comida árabe", sem "fast-food com comida árabe", sem "três esfihas = um cafezinho" e sem "grupo étnico". Em 1988 só "inaugurou uma lanchonete". Acrescentado do .md: "A padaria era o sustento da família, mas todos sabiam que o sonho dele era ser médico." Hashtag #esfiha removida. Voz regravada (154 palavras, 52,6 s, sem ajuste).
+
+## Ajuste (09/12): dados datados
+Os números do livro (305 lanchonetes, 1 bilhão de reais, "segunda maior rede de fast-food do Brasil") são de 2007 e o Habib's mudou. Parte 1 agora diz "Em 2007, eram 305 lanchonetes e 1 bilhão de reais de faturamento por ano. Na época, era a segunda maior rede de fast-food do Brasil, atrás de uma única gigante americana." A Parte 2 trocou "criou a segunda maior rede" por "criou uma das maiores redes". Legendas e resposta do direct também foram para o passado com o ano. Voz regravada (Parte 1: 54,2 s; TikTok Parte 1: 56,0 s; Parte 2: 56,0 s). Regra nova no manual e alerta no `checar_fatos.mjs`.

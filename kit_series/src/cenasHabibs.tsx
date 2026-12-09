@@ -221,7 +221,7 @@ const CenaNumeros: React.FC = () => (
 		<Bg>
 			<circle cx={540} cy={860} r={450} fill="#CFD6F0" />
 		</Bg>
-		<Cartao x={60} y={460} w={450} topo="TOTAL" num="305" base="LANCHONETES" numFonte={150} baseFonte={40} />
+		<Cartao x={60} y={460} w={450} topo="EM 2007" num="305" base="LANCHONETES" numFonte={150} baseFonte={40} />
 		<Cartao x={560} y={620} w={460} topo="FATURAMENTO" num="R$ 1 bi" base="POR ANO" numFonte={120} baseFonte={42} />
 		<Loja x={160} y={900} s={0.7} />
 		<Loja x={330} y={920} s={0.7} cor={COR.amarelo} />
@@ -246,7 +246,7 @@ const CenaSegundaMaior: React.FC = () => (
 			<text x={260} y={900} textAnchor="middle" fontFamily={FONTE} fontWeight={700} fontSize={150} fill={COR.navy}>1</text>
 			<text x={820} y={1090} textAnchor="middle" fontFamily={FONTE} fontWeight={700} fontSize={90} fill={COR.navy}>3</text>
 		</svg>
-		<Etq x={60} y={470} texto="Fast-food do Brasil" cor="#fff" rot={-2} fonte={60} />
+		<Etq x={60} y={470} texto="Fast-food do Brasil, 2007" cor="#fff" rot={-2} fonte={60} />
 		<Loja x={440} y={600} s={1.0} cor={COR.amarelo} />
 		<Estrela x={150} y={580} s={80} />
 		<Estrela x={900} y={640} s={80} />
@@ -266,8 +266,8 @@ export const QUADROS_HABIBS: Quadro[] = [
 	{n: 6, tempo: "25 s", titulo: "Segunda vez", texto: "Largou a medicina pela segunda vez, agora por vontade própria.", Cena: com({antes: "Largou a medicina ", destaque: "por vontade própria"}, CenaSegunda)},
 	{n: 7, tempo: "29 s", titulo: "1988", texto: "Em 1988, ele inaugurou em São Paulo uma lanchonete.", Cena: com({antes: "Em ", destaque: "1988", depois: ", uma nova lanchonete"}, Cena1988)},
 	{n: 8, tempo: "36 s", titulo: "Mesas", texto: "Os clientes lotaram o pequeno estabelecimento, que tinha apenas 10 mesas. O sucesso foi tão grande que ele foi inaugurando filiais.", Cena: com({antes: "Apenas ", destaque: "10 mesas", depois: " e muitas filiais"}, CenaMesas)},
-	{n: 9, tempo: "45 s", titulo: "Números", texto: "No total, são 305 lanchonetes e 1 bilhão de reais de faturamento anual.", Cena: com({antes: "", destaque: "305", depois: " lanchonetes, 1 bilhão de reais"}, CenaNumeros)},
-	{n: 10, tempo: "50 s", titulo: "Segunda maior", texto: "É a segunda maior rede de fast-food do Brasil, atrás de uma única gigante americana.", Cena: com({antes: "A ", destaque: "segunda maior", depois: " rede de fast-food"}, CenaSegundaMaior)},
+	{n: 9, tempo: "45 s", titulo: "Números", texto: "Em 2007, eram 305 lanchonetes e 1 bilhão de reais de faturamento por ano.", Cena: com({antes: "Em ", destaque: "2007", depois: ": 305 lanchonetes, 1 bilhão de reais"}, CenaNumeros)},
+	{n: 10, tempo: "50 s", titulo: "Segunda maior", texto: "Na época, era a segunda maior rede de fast-food do Brasil, atrás de uma única gigante americana.", Cena: com({antes: "Na época, a ", destaque: "segunda maior", depois: " rede de fast-food"}, CenaSegundaMaior)},
 	{n: 11, tempo: "56 s", titulo: "CTA", texto: "Comenta que eu te conto a resposta no direct.", Cena: CenaCta},
 	{n: 12, tempo: "57,5 s", titulo: "Card final", texto: "Chuta a Empresa, Você sabe qual é? (4,5 s)", Cena: CardAnonima},
 ];
