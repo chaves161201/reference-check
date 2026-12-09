@@ -48,6 +48,7 @@ Esta instrução AUTORIZA a sessão a seguir o processo completo sem pedir OK em
 - Loudnorm: `npx remotion ffmpeg -y -i bruto.mp4 -c:v copy -af loudnorm=I=-16:TP=-1.5:LRA=11 -c:a aac -b:a 192k -ar 48000 -t 62 final.mp4`. Confirme 62 s exatos (`npx remotion ffprobe`, um arquivo por chamada).
 - Compressão para entrega: `npx remotion ffmpeg -y -i final.mp4 -c:v libx264 -preset slow -crf 29 -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart <Pasta>_video.mp4` (uns 5 MB; o Drive aceita até 10 MB).
 - Capa do Instagram (modelo V1, `src/Capas.tsx`): frase-pista de até 4 palavras, faixa com o gancho, marca no rodapé, tudo dentro do recorte 4:5. A pista nunca entrega a empresa. Nunca escreva o nome do formato na capa.
+- Capas do TikTok (imagem, 1080x1920, vão junto na pasta TikTok): `<Empresa>_Parte1_capa.png` é uma cópia da capa do Instagram. `<Empresa>_Parte2_capa.png` usa o mesmo cenário da capa da Parte 1, com a frase-pista "A empresa revelada" e a faixa "Parte 2: a história completa". A capa da Parte 2 NUNCA mostra o nome da empresa: quem está no feed precisa assistir para saber. Para criar: em `src/CapasParte2.tsx` copie o componente de uma capa existente (trocando só o cenário pelo da história de hoje), registre o `Still` `CapaParte2<Nome>` em `src/Root.tsx` e renderize com `npx remotion still`.
 
 ## 5. Parte 1 versão TikTok (só troca o final)
 O vídeo é o mesmo, mas o CTA vira "Comenta qual empresa você acha que é. A resposta está na Parte 2." em duas cenas ("Comenta aí! Qual empresa você acha que é?" e "Parte 2!"). NÃO gere voz nova: a frase é sempre a mesma e o clipe já existe no repositório.
@@ -75,7 +76,7 @@ Modelos completos: `src/cenasGatoradeP2.tsx` + `src/VideoGatoradeP2.tsx`, `src/c
 
 ## 8. Entrega
 Pasta do Instagram: `<Empresa>_Anonima` (sem acento e sem número). Pasta do TikTok: `<Empresa>_TikTok`.
-1. Repositório: `entregas/<AAAA-MM-DD>_<Empresa>_Anonima/` (`_video.mp4`, `_capa.png`, `_legenda.txt`, `_resposta_direct.txt`, `REVISAO.md`) e `entregas/<AAAA-MM-DD>_<Empresa>_TikTok/` (`<Empresa>_Parte1_video.mp4`, `<Empresa>_Parte2_video.mp4`, `<Empresa>_Parte1_legenda.txt`, `<Empresa>_Parte2_legenda.txt`).
+1. Repositório: `entregas/<AAAA-MM-DD>_<Empresa>_Anonima/` (`_video.mp4`, `_capa.png`, `_legenda.txt`, `_resposta_direct.txt`, `REVISAO.md`) e `entregas/<AAAA-MM-DD>_<Empresa>_TikTok/` (`<Empresa>_Parte1_video.mp4`, `<Empresa>_Parte2_video.mp4`, `<Empresa>_Parte1_capa.png`, `<Empresa>_Parte2_capa.png`, `<Empresa>_Parte1_legenda.txt`, `<Empresa>_Parte2_legenda.txt`).
 2. `REVISAO.md`: história escolhida e por quê; roteiros das duas partes com a seção de origem de cada frase; checagem de fatos; o que a Parte 2 traz de novo; dúvidas; crédito do ElevenLabs que sobrou (`credito_elevenlabs.mjs`).
 3. `posts/<Empresa>_Anonima/legenda.txt` e `resposta_direct.txt` (a rotina da Gaio lê dali).
 4. `producao.json`: entrada da história com `etapa: "final"`, `capa_pista`, `parte2: "final"`, `tiktok: "final"` e `obs` curta.
@@ -85,7 +86,7 @@ Pasta do Instagram: `<Empresa>_Anonima` (sem acento e sem número). Pasta do Tik
 
 ## 9. Postagem (referência, quem faz é o usuário ou o Muse/BulkPublish)
 - Instagram: Reels pelo Muse; depois a Gaio (`scripts/gaio_automacao.mjs`) cria a automação do direct.
-- TikTok: Parte 2 primeiro, Parte 1 depois. Via BulkPublish (vídeo, `postTypeOverrides.tiktok = "video"`), a capa é um frame do vídeo (`platformSpecific.tiktok.thumbnailTimestamp`, ignorado se for rascunho): Parte 1 em ~2,5 s (a pergunta do gancho), Parte 2 em ~3 s (antes da revelação; a capa da Parte 2 NÃO pode mostrar o nome da empresa). Capa em imagem só pelo app. Nunca chamar `publish_post` sem o OK do usuário.
+- TikTok: Parte 2 primeiro, Parte 1 depois. Via BulkPublish (vídeo, `postTypeOverrides.tiktok = "video"`), a capa é um frame do vídeo (`platformSpecific.tiktok.thumbnailTimestamp`, ignorado se for rascunho): Parte 1 em ~2,5 s (a pergunta do gancho), Parte 2 em ~3 s (antes da revelação; a capa da Parte 2 NÃO pode mostrar o nome da empresa). A capa em imagem (`_Parte1_capa.png` e `_Parte2_capa.png`, que vão na pasta) o usuário escolhe pelo app ao postar. Nunca chamar `publish_post` sem o OK do usuário.
 
 ## 10. O que NÃO fazer
 - Não publique nada no Instagram nem no TikTok, não mexa no Muse nem na Gaio. No Drive, só os uploads do passo 8.6.

@@ -34,6 +34,7 @@ import {QUADROS_HABIBS_P2} from "./cenasHabibsP2";
 import {AnonimaApple, AnonimaAppleTT, FPS_APPLE, TOTAL_APPLE} from "./VideoApple";
 import {QUADROS_APPLE} from "./cenasApple";
 import {CapaAnonimaApple, CapaAnonimaAppleGrade} from "./CapasApple";
+import {CapaParte2Toyota, CapaParte2Gatorade, CapaParte2Haagen, CapaParte2Habibs, CapaParte2Apple} from "./CapasParte2";
 import {Parte2Apple, FPS_APPLE_P2, TOTAL_APPLE_P2} from "./VideoAppleP2";
 import {QUADROS_APPLE_P2} from "./cenasAppleP2";
 import {Parte2Haagen, FPS_HAAGEN_P2, TOTAL_HAAGEN_P2} from "./VideoHaagenP2";
@@ -86,6 +87,11 @@ export const RemotionRoot: React.FC = () => {
 			<Composition id="AnonimaApple" component={AnonimaApple} durationInFrames={TOTAL_APPLE} fps={FPS_APPLE} {...dim} />
 			<Composition id="AnonimaAppleTT" component={AnonimaAppleTT} durationInFrames={TOTAL_APPLE} fps={FPS_APPLE} {...dim} />
 			<Still id="CapaAnonimaApple" component={CapaAnonimaApple} {...dim} />
+			<Still id="CapaParte2Toyota" component={CapaParte2Toyota} {...dim} />
+			<Still id="CapaParte2Gatorade" component={CapaParte2Gatorade} {...dim} />
+			<Still id="CapaParte2Haagen" component={CapaParte2Haagen} {...dim} />
+			<Still id="CapaParte2Habibs" component={CapaParte2Habibs} {...dim} />
+			<Still id="CapaParte2Apple" component={CapaParte2Apple} {...dim} />
 			<Still id="CapaAnonimaAppleGrade" component={CapaAnonimaAppleGrade} width={W} height={1350} />
 			{QUADROS_APPLE.map((q) => (
 				<Still key={q.n} id={`AppleQ${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
