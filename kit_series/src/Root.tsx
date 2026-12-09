@@ -31,6 +31,11 @@ import {QUADROS_HABIBS} from "./cenasHabibs";
 import {CapaAnonimaHabibs, CapaAnonimaHabibsGrade} from "./CapasHabibs";
 import {Parte2Habibs, FPS_HABIBS_P2, TOTAL_HABIBS_P2} from "./VideoHabibsP2";
 import {QUADROS_HABIBS_P2} from "./cenasHabibsP2";
+import {AnonimaApple, AnonimaAppleTT, FPS_APPLE, TOTAL_APPLE} from "./VideoApple";
+import {QUADROS_APPLE} from "./cenasApple";
+import {CapaAnonimaApple, CapaAnonimaAppleGrade} from "./CapasApple";
+import {Parte2Apple, FPS_APPLE_P2, TOTAL_APPLE_P2} from "./VideoAppleP2";
+import {QUADROS_APPLE_P2} from "./cenasAppleP2";
 import {Parte2Haagen, FPS_HAAGEN_P2, TOTAL_HAAGEN_P2} from "./VideoHaagenP2";
 import {QUADROS_HAAGEN_P2} from "./cenasHaagenP2";
 import {QUADROS_TOYOTA_P2} from "./cenasToyotaP2";
@@ -77,6 +82,17 @@ export const RemotionRoot: React.FC = () => {
 			<Still id="CapaAnonimaHabibsGrade" component={CapaAnonimaHabibsGrade} width={W} height={1350} />
 			{QUADROS_HABIBS.map((q) => (
 				<Still key={q.n} id={`HabibsQ${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
+			))}
+			<Composition id="AnonimaApple" component={AnonimaApple} durationInFrames={TOTAL_APPLE} fps={FPS_APPLE} {...dim} />
+			<Composition id="AnonimaAppleTT" component={AnonimaAppleTT} durationInFrames={TOTAL_APPLE} fps={FPS_APPLE} {...dim} />
+			<Still id="CapaAnonimaApple" component={CapaAnonimaApple} {...dim} />
+			<Still id="CapaAnonimaAppleGrade" component={CapaAnonimaAppleGrade} width={W} height={1350} />
+			{QUADROS_APPLE.map((q) => (
+				<Still key={q.n} id={`AppleQ${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
+			))}
+			<Composition id="Parte2Apple" component={Parte2Apple} durationInFrames={TOTAL_APPLE_P2} fps={FPS_APPLE_P2} {...dim} />
+			{QUADROS_APPLE_P2.map((q) => (
+				<Still key={q.n} id={`Apple2Q${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
 			))}
 			<Composition id="Parte2Habibs" component={Parte2Habibs} durationInFrames={TOTAL_HABIBS_P2} fps={FPS_HABIBS_P2} {...dim} />
 			{QUADROS_HABIBS_P2.map((q) => (
