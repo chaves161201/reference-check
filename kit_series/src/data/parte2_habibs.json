@@ -1,0 +1,755 @@
+{
+  "duracao": 52.059,
+  "palavras": [
+    {
+      "palavra": "Parte",
+      "inicio": 0,
+      "fim": 0.406
+    },
+    {
+      "palavra": "2.",
+      "inicio": 0.511,
+      "fim": 0.964
+    },
+    {
+      "palavra": "Lembra",
+      "inicio": 1.091,
+      "fim": 1.393
+    },
+    {
+      "palavra": "do",
+      "inicio": 1.428,
+      "fim": 1.474
+    },
+    {
+      "palavra": "estudante",
+      "inicio": 1.498,
+      "fim": 1.858
+    },
+    {
+      "palavra": "de",
+      "inicio": 1.892,
+      "fim": 1.939
+    },
+    {
+      "palavra": "medicina",
+      "inicio": 1.985,
+      "fim": 2.392
+    },
+    {
+      "palavra": "que",
+      "inicio": 2.426,
+      "fim": 2.496
+    },
+    {
+      "palavra": "teve",
+      "inicio": 2.543,
+      "fim": 2.717
+    },
+    {
+      "palavra": "o",
+      "inicio": 2.74,
+      "fim": 2.763
+    },
+    {
+      "palavra": "pai",
+      "inicio": 2.81,
+      "fim": 2.949
+    },
+    {
+      "palavra": "assassinado",
+      "inicio": 2.984,
+      "fim": 3.727
+    },
+    {
+      "palavra": "e",
+      "inicio": 3.75,
+      "fim": 3.785
+    },
+    {
+      "palavra": "abriu",
+      "inicio": 3.82,
+      "fim": 4.04
+    },
+    {
+      "palavra": "uma",
+      "inicio": 4.063,
+      "fim": 4.168
+    },
+    {
+      "palavra": "lanchonete",
+      "inicio": 4.191,
+      "fim": 4.656
+    },
+    {
+      "palavra": "de",
+      "inicio": 4.69,
+      "fim": 4.748
+    },
+    {
+      "palavra": "comida",
+      "inicio": 4.795,
+      "fim": 5.166
+    },
+    {
+      "palavra": "árabe?",
+      "inicio": 5.248,
+      "fim": 5.735
+    },
+    {
+      "palavra": "Era",
+      "inicio": 5.77,
+      "fim": 5.968
+    },
+    {
+      "palavra": "o",
+      "inicio": 5.991,
+      "fim": 6.014
+    },
+    {
+      "palavra": "Habib's.",
+      "inicio": 6.06,
+      "fim": 6.699
+    },
+    {
+      "palavra": "O",
+      "inicio": 6.734,
+      "fim": 6.803
+    },
+    {
+      "palavra": "fundador",
+      "inicio": 6.896,
+      "fim": 7.349
+    },
+    {
+      "palavra": "se",
+      "inicio": 7.372,
+      "fim": 7.454
+    },
+    {
+      "palavra": "chamava",
+      "inicio": 7.488,
+      "fim": 7.895
+    },
+    {
+      "palavra": "Antônio",
+      "inicio": 7.918,
+      "fim": 8.394
+    },
+    {
+      "palavra": "e",
+      "inicio": 8.44,
+      "fim": 8.487
+    },
+    {
+      "palavra": "estudava",
+      "inicio": 8.51,
+      "fim": 8.893
+    },
+    {
+      "palavra": "medicina",
+      "inicio": 8.928,
+      "fim": 9.474
+    },
+    {
+      "palavra": "na",
+      "inicio": 9.509,
+      "fim": 9.578
+    },
+    {
+      "palavra": "Santa",
+      "inicio": 9.66,
+      "fim": 9.903
+    },
+    {
+      "palavra": "Casa",
+      "inicio": 9.973,
+      "fim": 10.182
+    },
+    {
+      "palavra": "de",
+      "inicio": 10.217,
+      "fim": 10.263
+    },
+    {
+      "palavra": "Misericórdia.",
+      "inicio": 10.298,
+      "fim": 11.041
+    },
+    {
+      "palavra": "Quando",
+      "inicio": 11.122,
+      "fim": 11.343
+    },
+    {
+      "palavra": "largou",
+      "inicio": 11.389,
+      "fim": 11.668
+    },
+    {
+      "palavra": "a",
+      "inicio": 11.703,
+      "fim": 11.726
+    },
+    {
+      "palavra": "medicina",
+      "inicio": 11.773,
+      "fim": 12.179
+    },
+    {
+      "palavra": "de",
+      "inicio": 12.214,
+      "fim": 12.283
+    },
+    {
+      "palavra": "vez,",
+      "inicio": 12.353,
+      "fim": 12.655
+    },
+    {
+      "palavra": "comprou",
+      "inicio": 12.678,
+      "fim": 13.015
+    },
+    {
+      "palavra": "uma",
+      "inicio": 13.038,
+      "fim": 13.131
+    },
+    {
+      "palavra": "lanchonete,",
+      "inicio": 13.166,
+      "fim": 13.769
+    },
+    {
+      "palavra": "depois",
+      "inicio": 13.804,
+      "fim": 14.106
+    },
+    {
+      "palavra": "uma",
+      "inicio": 14.129,
+      "fim": 14.245
+    },
+    {
+      "palavra": "pastelaria",
+      "inicio": 14.28,
+      "fim": 15.105
+    },
+    {
+      "palavra": "e",
+      "inicio": 15.151,
+      "fim": 15.221
+    },
+    {
+      "palavra": "depois",
+      "inicio": 15.302,
+      "fim": 15.604
+    },
+    {
+      "palavra": "uma",
+      "inicio": 15.627,
+      "fim": 15.72
+    },
+    {
+      "palavra": "pizzaria.",
+      "inicio": 15.766,
+      "fim": 16.533
+    },
+    {
+      "palavra": "Mas",
+      "inicio": 16.66,
+      "fim": 16.846
+    },
+    {
+      "palavra": "continuava",
+      "inicio": 16.892,
+      "fim": 17.415
+    },
+    {
+      "palavra": "insatisfeito,",
+      "inicio": 17.438,
+      "fim": 18.274
+    },
+    {
+      "palavra": "porque",
+      "inicio": 18.309,
+      "fim": 18.564
+    },
+    {
+      "palavra": "queria",
+      "inicio": 18.634,
+      "fim": 18.843
+    },
+    {
+      "palavra": "uma",
+      "inicio": 18.866,
+      "fim": 19.052
+    },
+    {
+      "palavra": "rede",
+      "inicio": 19.133,
+      "fim": 19.435
+    },
+    {
+      "palavra": "e",
+      "inicio": 19.458,
+      "fim": 19.482
+    },
+    {
+      "palavra": "precisava",
+      "inicio": 19.528,
+      "fim": 20.085
+    },
+    {
+      "palavra": "de",
+      "inicio": 20.132,
+      "fim": 20.178
+    },
+    {
+      "palavra": "um",
+      "inicio": 20.248,
+      "fim": 20.294
+    },
+    {
+      "palavra": "nicho",
+      "inicio": 20.341,
+      "fim": 20.608
+    },
+    {
+      "palavra": "diferente.",
+      "inicio": 20.654,
+      "fim": 21.362
+    },
+    {
+      "palavra": "Num",
+      "inicio": 21.56,
+      "fim": 21.757
+    },
+    {
+      "palavra": "dos",
+      "inicio": 21.792,
+      "fim": 21.931
+    },
+    {
+      "palavra": "restaurantes",
+      "inicio": 21.966,
+      "fim": 22.512
+    },
+    {
+      "palavra": "que",
+      "inicio": 22.581,
+      "fim": 22.651
+    },
+    {
+      "palavra": "assumiu,",
+      "inicio": 22.674,
+      "fim": 23.139
+    },
+    {
+      "palavra": "ele",
+      "inicio": 23.162,
+      "fim": 23.313
+    },
+    {
+      "palavra": "conheceu",
+      "inicio": 23.348,
+      "fim": 23.696
+    },
+    {
+      "palavra": "um",
+      "inicio": 23.719,
+      "fim": 23.766
+    },
+    {
+      "palavra": "cozinheiro",
+      "inicio": 23.835,
+      "fim": 24.311
+    },
+    {
+      "palavra": "árabe,",
+      "inicio": 24.392,
+      "fim": 24.834
+    },
+    {
+      "palavra": "e",
+      "inicio": 24.857,
+      "fim": 24.938
+    },
+    {
+      "palavra": "foi",
+      "inicio": 25.008,
+      "fim": 25.147
+    },
+    {
+      "palavra": "com",
+      "inicio": 25.194,
+      "fim": 25.321
+    },
+    {
+      "palavra": "ele",
+      "inicio": 25.403,
+      "fim": 25.565
+    },
+    {
+      "palavra": "que",
+      "inicio": 25.6,
+      "fim": 25.67
+    },
+    {
+      "palavra": "abriu",
+      "inicio": 25.693,
+      "fim": 25.925
+    },
+    {
+      "palavra": "a",
+      "inicio": 25.96,
+      "fim": 25.983
+    },
+    {
+      "palavra": "primeira",
+      "inicio": 26.018,
+      "fim": 26.378
+    },
+    {
+      "palavra": "lanchonete.",
+      "inicio": 26.413,
+      "fim": 27.272
+    },
+    {
+      "palavra": "A",
+      "inicio": 27.632,
+      "fim": 27.713
+    },
+    {
+      "palavra": "rede",
+      "inicio": 27.806,
+      "fim": 28.038
+    },
+    {
+      "palavra": "passou",
+      "inicio": 28.084,
+      "fim": 28.375
+    },
+    {
+      "palavra": "a",
+      "inicio": 28.398,
+      "fim": 28.421
+    },
+    {
+      "palavra": "inaugurar,",
+      "inicio": 28.456,
+      "fim": 29.048
+    },
+    {
+      "palavra": "em",
+      "inicio": 29.071,
+      "fim": 29.118
+    },
+    {
+      "palavra": "média,",
+      "inicio": 29.164,
+      "fim": 29.571
+    },
+    {
+      "palavra": "de",
+      "inicio": 29.605,
+      "fim": 29.675
+    },
+    {
+      "palavra": "25",
+      "inicio": 29.745,
+      "fim": 30.302
+    },
+    {
+      "palavra": "a",
+      "inicio": 30.372,
+      "fim": 30.395
+    },
+    {
+      "palavra": "30",
+      "inicio": 30.476,
+      "fim": 30.743
+    },
+    {
+      "palavra": "lojas",
+      "inicio": 30.848,
+      "fim": 31.149
+    },
+    {
+      "palavra": "novas",
+      "inicio": 31.219,
+      "fim": 31.486
+    },
+    {
+      "palavra": "todo",
+      "inicio": 31.579,
+      "fim": 31.893
+    },
+    {
+      "palavra": "ano.",
+      "inicio": 31.997,
+      "fim": 32.392
+    },
+    {
+      "palavra": "Em",
+      "inicio": 32.554,
+      "fim": 32.682
+    },
+    {
+      "palavra": "2007,",
+      "inicio": 32.763,
+      "fim": 33.53
+    },
+    {
+      "palavra": "o",
+      "inicio": 33.553,
+      "fim": 33.576
+    },
+    {
+      "palavra": "Grupo",
+      "inicio": 33.622,
+      "fim": 33.901
+    },
+    {
+      "palavra": "Habib's",
+      "inicio": 33.936,
+      "fim": 34.342
+    },
+    {
+      "palavra": "faturou",
+      "inicio": 34.424,
+      "fim": 34.807
+    },
+    {
+      "palavra": "R$",
+      "inicio": 34.841,
+      "fim": 34.911
+    },
+    {
+      "palavra": "1",
+      "inicio": 34.934,
+      "fim": 35.097
+    },
+    {
+      "palavra": "bilhão.",
+      "inicio": 35.167,
+      "fim": 35.735
+    },
+    {
+      "palavra": "E",
+      "inicio": 36.165,
+      "fim": 36.246
+    },
+    {
+      "palavra": "tem",
+      "inicio": 36.339,
+      "fim": 36.444
+    },
+    {
+      "palavra": "um",
+      "inicio": 36.513,
+      "fim": 36.571
+    },
+    {
+      "palavra": "detalhe",
+      "inicio": 36.618,
+      "fim": 36.989
+    },
+    {
+      "palavra": "curioso:",
+      "inicio": 37.024,
+      "fim": 37.732
+    },
+    {
+      "palavra": "a",
+      "inicio": 37.837,
+      "fim": 37.883
+    },
+    {
+      "palavra": "maior",
+      "inicio": 37.953,
+      "fim": 38.243
+    },
+    {
+      "palavra": "rede",
+      "inicio": 38.29,
+      "fim": 38.533
+    },
+    {
+      "palavra": "árabe",
+      "inicio": 38.58,
+      "fim": 38.87
+    },
+    {
+      "palavra": "do",
+      "inicio": 38.893,
+      "fim": 38.963
+    },
+    {
+      "palavra": "Brasil",
+      "inicio": 38.998,
+      "fim": 39.439
+    },
+    {
+      "palavra": "foi",
+      "inicio": 39.509,
+      "fim": 39.625
+    },
+    {
+      "palavra": "criada",
+      "inicio": 39.648,
+      "fim": 40.078
+    },
+    {
+      "palavra": "por",
+      "inicio": 40.124,
+      "fim": 40.217
+    },
+    {
+      "palavra": "um",
+      "inicio": 40.287,
+      "fim": 40.333
+    },
+    {
+      "palavra": "português.",
+      "inicio": 40.379,
+      "fim": 41.273
+    },
+    {
+      "palavra": "Aliás,",
+      "inicio": 41.32,
+      "fim": 41.947
+    },
+    {
+      "palavra": "\"habib\"",
+      "inicio": 41.97,
+      "fim": 42.632
+    },
+    {
+      "palavra": "significa",
+      "inicio": 42.655,
+      "fim": 43.317
+    },
+    {
+      "palavra": "\"querido\"",
+      "inicio": 43.34,
+      "fim": 43.955
+    },
+    {
+      "palavra": "em",
+      "inicio": 43.979,
+      "fim": 44.037
+    },
+    {
+      "palavra": "árabe.",
+      "inicio": 44.141,
+      "fim": 44.722
+    },
+    {
+      "palavra": "Foi",
+      "inicio": 44.826,
+      "fim": 45.035
+    },
+    {
+      "palavra": "uma",
+      "inicio": 45.058,
+      "fim": 45.174
+    },
+    {
+      "palavra": "tragédia",
+      "inicio": 45.221,
+      "fim": 45.79
+    },
+    {
+      "palavra": "que",
+      "inicio": 45.825,
+      "fim": 45.894
+    },
+    {
+      "palavra": "levou",
+      "inicio": 45.929,
+      "fim": 46.184
+    },
+    {
+      "palavra": "Antônio",
+      "inicio": 46.208,
+      "fim": 46.556
+    },
+    {
+      "palavra": "a",
+      "inicio": 46.579,
+      "fim": 46.602
+    },
+    {
+      "palavra": "descobrir",
+      "inicio": 46.672,
+      "fim": 47.171
+    },
+    {
+      "palavra": "a",
+      "inicio": 47.195,
+      "fim": 47.218
+    },
+    {
+      "palavra": "sua",
+      "inicio": 47.287,
+      "fim": 47.415
+    },
+    {
+      "palavra": "verdadeira",
+      "inicio": 47.462,
+      "fim": 47.972
+    },
+    {
+      "palavra": "vocação.",
+      "inicio": 48.019,
+      "fim": 48.75
+    },
+    {
+      "palavra": "Salva",
+      "inicio": 48.855,
+      "fim": 49.424
+    },
+    {
+      "palavra": "e",
+      "inicio": 49.447,
+      "fim": 49.482
+    },
+    {
+      "palavra": "comenta:",
+      "inicio": 49.528,
+      "fim": 50.202
+    },
+    {
+      "palavra": "qual",
+      "inicio": 50.283,
+      "fim": 50.469
+    },
+    {
+      "palavra": "empresa",
+      "inicio": 50.515,
+      "fim": 50.898
+    },
+    {
+      "palavra": "você",
+      "inicio": 50.933,
+      "fim": 51.13
+    },
+    {
+      "palavra": "quer",
+      "inicio": 51.2,
+      "fim": 51.316
+    },
+    {
+      "palavra": "ver",
+      "inicio": 51.363,
+      "fim": 51.513
+    },
+    {
+      "palavra": "aqui?",
+      "inicio": 51.583,
+      "fim": 52.059
+    }
+  ]
+}
