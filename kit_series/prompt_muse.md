@@ -14,11 +14,11 @@ Nesta fase de teste, depois de me responder, NÃO publique nada ainda. Antes da 
 
 ## 2. Onde ficam os arquivos
 No Google Drive, pasta "Chuta a Empresa":
-- `Aprovados`: o único lugar de onde você pode publicar. Tudo aqui já foi revisado por mim.
-- `Postados`: para onde cada pasta vai depois de publicada.
+- `Aprovados/Instagram`: o único lugar de onde você pode publicar. Tudo aqui já foi revisado por mim. Ignore `Aprovados/TikTok` (não é com você).
+- `Postados/Instagram`: para onde cada pasta vai depois de publicada.
 - `Para revisar`: NUNCA publique nada daqui e não mexa nessa pasta.
 
-Dentro de `Aprovados`, cada publicação é uma subpasta chamada `<Empresa>_<Formato>`, por exemplo `Nike_Original`, `Haagen-Dazs_Anonima`, `Nintendo_Pistas`. O formato é Anonima, Original ou Pistas.
+Dentro de `Aprovados/Instagram`, cada publicação é uma subpasta chamada `<Empresa>_<Formato>`, por exemplo `Nike_Original`, `Haagen-Dazs_Anonima`, `Nintendo_Pistas`. O formato é Anonima, Original ou Pistas.
 
 ## 3. Arquivos de cada pasta
 Anonima e Original (Reels):
@@ -50,7 +50,7 @@ Pistas (carrossel):
 Isso NÃO é com você. Outra ferramenta responde os comentários e envia o direct. Você não responde comentários nem mensagens, e os arquivos `_resposta_direct.txt` não são para você usar. Só publica.
 
 ## 7. Depois de publicar
-- Mova a pasta de `Aprovados` para `Postados`.
+- Mova a pasta de `Aprovados/Instagram` para `Postados/Instagram`.
 - Me avise com: nome da pasta, formato, data e horário, e o link do post.
 
 ## 8. Quando algo estiver errado
@@ -59,7 +59,7 @@ Não publique e me avise, sem tentar consertar, se:
 - o vídeo não tiver cerca de 62 segundos ou a imagem estiver cortada;
 - a legenda estiver vazia;
 - você não tiver certeza de qual pasta é a próxima.
-Nunca publique uma pasta que não esteja em `Aprovados`.
+Nunca publique uma pasta que não esteja em `Aprovados/Instagram`.
 
 ## 9. O que você não faz
 - Não edita nenhum texto, imagem ou vídeo.

@@ -16,12 +16,12 @@ Todo dia o sistema cria 3 posts novos de madrugada (1 Original, 1 Anônima, 1 Tr
 - Você recebe uma notificação no celular quando cada sessão termina.
 
 **Manhã (você, uns 10 a 15 minutos)**
-1. Me diga "sobe a noite". Eu levo os 3 posts do repositório para a pasta `Para revisar` do Drive.
+1. Me diga "sobe a noite". Eu levo os posts do repositório para `Para revisar` no Drive (Instagram em `Para revisar/Instagram`, TikTok em `Para revisar/TikTok`).
 2. Revise cada pasta: vídeo ou slides, capa, legenda, resposta do direct e o arquivo `REVISAO.md` (roteiro com a fonte de cada frase e a checagem de fatos).
-3. Diga o que aprova. Eu movo os aprovados para `Aprovados`. O que precisar de ajuste, você me diz e eu refaço.
+3. Diga o que aprova. Eu movo os aprovados para `Aprovados/Instagram` ou `Aprovados/TikTok`. O que precisar de ajuste, você me diz e eu refaço.
 
 **Durante o dia**
-- O Muse lê a pasta `Aprovados` e posta nos horários 08:00, 11:00, 14:00, 17:00 e 20:00, e move a pasta para `Postados`.
+- O Muse lê a pasta `Aprovados/Instagram` e posta nos horários 08:00, 11:00, 14:00, 17:00 e 20:00, e move a pasta para `Postados/Instagram`. O TikTok não passa pelo Muse (por enquanto sai pelo BulkPublish, depois que o canal for conectado).
 - 5 minutos depois de cada horário (08:05, 11:05, 14:05, 17:05, 20:05, mais 22:05 de segurança), uma tarefa minha acha o post novo na Gaio e cria a automação daquele post.
 - Quem comenta recebe uma resposta pública curta ("Te mandei no direct! 📩") e a história completa no direct. Quem não segue recebe antes o pedido para seguir, com o botão "Já segui!". Quem comenta de novo não recebe nada outra vez.
 
@@ -35,8 +35,8 @@ Todo dia o sistema cria 3 posts novos de madrugada (1 Original, 1 Anônima, 1 Tr
 ## 4. As peças do sistema
 - **Remotion (vídeos e slides):** projeto `kit_series` no repositório. Ilustração plana, legenda em tira de papel creme com destaque amarelo, 1080x1920, 30 fps, 62 s exatos, marca d'água do perfil.
 - **ElevenLabs (voz):** voz Lucas, velocidade 0,9. Plano Creator. Um vídeo gasta cerca de 1.100 caracteres. Com 2 vídeos por dia, são uns 66 mil caracteres por mês. Os 3 formatos juntos cabem folgados no saldo, que a API informa como 155.671 caracteres e renova em 07/01/2027.
-- **Google Drive:** a pasta `Chuta a Empresa` com `Para revisar`, `Aprovados` e `Postados`, mais a planilha `Formatos_por_historia`.
-- **Muse (Meta):** só publica o que está em `Aprovados` e move para `Postados`. Não responde comentários.
+- **Google Drive:** a pasta `Chuta a Empresa` com `Para revisar`, `Aprovados` e `Postados` (cada uma com as subpastas `Instagram` e `TikTok`), mais a planilha `Formatos_por_historia`.
+- **Muse (Meta):** só publica o que está em `Aprovados/Instagram` e move para `Postados/Instagram`. Não responde comentários.
 - **Gaio (plano Pro, R$ 74,90 por mês até 1.500 contatos):** responde comentários e manda o direct, pela API oficial do Instagram. Eu crio cada automação por API.
 - **GitHub:** guarda tudo. A `main` tem o projeto e os scripts. A branch `producao` recebe o que as sessões noturnas fazem.
 - **Tarefas agendadas:** 3 de produção (noite) e 1 da Gaio (dia).
@@ -50,7 +50,7 @@ Todo dia o sistema cria 3 posts novos de madrugada (1 Original, 1 Anônima, 1 Tr
 | Automação da Gaio | 08:05, 11:05, 14:05, 17:05, 20:05 e 22:05 | Cria a automação de comentários de cada post novo |
 
 ## 6. Pastas e arquivos que importam
-- Drive, `Chuta a Empresa`: `Para revisar` (entrego aqui), `Aprovados` (o Muse posta daqui), `Postados`.
+- Drive, `Chuta a Empresa`: `Para revisar` (entrego aqui), `Aprovados` (o Muse posta daqui) e `Postados`, cada uma com `Instagram` e `TikTok`.
 - Cada post tem uma pasta `<Empresa>_<Formato>` (ex.: `Nike_Original`) com `_video.mp4` e `_capa.png` (ou `_slide1` a `_slide5`), `_legenda.txt` e `_resposta_direct.txt` (Anônima e Pistas).
 - Repositório, `kit_series/`: `CLAUDE.md` (todas as regras), `PRODUCAO_NOTURNA.md` (o manual da madrugada), `formatos.json` (classificação das 148 histórias), `producao.json` (o que já foi feito), `posts/` (texto de cada post, que a Gaio lê), `entregas/` (o que as sessões noturnas entregam), `scripts/` (Gaio, voz, escolha de história, saldo da voz).
 
