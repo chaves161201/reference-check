@@ -59,6 +59,7 @@ if (!texto) falha("resposta_direct vazia");
 if (texto.length > 1000) falha(`resposta_direct tem ${texto.length} caracteres (máximo 1000 no Instagram)`);
 if (texto.includes("----------")) falha("resposta_direct tem separador: precisa ser um bloco só");
 if (/[{}]/.test(texto)) falha("resposta_direct tem chaves, que a Gaio lê como variável");
+if (texto.length > 350 && !texto.includes("\n\n")) console.warn("AVISO: resposta_direct sem linhas em branco entre as ideias; no direct fica um bloco só. Separe por blocos.");
 
 // 2. achar o post pela legenda
 // lista os mais recentes e filtra aqui (a busca por texto da Gaio demora a indexar posts novos)
