@@ -11,6 +11,7 @@ import {CapaOriginalTam, CapaOriginalTamGrade} from "./CapasTam";
 import {EstB1, EstB7, EstB13, EstC1, EstC7, EstC13, EstD1, EstD7, EstD13, PranchaEstilos} from "./estilos";
 import {AnonimaEp} from "./VideoEp";
 import {AnonimaEp18, FPS_EP18, TOTAL_EP18} from "./VideoEp18";
+import {AnonimaEp18TT, FPS_EP18_TT, TOTAL_EP18_TT} from "./VideoEp18TT";
 import {OriginalNike, FPS_NIKE, TOTAL_NIKE} from "./VideoNike";
 import {CapaAnonimaEp18, CapaAnonimaEp18Grade, CapaOriginalNike, CapaOriginalNikeGrade} from "./Capas";
 import {OriginalPilates, FPS_PILATES, TOTAL_PILATES} from "./VideoPilates";
@@ -25,6 +26,8 @@ import {CapaAnonimaToyota, CapaAnonimaToyotaGrade} from "./CapasNovas";
 import {Parte2Toyota, FPS_TOYOTA_P2, TOTAL_TOYOTA_P2} from "./VideoToyotaP2";
 import {Parte2Gatorade, FPS_GATORADE_P2, TOTAL_GATORADE_P2} from "./VideoGatoradeP2";
 import {QUADROS_GATORADE_P2} from "./cenasGatoradeP2";
+import {Parte2Haagen, FPS_HAAGEN_P2, TOTAL_HAAGEN_P2} from "./VideoHaagenP2";
+import {QUADROS_HAAGEN_P2} from "./cenasHaagenP2";
 import {QUADROS_TOYOTA_P2} from "./cenasToyotaP2";
 import {FotoPerfil, FotoPerfilMarinho, LogoOpcoes, LogoZona} from "./Logo";
 import {PistaSlide1, PistaSlide2, PistaSlide3, PistaSlide4, PistaSlide5, PranchaPistasNintendo, SH, SW} from "./PistasNintendo";
@@ -37,6 +40,7 @@ export const RemotionRoot: React.FC = () => {
 		<>
 			<Composition id="AnonimaEp" component={AnonimaEp} durationInFrames={TOTAL_FRAMES} fps={FPS} {...dim} />
 			<Composition id="AnonimaEp18" component={AnonimaEp18} durationInFrames={TOTAL_EP18} fps={FPS_EP18} {...dim} />
+			<Composition id="AnonimaEp18TT" component={AnonimaEp18TT} durationInFrames={TOTAL_EP18_TT} fps={FPS_EP18_TT} {...dim} />
 			<Composition id="OriginalTam" component={OriginalTam} durationInFrames={TOTAL_TAM} fps={FPS_TAM} {...dim} />
 			<Still id="CapaOriginalTam" component={CapaOriginalTam} {...dim} />
 			<Still id="CapaOriginalTamGrade" component={CapaOriginalTamGrade} width={W} height={1350} />
@@ -65,6 +69,10 @@ export const RemotionRoot: React.FC = () => {
 			<Composition id="Parte2Gatorade" component={Parte2Gatorade} durationInFrames={TOTAL_GATORADE_P2} fps={FPS_GATORADE_P2} {...dim} />
 			{QUADROS_GATORADE_P2.map((q) => (
 				<Still key={q.n} id={`Gatorade2Q${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
+			))}
+			<Composition id="Parte2Haagen" component={Parte2Haagen} durationInFrames={TOTAL_HAAGEN_P2} fps={FPS_HAAGEN_P2} {...dim} />
+			{QUADROS_HAAGEN_P2.map((q) => (
+				<Still key={q.n} id={`Haagen2Q${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
 			))}
 			<Composition id="OriginalPilates" component={OriginalPilates} durationInFrames={TOTAL_PILATES} fps={FPS_PILATES} {...dim} />
 			<Still id="CapaOriginalPilates" component={CapaOriginalPilates} {...dim} />

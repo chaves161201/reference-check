@@ -1,0 +1,735 @@
+{
+  "duracao": 55.5,
+  "palavras": [
+    {
+      "palavra": "Parte",
+      "inicio": 0.0,
+      "fim": 0.409
+    },
+    {
+      "palavra": "2.",
+      "inicio": 0.509,
+      "fim": 1.104
+    },
+    {
+      "palavra": "Lembra",
+      "inicio": 1.39,
+      "fim": 1.75
+    },
+    {
+      "palavra": "do",
+      "inicio": 1.787,
+      "fim": 1.849
+    },
+    {
+      "palavra": "sorvete",
+      "inicio": 1.898,
+      "fim": 2.334
+    },
+    {
+      "palavra": "dinamarquês",
+      "inicio": 2.358,
+      "fim": 3.04
+    },
+    {
+      "palavra": "que",
+      "inicio": 3.115,
+      "fim": 3.202
+    },
+    {
+      "palavra": "de",
+      "inicio": 3.252,
+      "fim": 3.314
+    },
+    {
+      "palavra": "dinamarquês",
+      "inicio": 3.363,
+      "fim": 3.996
+    },
+    {
+      "palavra": "não",
+      "inicio": 4.046,
+      "fim": 4.145
+    },
+    {
+      "palavra": "tinha",
+      "inicio": 4.183,
+      "fim": 4.343
+    },
+    {
+      "palavra": "nada?",
+      "inicio": 4.418,
+      "fim": 4.902
+    },
+    {
+      "palavra": "Era",
+      "inicio": 4.927,
+      "fim": 5.126
+    },
+    {
+      "palavra": "o",
+      "inicio": 5.163,
+      "fim": 5.188
+    },
+    {
+      "palavra": "Häagen-Dazs.",
+      "inicio": 5.287,
+      "fim": 6.478
+    },
+    {
+      "palavra": "O",
+      "inicio": 6.515,
+      "fim": 6.566
+    },
+    {
+      "palavra": "nome",
+      "inicio": 6.639,
+      "fim": 6.863
+    },
+    {
+      "palavra": "dele",
+      "inicio": 6.9,
+      "fim": 7.136
+    },
+    {
+      "palavra": "era",
+      "inicio": 7.161,
+      "fim": 7.334
+    },
+    {
+      "palavra": "Reuben",
+      "inicio": 7.409,
+      "fim": 7.756
+    },
+    {
+      "palavra": "Mattus,",
+      "inicio": 7.807,
+      "fim": 8.439
+    },
+    {
+      "palavra": "e",
+      "inicio": 8.464,
+      "fim": 8.575
+    },
+    {
+      "palavra": "a",
+      "inicio": 8.613,
+      "fim": 8.638
+    },
+    {
+      "palavra": "família",
+      "inicio": 8.712,
+      "fim": 9.035
+    },
+    {
+      "palavra": "dele",
+      "inicio": 9.084,
+      "fim": 9.283
+    },
+    {
+      "palavra": "fazia",
+      "inicio": 9.333,
+      "fim": 9.606
+    },
+    {
+      "palavra": "sorvete",
+      "inicio": 9.656,
+      "fim": 10.127
+    },
+    {
+      "palavra": "em",
+      "inicio": 10.152,
+      "fim": 10.201
+    },
+    {
+      "palavra": "Nova",
+      "inicio": 10.227,
+      "fim": 10.475
+    },
+    {
+      "palavra": "York.",
+      "inicio": 10.524,
+      "fim": 11.107
+    },
+    {
+      "palavra": "O",
+      "inicio": 11.281,
+      "fim": 11.318
+    },
+    {
+      "palavra": "maior",
+      "inicio": 11.417,
+      "fim": 11.654
+    },
+    {
+      "palavra": "problema",
+      "inicio": 11.691,
+      "fim": 12.112
+    },
+    {
+      "palavra": "do",
+      "inicio": 12.15,
+      "fim": 12.2
+    },
+    {
+      "palavra": "negócio",
+      "inicio": 12.249,
+      "fim": 12.745
+    },
+    {
+      "palavra": "era",
+      "inicio": 12.771,
+      "fim": 12.944
+    },
+    {
+      "palavra": "a",
+      "inicio": 12.969,
+      "fim": 13.006
+    },
+    {
+      "palavra": "origem",
+      "inicio": 13.056,
+      "fim": 13.477
+    },
+    {
+      "palavra": "americana",
+      "inicio": 13.528,
+      "fim": 14.061
+    },
+    {
+      "palavra": "do",
+      "inicio": 14.098,
+      "fim": 14.16
+    },
+    {
+      "palavra": "sorvete.",
+      "inicio": 14.198,
+      "fim": 14.868
+    },
+    {
+      "palavra": "As",
+      "inicio": 14.905,
+      "fim": 15.067
+    },
+    {
+      "palavra": "pessoas",
+      "inicio": 15.116,
+      "fim": 15.488
+    },
+    {
+      "palavra": "queriam",
+      "inicio": 15.538,
+      "fim": 15.799
+    },
+    {
+      "palavra": "sorvete",
+      "inicio": 15.848,
+      "fim": 16.345
+    },
+    {
+      "palavra": "dinamarquês,",
+      "inicio": 16.395,
+      "fim": 17.375
+    },
+    {
+      "palavra": "e",
+      "inicio": 17.412,
+      "fim": 17.549
+    },
+    {
+      "palavra": "quando",
+      "inicio": 17.623,
+      "fim": 17.859
+    },
+    {
+      "palavra": "descobriam",
+      "inicio": 17.908,
+      "fim": 18.516
+    },
+    {
+      "palavra": "que",
+      "inicio": 18.604,
+      "fim": 18.678
+    },
+    {
+      "palavra": "era",
+      "inicio": 18.702,
+      "fim": 18.802
+    },
+    {
+      "palavra": "americano,",
+      "inicio": 18.827,
+      "fim": 19.472
+    },
+    {
+      "palavra": "perdiam",
+      "inicio": 19.509,
+      "fim": 19.894
+    },
+    {
+      "palavra": "o",
+      "inicio": 19.932,
+      "fim": 19.956
+    },
+    {
+      "palavra": "interesse.",
+      "inicio": 20.007,
+      "fim": 20.788
+    },
+    {
+      "palavra": "Mattus",
+      "inicio": 20.925,
+      "fim": 21.346
+    },
+    {
+      "palavra": "não",
+      "inicio": 21.396,
+      "fim": 21.507
+    },
+    {
+      "palavra": "tentou",
+      "inicio": 21.545,
+      "fim": 21.868
+    },
+    {
+      "palavra": "mudar",
+      "inicio": 21.905,
+      "fim": 22.228
+    },
+    {
+      "palavra": "essa",
+      "inicio": 22.252,
+      "fim": 22.401
+    },
+    {
+      "palavra": "percepção.",
+      "inicio": 22.451,
+      "fim": 23.245
+    },
+    {
+      "palavra": "Ele",
+      "inicio": 23.295,
+      "fim": 23.469
+    },
+    {
+      "palavra": "se",
+      "inicio": 23.506,
+      "fim": 23.555
+    },
+    {
+      "palavra": "aproveitou",
+      "inicio": 23.58,
+      "fim": 24.175
+    },
+    {
+      "palavra": "dela.",
+      "inicio": 24.263,
+      "fim": 24.684
+    },
+    {
+      "palavra": "O",
+      "inicio": 24.722,
+      "fim": 24.772
+    },
+    {
+      "palavra": "nome",
+      "inicio": 24.871,
+      "fim": 25.131
+    },
+    {
+      "palavra": "Häagen-Dazs",
+      "inicio": 25.181,
+      "fim": 25.963
+    },
+    {
+      "palavra": "foi",
+      "inicio": 26.062,
+      "fim": 26.236
+    },
+    {
+      "palavra": "inventado",
+      "inicio": 26.261,
+      "fim": 26.794
+    },
+    {
+      "palavra": "numa",
+      "inicio": 26.832,
+      "fim": 26.993
+    },
+    {
+      "palavra": "biblioteca",
+      "inicio": 27.042,
+      "fim": 27.862
+    },
+    {
+      "palavra": "e",
+      "inicio": 27.911,
+      "fim": 27.986
+    },
+    {
+      "palavra": "não",
+      "inicio": 28.024,
+      "fim": 28.135
+    },
+    {
+      "palavra": "significa",
+      "inicio": 28.171,
+      "fim": 28.768
+    },
+    {
+      "palavra": "nada",
+      "inicio": 28.854,
+      "fim": 29.127
+    },
+    {
+      "palavra": "em",
+      "inicio": 29.152,
+      "fim": 29.202
+    },
+    {
+      "palavra": "nenhum",
+      "inicio": 29.226,
+      "fim": 29.512
+    },
+    {
+      "palavra": "idioma.",
+      "inicio": 29.549,
+      "fim": 30.244
+    },
+    {
+      "palavra": "E",
+      "inicio": 30.281,
+      "fim": 30.381
+    },
+    {
+      "palavra": "isso",
+      "inicio": 30.456,
+      "fim": 30.666
+    },
+    {
+      "palavra": "não",
+      "inicio": 30.691,
+      "fim": 30.803
+    },
+    {
+      "palavra": "é",
+      "inicio": 30.877,
+      "fim": 30.914
+    },
+    {
+      "palavra": "exceção:",
+      "inicio": 30.94,
+      "fim": 31.746
+    },
+    {
+      "palavra": "nomes",
+      "inicio": 31.845,
+      "fim": 32.181
+    },
+    {
+      "palavra": "não",
+      "inicio": 32.217,
+      "fim": 32.305
+    },
+    {
+      "palavra": "precisam",
+      "inicio": 32.341,
+      "fim": 32.788
+    },
+    {
+      "palavra": "ter",
+      "inicio": 32.825,
+      "fim": 32.938
+    },
+    {
+      "palavra": "ligação",
+      "inicio": 32.975,
+      "fim": 33.458
+    },
+    {
+      "palavra": "com",
+      "inicio": 33.496,
+      "fim": 33.582
+    },
+    {
+      "palavra": "a",
+      "inicio": 33.608,
+      "fim": 33.632
+    },
+    {
+      "palavra": "procedência",
+      "inicio": 33.67,
+      "fim": 34.303
+    },
+    {
+      "palavra": "do",
+      "inicio": 34.34,
+      "fim": 34.414
+    },
+    {
+      "palavra": "produto.",
+      "inicio": 34.451,
+      "fim": 35.134
+    },
+    {
+      "palavra": "As",
+      "inicio": 35.172,
+      "fim": 35.345
+    },
+    {
+      "palavra": "sandálias",
+      "inicio": 35.369,
+      "fim": 35.867
+    },
+    {
+      "palavra": "Havaianas",
+      "inicio": 35.916,
+      "fim": 36.475
+    },
+    {
+      "palavra": "não",
+      "inicio": 36.524,
+      "fim": 36.635
+    },
+    {
+      "palavra": "são",
+      "inicio": 36.685,
+      "fim": 36.822
+    },
+    {
+      "palavra": "produzidas",
+      "inicio": 36.847,
+      "fim": 37.504
+    },
+    {
+      "palavra": "no",
+      "inicio": 37.554,
+      "fim": 37.604
+    },
+    {
+      "palavra": "Havaí,",
+      "inicio": 37.654,
+      "fim": 38.212
+    },
+    {
+      "palavra": "as",
+      "inicio": 38.261,
+      "fim": 38.422
+    },
+    {
+      "palavra": "Lojas",
+      "inicio": 38.51,
+      "fim": 38.832
+    },
+    {
+      "palavra": "Americanas",
+      "inicio": 38.907,
+      "fim": 39.502
+    },
+    {
+      "palavra": "são",
+      "inicio": 39.528,
+      "fim": 39.663
+    },
+    {
+      "palavra": "brasileiras,",
+      "inicio": 39.689,
+      "fim": 40.545
+    },
+    {
+      "palavra": "e",
+      "inicio": 40.582,
+      "fim": 40.719
+    },
+    {
+      "palavra": "a",
+      "inicio": 40.769,
+      "fim": 40.805
+    },
+    {
+      "palavra": "cerveja",
+      "inicio": 40.843,
+      "fim": 41.351
+    },
+    {
+      "palavra": "Antarctica",
+      "inicio": 41.377,
+      "fim": 41.984
+    },
+    {
+      "palavra": "não",
+      "inicio": 42.022,
+      "fim": 42.146
+    },
+    {
+      "palavra": "vem",
+      "inicio": 42.183,
+      "fim": 42.32
+    },
+    {
+      "palavra": "do",
+      "inicio": 42.357,
+      "fim": 42.406
+    },
+    {
+      "palavra": "continente",
+      "inicio": 42.457,
+      "fim": 42.965
+    },
+    {
+      "palavra": "gelado.",
+      "inicio": 43.002,
+      "fim": 43.647
+    },
+    {
+      "palavra": "Você",
+      "inicio": 43.698,
+      "fim": 43.97
+    },
+    {
+      "palavra": "provavelmente",
+      "inicio": 44.07,
+      "fim": 44.715
+    },
+    {
+      "palavra": "já",
+      "inicio": 44.752,
+      "fim": 44.901
+    },
+    {
+      "palavra": "viu",
+      "inicio": 44.975,
+      "fim": 45.1
+    },
+    {
+      "palavra": "essa",
+      "inicio": 45.149,
+      "fim": 45.348
+    },
+    {
+      "palavra": "marca",
+      "inicio": 45.422,
+      "fim": 45.707
+    },
+    {
+      "palavra": "no",
+      "inicio": 45.745,
+      "fim": 45.832
+    },
+    {
+      "palavra": "freezer",
+      "inicio": 45.906,
+      "fim": 46.229
+    },
+    {
+      "palavra": "de",
+      "inicio": 46.266,
+      "fim": 46.316
+    },
+    {
+      "palavra": "um",
+      "inicio": 46.341,
+      "fim": 46.39
+    },
+    {
+      "palavra": "supermercado.",
+      "inicio": 46.415,
+      "fim": 47.421
+    },
+    {
+      "palavra": "Percepção",
+      "inicio": 47.457,
+      "fim": 48.103
+    },
+    {
+      "palavra": "vale",
+      "inicio": 48.127,
+      "fim": 48.339
+    },
+    {
+      "palavra": "tanto",
+      "inicio": 48.439,
+      "fim": 48.76
+    },
+    {
+      "palavra": "quanto",
+      "inicio": 48.798,
+      "fim": 49.058
+    },
+    {
+      "palavra": "realidade,",
+      "inicio": 49.109,
+      "fim": 49.915
+    },
+    {
+      "palavra": "e",
+      "inicio": 49.952,
+      "fim": 50.089
+    },
+    {
+      "palavra": "o",
+      "inicio": 50.126,
+      "fim": 50.163
+    },
+    {
+      "palavra": "Häagen-Dazs",
+      "inicio": 50.238,
+      "fim": 50.921
+    },
+    {
+      "palavra": "provou",
+      "inicio": 50.994,
+      "fim": 51.392
+    },
+    {
+      "palavra": "isso.",
+      "inicio": 51.479,
+      "fim": 51.901
+    },
+    {
+      "palavra": "Salva",
+      "inicio": 52.038,
+      "fim": 52.483
+    },
+    {
+      "palavra": "e",
+      "inicio": 52.509,
+      "fim": 52.546
+    },
+    {
+      "palavra": "comenta:",
+      "inicio": 52.583,
+      "fim": 53.266
+    },
+    {
+      "palavra": "qual",
+      "inicio": 53.341,
+      "fim": 53.489
+    },
+    {
+      "palavra": "empresa",
+      "inicio": 53.527,
+      "fim": 54.011
+    },
+    {
+      "palavra": "você",
+      "inicio": 54.047,
+      "fim": 54.284
+    },
+    {
+      "palavra": "quer",
+      "inicio": 54.37,
+      "fim": 54.52
+    },
+    {
+      "palavra": "ver",
+      "inicio": 54.594,
+      "fim": 54.768
+    },
+    {
+      "palavra": "aqui?",
+      "inicio": 54.817,
+      "fim": 55.5
+    }
+  ]
+}
