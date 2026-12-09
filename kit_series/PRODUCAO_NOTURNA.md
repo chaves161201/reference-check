@@ -68,10 +68,10 @@ Modelos completos: `src/cenasGatoradeP2.tsx` + `src/VideoGatoradeP2.tsx`, `src/c
 - Verificação, render, loudnorm e compressão iguais à etapa 4. Arquivo final: `<Empresa>_Parte2_video.mp4`, 62 s.
 
 ## 7. Textos
-**Instagram (Parte 1)**: `<Pasta>_legenda.txt` e `<Pasta>_resposta_direct.txt` como sempre: chamada curta sem entregar a empresa, "Comenta que eu te conto a resposta e a história no direct. 👇", hashtags fixas `#chutaaempresa #oportunidadesdisfarcadas #carlosdomingos` + 5 a 7 do tema. Resposta do direct: UMA mensagem, até 1.000 caracteres, sem `{` `}`, começa com "Era a <Empresa>! <emoji>", conta a história completa só com dados do `.md` e fecha com o convite para compartilhar ("Agora que você já sabe, compartilhe essa história com aquele amigo que também não fazia ideia e siga para mais desafios. Até a próxima!"). Modelo: `posts/Haagen-Dazs_Anonima/`.
+**Instagram (Parte 1)**: `<Pasta>_legenda.txt` e `<Pasta>_resposta_direct.txt` como sempre: chamada curta sem entregar a empresa, "Comenta que eu te conto a resposta e a história no direct. 👇", hashtags fixas `#chutaaempresa #oportunidadesdisfarcadas #carlosdomingos` + 5 a 7 do tema + `#AI` por último. Resposta do direct: UMA mensagem, até 1.000 caracteres, sem `{` `}`, começa com "Era a <Empresa>! <emoji>", conta a história completa só com dados do `.md` e fecha com o convite para compartilhar ("Agora que você já sabe, compartilhe essa história com aquele amigo que também não fazia ideia e siga para mais desafios. Até a próxima!"). Modelo: `posts/Haagen-Dazs_Anonima/`.
 **TikTok** (duas legendas curtas, sem "direct", que não existe lá):
-- `<Empresa>_Parte1_legenda.txt`: chamada que não entrega a empresa + "A resposta e a história completa estão na Parte 2." + hashtags.
-- `<Empresa>_Parte2_legenda.txt`: "Era o/a <Empresa>! <emoji> <uma frase da história>. Qual empresa você quer ver aqui? 👇" + hashtags (aqui pode usar `#<empresa>`).
+- `<Empresa>_Parte1_legenda.txt`: chamada que não entrega a empresa + "A resposta e a história completa estão na Parte 2." + hashtags (`#AI` sempre por último).
+- `<Empresa>_Parte2_legenda.txt`: "Era o/a <Empresa>! <emoji> <uma frase da história>. Qual empresa você quer ver aqui? 👇" + hashtags (aqui pode usar `#<empresa>`; `#AI` sempre por último).
 - REGRA FIXA em todos os textos: nunca escrever "livro", "Oportunidades Disfarçadas" ou "Carlos Domingos" (nem frase de crédito); série e autor só pelas hashtags fixas.
 - `node scripts/checar_fatos.mjs <numero> <arquivos de texto>` em todos. O aviso "nome Parte" na legenda da Parte 1 é esperado.
 

@@ -23,7 +23,7 @@ Todo dia o sistema cria 3 posts novos de madrugada (1 Original, 1 Anônima, 1 Tr
 **Durante o dia**
 - O Muse lê a pasta `Aprovados/Instagram` e posta nos horários 08:00, 11:00, 14:00, 17:00 e 20:00, e move a pasta para `Postados/Instagram`. O TikTok não passa pelo Muse (por enquanto sai pelo BulkPublish, depois que o canal for conectado).
 - 5 minutos depois de cada horário (08:05, 11:05, 14:05, 17:05, 20:05, mais 22:05 de segurança), uma tarefa minha acha o post novo na Gaio e cria a automação daquele post.
-- Quem comenta recebe uma resposta pública curta ("Te mandei no direct! 📩") e a história completa no direct. Quem não segue recebe antes o pedido para seguir, com o botão "Já segui!". Quem comenta de novo não recebe nada outra vez.
+- Quem comenta recebe uma resposta pública curta ("Te mandei no direct! 📩") e a história completa no direct. Não pede mais para seguir: a história vai direto no direct para todo mundo que comenta. Quem comenta de novo não recebe nada outra vez.
 
 ## 3. Os três formatos
 - **Anônima (vídeo 62 s):** conta a história sem dizer o nome da empresa. Gancho fixo: "Duvido você adivinhar o nome dessa empresa." CTA: comentar para receber a resposta no direct.
@@ -59,7 +59,7 @@ Todo dia o sistema cria 3 posts novos de madrugada (1 Original, 1 Anônima, 1 Tr
 - Anônima nunca revela a empresa, em nenhum frame, na capa nem na legenda.
 - Todo vídeo tem 62 s. Voz Lucas. Sem música de terceiros.
 - Resposta do direct: uma mensagem só, até 1.000 caracteres.
-- O fluxo da Gaio é sempre o mesmo (etiqueta, filtro de seguidor, botão "Já segui!") e não muda sem você pedir.
+- O fluxo da Gaio é sempre o mesmo (etiqueta e resposta direta no direct, sem pedir para seguir) e não muda sem você pedir.
 - Quem publica é o Muse, só o que você aprovou.
 
 ## 8. O que foi construído hoje
@@ -67,7 +67,7 @@ Todo dia o sistema cria 3 posts novos de madrugada (1 Original, 1 Anônima, 1 Tr
 - Classificação das 148 histórias por formato.
 - Fluxo de pastas no Drive e prompt do Muse.
 - Foto de perfil do Instagram (balão amarelo com interrogação).
-- Automação da Gaio por API, testada na Häagen-Dazs e no Nintendo, com filtro de seguidor e sem repetição para quem comenta de novo.
+- Automação da Gaio por API, testada na Häagen-Dazs e no Nintendo, sem pedir para seguir (desde 09/12) e sem repetição para quem comenta de novo.
 - Tarefa agendada da Gaio e PR com tudo mesclado na `main`.
 - Produção noturna: seletor de história, checagem de saldo da voz, manual da madrugada e as 3 tarefas.
 

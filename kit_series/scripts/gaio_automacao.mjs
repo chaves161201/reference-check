@@ -100,9 +100,8 @@ if (!tagOk && PUBLICAR) {
 	if (c.status !== 201 && c.status !== 409) falha("não criei a etiqueta", c);
 }
 
-// 5. definição da automação (mesmo desenho da primeira automação feita à mão, a da Häagen-Dazs):
-//   sem etiqueta -> é seguidor? sim: manda a história e etiqueta | não: pede para seguir, botão "Já segui!" volta a checar
-const PEDIDO_SEGUIR = "Pra liberar a resposta no direct, me segue aqui e toca no botão. Se já segue, é só tocar 😉";
+// 5. definição da automação (desde 09/12/2026, sem pedir para seguir): comentou -> manda a resposta direto no direct.
+//   sem etiqueta -> manda a história e etiqueta. Quem comenta de novo já tem a etiqueta, então não recebe nada outra vez.
 const gatilho = {
 	events: ["comment"],
 	match: "any",
@@ -115,23 +114,11 @@ const grafo = {
 		root: {type: "root", data: {next: ["n1"]}, position: {x: 0, y: 192.5}},
 		n1: {
 			type: "conditional",
-			data: {field_type: "tag", field_name: tag, operator: "not_has_tag", next: ["n2", null]},
+			data: {field_type: "tag", field_name: tag, operator: "not_has_tag", next: ["n3", null]},
 			position: {x: 566, y: 192.5},
 		},
-		n2: {
-			type: "conditional",
-			data: {field_type: "follower_status", field_name: "follower", operator: "is_follower", next: ["n3", "n5"]},
-			position: {x: 1106, y: 0},
-		},
-		n3: {type: "message", data: {text: texto, next: ["n4"]}, position: {x: 1646, y: 0}},
-		n4: {type: "tags", data: {operation: "add", tags: [tag], next: [null]}, position: {x: 2186, y: 0}},
-		n5: {
-			type: "buttons",
-			data: {subtitle: PEDIDO_SEGUIR, buttons: [{id: "b1", title: "Já segui!"}], next: ["n2", null, null, "n6", null]},
-			position: {x: 1646, y: 365},
-		},
-		// quem recebeu o pedido para seguir também ganha a etiqueta: se comentar de novo, não recebe nada outra vez
-		n6: {type: "tags", data: {operation: "add", tags: [tag], next: [null]}, position: {x: 2186, y: 365}},
+		n3: {type: "message", data: {text: texto, next: ["n4"]}, position: {x: 1106, y: 0}},
+		n4: {type: "tags", data: {operation: "add", tags: [tag], next: [null]}, position: {x: 1646, y: 0}},
 	},
 };
 const definicao = {channel: {type: "instagram"}, trigger: gatilho, graph: grafo};
