@@ -8,7 +8,7 @@ import vozTT from "./data/anonima_apple_tt.json";
 export const FPS_APPLE = FPS_GEN;
 export const TOTAL_APPLE = TOTAL_GEN;
 
-const PALAVRAS = [7, 13, 16, 12, 13, 9, 21, 15, 16, 14, 14, 9];
+const PALAVRAS = [7, 13, 16, 12, 13, 9, 22, 15, 16, 14, 14, 9];
 const DESTAQUE = [
 	["dessa", "empresa"],
 	["1985", "demitido"],

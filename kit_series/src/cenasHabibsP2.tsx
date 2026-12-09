@@ -206,7 +206,7 @@ export const QUADROS_HABIBS_P2: Quadro[] = [
 	{n: 5, tempo: "20 s", titulo: "Insatisfeito", texto: "Mas continuava insatisfeito, porque queria uma rede e precisava de um nicho diferente.", Cena: com({antes: "Queria uma ", destaque: "rede"}, p2(CenaInsatisfeito))},
 	{n: 6, tempo: "26 s", titulo: "Cozinheiro", texto: "Num dos restaurantes que assumiu, ele conheceu um cozinheiro árabe, e foi com ele que abriu a primeira lanchonete.", Cena: com({antes: "Conheceu um ", destaque: "cozinheiro árabe"}, p2(CenaCozinheiro))},
 	{n: 7, tempo: "34 s", titulo: "Lojas por ano", texto: "A rede passou a inaugurar, em média, de 25 a 30 lojas novas todo ano.", Cena: com({antes: "", destaque: "25 a 30", depois: " lojas novas por ano"}, p2(CenaLojasAno))},
-	{n: 8, tempo: "39 s", titulo: "2007", texto: "Em 2007, o Grupo Habib's faturou R$ 1 bilhão.", Cena: com({antes: "Em ", destaque: "2007", depois: ", R$ 1 bilhão"}, p2(Cena2007))},
+	{n: 8, tempo: "39 s", titulo: "2007", texto: "Em 2007, o Grupo Habib's faturou 1 bilhão de reais.", Cena: com({antes: "Em ", destaque: "2007", depois: ", 1 bilhão de reais"}, p2(Cena2007))},
 	{n: 9, tempo: "42 s", titulo: "Português", texto: "E tem um detalhe curioso: a maior rede árabe do Brasil foi criada por um português.", Cena: com({antes: "Criada por um ", destaque: "português"}, p2(CenaPortugues))},
 	{n: 10, tempo: "47 s", titulo: "Habib e lição", texto: "Aliás, \"habib\" significa \"querido\" em árabe. Foi uma tragédia que levou Antônio a descobrir a sua verdadeira vocação.", Cena: com({antes: "\"Habib\" = ", destaque: "querido"}, p2(CenaHabib))},
 	{n: 11, tempo: "53 s", titulo: "CTA", texto: "Salva e comenta: qual empresa você quer ver aqui?", Cena: CenaCta},

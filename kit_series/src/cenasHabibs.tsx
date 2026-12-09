@@ -289,7 +289,7 @@ export const QUADROS_HABIBS: Quadro[] = [
 	{n: 7, tempo: "32 s", titulo: "Nicho", texto: "No Brasil daquela época, não havia restaurantes especializados nesse tipo de comida.", Cena: com({antes: "Nenhum restaurante ", destaque: "especializado"}, CenaNicho)},
 	{n: 8, tempo: "36 s", titulo: "Esfihas", texto: "Lá, três esfihas custavam o mesmo que um cafezinho.", Cena: com({antes: "Três esfihas pelo preço de um ", destaque: "cafezinho"}, CenaEsfihas)},
 	{n: 9, tempo: "40 s", titulo: "Mesas", texto: "Os clientes lotaram o pequeno estabelecimento, que tinha apenas 10 mesas. O sucesso foi tão grande que ele foi inaugurando filiais.", Cena: com({antes: "Apenas ", destaque: "10 mesas", depois: " e muitas filiais"}, CenaMesas)},
-	{n: 10, tempo: "47 s", titulo: "Números", texto: "No total, são 305 lanchonetes e R$ 1 bilhão de faturamento anual.", Cena: com({antes: "", destaque: "305", depois: " lanchonetes, R$ 1 bilhão"}, CenaNumeros)},
+	{n: 10, tempo: "47 s", titulo: "Números", texto: "No total, são 305 lanchonetes e 1 bilhão de reais de faturamento anual.", Cena: com({antes: "", destaque: "305", depois: " lanchonetes, 1 bilhão de reais"}, CenaNumeros)},
 	{n: 11, tempo: "51 s", titulo: "Segunda maior", texto: "É a segunda maior rede de fast-food do Brasil, atrás de uma única gigante americana.", Cena: com({antes: "A ", destaque: "segunda maior", depois: " rede de fast-food"}, CenaSegundaMaior)},
 	{n: 12, tempo: "56 s", titulo: "CTA", texto: "Comenta que eu te conto a resposta no direct.", Cena: CenaCta},
 	{n: 13, tempo: "57,5 s", titulo: "Card final", texto: "Chuta a Empresa, Você sabe qual é? (4,5 s)", Cena: CardAnonima},

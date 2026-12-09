@@ -25,6 +25,7 @@ Esta instrução AUTORIZA a sessão a seguir o processo completo sem pedir OK em
 
 ## 2. Roteiro da Parte 1 (Instagram)
 - 150 a 165 palavras no total (voz Lucas a 0,9 fala uns 2,8 palavras por segundo; a narração termina perto de 56,7 s), 3ª pessoa, passado, números em algarismos (inclusive anos).
+- Valores em dinheiro no texto falado: SEMPRE por extenso, com a moeda falada. "10 milhões de dólares", "1 bilhão de reais", "150 mil dólares". NUNCA "US$ 10 milhões", "R$ 1 bilhão" nem "U$" (a voz lê errado). Vale para a Parte 1 e para a Parte 2, e para qualquer valor financeiro. Nos cartões da tela o símbolo abreviado ("US$ 10 mi") pode ficar. Conte as palavras já com a moeda por extenso ao montar `palavrasPorFrase`.
 - Gancho e CTA fixos: "Duvido você adivinhar o nome dessa empresa." ... "Comenta que eu te conto a resposta no direct." Uma frase = uma cena. Frases com 4 a 21 palavras. Conectivos na parte descritiva, frase curta e seca só nas viradas.
 - Todo dado (nome, número, ano, lugar) tem que estar no `.md`. Sem exceção.
 - Nunca dizer o nome da empresa, do produto, do fundador ligado à marca nem qualquer marca identificável, nem em frame, nem na legenda, nem na capa.

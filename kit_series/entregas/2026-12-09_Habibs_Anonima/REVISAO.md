@@ -4,4 +4,4 @@
 - Parte 2: roteiro em roteiros/parte2_habibs-falas.txt (150 palavras, 52,1 s, sem ajuste). Traz de novo: nome Antônio, Santa Casa, lanchonete/pastelaria/pizzaria, queria uma rede e nicho, cozinheiro árabe, 25 a 30 lojas por ano, 2007, criada por português, "habib" = querido, lição.
 - Versão TikTok da Parte 1: CTA reaproveitado, atempo 1,028 (narração termina em 56,5 s).
 - Checagem de fatos: só avisos esperados (10 = "dez mesas" no .md; nome Habib's/Parte). Dados todos do .md.
-- Dúvidas: "R$ 1 bilhão de faturamento anual" na Parte 1 é dado de 2007 (a Parte 2 informa o ano); ouvir pronúncia de "Habib's" e "esfihas".
+- Dúvidas: "1 bilhão de reais de faturamento anual" na Parte 1 (falado por extenso desde 09/12; voz regravada, Parte 1 acelerada 4,85% e Parte 2 sem ajuste) é dado de 2007 (a Parte 2 informa o ano); ouvir pronúncia de "Habib's" e "esfihas".
