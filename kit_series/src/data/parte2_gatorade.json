@@ -1,0 +1,735 @@
+{
+  "duracao": 55.5,
+  "palavras": [
+    {
+      "palavra": "Parte",
+      "inicio": 0.0,
+      "fim": 0.429
+    },
+    {
+      "palavra": "2.",
+      "inicio": 0.512,
+      "fim": 1.097
+    },
+    {
+      "palavra": "Lembra",
+      "inicio": 1.598,
+      "fim": 1.919
+    },
+    {
+      "palavra": "da",
+      "inicio": 1.955,
+      "fim": 2.027
+    },
+    {
+      "palavra": "bebida",
+      "inicio": 2.098,
+      "fim": 2.456
+    },
+    {
+      "palavra": "que",
+      "inicio": 2.491,
+      "fim": 2.563
+    },
+    {
+      "palavra": "nasceu",
+      "inicio": 2.586,
+      "fim": 2.909
+    },
+    {
+      "palavra": "de",
+      "inicio": 2.945,
+      "fim": 2.992
+    },
+    {
+      "palavra": "um",
+      "inicio": 3.028,
+      "fim": 3.075
+    },
+    {
+      "palavra": "balde",
+      "inicio": 3.123,
+      "fim": 3.397
+    },
+    {
+      "palavra": "de",
+      "inicio": 3.469,
+      "fim": 3.54
+    },
+    {
+      "palavra": "suor?",
+      "inicio": 3.612,
+      "fim": 4.101
+    },
+    {
+      "palavra": "Era",
+      "inicio": 4.375,
+      "fim": 4.541
+    },
+    {
+      "palavra": "o",
+      "inicio": 4.566,
+      "fim": 4.589
+    },
+    {
+      "palavra": "Gatorade.",
+      "inicio": 4.661,
+      "fim": 5.448
+    },
+    {
+      "palavra": "Tudo",
+      "inicio": 5.543,
+      "fim": 5.817
+    },
+    {
+      "palavra": "começou",
+      "inicio": 5.865,
+      "fim": 6.306
+    },
+    {
+      "palavra": "na",
+      "inicio": 6.353,
+      "fim": 6.413
+    },
+    {
+      "palavra": "Universidade",
+      "inicio": 6.436,
+      "fim": 7.044
+    },
+    {
+      "palavra": "da",
+      "inicio": 7.093,
+      "fim": 7.164
+    },
+    {
+      "palavra": "Flórida,",
+      "inicio": 7.259,
+      "fim": 7.832
+    },
+    {
+      "palavra": "onde",
+      "inicio": 7.868,
+      "fim": 8.094
+    },
+    {
+      "palavra": "o",
+      "inicio": 8.117,
+      "fim": 8.142
+    },
+    {
+      "palavra": "doutor",
+      "inicio": 8.177,
+      "fim": 8.463
+    },
+    {
+      "palavra": "Robert",
+      "inicio": 8.499,
+      "fim": 8.833
+    },
+    {
+      "palavra": "Cade",
+      "inicio": 8.916,
+      "fim": 9.215
+    },
+    {
+      "palavra": "pesquisava",
+      "inicio": 9.262,
+      "fim": 9.81
+    },
+    {
+      "palavra": "uma",
+      "inicio": 9.834,
+      "fim": 9.929
+    },
+    {
+      "palavra": "bebida",
+      "inicio": 9.978,
+      "fim": 10.346
+    },
+    {
+      "palavra": "para",
+      "inicio": 10.394,
+      "fim": 10.514
+    },
+    {
+      "palavra": "repor",
+      "inicio": 10.549,
+      "fim": 10.907
+    },
+    {
+      "palavra": "o",
+      "inicio": 10.93,
+      "fim": 10.955
+    },
+    {
+      "palavra": "líquido",
+      "inicio": 11.002,
+      "fim": 11.408
+    },
+    {
+      "palavra": "que",
+      "inicio": 11.444,
+      "fim": 11.515
+    },
+    {
+      "palavra": "os",
+      "inicio": 11.538,
+      "fim": 11.599
+    },
+    {
+      "palavra": "atletas",
+      "inicio": 11.67,
+      "fim": 12.147
+    },
+    {
+      "palavra": "perdiam",
+      "inicio": 12.194,
+      "fim": 12.659
+    },
+    {
+      "palavra": "no",
+      "inicio": 12.683,
+      "fim": 12.743
+    },
+    {
+      "palavra": "esporte.",
+      "inicio": 12.778,
+      "fim": 13.422
+    },
+    {
+      "palavra": "O",
+      "inicio": 13.469,
+      "fim": 13.565
+    },
+    {
+      "palavra": "time",
+      "inicio": 13.696,
+      "fim": 13.935
+    },
+    {
+      "palavra": "da",
+      "inicio": 13.97,
+      "fim": 14.018
+    },
+    {
+      "palavra": "universidade,",
+      "inicio": 14.054,
+      "fim": 14.936
+    },
+    {
+      "palavra": "o",
+      "inicio": 15.019,
+      "fim": 15.103
+    },
+    {
+      "palavra": "Florida",
+      "inicio": 15.174,
+      "fim": 15.556
+    },
+    {
+      "palavra": "Gators,",
+      "inicio": 15.627,
+      "fim": 16.187
+    },
+    {
+      "palavra": "serviu",
+      "inicio": 16.283,
+      "fim": 16.676
+    },
+    {
+      "palavra": "de",
+      "inicio": 16.723,
+      "fim": 16.784
+    },
+    {
+      "palavra": "cobaia.",
+      "inicio": 16.831,
+      "fim": 17.558
+    },
+    {
+      "palavra": "Os",
+      "inicio": 17.761,
+      "fim": 17.892
+    },
+    {
+      "palavra": "jogadores",
+      "inicio": 17.915,
+      "fim": 18.416
+    },
+    {
+      "palavra": "sofriam",
+      "inicio": 18.452,
+      "fim": 18.893
+    },
+    {
+      "palavra": "com",
+      "inicio": 18.941,
+      "fim": 19.072
+    },
+    {
+      "palavra": "tonturas,",
+      "inicio": 19.143,
+      "fim": 20.025
+    },
+    {
+      "palavra": "câimbras",
+      "inicio": 20.156,
+      "fim": 20.8
+    },
+    {
+      "palavra": "e",
+      "inicio": 20.932,
+      "fim": 21.002
+    },
+    {
+      "palavra": "dor",
+      "inicio": 21.074,
+      "fim": 21.242
+    },
+    {
+      "palavra": "de",
+      "inicio": 21.313,
+      "fim": 21.372
+    },
+    {
+      "palavra": "cabeça,",
+      "inicio": 21.408,
+      "fim": 22.124
+    },
+    {
+      "palavra": "e",
+      "inicio": 22.29,
+      "fim": 22.421
+    },
+    {
+      "palavra": "alguns",
+      "inicio": 22.469,
+      "fim": 22.767
+    },
+    {
+      "palavra": "chegavam",
+      "inicio": 22.791,
+      "fim": 23.208
+    },
+    {
+      "palavra": "a",
+      "inicio": 23.232,
+      "fim": 23.256
+    },
+    {
+      "palavra": "perder",
+      "inicio": 23.292,
+      "fim": 23.637
+    },
+    {
+      "palavra": "mais",
+      "inicio": 23.673,
+      "fim": 23.9
+    },
+    {
+      "palavra": "de",
+      "inicio": 23.923,
+      "fim": 23.995
+    },
+    {
+      "palavra": "8",
+      "inicio": 24.09,
+      "fim": 24.293
+    },
+    {
+      "palavra": "quilos",
+      "inicio": 24.436,
+      "fim": 24.793
+    },
+    {
+      "palavra": "numa",
+      "inicio": 24.841,
+      "fim": 25.02
+    },
+    {
+      "palavra": "única",
+      "inicio": 25.092,
+      "fim": 25.402
+    },
+    {
+      "palavra": "partida.",
+      "inicio": 25.449,
+      "fim": 26.2
+    },
+    {
+      "palavra": "O",
+      "inicio": 26.272,
+      "fim": 26.355
+    },
+    {
+      "palavra": "jornal",
+      "inicio": 26.439,
+      "fim": 26.796
+    },
+    {
+      "palavra": "Miami",
+      "inicio": 26.843,
+      "fim": 27.213
+    },
+    {
+      "palavra": "Herald",
+      "inicio": 27.285,
+      "fim": 27.678
+    },
+    {
+      "palavra": "chamou",
+      "inicio": 27.725,
+      "fim": 28.107
+    },
+    {
+      "palavra": "o",
+      "inicio": 28.131,
+      "fim": 28.167
+    },
+    {
+      "palavra": "produto",
+      "inicio": 28.214,
+      "fim": 28.668
+    },
+    {
+      "palavra": "de",
+      "inicio": 28.703,
+      "fim": 28.751
+    },
+    {
+      "palavra": "uma",
+      "inicio": 28.775,
+      "fim": 28.87
+    },
+    {
+      "palavra": "solução",
+      "inicio": 28.917,
+      "fim": 29.406
+    },
+    {
+      "palavra": "miraculosa",
+      "inicio": 29.442,
+      "fim": 30.241
+    },
+    {
+      "palavra": "com",
+      "inicio": 30.313,
+      "fim": 30.432
+    },
+    {
+      "palavra": "sabor",
+      "inicio": 30.479,
+      "fim": 30.861
+    },
+    {
+      "palavra": "de",
+      "inicio": 30.908,
+      "fim": 30.968
+    },
+    {
+      "palavra": "limão.",
+      "inicio": 31.04,
+      "fim": 31.611
+    },
+    {
+      "palavra": "Mas",
+      "inicio": 31.696,
+      "fim": 31.934
+    },
+    {
+      "palavra": "ele",
+      "inicio": 32.017,
+      "fim": 32.136
+    },
+    {
+      "palavra": "ainda",
+      "inicio": 32.16,
+      "fim": 32.434
+    },
+    {
+      "palavra": "não",
+      "inicio": 32.482,
+      "fim": 32.589
+    },
+    {
+      "palavra": "tinha",
+      "inicio": 32.625,
+      "fim": 32.839
+    },
+    {
+      "palavra": "nome.",
+      "inicio": 32.911,
+      "fim": 33.46
+    },
+    {
+      "palavra": "O",
+      "inicio": 33.662,
+      "fim": 33.734
+    },
+    {
+      "palavra": "doutor",
+      "inicio": 33.829,
+      "fim": 34.139
+    },
+    {
+      "palavra": "Cade",
+      "inicio": 34.21,
+      "fim": 34.484
+    },
+    {
+      "palavra": "reuniu",
+      "inicio": 34.532,
+      "fim": 34.877
+    },
+    {
+      "palavra": "os",
+      "inicio": 34.902,
+      "fim": 34.962
+    },
+    {
+      "palavra": "pesquisadores,",
+      "inicio": 35.045,
+      "fim": 36.165
+    },
+    {
+      "palavra": "e",
+      "inicio": 36.19,
+      "fim": 36.284
+    },
+    {
+      "palavra": "um",
+      "inicio": 36.368,
+      "fim": 36.439
+    },
+    {
+      "palavra": "deles",
+      "inicio": 36.511,
+      "fim": 36.821
+    },
+    {
+      "palavra": "sugeriu",
+      "inicio": 36.845,
+      "fim": 37.321
+    },
+    {
+      "palavra": "juntar",
+      "inicio": 37.369,
+      "fim": 37.75
+    },
+    {
+      "palavra": "Gators,",
+      "inicio": 37.858,
+      "fim": 38.561
+    },
+    {
+      "palavra": "o",
+      "inicio": 38.668,
+      "fim": 38.752
+    },
+    {
+      "palavra": "nome",
+      "inicio": 38.823,
+      "fim": 39.026
+    },
+    {
+      "palavra": "do",
+      "inicio": 39.05,
+      "fim": 39.157
+    },
+    {
+      "palavra": "time,",
+      "inicio": 39.229,
+      "fim": 39.705
+    },
+    {
+      "palavra": "com",
+      "inicio": 39.741,
+      "fim": 39.92
+    },
+    {
+      "palavra": "lemonade.",
+      "inicio": 39.991,
+      "fim": 40.873
+    },
+    {
+      "palavra": "Gators",
+      "inicio": 41.112,
+      "fim": 41.649
+    },
+    {
+      "palavra": "mais",
+      "inicio": 41.732,
+      "fim": 41.946
+    },
+    {
+      "palavra": "lemonade:",
+      "inicio": 42.03,
+      "fim": 42.9
+    },
+    {
+      "palavra": "Gatorade.",
+      "inicio": 43.007,
+      "fim": 43.997
+    },
+    {
+      "palavra": "Hoje,",
+      "inicio": 44.044,
+      "fim": 44.402
+    },
+    {
+      "palavra": "a",
+      "inicio": 44.426,
+      "fim": 44.449
+    },
+    {
+      "palavra": "marca",
+      "inicio": 44.521,
+      "fim": 44.795
+    },
+    {
+      "palavra": "preferida",
+      "inicio": 44.831,
+      "fim": 45.391
+    },
+    {
+      "palavra": "dos",
+      "inicio": 45.439,
+      "fim": 45.571
+    },
+    {
+      "palavra": "esportistas",
+      "inicio": 45.642,
+      "fim": 46.476
+    },
+    {
+      "palavra": "nasceu",
+      "inicio": 46.548,
+      "fim": 46.858
+    },
+    {
+      "palavra": "de",
+      "inicio": 46.894,
+      "fim": 46.941
+    },
+    {
+      "palavra": "um",
+      "inicio": 46.989,
+      "fim": 47.037
+    },
+    {
+      "palavra": "problema",
+      "inicio": 47.073,
+      "fim": 47.573
+    },
+    {
+      "palavra": "que",
+      "inicio": 47.609,
+      "fim": 47.681
+    },
+    {
+      "palavra": "parecia",
+      "inicio": 47.728,
+      "fim": 48.181
+    },
+    {
+      "palavra": "sem",
+      "inicio": 48.252,
+      "fim": 48.42
+    },
+    {
+      "palavra": "saída,",
+      "inicio": 48.467,
+      "fim": 49.087
+    },
+    {
+      "palavra": "e",
+      "inicio": 49.111,
+      "fim": 49.206
+    },
+    {
+      "palavra": "a",
+      "inicio": 49.253,
+      "fim": 49.289
+    },
+    {
+      "palavra": "resposta",
+      "inicio": 49.325,
+      "fim": 49.838
+    },
+    {
+      "palavra": "estava",
+      "inicio": 49.861,
+      "fim": 50.135
+    },
+    {
+      "palavra": "no",
+      "inicio": 50.171,
+      "fim": 50.256
+    },
+    {
+      "palavra": "próprio",
+      "inicio": 50.303,
+      "fim": 50.624
+    },
+    {
+      "palavra": "suor",
+      "inicio": 50.696,
+      "fim": 51.042
+    },
+    {
+      "palavra": "dos",
+      "inicio": 51.113,
+      "fim": 51.244
+    },
+    {
+      "palavra": "atletas.",
+      "inicio": 51.327,
+      "fim": 52.126
+    },
+    {
+      "palavra": "Salva",
+      "inicio": 52.234,
+      "fim": 52.615
+    },
+    {
+      "palavra": "e",
+      "inicio": 52.651,
+      "fim": 52.687
+    },
+    {
+      "palavra": "comenta:",
+      "inicio": 52.734,
+      "fim": 53.39
+    },
+    {
+      "palavra": "qual",
+      "inicio": 53.473,
+      "fim": 53.688
+    },
+    {
+      "palavra": "empresa",
+      "inicio": 53.711,
+      "fim": 54.189
+    },
+    {
+      "palavra": "você",
+      "inicio": 54.225,
+      "fim": 54.403
+    },
+    {
+      "palavra": "quer",
+      "inicio": 54.487,
+      "fim": 54.594
+    },
+    {
+      "palavra": "ver",
+      "inicio": 54.642,
+      "fim": 54.809
+    },
+    {
+      "palavra": "aqui?",
+      "inicio": 54.856,
+      "fim": 55.5
+    }
+  ]
+}

@@ -16,13 +16,15 @@ import {CapaAnonimaEp18, CapaAnonimaEp18Grade, CapaOriginalNike, CapaOriginalNik
 import {OriginalPilates, FPS_PILATES, TOTAL_PILATES} from "./VideoPilates";
 import {QUADROS_PILATES} from "./cenasPilates";
 import {CapaOriginalPilates, CapaOriginalPilatesGrade} from "./CapasNovas";
-import {AnonimaGatorade, FPS_GATORADE, TOTAL_GATORADE} from "./VideoGatorade";
+import {AnonimaGatorade, AnonimaGatoradeTT, FPS_GATORADE, TOTAL_GATORADE} from "./VideoGatorade";
 import {QUADROS_GATORADE} from "./cenasGatorade";
 import {CapaAnonimaGatorade, CapaAnonimaGatoradeGrade} from "./CapasGatorade";
 import {AnonimaToyota, AnonimaToyotaTT, FPS_TOYOTA, TOTAL_TOYOTA} from "./VideoToyota";
 import {QUADROS_TOYOTA} from "./cenasToyota";
 import {CapaAnonimaToyota, CapaAnonimaToyotaGrade} from "./CapasNovas";
 import {Parte2Toyota, FPS_TOYOTA_P2, TOTAL_TOYOTA_P2} from "./VideoToyotaP2";
+import {Parte2Gatorade, FPS_GATORADE_P2, TOTAL_GATORADE_P2} from "./VideoGatoradeP2";
+import {QUADROS_GATORADE_P2} from "./cenasGatoradeP2";
 import {QUADROS_TOYOTA_P2} from "./cenasToyotaP2";
 import {FotoPerfil, FotoPerfilMarinho, LogoOpcoes, LogoZona} from "./Logo";
 import {PistaSlide1, PistaSlide2, PistaSlide3, PistaSlide4, PistaSlide5, PranchaPistasNintendo, SH, SW} from "./PistasNintendo";
@@ -54,10 +56,15 @@ export const RemotionRoot: React.FC = () => {
 				<Still key={q.n} id={`Toyota2Q${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
 			))}
 			<Composition id="AnonimaGatorade" component={AnonimaGatorade} durationInFrames={TOTAL_GATORADE} fps={FPS_GATORADE} {...dim} />
+			<Composition id="AnonimaGatoradeTT" component={AnonimaGatoradeTT} durationInFrames={TOTAL_GATORADE} fps={FPS_GATORADE} {...dim} />
 			<Still id="CapaAnonimaGatorade" component={CapaAnonimaGatorade} {...dim} />
 			<Still id="CapaAnonimaGatoradeGrade" component={CapaAnonimaGatoradeGrade} width={W} height={1350} />
 			{QUADROS_GATORADE.map((q) => (
 				<Still key={q.n} id={`GatoradeQ${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
+			))}
+			<Composition id="Parte2Gatorade" component={Parte2Gatorade} durationInFrames={TOTAL_GATORADE_P2} fps={FPS_GATORADE_P2} {...dim} />
+			{QUADROS_GATORADE_P2.map((q) => (
+				<Still key={q.n} id={`Gatorade2Q${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
 			))}
 			<Composition id="OriginalPilates" component={OriginalPilates} durationInFrames={TOTAL_PILATES} fps={FPS_PILATES} {...dim} />
 			<Still id="CapaOriginalPilates" component={CapaOriginalPilates} {...dim} />

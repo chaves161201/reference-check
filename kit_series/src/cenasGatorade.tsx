@@ -8,11 +8,11 @@ import type {Quadro} from "./Storyboard";
 
 // Anônima | bebida esportiva (história 120). Nada de nome de marca, de time ou de universidade em nenhum frame.
 
-const ATL = {camisaCor: "#3B6EA5", cabeloCor: "#2B1B17", peleCor: "#F2C6A0"} as const;
-const ATL2 = {camisaCor: "#C9432E", cabeloCor: "#1E1410", peleCor: "#B97A56"} as const;
-const PESQ = {camisaCor: "#FFFFFF", cabeloCor: "#3A2A20", peleCor: "#F2C6A0"} as const;
+export const ATL = {camisaCor: "#3B6EA5", cabeloCor: "#2B1B17", peleCor: "#F2C6A0"} as const;
+export const ATL2 = {camisaCor: "#C9432E", cabeloCor: "#1E1410", peleCor: "#B97A56"} as const;
+export const PESQ = {camisaCor: "#FFFFFF", cabeloCor: "#3A2A20", peleCor: "#F2C6A0"} as const;
 
-const Garrafa: React.FC<{x: number; y: number; s?: number; cor?: string}> = ({x, y, s = 1, cor = "#8FE04A"}) => (
+export const Garrafa: React.FC<{x: number; y: number; s?: number; cor?: string}> = ({x, y, s = 1, cor = "#8FE04A"}) => (
 	<svg width={200 * s} height={420 * s} viewBox="0 0 200 420" style={{position: "absolute", left: x, top: y}}>
 		<rect x={70} y={6} width={60} height={40} rx={10} fill={COR.coral} stroke={COR.navy} strokeWidth={8} />
 		<path d="M64 46 L136 46 L136 90 Q186 120 186 180 L186 380 Q186 408 158 408 L42 408 Q14 408 14 380 L14 180 Q14 120 64 90 Z" fill="#fff" stroke={COR.navy} strokeWidth={9} strokeLinejoin="round" />
@@ -21,7 +21,7 @@ const Garrafa: React.FC<{x: number; y: number; s?: number; cor?: string}> = ({x,
 	</svg>
 );
 
-const Sol: React.FC<{x: number; y: number; r?: number}> = ({x, y, r = 120}) => (
+export const Sol: React.FC<{x: number; y: number; r?: number}> = ({x, y, r = 120}) => (
 	<svg width={r * 4} height={r * 4} viewBox="-200 -200 400 400" style={{position: "absolute", left: x - r * 2, top: y - r * 2}}>
 		{Array.from({length: 12}).map((_, i) => (
 			<line key={i} x1={0} y1={-150} x2={0} y2={-190} stroke={COR.navy} strokeWidth={14} strokeLinecap="round" transform={`rotate(${i * 30})`} />
@@ -30,7 +30,7 @@ const Sol: React.FC<{x: number; y: number; r?: number}> = ({x, y, r = 120}) => (
 	</svg>
 );
 
-const Balde: React.FC<{x: number; y: number; w?: number}> = ({x, y, w = 360}) => (
+export const Balde: React.FC<{x: number; y: number; w?: number}> = ({x, y, w = 360}) => (
 	<svg width={w} height={w * 0.8} viewBox="0 0 360 290" style={{position: "absolute", left: x, top: y}}>
 		<path d="M50 70 Q180 -10 310 70" fill="none" stroke={COR.navy} strokeWidth={10} strokeLinecap="round" />
 		<path d="M30 70 L330 70 L295 270 Q292 284 278 284 L82 284 Q68 284 65 270 Z" fill="#B8B8CC" stroke={COR.navy} strokeWidth={10} strokeLinejoin="round" />
@@ -38,13 +38,13 @@ const Balde: React.FC<{x: number; y: number; w?: number}> = ({x, y, w = 360}) =>
 	</svg>
 );
 
-const Gota: React.FC<{x: number; y: number; s?: number}> = ({x, y, s = 1}) => (
+export const Gota: React.FC<{x: number; y: number; s?: number}> = ({x, y, s = 1}) => (
 	<svg width={60 * s} height={84 * s} viewBox="0 0 60 84" style={{position: "absolute", left: x, top: y}}>
 		<path d="M30 4 Q56 40 50 58 Q44 78 30 78 Q16 78 10 58 Q4 40 30 4 Z" fill="#8FD6F0" stroke={COR.navy} strokeWidth={5} />
 	</svg>
 );
 
-const Limao: React.FC<{x: number; y: number; s?: number}> = ({x, y, s = 1}) => (
+export const Limao: React.FC<{x: number; y: number; s?: number}> = ({x, y, s = 1}) => (
 	<svg width={220 * s} height={170 * s} viewBox="0 0 220 170" style={{position: "absolute", left: x, top: y}}>
 		<path d="M14 85 Q40 20 110 20 Q180 20 206 85 Q180 150 110 150 Q40 150 14 85 Z" fill={COR.amarelo} stroke={COR.navy} strokeWidth={9} />
 		<path d="M200 70 Q214 54 206 40" fill="none" stroke={COR.navy} strokeWidth={8} strokeLinecap="round" />
@@ -52,7 +52,7 @@ const Limao: React.FC<{x: number; y: number; s?: number}> = ({x, y, s = 1}) => (
 	</svg>
 );
 
-const Quadra: React.FC = () => (
+export const Quadra: React.FC = () => (
 	<svg width={W} height={H} style={{position: "absolute", inset: 0}}>
 		<rect width={W} height={H} fill="#BFE6F2" />
 		<rect x={0} y={900} width={W} height={H - 900} fill="#6FBF73" />
@@ -63,7 +63,7 @@ const Quadra: React.FC = () => (
 	</svg>
 );
 
-const Lab: React.FC = () => (
+export const Lab: React.FC = () => (
 	<svg width={W} height={H} style={{position: "absolute", inset: 0}}>
 		<rect width={W} height={H} fill="#E4E7F7" />
 		<rect x={0} y={900} width={W} height={26} fill="#fff" />
