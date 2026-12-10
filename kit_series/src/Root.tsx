@@ -35,6 +35,9 @@ import {AnonimaApple, AnonimaAppleTT, FPS_APPLE, TOTAL_APPLE} from "./VideoApple
 import {QUADROS_APPLE} from "./cenasApple";
 import {CapaAnonimaApple, CapaAnonimaAppleGrade} from "./CapasApple";
 import {CapaParte2Toyota, CapaParte2Gatorade, CapaParte2Haagen, CapaParte2Habibs, CapaParte2Apple} from "./CapasParte2";
+import {AnonimaLocaliza, FPS_LOCALIZA, TOTAL_LOCALIZA} from "./VideoLocaliza";
+import {QUADROS_LOCALIZA} from "./cenasLocaliza";
+import {CapaAnonimaLocaliza, CapaAnonimaLocalizaGrade} from "./CapasLocaliza";
 import {Parte2Apple, FPS_APPLE_P2, TOTAL_APPLE_P2} from "./VideoAppleP2";
 import {QUADROS_APPLE_P2} from "./cenasAppleP2";
 import {Parte2Haagen, FPS_HAAGEN_P2, TOTAL_HAAGEN_P2} from "./VideoHaagenP2";
@@ -95,6 +98,12 @@ export const RemotionRoot: React.FC = () => {
 			<Still id="CapaAnonimaAppleGrade" component={CapaAnonimaAppleGrade} width={W} height={1350} />
 			{QUADROS_APPLE.map((q) => (
 				<Still key={q.n} id={`AppleQ${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
+			))}
+			<Composition id="AnonimaLocaliza" component={AnonimaLocaliza} durationInFrames={TOTAL_LOCALIZA} fps={FPS_LOCALIZA} {...dim} />
+			<Still id="CapaAnonimaLocaliza" component={CapaAnonimaLocaliza} {...dim} />
+			<Still id="CapaAnonimaLocalizaGrade" component={CapaAnonimaLocalizaGrade} width={W} height={1350} />
+			{QUADROS_LOCALIZA.map((q) => (
+				<Still key={q.n} id={`LocalizaQ${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
 			))}
 			<Composition id="Parte2Apple" component={Parte2Apple} durationInFrames={TOTAL_APPLE_P2} fps={FPS_APPLE_P2} {...dim} />
 			{QUADROS_APPLE_P2.map((q) => (
