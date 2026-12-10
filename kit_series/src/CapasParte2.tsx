@@ -8,6 +8,7 @@ import {Pista, Rodape} from "./Capas";
 import {CapaFundoGatorade} from "./cenasGatorade";
 import {CapaFundoHabibs} from "./cenasHabibs";
 import {CapaFundoApple} from "./cenasApple";
+import {CapaFundoLocaliza} from "./cenasLocaliza";
 
 // Capas da Parte 2 do TikTok. Mesmo molde da capa da Parte 1 (cena da história, frase-pista, faixa de papel e marca no rodapé),
 // mas SEM o nome da empresa (quem está no feed precisa assistir para saber). A frase-pista é "A empresa revelada" e a faixa troca o gancho por "Parte 2: a história completa".
@@ -94,6 +95,18 @@ export const CapaParte2Apple: React.FC = () => (
 	<Palco fundo="#FFE9C7">
 		<FundoCreme />
 		<CapaFundoApple />
+		<Pista linhas={["A empresa", "revelada"]} />
+		<FaixaParte2 />
+		<Rodape />
+	</Palco>
+);
+
+export const CapaParte2Localiza: React.FC = () => (
+	<Palco fundo="#BFE6F2">
+		<Bg>
+			<circle cx={540} cy={820} r={470} fill="#D9F0FF" />
+		</Bg>
+		<CapaFundoLocaliza />
 		<Pista linhas={["A empresa", "revelada"]} />
 		<FaixaParte2 />
 		<Rodape />
