@@ -9,6 +9,19 @@
   ],
   "producao": [
     {
+      "id": "102",
+      "empresa": "Salim Mattar / Localiza Rent a Car",
+      "formatos": {
+        "anonima": {
+          "etapa": "final",
+          "capa_pista": "Virou a maior locadora",
+          "parte2": "final",
+          "tiktok": "final",
+          "obs": "Produção noturna 2026-12-10. Entregue em entregas/2026-12-10_Localiza_Anonima/ (Parte 1 Instagram) e entregas/2026-12-10_Localiza_TikTok/ (Parte 1 TikTok + Parte 2, 62 s cada). Crédito ElevenLabs: 146.459 -> 145.727 caracteres."
+        }
+      }
+    },
+    {
       "id": "18",
       "empresa": "Häagen-Dazs",
       "formatos": {
