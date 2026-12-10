@@ -1,0 +1,785 @@
+{
+  "duracao": 55.032,
+  "palavras": [
+    {
+      "palavra": "Duvido",
+      "inicio": 0,
+      "fim": 0.511
+    },
+    {
+      "palavra": "você",
+      "inicio": 0.546,
+      "fim": 0.743
+    },
+    {
+      "palavra": "adivinhar",
+      "inicio": 0.778,
+      "fim": 1.149
+    },
+    {
+      "palavra": "o",
+      "inicio": 1.184,
+      "fim": 1.207
+    },
+    {
+      "palavra": "nome",
+      "inicio": 1.254,
+      "fim": 1.451
+    },
+    {
+      "palavra": "dessa",
+      "inicio": 1.474,
+      "fim": 1.683
+    },
+    {
+      "palavra": "empresa.",
+      "inicio": 1.707,
+      "fim": 2.45
+    },
+    {
+      "palavra": "No",
+      "inicio": 2.485,
+      "fim": 2.577
+    },
+    {
+      "palavra": "início",
+      "inicio": 2.612,
+      "fim": 2.902
+    },
+    {
+      "palavra": "dos",
+      "inicio": 2.937,
+      "fim": 3.088
+    },
+    {
+      "palavra": "anos",
+      "inicio": 3.135,
+      "fim": 3.262
+    },
+    {
+      "palavra": "2000,",
+      "inicio": 3.344,
+      "fim": 3.959
+    },
+    {
+      "palavra": "a",
+      "inicio": 4.052,
+      "fim": 4.098
+    },
+    {
+      "palavra": "indústria",
+      "inicio": 4.145,
+      "fim": 4.551
+    },
+    {
+      "palavra": "da",
+      "inicio": 4.586,
+      "fim": 4.656
+    },
+    {
+      "palavra": "música",
+      "inicio": 4.702,
+      "fim": 4.981
+    },
+    {
+      "palavra": "enfrentava",
+      "inicio": 5.004,
+      "fim": 5.515
+    },
+    {
+      "palavra": "uma",
+      "inicio": 5.538,
+      "fim": 5.654
+    },
+    {
+      "palavra": "crise",
+      "inicio": 5.689,
+      "fim": 5.991
+    },
+    {
+      "palavra": "grave",
+      "inicio": 6.037,
+      "fim": 6.327
+    },
+    {
+      "palavra": "de",
+      "inicio": 6.351,
+      "fim": 6.409
+    },
+    {
+      "palavra": "pirataria.",
+      "inicio": 6.455,
+      "fim": 7.256
+    },
+    {
+      "palavra": "A",
+      "inicio": 7.384,
+      "fim": 7.454
+    },
+    {
+      "palavra": "margem",
+      "inicio": 7.546,
+      "fim": 7.825
+    },
+    {
+      "palavra": "de",
+      "inicio": 7.872,
+      "fim": 7.93
+    },
+    {
+      "palavra": "lucro",
+      "inicio": 7.976,
+      "fim": 8.231
+    },
+    {
+      "palavra": "das",
+      "inicio": 8.266,
+      "fim": 8.394
+    },
+    {
+      "palavra": "gravadoras",
+      "inicio": 8.429,
+      "fim": 9.056
+    },
+    {
+      "palavra": "tinha",
+      "inicio": 9.091,
+      "fim": 9.323
+    },
+    {
+      "palavra": "caído",
+      "inicio": 9.358,
+      "fim": 9.613
+    },
+    {
+      "palavra": "de",
+      "inicio": 9.659,
+      "fim": 9.718
+    },
+    {
+      "palavra": "20%",
+      "inicio": 9.799,
+      "fim": 10.403
+    },
+    {
+      "palavra": "para",
+      "inicio": 10.6,
+      "fim": 10.797
+    },
+    {
+      "palavra": "5%.",
+      "inicio": 10.902,
+      "fim": 11.842
+    },
+    {
+      "palavra": "A",
+      "inicio": 12.04,
+      "fim": 12.086
+    },
+    {
+      "palavra": "reação",
+      "inicio": 12.179,
+      "fim": 12.562
+    },
+    {
+      "palavra": "foi",
+      "inicio": 12.585,
+      "fim": 12.69
+    },
+    {
+      "palavra": "processar",
+      "inicio": 12.725,
+      "fim": 13.177
+    },
+    {
+      "palavra": "usuários",
+      "inicio": 13.201,
+      "fim": 13.758
+    },
+    {
+      "palavra": "e",
+      "inicio": 13.804,
+      "fim": 13.828
+    },
+    {
+      "palavra": "fechar",
+      "inicio": 13.862,
+      "fim": 14.153
+    },
+    {
+      "palavra": "o",
+      "inicio": 14.176,
+      "fim": 14.199
+    },
+    {
+      "palavra": "Napster.",
+      "inicio": 14.269,
+      "fim": 14.919
+    },
+    {
+      "palavra": "Deu",
+      "inicio": 15,
+      "fim": 15.174
+    },
+    {
+      "palavra": "certo",
+      "inicio": 15.221,
+      "fim": 15.523
+    },
+    {
+      "palavra": "com",
+      "inicio": 15.558,
+      "fim": 15.674
+    },
+    {
+      "palavra": "o",
+      "inicio": 15.697,
+      "fim": 15.72
+    },
+    {
+      "palavra": "Napster,",
+      "inicio": 15.743,
+      "fim": 16.266
+    },
+    {
+      "palavra": "mas",
+      "inicio": 16.301,
+      "fim": 16.44
+    },
+    {
+      "palavra": "a",
+      "inicio": 16.51,
+      "fim": 16.533
+    },
+    {
+      "palavra": "pirataria",
+      "inicio": 16.579,
+      "fim": 17.102
+    },
+    {
+      "palavra": "continuou",
+      "inicio": 17.148,
+      "fim": 17.543
+    },
+    {
+      "palavra": "crescendo",
+      "inicio": 17.578,
+      "fim": 18.042
+    },
+    {
+      "palavra": "nos",
+      "inicio": 18.077,
+      "fim": 18.228
+    },
+    {
+      "palavra": "anos",
+      "inicio": 18.298,
+      "fim": 18.448
+    },
+    {
+      "palavra": "seguintes.",
+      "inicio": 18.472,
+      "fim": 19.099
+    },
+    {
+      "palavra": "Em",
+      "inicio": 19.145,
+      "fim": 19.273
+    },
+    {
+      "palavra": "2002,",
+      "inicio": 19.319,
+      "fim": 20.016
+    },
+    {
+      "palavra": "a",
+      "inicio": 20.062,
+      "fim": 20.085
+    },
+    {
+      "palavra": "indústria",
+      "inicio": 20.12,
+      "fim": 20.492
+    },
+    {
+      "palavra": "admitiu",
+      "inicio": 20.515,
+      "fim": 20.956
+    },
+    {
+      "palavra": "que",
+      "inicio": 21.003,
+      "fim": 21.072
+    },
+    {
+      "palavra": "não",
+      "inicio": 21.107,
+      "fim": 21.212
+    },
+    {
+      "palavra": "conseguia",
+      "inicio": 21.258,
+      "fim": 21.711
+    },
+    {
+      "palavra": "vencer",
+      "inicio": 21.746,
+      "fim": 22.106
+    },
+    {
+      "palavra": "essa",
+      "inicio": 22.129,
+      "fim": 22.303
+    },
+    {
+      "palavra": "briga.",
+      "inicio": 22.373,
+      "fim": 22.825
+    },
+    {
+      "palavra": "Tentou",
+      "inicio": 22.872,
+      "fim": 23.243
+    },
+    {
+      "palavra": "criar",
+      "inicio": 23.278,
+      "fim": 23.522
+    },
+    {
+      "palavra": "serviços",
+      "inicio": 23.568,
+      "fim": 24.068
+    },
+    {
+      "palavra": "próprios,",
+      "inicio": 24.172,
+      "fim": 24.706
+    },
+    {
+      "palavra": "mas",
+      "inicio": 24.776,
+      "fim": 24.927
+    },
+    {
+      "palavra": "as",
+      "inicio": 24.973,
+      "fim": 25.031
+    },
+    {
+      "palavra": "gravadoras",
+      "inicio": 25.078,
+      "fim": 25.623
+    },
+    {
+      "palavra": "rivais",
+      "inicio": 25.693,
+      "fim": 26.088
+    },
+    {
+      "palavra": "brigavam",
+      "inicio": 26.157,
+      "fim": 26.657
+    },
+    {
+      "palavra": "entre",
+      "inicio": 26.68,
+      "fim": 26.959
+    },
+    {
+      "palavra": "si,",
+      "inicio": 27.005,
+      "fim": 27.411
+    },
+    {
+      "palavra": "e",
+      "inicio": 27.435,
+      "fim": 27.516
+    },
+    {
+      "palavra": "os",
+      "inicio": 27.551,
+      "fim": 27.62
+    },
+    {
+      "palavra": "catálogos",
+      "inicio": 27.69,
+      "fim": 28.271
+    },
+    {
+      "palavra": "ficavam",
+      "inicio": 28.317,
+      "fim": 28.688
+    },
+    {
+      "palavra": "fragmentados.",
+      "inicio": 28.758,
+      "fim": 29.884
+    },
+    {
+      "palavra": "Uma",
+      "inicio": 30.244,
+      "fim": 30.43
+    },
+    {
+      "palavra": "empresa",
+      "inicio": 30.465,
+      "fim": 30.871
+    },
+    {
+      "palavra": "de",
+      "inicio": 30.906,
+      "fim": 30.964
+    },
+    {
+      "palavra": "fora",
+      "inicio": 31.045,
+      "fim": 31.277
+    },
+    {
+      "palavra": "do",
+      "inicio": 31.312,
+      "fim": 31.37
+    },
+    {
+      "palavra": "setor,",
+      "inicio": 31.405,
+      "fim": 31.87
+    },
+    {
+      "palavra": "sem",
+      "inicio": 31.904,
+      "fim": 32.113
+    },
+    {
+      "palavra": "nenhum",
+      "inicio": 32.137,
+      "fim": 32.357
+    },
+    {
+      "palavra": "histórico",
+      "inicio": 32.38,
+      "fim": 32.868
+    },
+    {
+      "palavra": "em",
+      "inicio": 32.891,
+      "fim": 32.949
+    },
+    {
+      "palavra": "música,",
+      "inicio": 32.984,
+      "fim": 33.472
+    },
+    {
+      "palavra": "viu",
+      "inicio": 33.541,
+      "fim": 33.739
+    },
+    {
+      "palavra": "ali",
+      "inicio": 33.785,
+      "fim": 33.959
+    },
+    {
+      "palavra": "uma",
+      "inicio": 33.994,
+      "fim": 34.099
+    },
+    {
+      "palavra": "oportunidade.",
+      "inicio": 34.122,
+      "fim": 35.213
+    },
+    {
+      "palavra": "Comprou",
+      "inicio": 35.295,
+      "fim": 35.724
+    },
+    {
+      "palavra": "um",
+      "inicio": 35.759,
+      "fim": 35.805
+    },
+    {
+      "palavra": "pequeno",
+      "inicio": 35.875,
+      "fim": 36.247
+    },
+    {
+      "palavra": "software",
+      "inicio": 36.293,
+      "fim": 36.781
+    },
+    {
+      "palavra": "que",
+      "inicio": 36.815,
+      "fim": 36.885
+    },
+    {
+      "palavra": "organizava",
+      "inicio": 36.92,
+      "fim": 37.477
+    },
+    {
+      "palavra": "músicas",
+      "inicio": 37.547,
+      "fim": 37.907
+    },
+    {
+      "palavra": "no",
+      "inicio": 37.953,
+      "fim": 38
+    },
+    {
+      "palavra": "computador",
+      "inicio": 38.046,
+      "fim": 38.696
+    },
+    {
+      "palavra": "e",
+      "inicio": 38.766,
+      "fim": 38.894
+    },
+    {
+      "palavra": "tomou",
+      "inicio": 38.963,
+      "fim": 39.23
+    },
+    {
+      "palavra": "uma",
+      "inicio": 39.254,
+      "fim": 39.358
+    },
+    {
+      "palavra": "decisão",
+      "inicio": 39.393,
+      "fim": 39.857
+    },
+    {
+      "palavra": "radical.",
+      "inicio": 39.892,
+      "fim": 40.554
+    },
+    {
+      "palavra": "Cada",
+      "inicio": 40.6,
+      "fim": 40.914
+    },
+    {
+      "palavra": "música",
+      "inicio": 40.984,
+      "fim": 41.309
+    },
+    {
+      "palavra": "custaria",
+      "inicio": 41.344,
+      "fim": 41.831
+    },
+    {
+      "palavra": "99",
+      "inicio": 41.901,
+      "fim": 42.632
+    },
+    {
+      "palavra": "centavos",
+      "inicio": 42.725,
+      "fim": 43.306
+    },
+    {
+      "palavra": "de",
+      "inicio": 43.34,
+      "fim": 43.398
+    },
+    {
+      "palavra": "dólar,",
+      "inicio": 43.445,
+      "fim": 43.979
+    },
+    {
+      "palavra": "e",
+      "inicio": 44.107,
+      "fim": 44.234
+    },
+    {
+      "palavra": "a",
+      "inicio": 44.304,
+      "fim": 44.339
+    },
+    {
+      "palavra": "meta",
+      "inicio": 44.42,
+      "fim": 44.687
+    },
+    {
+      "palavra": "secreta",
+      "inicio": 44.734,
+      "fim": 45.268
+    },
+    {
+      "palavra": "era",
+      "inicio": 45.291,
+      "fim": 45.384
+    },
+    {
+      "palavra": "vender",
+      "inicio": 45.43,
+      "fim": 45.709
+    },
+    {
+      "palavra": "1",
+      "inicio": 45.744,
+      "fim": 45.883
+    },
+    {
+      "palavra": "milhão",
+      "inicio": 45.953,
+      "fim": 46.289
+    },
+    {
+      "palavra": "no",
+      "inicio": 46.324,
+      "fim": 46.405
+    },
+    {
+      "palavra": "primeiro",
+      "inicio": 46.44,
+      "fim": 46.777
+    },
+    {
+      "palavra": "ano.",
+      "inicio": 46.858,
+      "fim": 47.183
+    },
+    {
+      "palavra": "Em",
+      "inicio": 47.253,
+      "fim": 47.357
+    },
+    {
+      "palavra": "abril",
+      "inicio": 47.392,
+      "fim": 47.636
+    },
+    {
+      "palavra": "de",
+      "inicio": 47.671,
+      "fim": 47.729
+    },
+    {
+      "palavra": "2003,",
+      "inicio": 47.81,
+      "fim": 48.518
+    },
+    {
+      "palavra": "a",
+      "inicio": 48.623,
+      "fim": 48.669
+    },
+    {
+      "palavra": "loja",
+      "inicio": 48.739,
+      "fim": 48.983
+    },
+    {
+      "palavra": "foi",
+      "inicio": 49.029,
+      "fim": 49.145
+    },
+    {
+      "palavra": "lançada",
+      "inicio": 49.18,
+      "fim": 49.633
+    },
+    {
+      "palavra": "e",
+      "inicio": 49.656,
+      "fim": 49.679
+    },
+    {
+      "palavra": "vendeu",
+      "inicio": 49.714,
+      "fim": 50.051
+    },
+    {
+      "palavra": "1",
+      "inicio": 50.179,
+      "fim": 50.306
+    },
+    {
+      "palavra": "milhão",
+      "inicio": 50.376,
+      "fim": 50.701
+    },
+    {
+      "palavra": "de",
+      "inicio": 50.736,
+      "fim": 50.794
+    },
+    {
+      "palavra": "músicas",
+      "inicio": 50.864,
+      "fim": 51.282
+    },
+    {
+      "palavra": "na",
+      "inicio": 51.328,
+      "fim": 51.398
+    },
+    {
+      "palavra": "primeira",
+      "inicio": 51.444,
+      "fim": 51.851
+    },
+    {
+      "palavra": "semana.",
+      "inicio": 51.897,
+      "fim": 52.489
+    },
+    {
+      "palavra": "Comenta",
+      "inicio": 52.512,
+      "fim": 52.977
+    },
+    {
+      "palavra": "que",
+      "inicio": 53.012,
+      "fim": 53.081
+    },
+    {
+      "palavra": "eu",
+      "inicio": 53.104,
+      "fim": 53.151
+    },
+    {
+      "palavra": "te",
+      "inicio": 53.197,
+      "fim": 53.267
+    },
+    {
+      "palavra": "conto",
+      "inicio": 53.313,
+      "fim": 53.534
+    },
+    {
+      "palavra": "a",
+      "inicio": 53.557,
+      "fim": 53.58
+    },
+    {
+      "palavra": "resposta",
+      "inicio": 53.615,
+      "fim": 54.114
+    },
+    {
+      "palavra": "no",
+      "inicio": 54.161,
+      "fim": 54.242
+    },
+    {
+      "palavra": "direct.",
+      "inicio": 54.289,
+      "fim": 55.032
+    }
+  ]
+}
