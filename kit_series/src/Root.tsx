@@ -34,12 +34,17 @@ import {QUADROS_HABIBS_P2} from "./cenasHabibsP2";
 import {AnonimaApple, AnonimaAppleTT, FPS_APPLE, TOTAL_APPLE} from "./VideoApple";
 import {QUADROS_APPLE} from "./cenasApple";
 import {CapaAnonimaApple, CapaAnonimaAppleGrade} from "./CapasApple";
-import {CapaParte2Toyota, CapaParte2Gatorade, CapaParte2Haagen, CapaParte2Habibs, CapaParte2Apple, CapaParte2Localiza} from "./CapasParte2";
+import {CapaParte2Toyota, CapaParte2Gatorade, CapaParte2Haagen, CapaParte2Habibs, CapaParte2Apple, CapaParte2Localiza, CapaParte2Itunes} from "./CapasParte2";
 import {AnonimaLocaliza, AnonimaLocalizaTT, FPS_LOCALIZA, TOTAL_LOCALIZA} from "./VideoLocaliza";
 import {QUADROS_LOCALIZA} from "./cenasLocaliza";
 import {CapaAnonimaLocaliza, CapaAnonimaLocalizaGrade} from "./CapasLocaliza";
 import {Parte2Localiza, FPS_LOCALIZA_P2, TOTAL_LOCALIZA_P2} from "./VideoLocalizaP2";
 import {QUADROS_LOCALIZA_P2} from "./cenasLocalizaP2";
+import {AnonimaItunes, AnonimaItunesTT, FPS_ITUNES, TOTAL_ITUNES} from "./VideoItunes";
+import {QUADROS_ITUNES} from "./cenasItunes";
+import {CapaAnonimaItunes, CapaAnonimaItunesGrade} from "./CapasItunes";
+import {Parte2Itunes, FPS_ITUNES_P2, TOTAL_ITUNES_P2} from "./VideoItunesP2";
+import {QUADROS_ITUNES_P2} from "./cenasItunesP2";
 import {Parte2Apple, FPS_APPLE_P2, TOTAL_APPLE_P2} from "./VideoAppleP2";
 import {QUADROS_APPLE_P2} from "./cenasAppleP2";
 import {Parte2Haagen, FPS_HAAGEN_P2, TOTAL_HAAGEN_P2} from "./VideoHaagenP2";
@@ -112,6 +117,18 @@ export const RemotionRoot: React.FC = () => {
 			<Composition id="Parte2Localiza" component={Parte2Localiza} durationInFrames={TOTAL_LOCALIZA_P2} fps={FPS_LOCALIZA_P2} {...dim} />
 			{QUADROS_LOCALIZA_P2.map((q) => (
 				<Still key={q.n} id={`Localiza2Q${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
+			))}
+			<Composition id="AnonimaItunes" component={AnonimaItunes} durationInFrames={TOTAL_ITUNES} fps={FPS_ITUNES} {...dim} />
+			<Composition id="AnonimaItunesTT" component={AnonimaItunesTT} durationInFrames={TOTAL_ITUNES} fps={FPS_ITUNES} {...dim} />
+			<Still id="CapaAnonimaItunes" component={CapaAnonimaItunes} {...dim} />
+			<Still id="CapaAnonimaItunesGrade" component={CapaAnonimaItunesGrade} width={W} height={1350} />
+			{QUADROS_ITUNES.map((q) => (
+				<Still key={q.n} id={`ItunesQ${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
+			))}
+			<Still id="CapaParte2Itunes" component={CapaParte2Itunes} {...dim} />
+			<Composition id="Parte2Itunes" component={Parte2Itunes} durationInFrames={TOTAL_ITUNES_P2} fps={FPS_ITUNES_P2} {...dim} />
+			{QUADROS_ITUNES_P2.map((q) => (
+				<Still key={q.n} id={`Itunes2Q${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
 			))}
 			<Composition id="Parte2Apple" component={Parte2Apple} durationInFrames={TOTAL_APPLE_P2} fps={FPS_APPLE_P2} {...dim} />
 			{QUADROS_APPLE_P2.map((q) => (

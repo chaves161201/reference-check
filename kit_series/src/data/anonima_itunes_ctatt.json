@@ -1,0 +1,70 @@
+{
+  "duracao": 3.994,
+  "palavras": [
+    {
+      "palavra": "Comenta",
+      "inicio": 0,
+      "fim": 0.441
+    },
+    {
+      "palavra": "qual",
+      "inicio": 0.488,
+      "fim": 0.627
+    },
+    {
+      "palavra": "empresa",
+      "inicio": 0.662,
+      "fim": 1.033
+    },
+    {
+      "palavra": "você",
+      "inicio": 1.068,
+      "fim": 1.265
+    },
+    {
+      "palavra": "acha",
+      "inicio": 1.312,
+      "fim": 1.509
+    },
+    {
+      "palavra": "que",
+      "inicio": 1.556,
+      "fim": 1.683
+    },
+    {
+      "palavra": "é.",
+      "inicio": 1.718,
+      "fim": 1.95
+    },
+    {
+      "palavra": "A",
+      "inicio": 2.032,
+      "fim": 2.101
+    },
+    {
+      "palavra": "resposta",
+      "inicio": 2.183,
+      "fim": 2.67
+    },
+    {
+      "palavra": "está",
+      "inicio": 2.694,
+      "fim": 2.844
+    },
+    {
+      "palavra": "na",
+      "inicio": 2.891,
+      "fim": 2.961
+    },
+    {
+      "palavra": "Parte",
+      "inicio": 3.007,
+      "fim": 3.297
+    },
+    {
+      "palavra": "2.",
+      "inicio": 3.39,
+      "fim": 3.994
+    }
+  ]
+}
