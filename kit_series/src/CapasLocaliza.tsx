@@ -11,7 +11,7 @@ export const CapaAnonimaLocaliza: React.FC = () => (
 			<circle cx={540} cy={820} r={470} fill="#D9F0FF" />
 		</Bg>
 		<CapaFundoLocaliza />
-		<Pista linhas={["Virou a", "maior locadora"]} />
+		<Pista linhas={["Office-boy criou", "a maior locadora"]} />
 		<FaixaGancho />
 		<Rodape />
 	</Palco>

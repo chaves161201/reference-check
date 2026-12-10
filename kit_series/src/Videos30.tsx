@@ -24,9 +24,9 @@ export const AnonimaItunes30 = criarVideo({
 export const AnonimaLocaliza30 = criarVideo({
 	voz: vozLocaliza,
 	mp3: "voz/anonima_localiza_30.mp3",
-	quadros: so(QUADROS_LOCALIZA, [1, 4, 6, 9, 10, 12, 13]),
-	palavrasPorFrase: [7, 22, 13, 13, 11, 9],
-	destaque: [["dessa", "empresa"], ["office-boy", "negócio"], ["1973", "petróleo"], ["aluguel", "24"], ["500", "carros"], ["comenta"]],
+	quadros: so(QUADROS_LOCALIZA, [1, 4, 6, 8, 9, 10, 12, 13]),
+	palavrasPorFrase: [7, 22, 14, 7, 12, 11, 9],
+	destaque: [["dessa", "empresa"], ["office-boy", "negócio"], ["1973", "petróleo"], ["24", "dia"], ["aluguel", "hora"], ["500", "carros"], ["comenta"]],
 	total: 30,
 	card: 3,
 });

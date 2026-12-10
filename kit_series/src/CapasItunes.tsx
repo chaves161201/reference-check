@@ -11,7 +11,7 @@ export const CapaAnonimaItunes: React.FC = () => (
 			<circle cx={540} cy={900} r={470} fill="#FFE98A" />
 		</Bg>
 		<CapaFundoItunes />
-		<Pista linhas={["A crise", "da música"]} />
+		<Pista linhas={["Ela revolucionou", "a música"]} />
 		<FaixaGancho />
 		<Rodape />
 	</Palco>

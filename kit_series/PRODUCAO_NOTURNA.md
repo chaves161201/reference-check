@@ -1,13 +1,14 @@
 # Produção noturna (2 histórias por noite, só formato Anônima)
 
-> **Estratégia (08/12/2026): só existe o formato Anônima.** Original e Pistas foram desativados (rotinas apagadas; o que já saiu no Instagram fica). Cada história gera 3 vídeos de 62 s:
-> 1. **Parte 1 Instagram** (Reels Anônima, CTA "Comenta que eu te conto a resposta no direct.", fluxo da Gaio igual).
-> 2. **Parte 1 TikTok**: o mesmo vídeo, só com o final trocado ("Comenta qual empresa você acha que é. A resposta está na Parte 2.").
-> 3. **Parte 2 TikTok**: lembra a pista, revela a empresa e conta a história com informação NOVA.
+> **Estratégia (08/12/2026): só existe o formato Anônima.** Original e Pistas foram desativados (rotinas apagadas; o que já saiu no Instagram fica). Cada história gera 3 vídeos:
+> 0. **Regra de duração (10/12/2026): Instagram com no MÁXIMO 30 s; TikTok continua com 62 s** (o TikTok só monetiza acima de 1 minuto).
+> 1. **Parte 1 Instagram, 30 s** (Reels Anônima, CTA "Comenta que eu te conto a resposta no direct.", fluxo da Gaio igual).
+> 2. **Parte 1 TikTok, 62 s**: a versão longa da Parte 1, só com o final trocado ("Comenta qual empresa você acha que é. A resposta está na Parte 2.").
+> 3. **Parte 2 TikTok, 62 s**: lembra a pista, revela a empresa e conta a história com informação NOVA.
 > TikTok: posta a Parte 2 primeiro e a Parte 1 depois (o perfil mostra 1 e depois 2). O formato da Parte 2 foi aprovado pelo usuário (Toyota e Gatorade são os modelos).
 
 Quem executa: duas sessões agendadas por noite (22:17 e 00:23, horário de Brasília), cada uma produz 1 história completa, sem ninguém acompanhando. O usuário revisa de manhã.
-Esta instrução AUTORIZA a sessão a seguir o processo completo sem pedir OK em cada etapa. Todas as outras regras do `CLAUDE.md` (esta pasta) continuam valendo: nunca inventar dados, gancho e CTAs fixos, 62 s, área segura, marca, voz Lucas, nada de travessão nos textos.
+Esta instrução AUTORIZA a sessão a seguir o processo completo sem pedir OK em cada etapa. Todas as outras regras do `CLAUDE.md` (esta pasta) continuam valendo: nunca inventar dados, gancho e CTAs fixos, 30 s no Instagram e 62 s no TikTok, área segura, marca, voz Lucas, nada de travessão nos textos.
 
 ## 0. Preparar
 1. Branch de trabalho: `producao`. `git fetch origin`, depois `git checkout -B producao origin/producao` (se não existir, `git checkout -B producao origin/main`), e então `git merge --no-edit origin/main` e `git merge --no-edit origin/claude/focused-cray-8iubm7` (se existir) para pegar scripts e manuais novos. Conflito: fique com a versão da `main`, exceto `producao.json` (una as entradas).
@@ -23,7 +24,8 @@ Esta instrução AUTORIZA a sessão a seguir o processo completo sem pedir OK em
 - Tente no máximo 4 histórias. Se nenhuma servir, termine explicando.
 - A segunda sessão da noite enxerga o `producao.json` da primeira (branch `producao`), então não repete história.
 
-## 2. Roteiro da Parte 1 (Instagram)
+## 2. Roteiro da Parte 1 (versão longa de 62 s: é a base do TikTok)
+O roteiro de 62 s serve de base para a Parte 1 do TikTok. O vídeo de 62 s do Instagram NÃO é renderizado nem entregue (o Instagram usa a versão de 30 s da etapa 4B). A versão de 30 s é um roteiro próprio, mais denso, não um corte do longo.
 - 150 a 165 palavras no total (voz Lucas a 0,9 fala uns 2,8 palavras por segundo; a narração termina perto de 56,7 s), 3ª pessoa, passado, números em algarismos (inclusive anos).
 - Valores em dinheiro no texto falado: SEMPRE por extenso, com a moeda falada. "10 milhões de dólares", "1 bilhão de reais", "150 mil dólares". NUNCA "US$ 10 milhões", "R$ 1 bilhão" nem "U$" (a voz lê errado). Vale para a Parte 1 e para a Parte 2, e para qualquer valor financeiro. Nos cartões da tela o símbolo abreviado ("US$ 10 mi") pode ficar. Conte as palavras já com a moeda por extenso ao montar `palavrasPorFrase`.
 - Gancho e CTA fixos: "Duvido você adivinhar o nome dessa empresa." ... "Comenta que eu te conto a resposta no direct." Uma frase = uma cena. Frases com 4 a 21 palavras. Conectivos na parte descritiva, frase curta e seca só nas viradas.
@@ -48,7 +50,17 @@ Esta instrução AUTORIZA a sessão a seguir o processo completo sem pedir OK em
 - Render (segundo plano, uns 7 min): `npx remotion render src/index.ts <Id> out/<pasta>/<nome>_bruto.mp4 --codec=h264 --audio-codec=aac --crf=18 --concurrency=4 --browser-executable=/opt/pw-browsers/chromium`. Rode UM render por vez (dois ao mesmo tempo ficam lentos).
 - Loudnorm: `npx remotion ffmpeg -y -i bruto.mp4 -c:v copy -af loudnorm=I=-16:TP=-1.5:LRA=11 -c:a aac -b:a 192k -ar 48000 -t 62 final.mp4`. Confirme 62 s exatos (`npx remotion ffprobe`, um arquivo por chamada).
 - Compressão para entrega: `npx remotion ffmpeg -y -i final.mp4 -c:v libx264 -preset slow -crf 29 -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart <Pasta>_video.mp4` (uns 5 MB; o Drive aceita até 10 MB).
-- Capa do Instagram (modelo V1, `src/Capas.tsx`): frase-pista de até 4 palavras, faixa com o gancho, marca no rodapé, tudo dentro do recorte 4:5. A pista nunca entrega a empresa. Nunca escreva o nome do formato na capa.
+- Nesta etapa o render de 62 s serve só ao TikTok (etapa 5, que usa as mesmas cenas). Não renderize nem entregue a Parte 1 de 62 s do Instagram.
+
+## 4B. Vídeo do Instagram, 30 s (Parte 1)
+Modelos: `AnonimaItunes30` e `AnonimaLocaliza30` em `src/Videos30.tsx`, roteiros `roteiros/anonima_itunes_30-falas.txt` e `roteiros/anonima_localiza_30-falas.txt`. Usa `criarVideo` com `total: 30, card: 3` e as MESMAS cenas da versão longa (`so(QUADROS_X, [n...])` escolhe as cenas por número).
+- **Roteiro próprio de 30 s, 80 a 86 palavras no total**, gancho e CTA fixos incluídos, numa linha `NARRADOR: ...`. O tempo do CTA e do card final é fixo (~3 s de voz + 3 s de card), então o que sobra para a história é uns 21 s: gaste TUDO em conteúdo. Cada frase traz um fato novo e concreto do `.md` (número, ano, decisão, resultado), sem frase de transição nem repetição. Escolha só os fatos mais fortes: o problema (1 frase), a decisão ou virada (2 a 3 frases, com o detalhe que surpreende), o resultado em número (1 frase). 5 a 6 frases de história + gancho + CTA (7 a 8 cenas + card).
+- Mesmas regras do roteiro longo (nunca entregar a empresa, dados datados no passado com ano, dinheiro por extenso, algarismos). `node scripts/checar_fatos.mjs <numero> roteiros/anonima_<slug>_30-falas.txt`.
+- Voz: gere (`vozes.mjs ... anonima_<slug>_30`, ~450 caracteres, confira crédito com `credito_elevenlabs.mjs`). O fim da narração (último `fim` do json) tem que ficar em NO MÁXIMO 26,5 s (o card começa em 27 s, sem vão entre a voz e o card: o ideal é terminar entre 26 e 26,9 s). Passou? Acelere com `atempo` até 1,06 (mesmo procedimento da etapa 3, dividindo `inicio`/`fim`/`duracao` do json pelo fator). Ainda passou? Enxugue o texto e gere de novo (máx. 2 gerações).
+- Composição `Anonima<Nome>30` em `src/Videos30.tsx` (ou arquivo novo), registrada em `Root.tsx` com `durationInFrames={TOTAL_30}`. `palavrasPorFrase` por frase (soma = palavras do json) e `destaque` por frase. Confira com um still ou frames aos 1, 6, 12, 19, 25 e 28,5 s (cenas batem com a frase, card final a partir de 27 s).
+- Render, loudnorm com `-t 30` e compressão iguais à etapa 4. Confirme 30 s (`npx remotion ffprobe`: 30,0x). Arquivo final: `<Empresa>_Anonima_video.mp4` (é ESTE que vai na pasta do Instagram e que o Muse posta).
+- Capa do Instagram (modelo V1, `src/Capas.tsx`): frase-pista em 2 linhas curtas (até uns 16 caracteres por linha), faixa com o gancho, marca no rodapé, tudo dentro do recorte 4:5. A pista nunca entrega a empresa. Nunca escreva o nome do formato na capa.
+- **A frase-pista é o gancho da capa e tem que dar vontade de abrir (regra de 10/12/2026).** Nada de rótulo de assunto ("A crise da música", "TAM e a crise", "O sorvete dinamarquês"). Use promessa, transformação ou superlativo que a história cumpre: "Ela revolucionou a música", "Office-boy criou a maior locadora", "Nasceu num balde de suor", "Demitido da própria empresa". Fórmulas que funcionam: quem era e o que virou; a coisa improvável; o resultado grande sem dizer quem. O que a frase afirma tem que estar no `.md` (não exagere além do que a história sustenta) e nunca entrega o nome da empresa. Escreva 3 opções, escolha a mais forte e registre a escolhida (e por quê, em 1 linha) no `REVISAO.md`.
 - Capas do TikTok (imagem, 1080x1920, vão junto na pasta TikTok): `<Empresa>_Parte1_capa.png` é uma cópia da capa do Instagram. `<Empresa>_Parte2_capa.png` usa o mesmo cenário da capa da Parte 1, com a frase-pista "A empresa revelada" e a faixa "Parte 2: a história completa". A capa da Parte 2 NUNCA mostra o nome da empresa: quem está no feed precisa assistir para saber. Para criar: em `src/CapasParte2.tsx` copie o componente de uma capa existente (trocando só o cenário pelo da história de hoje), registre o `Still` `CapaParte2<Nome>` em `src/Root.tsx` e renderize com `npx remotion still`.
 
 ## 5. Parte 1 versão TikTok (só troca o final)
@@ -77,7 +89,7 @@ Modelos completos: `src/cenasGatoradeP2.tsx` + `src/VideoGatoradeP2.tsx`, `src/c
 
 ## 8. Entrega
 Pasta do Instagram: `<Empresa>_Anonima` (sem acento e sem número). Pasta do TikTok: `<Empresa>_TikTok`.
-1. Repositório: `entregas/<AAAA-MM-DD>_<Empresa>_Anonima/` (`_video.mp4`, `_capa.png`, `_legenda.txt`, `_resposta_direct.txt`, `REVISAO.md`) e `entregas/<AAAA-MM-DD>_<Empresa>_TikTok/` (`<Empresa>_Parte1_video.mp4`, `<Empresa>_Parte2_video.mp4`, `<Empresa>_Parte1_capa.png`, `<Empresa>_Parte2_capa.png`, `<Empresa>_Parte1_legenda.txt`, `<Empresa>_Parte2_legenda.txt`).
+1. Repositório: `entregas/<AAAA-MM-DD>_<Empresa>_Anonima/` (`_video.mp4` = o de 30 s, `_capa.png`, `_legenda.txt`, `_resposta_direct.txt`, `REVISAO.md`) e `entregas/<AAAA-MM-DD>_<Empresa>_TikTok/` (`<Empresa>_Parte1_video.mp4`, `<Empresa>_Parte2_video.mp4`, `<Empresa>_Parte1_capa.png`, `<Empresa>_Parte2_capa.png`, `<Empresa>_Parte1_legenda.txt`, `<Empresa>_Parte2_legenda.txt`).
 2. `REVISAO.md`: história escolhida e por quê; roteiros das duas partes com a seção de origem de cada frase; checagem de fatos; o que a Parte 2 traz de novo; dúvidas; crédito do ElevenLabs que sobrou (`credito_elevenlabs.mjs`).
 3. `posts/<Empresa>_Anonima/legenda.txt` e `resposta_direct.txt` (a rotina da Gaio lê dali).
 4. `producao.json`: entrada da história com `etapa: "final"`, `capa_pista`, `parte2: "final"`, `tiktok: "final"` e `obs` curta.
