@@ -22,7 +22,7 @@ Dentro de `Aprovados/Instagram`, cada publicação é uma subpasta chamada `<Emp
 
 ## 3. Arquivos de cada pasta
 Anonima e Original (Reels):
-- `<Empresa>_<Formato>_video.mp4`: o vídeo, 1080x1920, 62 segundos.
+- `<Empresa>_<Formato>_video.mp4`: o vídeo, 1080x1920, até 30 segundos (Instagram).
 - `<Empresa>_<Formato>_capa.png`: use como capa do Reels.
 - `<Empresa>_<Formato>_legenda.txt`: o texto do post.
 - `<Empresa>_<Formato>_resposta_direct.txt`: só existe na Anonima. Não é para você usar (seção 6).
