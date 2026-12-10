@@ -9,6 +9,7 @@ import type {Quadro} from "./Storyboard";
 // destaque amarelo, 62 s exatos (voz a partir de 0,5 s, card final nos últimos 4,5 s).
 export const FPS_GEN = 30;
 export const TOTAL_GEN = 62 * FPS_GEN;
+export const TOTAL_30 = 30 * FPS_GEN; // versão curta do Instagram (teste de 10/12/2026)
 const LEAD = 0.5;
 const CARD = 4.5;
 const PRE = 0.1;
@@ -24,6 +25,8 @@ type Cfg = {
 	quadros: Quadro[];
 	palavrasPorFrase: number[];
 	destaque: string[][];
+	total?: number; // duração em segundos (padrão 62)
+	card?: number; // duração do card final em segundos (padrão 4,5)
 };
 
 const CenaAnimada: React.FC<{dur: number; children: React.ReactNode}> = ({dur, children}) => {
@@ -38,6 +41,8 @@ const CenaAnimada: React.FC<{dur: number; children: React.ReactNode}> = ({dur, c
 };
 
 export const criarVideo = (cfg: Cfg): React.FC => {
+	const TOTAL = cfg.total ?? 62;
+	const CARD_S = cfg.card ?? CARD;
 	const FRASES: Frase[] = (() => {
 		let i = 0;
 		return cfg.palavrasPorFrase.map((n, f) => {
@@ -53,7 +58,7 @@ export const criarVideo = (cfg: Cfg): React.FC => {
 			return {ini: ws[0].ini, fim: ws[ws.length - 1].fim, chunks: Array.from({length: nc}, (_, k) => ws.slice(k * tam, (k + 1) * tam))};
 		});
 	})();
-	const INICIOS = [0, ...FRASES.slice(1).map((f) => f.ini - PRE), 62 - CARD, 62];
+	const INICIOS = [0, ...FRASES.slice(1).map((f) => f.ini - PRE), TOTAL - CARD_S, TOTAL];
 
 	const Legenda: React.FC = () => {
 		useOswald();

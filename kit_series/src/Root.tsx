@@ -34,6 +34,7 @@ import {QUADROS_HABIBS_P2} from "./cenasHabibsP2";
 import {AnonimaApple, AnonimaAppleTT, FPS_APPLE, TOTAL_APPLE} from "./VideoApple";
 import {QUADROS_APPLE} from "./cenasApple";
 import {CapaAnonimaApple, CapaAnonimaAppleGrade} from "./CapasApple";
+import {AnonimaItunes30, AnonimaLocaliza30, FPS_30, TOTAL_30} from "./Videos30";
 import {CapaParte2Toyota, CapaParte2Gatorade, CapaParte2Haagen, CapaParte2Habibs, CapaParte2Apple, CapaParte2Localiza, CapaParte2Itunes} from "./CapasParte2";
 import {AnonimaLocaliza, AnonimaLocalizaTT, FPS_LOCALIZA, TOTAL_LOCALIZA} from "./VideoLocaliza";
 import {QUADROS_LOCALIZA} from "./cenasLocaliza";
@@ -87,6 +88,8 @@ export const RemotionRoot: React.FC = () => {
 			{QUADROS_GATORADE.map((q) => (
 				<Still key={q.n} id={`GatoradeQ${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
 			))}
+			<Composition id="AnonimaItunes30" component={AnonimaItunes30} durationInFrames={TOTAL_30} fps={FPS_30} {...dim} />
+			<Composition id="AnonimaLocaliza30" component={AnonimaLocaliza30} durationInFrames={TOTAL_30} fps={FPS_30} {...dim} />
 			<Composition id="AnonimaHabibs" component={AnonimaHabibs} durationInFrames={TOTAL_HABIBS} fps={FPS_HABIBS} {...dim} />
 			<Composition id="AnonimaHabibsTT" component={AnonimaHabibsTT} durationInFrames={TOTAL_HABIBS} fps={FPS_HABIBS} {...dim} />
 			<Still id="CapaAnonimaHabibs" component={CapaAnonimaHabibs} {...dim} />
