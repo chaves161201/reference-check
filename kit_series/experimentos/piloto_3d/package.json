@@ -1,0 +1,19 @@
+{
+ "name": "t3d",
+ "private": true,
+ "version": "1.0.0",
+ "dependencies": {
+  "@react-three/fiber": "9.1.2",
+  "@react-three/postprocessing": "3.0.4",
+  "@remotion/cli": "4.0.548",
+  "@remotion/three": "4.0.548",
+  "@types/react": "19.0.0",
+  "@types/three": "0.170.0",
+  "postprocessing": "6.36.7",
+  "react": "19.3.1",
+  "react-dom": "19.3.1",
+  "remotion": "4.0.548",
+  "three": "0.170.0",
+  "typescript": "5.7.3"
+ }
+}
