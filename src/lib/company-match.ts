@@ -2,6 +2,35 @@ import type { CompanyIdentifier } from "./linkedin-types";
 
 const MIN_NAME_LENGTH_FOR_MATCH = 8;
 
+/**
+ * Relaxed company matching: checks name/alias even when URNs differ.
+ * Use for functional fit matching, NOT for RN-001 security exclusion.
+ * The API can return different URNs for the same company in different profiles.
+ */
+export function isSameCompanyRelaxed(
+  a: CompanyIdentifier | null,
+  b: CompanyIdentifier | null,
+): boolean {
+  if (a === null || b === null) return false;
+
+  if (a.urn && b.urn && a.urn === b.urn) return true;
+
+  if (a.alias && b.alias && a.alias === b.alias) return true;
+
+  const nameA = normalizeCompanyName(a.name);
+  const nameB = normalizeCompanyName(b.name);
+
+  if (!nameA || !nameB) return false;
+  if (nameA === nameB) return true;
+  if (nameA.includes(nameB) || nameB.includes(nameA)) {
+    const shorterLen = Math.min(nameA.length, nameB.length);
+    const longerLen = Math.max(nameA.length, nameB.length);
+    if (shorterLen / longerLen >= 0.6) return true;
+  }
+
+  return false;
+}
+
 function normalizeCompanyName(name: string): string {
   return name
     .normalize("NFD")
@@ -22,7 +51,12 @@ export function isSameCompany(
 
   const bothUrns = Boolean(a.urn) && Boolean(b.urn);
   if (bothUrns) {
-    return a.urn === b.urn;
+    if (a.urn === b.urn) return true;
+    // URNs differ: check if names still match (API returns inconsistent URNs)
+    const na = normalizeCompanyName(a.name);
+    const nb = normalizeCompanyName(b.name);
+    if (na && nb && na === nb) return null;
+    return false;
   }
 
   if (a.alias && b.alias) {

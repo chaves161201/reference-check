@@ -1,328 +1,345 @@
 "use client";
 
-import { useState } from "react";
-import type {
-  RecommendedReference,
-  ReferenceSearchResponse,
-  CompanyGroupV2,
-} from "@/lib/types";
+import React, { useState } from "react";
+import type { V3Reference, ReferenceSearchResponseV3 } from "@/lib/types";
 
-interface Props {
-  results: CompanyGroupV2[];
-  meta?: ReferenceSearchResponse["meta"];
+interface PreviousCompanyMeta {
+  name: string;
+  urn: string;
+  candidatePeriod: string;
+  candidateRoles: string[];
 }
 
-function ChevronIcon({ open }: { open: boolean }) {
-  return (
-    <svg
-      width="16"
-      height="16"
-      viewBox="0 0 16 16"
-      fill="none"
-      className={`shrink-0 transition-transform duration-200 ${open ? "rotate-180" : ""}`}
-    >
-      <path
-        d="M4 6L8 10L12 6"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
+interface Props {
+  results: {
+    recommended: V3Reference[];
+    possible: V3Reference[];
+  };
+  excluded?: Array<{ name: string; reason: string }>;
+  pendingVerification?: Array<{ name: string; headline: string | null }>;
+  meta?: ReferenceSearchResponseV3["meta"];
+}
+
+interface CompanyGroup {
+  company: PreviousCompanyMeta | null;
+  recommended: V3Reference[];
+  possible: V3Reference[];
+  total: number;
+}
+
+const INITIALS_COLORS = [
+  "bg-blue-100 text-blue-700",
+  "bg-emerald-100 text-emerald-700",
+  "bg-violet-100 text-violet-700",
+  "bg-amber-100 text-amber-700",
+  "bg-rose-100 text-rose-700",
+  "bg-cyan-100 text-cyan-700",
+  "bg-orange-100 text-orange-700",
+  "bg-teal-100 text-teal-700",
+];
+
+function getInitials(name: string): string {
+  const parts = name.trim().split(/\s+/);
+  if (parts.length >= 2) return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+  return (parts[0]?.[0] || "?").toUpperCase();
+}
+
+function getInitialsColor(name: string): string {
+  let hash = 0;
+  for (let i = 0; i < name.length; i++) hash = name.charCodeAt(i) + ((hash << 5) - hash);
+  return INITIALS_COLORS[Math.abs(hash) % INITIALS_COLORS.length];
+}
+
+function groupByCompany(
+  refs: V3Reference[],
+  previousCompanies: PreviousCompanyMeta[],
+): CompanyGroup[] {
+  const companyMap = new Map<string, CompanyGroup>();
+
+  for (const company of previousCompanies) {
+    companyMap.set(company.urn, {
+      company,
+      recommended: [],
+      possible: [],
+      total: 0,
+    });
+  }
+
+  for (const ref of refs) {
+    if (!ref.companyUrn) continue;
+    const group = companyMap.get(ref.companyUrn);
+    if (!group) continue;
+
+    if (ref.group === "recommended") group.recommended.push(ref);
+    else group.possible.push(ref);
+    group.total++;
+  }
+
+  const groups: CompanyGroup[] = [];
+  for (const company of previousCompanies) {
+    const group = companyMap.get(company.urn);
+    if (group && group.total > 0) groups.push(group);
+  }
+
+  return groups;
 }
 
 function ExternalLinkIcon() {
   return (
-    <svg
-      width="11"
-      height="11"
-      viewBox="0 0 12 12"
-      fill="none"
-      className="inline-block ml-0.5 shrink-0 opacity-50"
-    >
-      <path
-        d="M4.5 2H2.5C1.95 2 1.5 2.45 1.5 3V9.5C1.5 10.05 1.95 10.5 2.5 10.5H9C9.55 10.5 10 10.05 10 9.5V7.5M7 2H10V5M10 2L5.5 6.5"
-        stroke="currentColor"
-        strokeWidth="1.2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
+    <svg width="11" height="11" viewBox="0 0 12 12" fill="none" className="inline-block ml-0.5 shrink-0 opacity-40">
+      <path d="M4.5 2H2.5C1.95 2 1.5 2.45 1.5 3V9.5C1.5 10.05 1.95 10.5 2.5 10.5H9C9.55 10.5 10 10.05 10 9.5V7.5M7 2H10V5M10 2L5.5 6.5" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
 
-function PersonCard({ ref: r }: { ref: RecommendedReference }) {
-  const [showDetail, setShowDetail] = useState(false);
-
-  const periodText = r.overlapMonths > 0 ? `${r.overlapMonths} meses juntos` : null;
-
+function ChevronIcon({ open }: { open: boolean }) {
   return (
-    <div className="py-4 first:pt-0 last:pb-0">
-      <div className="flex items-start justify-between gap-3">
-        <div className="min-w-0 flex-1">
-          <div className="flex items-baseline gap-2 flex-wrap">
-            {r.linkedinUrl ? (
-              <a
-                href={r.linkedinUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[13px] font-semibold text-stone-900 hover:text-blue-700 transition-colors"
-              >
-                {r.name}
-                <ExternalLinkIcon />
-              </a>
-            ) : (
-              <span className="text-[13px] font-semibold text-stone-900">
-                {r.name}
-              </span>
-            )}
-            <span className="text-xs text-stone-400">
-              {r.relationshipLabel}
-            </span>
-          </div>
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" className={`shrink-0 transition-transform duration-200 ${open ? "rotate-180" : ""}`}>
+      <path d="M4 6L8 10L12 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
 
-          <p className="mt-0.5 text-xs text-stone-500">
-            {r.role}
-            {periodText ? ` · ${periodText}` : ""}
-          </p>
+function ConfidenceDots({ group }: { group: "recommended" | "possible" }) {
+  const filled = group === "recommended" ? 3 : 2;
+  return (
+    <div className="flex items-center gap-0.5" title={group === "recommended" ? "Confianca alta" : "Confianca media"}>
+      {[1, 2, 3].map(i => (
+        <div
+          key={i}
+          className={`w-1.5 h-1.5 rounded-full ${
+            i <= filled
+              ? group === "recommended" ? "bg-emerald-500" : "bg-amber-400"
+              : "bg-stone-200"
+          }`}
+        />
+      ))}
+    </div>
+  );
+}
 
-          <p className="mt-2 text-[13px] text-stone-600 leading-relaxed">
-            {r.justification.whyFound}
-          </p>
+function PersonCard({ reference }: { reference: V3Reference }) {
+  return (
+    <div className="flex items-start gap-3 py-3.5 group">
+      <div className={`shrink-0 w-9 h-9 rounded-full flex items-center justify-center text-xs font-semibold ${getInitialsColor(reference.name)}`}>
+        {getInitials(reference.name)}
+      </div>
 
-          {hasExpandedContent(r) && (
+      <div className="min-w-0 flex-1 space-y-1">
+        <div className="flex items-center gap-2">
+          {reference.url ? (
+            <a
+              href={reference.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sm font-semibold text-stone-900 hover:text-blue-700 transition-colors"
+            >
+              {reference.name}
+              <ExternalLinkIcon />
+            </a>
+          ) : (
+            <span className="text-sm font-semibold text-stone-900">{reference.name}</span>
+          )}
+          <ConfidenceDots group={reference.group as "recommended" | "possible"} />
+        </div>
+
+        {reference.headline && (
+          <p className="text-xs text-stone-400 line-clamp-1">{reference.headline}</p>
+        )}
+
+        <p className="text-[13px] text-stone-600 leading-relaxed">
+          {reference.justification}
+          {reference.discoveryLinks && reference.discoveryLinks.length > 0 && (
             <>
-              <button
-                type="button"
-                onClick={() => setShowDetail(!showDetail)}
-                className="mt-1.5 text-xs text-stone-400 hover:text-stone-600 transition-colors"
-              >
-                {showDetail ? "Ocultar detalhes" : "Ver justificativa completa"}
-              </button>
-
-              {showDetail && <ExpandedDetail ref={r} />}
+              {" "}
+              {reference.discoveryLinks.map((link, i) => (
+                <React.Fragment key={i}>
+                  {i > 0 && <span className="text-stone-300"> · </span>}
+                  <a
+                    href={link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-blue-500 hover:text-blue-700 text-xs"
+                  >
+                    Ver post{reference.discoveryLinks.length > 1 ? ` ${i + 1}` : ""}
+                  </a>
+                </React.Fragment>
+              ))}
             </>
           )}
-        </div>
+        </p>
       </div>
     </div>
   );
 }
 
-function hasExpandedContent(r: RecommendedReference): boolean {
-  return (
-    r.justification.supportingSignals.length > 0 ||
-    r.justification.evidenceQuality.explicit.length > 0 ||
-    r.justification.evidenceQuality.inferred.length > 0 ||
-    r.justification.limitations.length > 0
-  );
-}
-
-function ExpandedDetail({ ref: r }: { ref: RecommendedReference }) {
-  return (
-    <div className="mt-3 space-y-3 border-t border-stone-100 pt-3">
-      {r.justification.supportingSignals.length > 0 && (
-        <div>
-          <h4 className="text-[11px] font-medium text-stone-400 uppercase tracking-wide mb-1.5">
-            Sinais de suporte
-          </h4>
-          <ul className="space-y-1">
-            {r.justification.supportingSignals.map((signal, idx) => (
-              <li key={idx} className="flex items-start gap-2 text-xs text-stone-500">
-                <span className={`mt-1 w-1 h-1 rounded-full shrink-0 ${
-                  signal.strength === "strong" ? "bg-stone-800" :
-                  signal.strength === "moderate" ? "bg-stone-400" : "bg-stone-300"
-                }`} />
-                <span>{signal.description}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-
-      {(r.justification.evidenceQuality.explicit.length > 0 ||
-        r.justification.evidenceQuality.inferred.length > 0) && (
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          {r.justification.evidenceQuality.explicit.length > 0 && (
-            <div>
-              <h4 className="text-[11px] font-medium text-stone-400 uppercase tracking-wide mb-1.5">
-                Evidências diretas
-              </h4>
-              <ul className="space-y-0.5">
-                {r.justification.evidenceQuality.explicit.map((item, idx) => (
-                  <li key={idx} className="text-[11px] text-stone-500 before:content-['·'] before:mr-1.5 before:text-stone-300">
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-          {r.justification.evidenceQuality.inferred.length > 0 && (
-            <div>
-              <h4 className="text-[11px] font-medium text-stone-400 uppercase tracking-wide mb-1.5">
-                Inferido
-              </h4>
-              <ul className="space-y-0.5">
-                {r.justification.evidenceQuality.inferred.map((item, idx) => (
-                  <li key={idx} className="text-[11px] text-stone-500 before:content-['·'] before:mr-1.5 before:text-stone-300">
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-        </div>
-      )}
-
-      {r.justification.limitations.length > 0 && (
-        <div>
-          <h4 className="text-[11px] font-medium text-stone-400 uppercase tracking-wide mb-1.5">
-            Limitações
-          </h4>
-          <ul className="space-y-0.5">
-            {r.justification.limitations.map((item, idx) => (
-              <li key={idx} className="text-[11px] text-stone-400 before:content-['·'] before:mr-1.5">
-                {item}
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-    </div>
-  );
-}
-
-function CompanyAccordion({ group, defaultOpen }: { group: CompanyGroupV2; defaultOpen: boolean }) {
+function CompanySection({
+  group,
+  defaultOpen,
+}: {
+  group: CompanyGroup;
+  defaultOpen: boolean;
+}) {
   const [open, setOpen] = useState(defaultOpen);
 
-  const allRefs = [...group.recommended, ...group.possible, ...group.other];
+  const recCount = group.recommended.length;
+  const posCount = group.possible.length;
 
   return (
-    <div>
+    <section className="rounded-2xl border border-stone-200 bg-white overflow-hidden shadow-sm">
       <button
         type="button"
         onClick={() => setOpen(!open)}
-        className="w-full flex items-center justify-between gap-3 py-3 text-left group"
+        className="w-full flex items-center justify-between gap-3 px-5 py-4 hover:bg-stone-50/50 transition-colors"
       >
-        <div className="min-w-0">
-          <h3 className="text-sm font-semibold text-stone-800 group-hover:text-stone-900 transition-colors">
-            {group.companyName}
-          </h3>
-          <p className="text-xs text-stone-400">
-            {group.candidateRole}
-            {group.candidatePeriod ? ` · ${group.candidatePeriod}` : ""}
-          </p>
+        <div className="text-left min-w-0">
+          <h2 className="text-sm font-semibold text-stone-800">
+            {group.company?.name || "Outras conexoes"}
+          </h2>
+          {group.company && (
+            <p className="text-xs text-stone-400 mt-0.5">
+              {group.company.candidateRoles[0]}
+              {group.company.candidatePeriod ? ` · ${group.company.candidatePeriod}` : ""}
+            </p>
+          )}
         </div>
-        <div className="flex items-center gap-2 shrink-0">
-          <span className="text-xs text-stone-400">
-            {allRefs.length} {allRefs.length === 1 ? "pessoa" : "pessoas"}
-          </span>
+        <div className="flex items-center gap-3 shrink-0">
+          <div className="flex items-center gap-1.5">
+            {recCount > 0 && (
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-700">
+                {recCount}
+              </span>
+            )}
+            {posCount > 0 && (
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-amber-50 text-amber-700">
+                {posCount}
+              </span>
+            )}
+          </div>
           <ChevronIcon open={open} />
         </div>
       </button>
 
       {open && (
-        <div className="divide-y divide-stone-100 pb-2">
-          {allRefs.map((ref) => (
-            <PersonCard key={ref.id} ref={ref} />
-          ))}
+        <div className="px-5 pb-4">
+          {group.recommended.length > 0 && (
+            <div>
+              <div className="flex items-center gap-2 mb-1 pt-1">
+                <div className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-emerald-600">
+                  Fale com essas pessoas
+                </span>
+              </div>
+              <div className="divide-y divide-stone-100">
+                {group.recommended.map(ref => (
+                  <PersonCard key={ref.id} reference={ref} />
+                ))}
+              </div>
+            </div>
+          )}
+
+          {group.possible.length > 0 && (
+            <div className={group.recommended.length > 0 ? "mt-4" : ""}>
+              <div className="flex items-center gap-2 mb-1 pt-1">
+                <div className="w-1.5 h-1.5 rounded-full bg-amber-400" />
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-amber-600">
+                  Tambem podem ser uteis
+                </span>
+              </div>
+              <div className="divide-y divide-stone-100">
+                {group.possible.map(ref => (
+                  <PersonCard key={ref.id} reference={ref} />
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       )}
+    </section>
+  );
+}
+
+function SummaryCard({ meta, total }: { meta: NonNullable<Props["meta"]>; total: number }) {
+  return (
+    <div className="rounded-2xl bg-white border border-stone-200 shadow-sm p-5">
+      <div className="flex items-start justify-between">
+        <div>
+          <h2 className="text-lg font-semibold text-stone-900">{meta.candidateName}</h2>
+          {meta.currentCompany && (
+            <p className="text-sm text-stone-400 mt-0.5">Empresa atual: {meta.currentCompany}</p>
+          )}
+        </div>
+        <div className="text-right">
+          <p className="text-2xl font-bold text-stone-900">{total}</p>
+          <p className="text-xs text-stone-400">
+            {total === 1 ? "referencia" : "referencias"}
+          </p>
+        </div>
+      </div>
+      <div className="flex items-center gap-4 mt-4 pt-3 border-t border-stone-100">
+        <div className="flex items-center gap-1.5 text-xs text-stone-400">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" className="text-stone-300">
+            <rect x="1" y="3" width="14" height="10" rx="2" stroke="currentColor" strokeWidth="1.3" />
+            <path d="M5 1V4M11 1V4" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+          </svg>
+          {meta.companiesSearched.length} empresa{meta.companiesSearched.length !== 1 ? "s" : ""}
+        </div>
+        <div className="flex items-center gap-1.5 text-xs text-stone-400">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" className="text-stone-300">
+            <circle cx="8" cy="8" r="6.5" stroke="currentColor" strokeWidth="1.3" />
+            <path d="M8 4.5V8L10.5 10" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+          </svg>
+          {(meta.timingMs / 1000).toFixed(1)}s
+        </div>
+        <div className="flex items-center gap-1.5 text-xs text-stone-400">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" className="text-stone-300">
+            <path d="M2 13L5.5 6L8.5 9L14 3" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+          {meta.totalCredits} creditos
+        </div>
+      </div>
     </div>
   );
 }
 
-export function ResultsList({ results, meta }: Props) {
-  const [othersOpen, setOthersOpen] = useState(false);
+export function ResultsList({
+  results,
+  meta,
+}: Props) {
+  const total = results.recommended.length + results.possible.length;
 
-  const recommended: CompanyGroupV2[] = [];
-  const others: RecommendedReference[] = [];
-
-  for (const group of results) {
-    const recRefs = [...group.recommended, ...group.possible];
-    const otherRefs = group.other;
-
-    if (recRefs.length > 0) {
-      recommended.push({
-        ...group,
-        recommended: recRefs,
-        possible: [],
-        other: [],
-      });
-    }
-
-    others.push(...otherRefs);
-  }
-
-  const totalRecommended = recommended.reduce((sum, g) => sum + g.recommended.length, 0);
-  const hasOthers = others.length > 0;
-  const hasResults = totalRecommended > 0 || hasOthers;
-
-  if (!hasResults) {
+  if (total === 0) {
     return (
-      <div className="mt-12 text-center">
-        <p className="text-sm font-medium text-stone-700">
-          Nenhuma referência encontrada
-        </p>
-        <p className="mt-1 text-sm text-stone-400">
-          Tente com outro perfil ou tipo de referência.
-        </p>
+      <div className="mt-16 text-center">
+        <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-stone-100 mb-4">
+          <svg width="20" height="20" viewBox="0 0 16 16" fill="none" className="text-stone-400">
+            <circle cx="7" cy="7" r="5.5" stroke="currentColor" strokeWidth="1.3" />
+            <path d="M11 11L14 14" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+          </svg>
+        </div>
+        <p className="text-sm font-medium text-stone-700">Nenhuma referencia encontrada</p>
+        <p className="mt-1 text-sm text-stone-400">Tente com outro perfil.</p>
       </div>
     );
   }
 
+  const previousCompanies: PreviousCompanyMeta[] = meta?.previousCompanies ?? [];
+  const allRefs = [...results.recommended, ...results.possible];
+  const companyGroups = groupByCompany(allRefs, previousCompanies);
+
   return (
-    <div className="mt-10 space-y-8">
-      {meta && (
-        <p className="text-sm text-stone-700">
-          {totalRecommended > 0
-            ? `${totalRecommended} referência${totalRecommended !== 1 ? "s" : ""} encontrada${totalRecommended !== 1 ? "s" : ""} para `
-            : "Resultados para "}
-          <span className="font-semibold text-stone-900">{meta.candidateName}</span>
-        </p>
-      )}
+    <div className="mt-8 space-y-4">
+      {meta && <SummaryCard meta={meta} total={total} />}
 
-      {totalRecommended > 0 && (
-        <section>
-          <h2 className="text-xs font-medium text-stone-400 uppercase tracking-wide mb-4">
-            Referências recomendadas
-          </h2>
-          <div className="divide-y divide-stone-200">
-            {recommended.map((group) => (
-              <CompanyAccordion key={group.companyUrn} group={group} defaultOpen={false} />
-            ))}
-          </div>
-        </section>
-      )}
-
-      {hasOthers && (
-        <section>
-          <button
-            type="button"
-            onClick={() => setOthersOpen(!othersOpen)}
-            className="w-full flex items-center justify-between gap-3 py-1 group"
-          >
-            <h2 className="text-xs font-medium text-stone-400 uppercase tracking-wide group-hover:text-stone-500 transition-colors">
-              Outras possíveis referências
-            </h2>
-            <div className="flex items-center gap-2">
-              <span className="text-xs text-stone-400">
-                {others.length} {others.length === 1 ? "pessoa" : "pessoas"}
-              </span>
-              <ChevronIcon open={othersOpen} />
-            </div>
-          </button>
-
-          {othersOpen && (
-            <div className="divide-y divide-stone-100 mt-2">
-              {others.map((ref) => (
-                <PersonCard key={ref.id} ref={ref} />
-              ))}
-            </div>
-          )}
-        </section>
-      )}
+      <div className="space-y-3">
+        {companyGroups.map((group, idx) => (
+          <CompanySection
+            key={group.company?.urn || "ungrouped"}
+            group={group}
+            defaultOpen={idx < 2}
+          />
+        ))}
+      </div>
     </div>
   );
 }

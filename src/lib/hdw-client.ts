@@ -1,6 +1,17 @@
 import type { HdwProfileResponse, HdwExperienceEntry, HdwUrn } from "./discovery";
+import { ProxyAgent, fetch as undiciFetch } from "undici";
+import * as fs from "fs";
 
 const HDW_BASE_URL = process.env.HDW_API_URL || "https://api.anysite.io";
+
+let proxyDispatcher: ProxyAgent | undefined;
+if (process.env.HTTPS_PROXY && process.env.NODE_ENV !== "test") {
+  const caPath = process.env.NODE_EXTRA_CA_CERTS;
+  proxyDispatcher = new ProxyAgent({
+    uri: process.env.HTTPS_PROXY,
+    requestTls: caPath ? { ca: fs.readFileSync(caPath) } : undefined,
+  });
+}
 
 export class HdwError extends Error {
   constructor(
@@ -13,17 +24,20 @@ export class HdwError extends Error {
   }
 }
 
-async function hdwPost<T>(path: string, body: Record<string, unknown>): Promise<T> {
+export async function hdwPost<T>(path: string, body: Record<string, unknown>): Promise<T> {
   const headers: Record<string, string> = {
     "Content-Type": "application/json",
-    "access-token": process.env.ANYSITE_API_KEY || "",
   };
+  if (process.env.ANYSITE_API_KEY) {
+    headers["access-token"] = process.env.ANYSITE_API_KEY;
+  }
 
-  const res = await fetch(`${HDW_BASE_URL}/api${path}`, {
-    method: "POST",
-    headers,
-    body: JSON.stringify(body),
-  });
+  const url = `${HDW_BASE_URL}/api${path}`;
+  const opts = { method: "POST" as const, headers, body: JSON.stringify(body) };
+
+  const res = proxyDispatcher
+    ? await undiciFetch(url, { ...opts, dispatcher: proxyDispatcher })
+    : await fetch(url, opts);
 
   if (!res.ok) {
     const text = await res.text().catch(() => "");
@@ -37,7 +51,17 @@ async function hdwPost<T>(path: string, body: Record<string, unknown>): Promise<
   return res.json() as Promise<T>;
 }
 
-function extractItems(data: unknown): HdwProfileResponse[] {
+export function extractItems(data: unknown): HdwProfileResponse[] {
+  if (Array.isArray(data)) return data;
+  if (data && typeof data === "object") {
+    const obj = data as Record<string, unknown>;
+    if (Array.isArray(obj.items)) return obj.items;
+    if (Array.isArray(obj.data)) return obj.data;
+  }
+  return [];
+}
+
+function extractGenericItems<T>(data: unknown): T[] {
   if (Array.isArray(data)) return data;
   if (data && typeof data === "object") {
     const obj = data as Record<string, unknown>;
@@ -129,6 +153,155 @@ function rankForEnrichment(items: HdwProfileResponse[]): HdwProfileResponse[] {
   });
   scored.sort((a, b) => b.priority - a.priority);
   return scored.map((s) => s.item);
+}
+
+// --- HDW post types ---
+
+export interface HdwPostMention {
+  name: string;
+  headline: string | null;
+  url: string | null;
+  urn: { type: string; value: string } | null;
+}
+
+export interface HdwPost {
+  urn: string | { type: string; value: string };
+  text: string;
+  created_at: string;
+  mentioned: HdwPostMention[];
+  comment_count: number;
+  reaction_count: number;
+  url: string;
+}
+
+export function normalizePostUrn(urn: string | { type: string; value: string }): string {
+  if (typeof urn === "string") return urn;
+  return `${urn.type}:${urn.value}`;
+}
+
+export interface HdwComment {
+  text: string;
+  created_at: string;
+  author: {
+    name: string;
+    headline: string | null;
+    url: string | null;
+    urn: { type: string; value: string } | null;
+  };
+}
+
+// --- New fetch methods for v3 pipeline ---
+
+export async function fetchProfileFull(
+  linkedinUrl: string,
+): Promise<HdwProfileResponse> {
+  const data = await hdwPost<unknown>("/linkedin/user", {
+    user: linkedinUrl,
+    with_experience: true,
+    with_education: false,
+    with_honors: false,
+    with_certificates: false,
+    with_languages: false,
+    with_patents: false,
+    with_skills: true,
+    with_description_and_top_skills: true,
+    with_profile_details: false,
+  });
+
+  const items = extractItems(data);
+  const profile = items[0] ?? (Array.isArray(data) ? undefined : (data as HdwProfileResponse));
+
+  if (!profile || typeof profile !== "object" || !("name" in profile)) {
+    throw new HdwError("Perfil não encontrado.", 404, "/linkedin/user");
+  }
+
+  return profile;
+}
+
+export async function fetchUserPosts(
+  urn: string,
+  count = 20,
+): Promise<HdwPost[]> {
+  const data = await hdwPost<unknown>("/linkedin/user/posts", {
+    urn,
+    count,
+  });
+  return extractGenericItems<HdwPost>(data);
+}
+
+export async function fetchPostComments(
+  postUrn: string,
+  count = 50,
+): Promise<HdwComment[]> {
+  const urn = postUrn.includes(":") ? postUrn : `activity:${postUrn}`;
+  const data = await hdwPost<unknown>("/linkedin/post/comments", {
+    urn,
+    count,
+  });
+  return extractGenericItems<HdwComment>(data);
+}
+
+export async function fetchEndorsers(
+  userIdentifier: string,
+): Promise<HdwProfileResponse[]> {
+  const data = await hdwPost<unknown>("/linkedin/user/endorsers", {
+    user: userIdentifier,
+  });
+  return extractItems(data);
+}
+
+export async function searchCurrentColleagues(
+  companyId: string,
+  functions: string[],
+  count = 50,
+): Promise<HdwProfileResponse[]> {
+  const data = await hdwPost<unknown>("/linkedin/search/sql/users", {
+    current_company_id: [companyId],
+    function: functions,
+    count,
+  });
+  return extractItems(data);
+}
+
+export async function searchCurrentLeadership(
+  companyId: string,
+  functions: string[],
+  seniorityMin = "head",
+  count = 50,
+): Promise<HdwProfileResponse[]> {
+  const data = await hdwPost<unknown>("/linkedin/search/sql/users", {
+    current_company_id: [companyId],
+    any_function: functions,
+    seniority_min: seniorityMin,
+    count,
+  });
+  return extractItems(data);
+}
+
+export async function searchAlumniByFunction(
+  companyId: string,
+  functions: string[],
+  count = 50,
+): Promise<HdwProfileResponse[]> {
+  const data = await hdwPost<unknown>("/linkedin/search/sql/users", {
+    past_company_id: [companyId],
+    function: functions,
+    count,
+  });
+  return extractItems(data);
+}
+
+export async function searchAlumniLeadership(
+  companyId: string,
+  seniorityMin = "head",
+  count = 50,
+): Promise<HdwProfileResponse[]> {
+  const data = await hdwPost<unknown>("/linkedin/search/sql/users", {
+    past_company_id: [companyId],
+    seniority_min: seniorityMin,
+    count,
+  });
+  return extractItems(data);
 }
 
 export async function searchByCompany(

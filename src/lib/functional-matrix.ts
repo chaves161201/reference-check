@@ -6,7 +6,9 @@ export const AREAS: Record<string, string[]> = {
     "sales", "vendas", "sdr", "bdr", "closer", "account executive", "ae",
     "comercial", "business development", "inside sales", "pre-sales",
     "pre-vendas", "sales engineering", "sales enablement", "channel sales",
-    "revenue operations", "revops",
+    "revenue operations", "revops", "novos negocios", "novos negócios",
+    "new business", "hunter", "farmer", "key account",
+    "executivo de contas", "representante de vendas",
   ],
   marketing: [
     "marketing", "growth", "content", "brand", "demand gen",
@@ -16,6 +18,7 @@ export const AREAS: Record<string, string[]> = {
   cs: [
     "customer success", "csm", "onboarding specialist", "renewal",
     "customer experience", "cx", "professional services",
+    "sucesso do cliente",
   ],
   product: [
     "product", "produto", "product manager", "product owner",
@@ -24,15 +27,15 @@ export const AREAS: Record<string, string[]> = {
   engineering: [
     "engineering", "engenharia", "developer", "dev", "software", "backend",
     "frontend", "fullstack", "sre", "devops", "infra", "platform",
-    "mobile", "qa", "test",
+    "mobile", "qa", "test", "desenvolvedor", "programador",
   ],
   design: [
     "design", "ux", "ui", "creative", "art director", "visual",
     "interaction", "ux research", "ux writing", "content design",
   ],
   operations: [
-    "operations", "operacoes", "project management", "pmo",
-    "process", "facilities", "it operations", "helpdesk",
+    "operations", "operacoes", "operações", "project management", "pmo",
+    "process", "facilities", "it operations", "helpdesk", "projetos",
   ],
   finance: [
     "finance", "financeiro", "contabilidade", "accounting", "controller",

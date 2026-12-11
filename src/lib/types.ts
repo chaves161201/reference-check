@@ -23,6 +23,58 @@ export interface CompanyGroupV2 {
   other: RecommendedReference[];
 }
 
+export interface ReferenceSearchResponseV3 {
+  success: boolean;
+  message: string;
+  data?: {
+    recommended: V3Reference[];
+    possible: V3Reference[];
+  };
+  excluded?: Array<{ name: string; reason: string }>;
+  pendingVerification?: Array<{ name: string; headline: string | null }>;
+  meta?: {
+    candidateName: string;
+    currentCompany: string | null;
+    companiesSearched: string[];
+    previousCompanies: Array<{ name: string; urn: string; alias?: string; candidatePeriod: string; candidateRoles: string[] }>;
+    totalCredits: number;
+    stageCredits: Record<string, number>;
+    volumetry: { classification: string; eligibleCount: number; threshold: number };
+    alumniSearchTriggered: boolean;
+    stats: {
+      totalDiscovered: number;
+      uniquePersons: number;
+      crossValidated: number;
+      excluded: number;
+      pending: number;
+      eligible: number;
+    };
+    timingMs: number;
+  };
+}
+
+export interface V3Reference {
+  id: string;
+  name: string;
+  url: string | null;
+  headline: string | null;
+  group: "recommended" | "possible" | "other";
+  discoveryTier: "interaction" | "org";
+  companyName: string | null;
+  companyUrn: string | null;
+  dimensions: {
+    potentialQuality: { value: number; level: string; factors: string[] };
+    evidenceStrength: { value: number; level: string; factors: string[] };
+    assessmentConfidence: { value: number; level: string; factors: string[] };
+  };
+  convergence: { level: string; points: number; reasoning: string };
+  crossValidated: boolean;
+  discoveryPaths: Array<{ stage: string; source: string; strength: string }>;
+  discoveryLinks: string[];
+  justification: string;
+  sortKey: number;
+}
+
 export interface ReferenceSearchResponse {
   success: boolean;
   message: string;
@@ -47,11 +99,15 @@ export type {
 
 export interface SearchFormState {
   url: string;
-  referenceType: ReferenceType;
   status: "idle" | "validating" | "processing" | "done" | "error";
   errorMessage?: string;
-  results?: CompanyGroupV2[];
-  meta?: ReferenceSearchResponse["meta"];
+  results?: {
+    recommended: V3Reference[];
+    possible: V3Reference[];
+  };
+  excluded?: Array<{ name: string; reason: string }>;
+  pendingVerification?: Array<{ name: string; headline: string | null }>;
+  meta?: ReferenceSearchResponseV3["meta"];
 }
 
 // Legacy types kept for backward compat with existing tests
