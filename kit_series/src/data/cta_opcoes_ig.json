@@ -1,0 +1,70 @@
+{
+  "duracao": 2.972,
+  "palavras": [
+    {
+      "palavra": "Comenta",
+      "inicio": 0,
+      "fim": 0.488
+    },
+    {
+      "palavra": "á,",
+      "inicio": 0.522,
+      "fim": 0.65
+    },
+    {
+      "palavra": "bê",
+      "inicio": 0.685,
+      "fim": 0.789
+    },
+    {
+      "palavra": "ou",
+      "inicio": 0.836,
+      "fim": 0.882
+    },
+    {
+      "palavra": "cê",
+      "inicio": 0.952,
+      "fim": 1.033
+    },
+    {
+      "palavra": "que",
+      "inicio": 1.103,
+      "fim": 1.173
+    },
+    {
+      "palavra": "eu",
+      "inicio": 1.196,
+      "fim": 1.242
+    },
+    {
+      "palavra": "te",
+      "inicio": 1.289,
+      "fim": 1.358
+    },
+    {
+      "palavra": "conto",
+      "inicio": 1.393,
+      "fim": 1.614
+    },
+    {
+      "palavra": "a",
+      "inicio": 1.637,
+      "fim": 1.66
+    },
+    {
+      "palavra": "resposta",
+      "inicio": 1.695,
+      "fim": 2.078
+    },
+    {
+      "palavra": "no",
+      "inicio": 2.113,
+      "fim": 2.183
+    },
+    {
+      "palavra": "direct.",
+      "inicio": 2.229,
+      "fim": 2.972
+    }
+  ]
+}

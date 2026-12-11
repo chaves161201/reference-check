@@ -1,8 +1,8 @@
 import React from "react";
 import {COR, FONTE, H, W} from "./base";
 import {Estrela, Legenda, Marca, Palco} from "./cenas";
-import {CardAnonima, Cartao, CtaDireto, Etq, com} from "./cenasKit";
-import {QUADROS_BARBIE, MAE} from "./cenasBarbie";
+import {CardAnonima, Cartao, Etq, com, comCtaOpcoes} from "./cenasKit";
+import {QUADROS_BARBIE} from "./cenasBarbie";
 import {Cabeca, Pessoa} from "./pessoasV2";
 import type {Quadro} from "./Storyboard";
 
@@ -11,12 +11,12 @@ import type {Quadro} from "./Storyboard";
 
 const N = COR.navy;
 const SW = 6;
-const PELE = "#F2C6A0";
+export const PELE = "#F2C6A0";
 const MAE_V = {pele: PELE, cabelo: "#4A2F1C", roupa: "#C9432E", detalhe: "#FFE135"};
 const MENINA_V = {pele: PELE, cabelo: "#2B1B17", roupa: "#FFE135", detalhe: "#E8553D"};
 const PAI_V = {pele: "#E0B088", cabelo: "#2B1B17", roupa: "#3B6EA5", detalhe: "#E8553D"};
 
-const Cena: React.FC<{fundo?: string; children: React.ReactNode}> = ({fundo = "#FFE9C7", children}) => (
+export const Cena: React.FC<{fundo?: string; children: React.ReactNode}> = ({fundo = "#FFE9C7", children}) => (
 	<Palco fundo={fundo}>
 		{children}
 		<Marca />
@@ -24,7 +24,7 @@ const Cena: React.FC<{fundo?: string; children: React.ReactNode}> = ({fundo = "#
 	</Palco>
 );
 
-const Svg: React.FC<{children: React.ReactNode}> = ({children}) => (
+export const Svg: React.FC<{children: React.ReactNode}> = ({children}) => (
 	<svg width={W} height={H} style={{position: "absolute", inset: 0}}>
 		{children}
 	</svg>
@@ -115,7 +115,7 @@ const MulherPensada: React.FC<{x: number; y: number; s?: number; roupa: string; 
 	</g>
 );
 
-const Nuvem: React.FC<{cx: number; cy: number; rx: number; ry: number; fundo?: string}> = ({cx, cy, rx, ry, fundo = "#fff"}) => (
+export const Nuvem: React.FC<{cx: number; cy: number; rx: number; ry: number; fundo?: string}> = ({cx, cy, rx, ry, fundo = "#fff"}) => (
 	<g>
 		{[
 			[-0.55, 0.1, 0.5],
@@ -131,7 +131,7 @@ const Nuvem: React.FC<{cx: number; cy: number; rx: number; ry: number; fundo?: s
 	</g>
 );
 
-const Pontos: React.FC<{de: [number, number]; para: [number, number]}> = ({de, para}) => (
+export const Pontos: React.FC<{de: [number, number]; para: [number, number]}> = ({de, para}) => (
 	<g fill="#fff" stroke={N} strokeWidth={SW - 1}>
 		<circle cx={de[0] + (para[0] - de[0]) * 0.15} cy={de[1] + (para[1] - de[1]) * 0.15} r={11} />
 		<circle cx={de[0] + (para[0] - de[0]) * 0.5} cy={de[1] + (para[1] - de[1]) * 0.5} r={17} />
@@ -704,11 +704,11 @@ const CenaGigante: React.FC = () => (
 	</Cena>
 );
 
-const CenaCtaV2: React.FC = () => <CtaDireto tipo="cliente" camisaCor={MAE.camisaCor} peleCor={MAE.peleCor} cabeloCor={MAE.cabeloCor} />;
+const CenaCtaV2: React.FC = () => null;
 
 const gancho = QUADROS_BARBIE[0].Cena;
 
-export const QUADROS_BARBIE_V2: Quadro[] = [
+const BASE_BARBIE_V2: Quadro[] = [
 	{n: 1, tempo: "0,5 s", titulo: "Gancho", texto: "Duvido você adivinhar o nome dessa empresa.", Cena: gancho},
 	{n: 2, tempo: "2,6 s", titulo: "Ideia engavetada", texto: "Uma ideia que o marido engavetou por ser cara demais.", Cena: com({antes: "O marido engavetou por ser ", destaque: "cara demais"}, CenaGavetaV2)},
 	{n: 3, tempo: "5,4 s", titulo: "1 bilhão", texto: "Hoje, mais de 1 bilhão de unidades vendidas.", Cena: com({antes: "Hoje, mais de ", destaque: "1 bilhão"}, CenaBilhao)},
@@ -726,3 +726,7 @@ export const QUADROS_BARBIE_V2: Quadro[] = [
 	{n: 15, tempo: "50,2 s", titulo: "CTA", texto: "Comenta que eu te conto a resposta no direct.", Cena: CenaCtaV2},
 	{n: 16, tempo: "53 s", titulo: "Card final", texto: "Chuta a Empresa, Você sabe qual é? (3 s)", Cena: CardAnonima},
 ];
+
+// 3 opções (regra de 11/12/2026): a certa + 2 bonecas famosas.
+export const OPCOES_BARBIE: [string, string, string] = ["Bratz", "Barbie", "Susi"];
+export const QUADROS_BARBIE_V2: Quadro[] = comCtaOpcoes(BASE_BARBIE_V2, OPCOES_BARBIE, "direct");

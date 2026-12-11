@@ -1,0 +1,60 @@
+{
+  "duracao": 3.39,
+  "palavras": [
+    {
+      "palavra": "Comenta",
+      "inicio": 0,
+      "fim": 0.511
+    },
+    {
+      "palavra": "á,",
+      "inicio": 0.546,
+      "fim": 0.639
+    },
+    {
+      "palavra": "bê",
+      "inicio": 0.685,
+      "fim": 0.859
+    },
+    {
+      "palavra": "ou",
+      "inicio": 0.882,
+      "fim": 0.929
+    },
+    {
+      "palavra": "cê.",
+      "inicio": 0.975,
+      "fim": 1.324
+    },
+    {
+      "palavra": "A",
+      "inicio": 1.486,
+      "fim": 1.567
+    },
+    {
+      "palavra": "resposta",
+      "inicio": 1.637,
+      "fim": 2.043
+    },
+    {
+      "palavra": "está",
+      "inicio": 2.067,
+      "fim": 2.218
+    },
+    {
+      "palavra": "na",
+      "inicio": 2.264,
+      "fim": 2.334
+    },
+    {
+      "palavra": "Parte",
+      "inicio": 2.38,
+      "fim": 2.612
+    },
+    {
+      "palavra": "2.",
+      "inicio": 2.705,
+      "fim": 3.39
+    }
+  ]
+}

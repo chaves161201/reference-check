@@ -1,8 +1,9 @@
-import React from "react";
+import React, {useContext} from "react";
+import {useCurrentFrame} from "remotion";
 import {COR, FONTE, H, W} from "./base";
 import {Personagem} from "./Personagem";
 import {IconeBalao} from "./Logo";
-import {LegendaCtx, LegendaTexto} from "./modo";
+import {LegendaCtx, LegendaTexto, ModoVideo} from "./modo";
 import {Marca, Palco, Pos} from "./cenas";
 import {Bg, Piso} from "./cenasHistoria";
 import type {Quadro} from "./Storyboard";
@@ -320,6 +321,124 @@ export const comCtaParte2 = (quadros: Quadro[], pers: PersProps & {tipo?: "fabri
 					{...q, texto: "Comenta qual empresa você acha que é.", Cena: () => <CtaParte2 {...pers} titulo="Comenta aí!" sub="qual empresa você acha que é?" seta={false} />},
 					{...q, titulo: "CTA2", texto: "A resposta está na Parte 2.", Cena: () => <CtaParte2 {...pers} />},
 				]
+			: [q],
+	);
+
+// CTA com 3 opções (regra de 11/12/2026): a empresa certa + 2 parecidas, em cartões A, B e C. Vale para o Instagram e para a Parte 1 do TikTok.
+// modo "direct": "Comenta A, B ou C que eu te conto a resposta no direct." | modo "parte2": só "Comenta A, B ou C." (a cena seguinte, CtaParte2, manda para a Parte 2).
+export const CtaOpcoes: React.FC<{opcoes: [string, string, string]; modo?: "direct" | "parte2"}> = ({opcoes, modo = "direct"}) => {
+	const video = useContext(ModoVideo);
+	const frame = useCurrentFrame();
+	const cores = [COR.amarelo, "#F4A6B8", COR.turquesa];
+	const letras = ["A", "B", "C"];
+	return (
+		<Palco fundo="#FFE9C7">
+			<Bg>
+				{Array.from({length: 14}).map((_, i) => {
+					const a = (i / 14) * Math.PI * 2;
+					return <path key={i} d={`M 540 900 L ${540 + Math.cos(a) * 1300} ${900 + Math.sin(a) * 1300} L ${540 + Math.cos(a + 0.13) * 1300} ${900 + Math.sin(a + 0.13) * 1300} Z`} fill="#FFD9A0" opacity={0.5} />;
+				})}
+			</Bg>
+			<div
+				style={{
+					position: "absolute",
+					left: 0,
+					right: 0,
+					top: 420,
+					textAlign: "center",
+					fontFamily: FONTE,
+					fontWeight: 700,
+					fontSize: 170,
+					lineHeight: 1,
+					color: COR.amarelo,
+					WebkitTextStroke: `16px ${COR.navy}`,
+					paintOrder: "stroke fill",
+					textShadow: `0 10px 0 ${COR.navy}`,
+					textTransform: "uppercase",
+				}}
+			>
+				Qual é?
+			</div>
+			{opcoes.map((nome, i) => {
+				const t = video ? Math.min(1, Math.max(0, (frame - 4 - i * 7) / 8)) : 1;
+				return (
+					<div
+						key={i}
+						style={{
+							position: "absolute",
+							left: 80,
+							top: 640 + i * 212,
+							width: 860,
+							height: 184,
+							boxSizing: "border-box",
+							background: cores[i],
+							border: `8px solid ${COR.navy}`,
+							borderRadius: 44,
+							display: "flex",
+							alignItems: "center",
+							gap: 30,
+							padding: "0 34px",
+							opacity: t,
+							transform: `translateX(${(1 - t) * 120}px) scale(${0.9 + 0.1 * t})`,
+							boxShadow: `0 10px 0 ${COR.navy}`,
+						}}
+					>
+						<div
+							style={{
+								flex: "0 0 auto",
+								width: 124,
+								height: 124,
+								borderRadius: 62,
+								background: COR.navy,
+								color: "#fff",
+								fontFamily: FONTE,
+								fontWeight: 700,
+								fontSize: 100,
+								lineHeight: "124px",
+								textAlign: "center",
+							}}
+						>
+							{letras[i]}
+						</div>
+						<div style={{fontFamily: FONTE, fontWeight: 700, color: COR.navy, textTransform: "uppercase", fontSize: nome.length > 13 ? 68 : 88, lineHeight: 1.05, letterSpacing: 1}}>{nome}</div>
+					</div>
+				);
+			})}
+			<div
+				style={{
+					position: "absolute",
+					left: 80,
+					top: 1290,
+					width: 860,
+					boxSizing: "border-box",
+					background: COR.navy,
+					borderRadius: 40,
+					padding: "18px 24px",
+					textAlign: "center",
+					fontFamily: FONTE,
+					fontWeight: 700,
+					color: "#fff",
+					textTransform: "uppercase",
+				}}
+			>
+				<div style={{fontSize: 76, lineHeight: 1.1, color: COR.amarelo}}>Comenta A, B ou C</div>
+				{modo === "direct" && <div style={{fontSize: 40, lineHeight: 1.2, fontWeight: 600}}>que eu te conto a resposta no direct</div>}
+			</div>
+			<Marca />
+		</Palco>
+	);
+};
+
+// Troca o CTA da Parte 1 pelo CTA com 3 opções. modo "direct" (Instagram): 1 cena. modo "parte2" (TikTok): opções + cena "Parte 2!".
+export const comCtaOpcoes = (quadros: Quadro[], opcoes: [string, string, string], modo: "direct" | "parte2" = "direct", pers: PersProps & {tipo?: "fabricante" | "cliente"} = {}): Quadro[] =>
+	quadros.flatMap((q) =>
+		q.titulo === "CTA"
+			? modo === "direct"
+				? [{...q, texto: "Comenta A, B ou C que eu te conto a resposta no direct.", Cena: () => <CtaOpcoes opcoes={opcoes} modo="direct" />}]
+				: [
+						{...q, texto: "Comenta A, B ou C.", Cena: () => <CtaOpcoes opcoes={opcoes} modo="parte2" />},
+						{...q, titulo: "CTA2", texto: "A resposta está na Parte 2.", Cena: () => <CtaParte2 {...pers} />},
+					]
 			: [q],
 	);
 
