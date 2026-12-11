@@ -9,6 +9,19 @@
   ],
   "producao": [
     {
+      "id": "80",
+      "empresa": "Leslie Wexner / Victoria's Secret",
+      "formatos": {
+        "anonima": {
+          "etapa": "final",
+          "capa_pista": "De falida a bilionária",
+          "parte2": "final",
+          "tiktok": "final",
+          "obs": "Produção noturna 2026-12-11 (2ª sessão). Entregue em entregas/2026-12-11_VictoriasSecret_Anonima/ (Parte 1 Instagram, 30 s) e entregas/2026-12-11_VictoriasSecret_TikTok/ (Parte 1 TikTok 62 s + Parte 2 62 s). Dado atual pesquisado na web (receita FY2025, US$ 6,55 bi, fonte SEC) usado na Parte 1 de 62s/TikTok e na resposta do direct, ver REVISAO.md. Crédito ElevenLabs: 141.884 -> 140.588 caracteres."
+        }
+      }
+    },
+    {
       "id": "94",
       "empresa": "Ruth Handler / Barbie / Mattel",
       "formatos": {
