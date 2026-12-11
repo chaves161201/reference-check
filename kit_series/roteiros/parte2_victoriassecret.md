@@ -12,11 +12,11 @@ Reels/TikTok 62 s. Aqui a empresa, o fundador e o estado da sede podem aparecer.
 | 6 | Ele não mudou o produto, mudou o que o produto significava. | 11 | Fato Surpresa (.md): "Ele não mudou o produto — mudou o que o produto significava." |
 | 7 | As clientes passaram a comprar peças pelo menos 10 vezes por ano. | 12 | Resultado (.md): "As clientes Victoria's Secret compram peças pelo menos dez vezes ao ano" (NOVO) |
 | 8 | A média do resto do setor de roupas íntimas era de apenas 2 vezes. | 14 | Resultado (.md): "enquanto a média do setor é duas vezes" (NOVO) |
-| 9 | Wexner resumiu a estratégia numa frase: as mulheres precisam de roupa de baixo, mas desejam lingerie, e ele preferia vender o que elas desejavam. | 24 | Citação Marcante (.md): "As mulheres precisam de roupa de baixo, mas desejam lingerie. Eu prefiro estar no negócio do que elas desejam do que estar naquele do que elas precisam." (NOVO, paráfrase para caber na fala) |
-| 10 | Foi esse detalhe, entender o desejo e não só a necessidade, que transformou seis lojas falidas num império de bilhões. | 20 | Lição/desfecho (síntese do Fato Surpresa e do Resultado) |
+| 9 | Wexner resumiu a estratégia numa frase: as mulheres precisam de roupa de baixo, mas desejam lingerie, e ele preferia estar no negócio do que elas desejam do que no negócio do que elas precisam. | 34 | Citação Marcante (.md): "As mulheres precisam de roupa de baixo, mas desejam lingerie. Eu prefiro estar no negócio do que elas desejam do que estar naquele do que elas precisam." (NOVO, quase literal) |
+| 10 | Foi esse detalhe, entender o desejo e não só a necessidade, que transformou seis lojas falidas num império de bilhões de dólares. | 22 | Lição/desfecho (síntese do Fato Surpresa e do Resultado) |
 | 11 | Salva e comenta: qual empresa você quer ver aqui? | 9 | CTA fixo (Parte 2) |
 
-Total: 141 palavras.
+Total: 153 palavras. (1ª geração de voz ficou em 49,4 s, abaixo do alvo de 55,5 s e fora do alcance do ajuste por atempo de ±8%; roteiro alongado com a citação quase literal e regerado, 2ª e última geração.)
 
 ## O que a Parte 2 traz de novo (não usado na Parte 1)
 - Nome da empresa (Victoria's Secret) e do empresário (Leslie Wexner).
