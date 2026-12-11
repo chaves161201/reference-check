@@ -38,6 +38,8 @@ import {AnonimaItunes30, AnonimaLocaliza30, AnonimaBarbie30, AnonimaVictoriasSec
 import {CapaParte2Toyota, CapaParte2Gatorade, CapaParte2Haagen, CapaParte2Habibs, CapaParte2Apple, CapaParte2Localiza, CapaParte2Itunes, CapaParte2Barbie, CapaParte2VictoriasSecret} from "./CapasParte2";
 import {AnonimaBarbie, AnonimaBarbieTT, FPS_BARBIE, TOTAL_BARBIE} from "./VideoBarbie";
 import {QUADROS_BARBIE} from "./cenasBarbie";
+import {AnonimaBarbieV2, FPS_BARBIE_V2, TOTAL_BARBIE_V2} from "./VideoBarbieV2";
+import {QUADROS_BARBIE_V2} from "./cenasBarbieV2";
 import {CapaAnonimaBarbie, CapaAnonimaBarbieGrade} from "./CapasBarbie";
 import {Parte2Barbie, FPS_BARBIE_P2, TOTAL_BARBIE_P2} from "./VideoBarbieP2";
 import {QUADROS_BARBIE_P2} from "./cenasBarbieP2";
@@ -146,6 +148,10 @@ export const RemotionRoot: React.FC = () => {
 			<Composition id="AnonimaBarbie" component={AnonimaBarbie} durationInFrames={TOTAL_BARBIE} fps={FPS_BARBIE} {...dim} />
 			<Composition id="AnonimaBarbieTT" component={AnonimaBarbieTT} durationInFrames={TOTAL_BARBIE} fps={FPS_BARBIE} {...dim} />
 			<Composition id="AnonimaBarbie30" component={AnonimaBarbie30} durationInFrames={TOTAL_30} fps={FPS_30} {...dim} />
+			<Composition id="AnonimaBarbieV2" component={AnonimaBarbieV2} durationInFrames={TOTAL_BARBIE_V2} fps={FPS_BARBIE_V2} {...dim} />
+			{QUADROS_BARBIE_V2.map((q) => (
+				<Still key={q.n} id={`BarbieV2Q${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
+			))}
 			<Still id="CapaAnonimaBarbie" component={CapaAnonimaBarbie} {...dim} />
 			<Still id="CapaAnonimaBarbieGrade" component={CapaAnonimaBarbieGrade} width={W} height={1350} />
 			{QUADROS_BARBIE.map((q) => (
