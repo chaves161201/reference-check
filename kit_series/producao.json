@@ -17,7 +17,13 @@
           "capa_pista": "De falida a bilionária",
           "parte2": "final",
           "tiktok": "final",
-          "obs": "Produção noturna 2026-12-11 (2ª sessão). Entregue em entregas/2026-12-11_VictoriasSecret_Anonima/ (Parte 1 Instagram, 30 s) e entregas/2026-12-11_VictoriasSecret_TikTok/ (Parte 1 TikTok 62 s + Parte 2 62 s). Dado atual pesquisado na web (receita FY2025, US$ 6,55 bi, fonte SEC) usado na Parte 1 de 62s/TikTok e na resposta do direct, ver REVISAO.md. Crédito ElevenLabs: 141.884 -> 140.588 caracteres."
+          "obs": "Produção noturna 2026-12-11 (2ª sessão). Entregue em entregas/2026-12-11_VictoriasSecret_Anonima/ (Parte 1 Instagram, 30 s) e entregas/2026-12-11_VictoriasSecret_TikTok/ (Parte 1 TikTok 62 s + Parte 2 62 s). Dado atual pesquisado na web (receita FY2025, US$ 6,55 bi, fonte SEC) usado na Parte 1 de 62s/TikTok e na resposta do direct, ver REVISAO.md. Crédito ElevenLabs: 141.884 -> 140.588 caracteres. | 11/12/2026: Instagram refeito (v2, 57,5 s, história com tensão, cenas específicas, 3 opções). TikTok Parte 1 e Parte 2 seguem a versão da noite.",
+          "opcoes": [
+            "Victoria's Secret",
+            "Hope",
+            "Duloren"
+          ],
+          "correta": "A"
         }
       }
     },
@@ -30,7 +36,13 @@
           "capa_pista": "Ela criou um império",
           "parte2": "final",
           "tiktok": "final",
-          "obs": "Produção noturna 2026-12-11. Entregue em entregas/2026-12-11_Barbie_Anonima/ (Parte 1 Instagram, 30 s) e entregas/2026-12-11_Barbie_TikTok/ (Parte 1 TikTok 62 s + Parte 2 62 s). Card final da Parte 2 usa o nome 'BARBIE' (ver REVISAO.md). Crédito ElevenLabs: 143.798 -> 141.884 caracteres."
+          "obs": "Produção noturna 2026-12-11. Entregue em entregas/2026-12-11_Barbie_Anonima/ (Parte 1 Instagram, 30 s) e entregas/2026-12-11_Barbie_TikTok/ (Parte 1 TikTok 62 s + Parte 2 62 s). Card final da Parte 2 usa o nome 'BARBIE' (ver REVISAO.md). Crédito ElevenLabs: 143.798 -> 141.884 caracteres. | 11/12/2026: Instagram refeito (v2, 56 s, história com tensão, cenas específicas, 3 opções). TikTok Parte 1 e Parte 2 seguem a versão da noite.",
+          "opcoes": [
+            "Bratz",
+            "Barbie",
+            "Susi"
+          ],
+          "correta": "B"
         }
       }
     },
