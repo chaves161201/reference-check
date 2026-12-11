@@ -1,5 +1,5 @@
 import React from "react";
-import {COR, FONTE, H, W} from "./base";
+import {COR, FONTE} from "./base";
 import {Personagem} from "./Personagem";
 import {Balao, Estrela, Legenda, Marca, Palco, Pos} from "./cenas";
 import {Bg, Piso} from "./cenasHistoria";
@@ -120,7 +120,7 @@ const CenaLojasFalidas: React.FC = () => (
 			<Piso y={1170} cor="#C9C9D6" linha="#B5B5C4" />
 		</Bg>
 		<Vitrines x={170} y={520} w={740} n={6} />
-		<Cartao x={720} y={760} w={320} topo="EM 1982" num="6" base="LOJAS FALIDAS" numFonte={150} baseFonte={34} />
+		<Cartao x={600} y={760} w={320} topo="EM 1982" num="6" base="LOJAS FALIDAS" numFonte={150} baseFonte={34} />
 		<Pos x={210} pesY={1180} largura={340}>
 			<Personagem tipo="fabricante" expr="pensando" largura={340} {...EMP} />
 		</Pos>
@@ -218,8 +218,8 @@ const CenaFaturamento92: React.FC = () => (
 		<Bg>
 			<circle cx={540} cy={860} r={440} fill="#F9C6D6" />
 		</Bg>
-		<Cartao x={120} y={600} w={840} topo="10 ANOS DEPOIS" num="US$ 1,8 BI" base="POR ANO" numFonte={120} baseFonte={38} />
-		<svg width={220} height={220} viewBox="0 0 120 120" style={{position: "absolute", left: 830, top: 520}}>
+		<Cartao x={120} y={600} w={700} topo="10 ANOS DEPOIS" num="US$ 1,8 BI" base="POR ANO" numFonte={120} baseFonte={38} />
+		<svg width={220} height={220} viewBox="0 0 120 120" style={{position: "absolute", left: 700, top: 520}}>
 			<path d="M10 100 L40 60 L65 80 L108 20" fill="none" stroke={COR.navy} strokeWidth={10} strokeLinecap="round" strokeLinejoin="round" />
 			<path d="M80 20 L108 20 L108 48" fill="none" stroke={COR.navy} strokeWidth={10} strokeLinecap="round" strokeLinejoin="round" />
 		</svg>
@@ -234,7 +234,7 @@ const CenaHoje: React.FC = () => (
 			<circle cx={540} cy={860} r={470} fill="#9BDDD4" />
 			<Piso y={1300} cor="#5DB8AD" linha="#4FA79C" />
 		</Bg>
-		<Cartao x={120} y={580} w={840} topo="HOJE" num="US$ 6,5 BI" base="DE FATURAMENTO POR ANO" numFonte={120} baseFonte={36} />
+		<Cartao x={120} y={580} w={700} topo="HOJE" num="US$ 6,5 BI" base="DE FATURAMENTO POR ANO" numFonte={120} baseFonte={36} />
 		<svg width={260} height={160} viewBox="0 0 260 160" style={{position: "absolute", left: 410, top: 1080}}>
 			{[40, 70, 60, 100, 130].map((h, i) => (
 				<rect key={i} x={i * 50 + 6} y={150 - h} width={36} height={h} rx={6} fill={i === 4 ? COR.coral : "#fff"} stroke={COR.navy} strokeWidth={7} />
