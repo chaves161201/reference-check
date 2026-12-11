@@ -28,3 +28,7 @@
 - Motivo: o usuário não gostou do vídeo da noite (sem história, ilustração vaga). Novo roteiro `roteiros/anonima_victoriassecret_v2-falas.txt` (149 palavras, voz 52,4 s, sem ajuste de velocidade, 834 caracteres de voz), com abertura de curiosidade (marca "britânica" que era mentira), dilema, virada e resultado. Cenas específicas em `src/cenasVictoriasV2.tsx` (pessoas em `src/pessoasV2.tsx`). Vídeo de 57,5 s (`AnonimaVictoriasSecretV2`).
 - Dado atual (Hoje, passa de 6 bilhões e meio por ano): mesma fonte pesquisada na noite (SEC EDGAR, ano fiscal 2025, 6,553 bilhões de dólares).
 - 3 opções no final (regra de 11/12/2026): A Victoria's Secret (certa), B Hope, C Duloren. Decoys: marcas de lingerie conhecidas no Brasil; só o nome, sem nenhum dado sobre elas.
+
+
+## Capa refeita (11/12/2026, 2ª versão)
+A primeira capa (laço e presente) não tinha relação com a história. Nova capa: frase-pista "Falida em 1982. / 1,8 bi em 10 anos" e, no miolo, a cena real do vídeo da virada ("Agora, para elas"). Sem nome de marca. Código em `src/CapasVictoriasSecret.tsx`.

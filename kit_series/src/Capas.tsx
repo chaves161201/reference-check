@@ -44,7 +44,7 @@ export const Rodape: React.FC = () => (
 	</div>
 );
 
-export const Pista: React.FC<{linhas: [string, string]}> = ({linhas}) => (
+export const Pista: React.FC<{linhas: [string, string]; tamanho?: number}> = ({linhas, tamanho = 124}) => (
 	<div
 		style={{
 			position: "absolute",
@@ -54,7 +54,7 @@ export const Pista: React.FC<{linhas: [string, string]}> = ({linhas}) => (
 			textAlign: "center",
 			fontFamily: FONTE,
 			fontWeight: 700,
-			fontSize: 124,
+			fontSize: tamanho,
 			lineHeight: 1.02,
 			textTransform: "uppercase",
 			color: "#fff",

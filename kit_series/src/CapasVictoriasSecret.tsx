@@ -1,17 +1,17 @@
 import React from "react";
 import {H, W} from "./base";
 import {Palco} from "./cenas";
-import {Bg} from "./cenasHistoria";
 import {FaixaGancho, Pista, Rodape} from "./Capas";
-import {CapaFundoVictoriasSecret} from "./cenasVictoriasSecret";
+import {PainelCena} from "./CapasBarbie";
+import {CenaParaElas} from "./cenasVictoriasV2";
 
+// Hook: rede falida em 1982 e o resultado; a arte é a virada da história (a loja passa a vender para elas).
 export const CapaAnonimaVictoriasSecret: React.FC = () => (
 	<Palco fundo="#FDE7EE">
-		<Bg>
-			<circle cx={540} cy={900} r={470} fill="#F9C6D6" />
-		</Bg>
-		<CapaFundoVictoriasSecret />
-		<Pista linhas={["De falida a", "bilionária"]} />
+		<Pista linhas={["Falida em 1982.", "1,8 bi em 10 anos"]} tamanho={104} />
+		<PainelCena escala={0.74} topoCena={392} alturaCena={812} fundo="#F9C6D6">
+			<CenaParaElas />
+		</PainelCena>
 		<FaixaGancho />
 		<Rodape />
 	</Palco>

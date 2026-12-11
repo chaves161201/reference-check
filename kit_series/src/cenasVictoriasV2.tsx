@@ -289,7 +289,7 @@ const CenaLojaHomens: React.FC = () => (
 );
 
 // 6. Ele virou o jogo e passou a vender para elas.
-const CenaParaElas: React.FC = () => (
+export const CenaParaElas: React.FC = () => (
 	<Cena fundo="#F7C6CF">
 		<Svg>
 			<rect width={W} height={H} fill="#F7C6CF" />

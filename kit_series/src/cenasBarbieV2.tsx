@@ -16,13 +16,19 @@ const MAE_V = {pele: PELE, cabelo: "#4A2F1C", roupa: "#C9432E", detalhe: "#FFE13
 const MENINA_V = {pele: PELE, cabelo: "#2B1B17", roupa: "#FFE135", detalhe: "#E8553D"};
 const PAI_V = {pele: "#E0B088", cabelo: "#2B1B17", roupa: "#3B6EA5", detalhe: "#E8553D"};
 
-export const Cena: React.FC<{fundo?: string; children: React.ReactNode}> = ({fundo = "#FFE9C7", children}) => (
-	<Palco fundo={fundo}>
-		{children}
-		<Marca />
-		<Legenda destaque="" />
-	</Palco>
-);
+// Nas capas, a arte da cena é reaproveitada sem a marca d'água nem a tira de legenda.
+export const SemChrome = React.createContext(false);
+
+export const Cena: React.FC<{fundo?: string; children: React.ReactNode}> = ({fundo = "#FFE9C7", children}) => {
+	const sem = React.useContext(SemChrome);
+	return (
+		<Palco fundo={fundo}>
+			{children}
+			{!sem && <Marca />}
+			{!sem && <Legenda destaque="" />}
+		</Palco>
+	);
+};
 
 export const Svg: React.FC<{children: React.ReactNode}> = ({children}) => (
 	<svg width={W} height={H} style={{position: "absolute", inset: 0}}>
@@ -433,7 +439,7 @@ const CenaProjetando: React.FC = () => (
 );
 
 // 8. Mas ficou caro demais, e o marido mandou engavetar.
-const CenaMaridoNegou: React.FC = () => (
+export const CenaMaridoNegou: React.FC = () => (
 	<Cena fundo="#E4E7F7">
 		<Svg>
 			<rect width={W} height={H} fill="#E4E7F7" />

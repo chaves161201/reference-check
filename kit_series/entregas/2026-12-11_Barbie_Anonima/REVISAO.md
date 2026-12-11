@@ -46,3 +46,7 @@ Opções consideradas: (1) "Mãe observou e criou um império"; (2) "Ela via o f
 Antes desta produção: 143.798 caracteres restantes (consulta em 11/12/2026, plano Creator, renova em 07/01/2027).
 Gerações usadas nesta história: Parte 1 longa (2 gerações, 919 + 911 caracteres), Parte 1 30s (1 geração, 474 caracteres), Parte 2 (2 gerações, 816 + 818 caracteres), CTA do TikTok (reaproveitado o clipe pronto de `anonima_toyota_ctatt`, sem gastar crédito novo).
 Depois desta produção: 141.884 caracteres restantes (conferido com `credito_elevenlabs.mjs`). Total gasto: 1.914 caracteres.
+
+
+## Capa refeita (11/12/2026, 2ª versão)
+A primeira capa (boneco genérico com revista) não tinha relação com a história. Nova capa: frase-pista "Marido vetou. / Vendeu 1 bilhão" e, no miolo, a cena real do vídeo em que o marido manda engavetar o projeto ("CARO!"). Sem nome de marca. Código em `src/CapasBarbie.tsx` (painel `PainelCena` reaproveita a arte da cena do vídeo).
