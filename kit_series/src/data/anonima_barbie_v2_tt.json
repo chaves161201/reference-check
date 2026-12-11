@@ -1,0 +1,745 @@
+{
+  "duracao": 53.316,
+  "palavras": [
+    {
+      "palavra": "Duvido",
+      "inicio": 0,
+      "fim": 0.39
+    },
+    {
+      "palavra": "você",
+      "inicio": 0.424,
+      "fim": 0.591
+    },
+    {
+      "palavra": "adivinhar",
+      "inicio": 0.637,
+      "fim": 1.027
+    },
+    {
+      "palavra": "o",
+      "inicio": 1.049,
+      "fim": 1.072
+    },
+    {
+      "palavra": "nome",
+      "inicio": 1.116,
+      "fim": 1.284
+    },
+    {
+      "palavra": "dessa",
+      "inicio": 1.306,
+      "fim": 1.474
+    },
+    {
+      "palavra": "empresa.",
+      "inicio": 1.496,
+      "fim": 2.043
+    },
+    {
+      "palavra": "Uma",
+      "inicio": 2.121,
+      "fim": 2.3
+    },
+    {
+      "palavra": "ideia",
+      "inicio": 2.322,
+      "fim": 2.601
+    },
+    {
+      "palavra": "que",
+      "inicio": 2.646,
+      "fim": 2.712
+    },
+    {
+      "palavra": "o",
+      "inicio": 2.735,
+      "fim": 2.758
+    },
+    {
+      "palavra": "marido",
+      "inicio": 2.78,
+      "fim": 3.07
+    },
+    {
+      "palavra": "engavetou",
+      "inicio": 3.092,
+      "fim": 3.617
+    },
+    {
+      "palavra": "por",
+      "inicio": 3.662,
+      "fim": 3.762
+    },
+    {
+      "palavra": "ser",
+      "inicio": 3.807,
+      "fim": 3.963
+    },
+    {
+      "palavra": "cara",
+      "inicio": 4.03,
+      "fim": 4.253
+    },
+    {
+      "palavra": "demais.",
+      "inicio": 4.287,
+      "fim": 4.889
+    },
+    {
+      "palavra": "Hoje,",
+      "inicio": 4.923,
+      "fim": 5.337
+    },
+    {
+      "palavra": "mais",
+      "inicio": 5.369,
+      "fim": 5.582
+    },
+    {
+      "palavra": "de",
+      "inicio": 5.604,
+      "fim": 5.649
+    },
+    {
+      "palavra": "1",
+      "inicio": 5.727,
+      "fim": 5.816
+    },
+    {
+      "palavra": "bilhão",
+      "inicio": 5.906,
+      "fim": 6.185
+    },
+    {
+      "palavra": "de",
+      "inicio": 6.218,
+      "fim": 6.262
+    },
+    {
+      "palavra": "unidades",
+      "inicio": 6.285,
+      "fim": 6.732
+    },
+    {
+      "palavra": "vendidas.",
+      "inicio": 6.798,
+      "fim": 7.49
+    },
+    {
+      "palavra": "Anos",
+      "inicio": 7.513,
+      "fim": 7.803
+    },
+    {
+      "palavra": "1950,",
+      "inicio": 7.87,
+      "fim": 9.221
+    },
+    {
+      "palavra": "Los",
+      "inicio": 9.288,
+      "fim": 9.522
+    },
+    {
+      "palavra": "Angeles.",
+      "inicio": 9.645,
+      "fim": 10.17
+    },
+    {
+      "palavra": "Toda",
+      "inicio": 10.204,
+      "fim": 10.483
+    },
+    {
+      "palavra": "menina",
+      "inicio": 10.527,
+      "fim": 10.817
+    },
+    {
+      "palavra": "brincava",
+      "inicio": 10.863,
+      "fim": 11.275
+    },
+    {
+      "palavra": "de",
+      "inicio": 11.309,
+      "fim": 11.364
+    },
+    {
+      "palavra": "boneca",
+      "inicio": 11.409,
+      "fim": 11.766
+    },
+    {
+      "palavra": "bebê,",
+      "inicio": 11.811,
+      "fim": 12.268
+    },
+    {
+      "palavra": "menos",
+      "inicio": 12.358,
+      "fim": 12.737
+    },
+    {
+      "palavra": "uma,",
+      "inicio": 12.838,
+      "fim": 13.016
+    },
+    {
+      "palavra": "de",
+      "inicio": 13.038,
+      "fim": 13.106
+    },
+    {
+      "palavra": "10",
+      "inicio": 13.184,
+      "fim": 13.418
+    },
+    {
+      "palavra": "anos,",
+      "inicio": 13.541,
+      "fim": 13.775
+    },
+    {
+      "palavra": "que",
+      "inicio": 13.797,
+      "fim": 13.876
+    },
+    {
+      "palavra": "recortava",
+      "inicio": 13.91,
+      "fim": 14.434
+    },
+    {
+      "palavra": "mulheres",
+      "inicio": 14.479,
+      "fim": 14.836
+    },
+    {
+      "palavra": "adultas",
+      "inicio": 14.913,
+      "fim": 15.349
+    },
+    {
+      "palavra": "das",
+      "inicio": 15.394,
+      "fim": 15.516
+    },
+    {
+      "palavra": "revistas.",
+      "inicio": 15.606,
+      "fim": 16.41
+    },
+    {
+      "palavra": "A",
+      "inicio": 16.566,
+      "fim": 16.644
+    },
+    {
+      "palavra": "mãe",
+      "inicio": 16.744,
+      "fim": 16.923
+    },
+    {
+      "palavra": "entendeu:",
+      "inicio": 16.945,
+      "fim": 17.683
+    },
+    {
+      "palavra": "a",
+      "inicio": 17.805,
+      "fim": 17.872
+    },
+    {
+      "palavra": "filha",
+      "inicio": 17.973,
+      "fim": 18.162
+    },
+    {
+      "palavra": "não",
+      "inicio": 18.196,
+      "fim": 18.33
+    },
+    {
+      "palavra": "queria",
+      "inicio": 18.363,
+      "fim": 18.598
+    },
+    {
+      "palavra": "brincar",
+      "inicio": 18.642,
+      "fim": 19
+    },
+    {
+      "palavra": "de",
+      "inicio": 19.034,
+      "fim": 19.089
+    },
+    {
+      "palavra": "ser",
+      "inicio": 19.122,
+      "fim": 19.29
+    },
+    {
+      "palavra": "mãe.",
+      "inicio": 19.368,
+      "fim": 19.725
+    },
+    {
+      "palavra": "Queria",
+      "inicio": 19.748,
+      "fim": 19.993
+    },
+    {
+      "palavra": "brincar",
+      "inicio": 20.037,
+      "fim": 20.407
+    },
+    {
+      "palavra": "de",
+      "inicio": 20.439,
+      "fim": 20.507
+    },
+    {
+      "palavra": "ser",
+      "inicio": 20.54,
+      "fim": 20.696
+    },
+    {
+      "palavra": "quem",
+      "inicio": 20.741,
+      "fim": 20.887
+    },
+    {
+      "palavra": "seria",
+      "inicio": 20.953,
+      "fim": 21.299
+    },
+    {
+      "palavra": "quando",
+      "inicio": 21.344,
+      "fim": 21.545
+    },
+    {
+      "palavra": "crescesse.",
+      "inicio": 21.579,
+      "fim": 22.315
+    },
+    {
+      "palavra": "Ela",
+      "inicio": 22.415,
+      "fim": 22.628
+    },
+    {
+      "palavra": "decidiu",
+      "inicio": 22.672,
+      "fim": 23.018
+    },
+    {
+      "palavra": "criar",
+      "inicio": 23.063,
+      "fim": 23.331
+    },
+    {
+      "palavra": "uma",
+      "inicio": 23.354,
+      "fim": 23.454
+    },
+    {
+      "palavra": "boneca",
+      "inicio": 23.499,
+      "fim": 23.967
+    },
+    {
+      "palavra": "com",
+      "inicio": 24.012,
+      "fim": 24.135
+    },
+    {
+      "palavra": "corpo",
+      "inicio": 24.202,
+      "fim": 24.514
+    },
+    {
+      "palavra": "de",
+      "inicio": 24.548,
+      "fim": 24.604
+    },
+    {
+      "palavra": "mulher",
+      "inicio": 24.648,
+      "fim": 24.883
+    },
+    {
+      "palavra": "adulta.",
+      "inicio": 24.961,
+      "fim": 25.531
+    },
+    {
+      "palavra": "Mas",
+      "inicio": 25.609,
+      "fim": 25.798
+    },
+    {
+      "palavra": "ficou",
+      "inicio": 25.865,
+      "fim": 26.178
+    },
+    {
+      "palavra": "caro",
+      "inicio": 26.245,
+      "fim": 26.536
+    },
+    {
+      "palavra": "demais,",
+      "inicio": 26.569,
+      "fim": 27.238
+    },
+    {
+      "palavra": "e",
+      "inicio": 27.261,
+      "fim": 27.362
+    },
+    {
+      "palavra": "o",
+      "inicio": 27.395,
+      "fim": 27.417
+    },
+    {
+      "palavra": "marido",
+      "inicio": 27.462,
+      "fim": 27.797
+    },
+    {
+      "palavra": "mandou",
+      "inicio": 27.841,
+      "fim": 28.087
+    },
+    {
+      "palavra": "engavetar.",
+      "inicio": 28.11,
+      "fim": 28.902
+    },
+    {
+      "palavra": "Em",
+      "inicio": 29.092,
+      "fim": 29.248
+    },
+    {
+      "palavra": "1956,",
+      "inicio": 29.27,
+      "fim": 30.878
+    },
+    {
+      "palavra": "na",
+      "inicio": 30.9,
+      "fim": 30.979
+    },
+    {
+      "palavra": "Suíça,",
+      "inicio": 31.045,
+      "fim": 31.637
+    },
+    {
+      "palavra": "parou",
+      "inicio": 31.704,
+      "fim": 32.084
+    },
+    {
+      "palavra": "diante",
+      "inicio": 32.151,
+      "fim": 32.497
+    },
+    {
+      "palavra": "de",
+      "inicio": 32.53,
+      "fim": 32.575
+    },
+    {
+      "palavra": "uma",
+      "inicio": 32.609,
+      "fim": 32.709
+    },
+    {
+      "palavra": "vitrine.",
+      "inicio": 32.754,
+      "fim": 33.413
+    },
+    {
+      "palavra": "Lá",
+      "inicio": 33.457,
+      "fim": 33.613
+    },
+    {
+      "palavra": "estava,",
+      "inicio": 33.646,
+      "fim": 34.238
+    },
+    {
+      "palavra": "pronta,",
+      "inicio": 34.305,
+      "fim": 34.919
+    },
+    {
+      "palavra": "a",
+      "inicio": 34.963,
+      "fim": 35.031
+    },
+    {
+      "palavra": "boneca",
+      "inicio": 35.109,
+      "fim": 35.533
+    },
+    {
+      "palavra": "que",
+      "inicio": 35.566,
+      "fim": 35.634
+    },
+    {
+      "palavra": "só",
+      "inicio": 35.656,
+      "fim": 35.767
+    },
+    {
+      "palavra": "existia",
+      "inicio": 35.801,
+      "fim": 36.225
+    },
+    {
+      "palavra": "na",
+      "inicio": 36.27,
+      "fim": 36.348
+    },
+    {
+      "palavra": "sua",
+      "inicio": 36.392,
+      "fim": 36.549
+    },
+    {
+      "palavra": "cabeça.",
+      "inicio": 36.583,
+      "fim": 37.263
+    },
+    {
+      "palavra": "Voltou,",
+      "inicio": 37.331,
+      "fim": 37.966
+    },
+    {
+      "palavra": "usou",
+      "inicio": 38.034,
+      "fim": 38.346
+    },
+    {
+      "palavra": "aquela",
+      "inicio": 38.38,
+      "fim": 38.603
+    },
+    {
+      "palavra": "boneca",
+      "inicio": 38.648,
+      "fim": 39.038
+    },
+    {
+      "palavra": "como",
+      "inicio": 39.083,
+      "fim": 39.262
+    },
+    {
+      "palavra": "referência",
+      "inicio": 39.307,
+      "fim": 40.087
+    },
+    {
+      "palavra": "e",
+      "inicio": 40.133,
+      "fim": 40.255
+    },
+    {
+      "palavra": "lançou",
+      "inicio": 40.334,
+      "fim": 40.668
+    },
+    {
+      "palavra": "a",
+      "inicio": 40.713,
+      "fim": 40.746
+    },
+    {
+      "palavra": "sua",
+      "inicio": 40.813,
+      "fim": 41.114
+    },
+    {
+      "palavra": "em",
+      "inicio": 41.138,
+      "fim": 41.193
+    },
+    {
+      "palavra": "1959,",
+      "inicio": 41.237,
+      "fim": 42.957
+    },
+    {
+      "palavra": "numa",
+      "inicio": 43.08,
+      "fim": 43.281
+    },
+    {
+      "palavra": "feira",
+      "inicio": 43.347,
+      "fim": 43.538
+    },
+    {
+      "palavra": "de",
+      "inicio": 43.582,
+      "fim": 43.638
+    },
+    {
+      "palavra": "brinquedos",
+      "inicio": 43.671,
+      "fim": 44.229
+    },
+    {
+      "palavra": "em",
+      "inicio": 44.296,
+      "fim": 44.352
+    },
+    {
+      "palavra": "Nova",
+      "inicio": 44.374,
+      "fim": 44.609
+    },
+    {
+      "palavra": "York.",
+      "inicio": 44.676,
+      "fim": 45.1
+    },
+    {
+      "palavra": "A",
+      "inicio": 45.166,
+      "fim": 45.234
+    },
+    {
+      "palavra": "pequena",
+      "inicio": 45.335,
+      "fim": 45.725
+    },
+    {
+      "palavra": "fábrica",
+      "inicio": 45.792,
+      "fim": 46.137
+    },
+    {
+      "palavra": "de",
+      "inicio": 46.171,
+      "fim": 46.238
+    },
+    {
+      "palavra": "casinhas",
+      "inicio": 46.272,
+      "fim": 46.685
+    },
+    {
+      "palavra": "de",
+      "inicio": 46.718,
+      "fim": 46.763
+    },
+    {
+      "palavra": "madeira",
+      "inicio": 46.808,
+      "fim": 47.165
+    },
+    {
+      "palavra": "do",
+      "inicio": 47.198,
+      "fim": 47.265
+    },
+    {
+      "palavra": "casal",
+      "inicio": 47.311,
+      "fim": 47.712
+    },
+    {
+      "palavra": "virou",
+      "inicio": 47.757,
+      "fim": 48.002
+    },
+    {
+      "palavra": "uma",
+      "inicio": 48.025,
+      "fim": 48.147
+    },
+    {
+      "palavra": "gigante",
+      "inicio": 48.192,
+      "fim": 48.65
+    },
+    {
+      "palavra": "dos",
+      "inicio": 48.684,
+      "fim": 48.806
+    },
+    {
+      "palavra": "brinquedos.",
+      "inicio": 48.851,
+      "fim": 49.576
+    },
+    {
+      "palavra": "Comenta",
+      "inicio": 49.926,
+      "fim": 50.438
+    },
+    {
+      "palavra": "á,",
+      "inicio": 50.472,
+      "fim": 50.566
+    },
+    {
+      "palavra": "bê",
+      "inicio": 50.611,
+      "fim": 50.785
+    },
+    {
+      "palavra": "ou",
+      "inicio": 50.808,
+      "fim": 50.855
+    },
+    {
+      "palavra": "cê.",
+      "inicio": 50.901,
+      "fim": 51.25
+    },
+    {
+      "palavra": "A",
+      "inicio": 51.412,
+      "fim": 51.493
+    },
+    {
+      "palavra": "resposta",
+      "inicio": 51.563,
+      "fim": 51.969
+    },
+    {
+      "palavra": "está",
+      "inicio": 51.993,
+      "fim": 52.144
+    },
+    {
+      "palavra": "na",
+      "inicio": 52.191,
+      "fim": 52.261
+    },
+    {
+      "palavra": "Parte",
+      "inicio": 52.306,
+      "fim": 52.538
+    },
+    {
+      "palavra": "2.",
+      "inicio": 52.631,
+      "fim": 53.316
+    }
+  ]
+}

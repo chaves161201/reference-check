@@ -38,9 +38,14 @@ import {AnonimaItunes30, AnonimaLocaliza30, AnonimaBarbie30, AnonimaVictoriasSec
 import {CapaParte2Toyota, CapaParte2Gatorade, CapaParte2Haagen, CapaParte2Habibs, CapaParte2Apple, CapaParte2Localiza, CapaParte2Itunes, CapaParte2Barbie, CapaParte2VictoriasSecret} from "./CapasParte2";
 import {AnonimaBarbie, AnonimaBarbieTT, FPS_BARBIE, TOTAL_BARBIE} from "./VideoBarbie";
 import {QUADROS_BARBIE} from "./cenasBarbie";
-import {AnonimaBarbieV2, FPS_BARBIE_V2, TOTAL_BARBIE_V2} from "./VideoBarbieV2";
+import {AnonimaBarbieV2, AnonimaBarbieV2TT, FPS_BARBIE_V2, TOTAL_BARBIE_V2} from "./VideoBarbieV2";
 import {QUADROS_BARBIE_V2} from "./cenasBarbieV2";
-import {AnonimaVictoriasSecretV2, FPS_VS_V2, TOTAL_VS_V2} from "./VideoVictoriasV2";
+import {Parte2BarbieV2} from "./VideoBarbieP2V2";
+import {CapaParte2BarbieV2, CapaParte2VictoriasSecretV2} from "./CapasParte2V2";
+import {Parte2VictoriasSecretV2} from "./VideoVictoriasP2V2";
+import {QUADROS_VS_P2V2} from "./cenasVictoriasP2V2";
+import {QUADROS_BARBIE_P2V2} from "./cenasBarbieP2V2";
+import {AnonimaVictoriasSecretV2, AnonimaVictoriasSecretV2TT, FPS_VS_V2, TOTAL_VS_V2} from "./VideoVictoriasV2";
 import {QUADROS_VS_V2} from "./cenasVictoriasV2";
 import {CapaAnonimaBarbie, CapaAnonimaBarbieGrade} from "./CapasBarbie";
 import {Parte2Barbie, FPS_BARBIE_P2, TOTAL_BARBIE_P2} from "./VideoBarbieP2";
@@ -155,6 +160,18 @@ export const RemotionRoot: React.FC = () => {
 				<Still key={q.n} id={`BarbieV2Q${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
 			))}
 			<Composition id="AnonimaVictoriasSecretV2" component={AnonimaVictoriasSecretV2} durationInFrames={TOTAL_VS_V2} fps={FPS_VS_V2} {...dim} />
+			<Composition id="AnonimaVictoriasSecretV2TT" component={AnonimaVictoriasSecretV2TT} durationInFrames={62 * 30} fps={30} {...dim} />
+			<Composition id="Parte2BarbieV2" component={Parte2BarbieV2} durationInFrames={62 * 30} fps={30} {...dim} />
+			{QUADROS_BARBIE_P2V2.map((q) => (
+				<Still key={q.n} id={`BarbieP2V2Q${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
+			))}
+			<Composition id="Parte2VictoriasSecretV2" component={Parte2VictoriasSecretV2} durationInFrames={62 * 30} fps={30} {...dim} />
+			{QUADROS_VS_P2V2.map((q) => (
+				<Still key={q.n} id={`VSP2V2Q${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
+			))}
+			<Still id="CapaParte2BarbieV2" component={CapaParte2BarbieV2} {...dim} />
+			<Still id="CapaParte2VictoriasSecretV2" component={CapaParte2VictoriasSecretV2} {...dim} />
+			<Composition id="AnonimaBarbieV2TT" component={AnonimaBarbieV2TT} durationInFrames={62 * 30} fps={30} {...dim} />
 			{QUADROS_VS_V2.map((q) => (
 				<Still key={q.n} id={`VSV2Q${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
 			))}

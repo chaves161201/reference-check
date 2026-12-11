@@ -13,14 +13,14 @@ import type {Quadro} from "./Storyboard";
 const N = COR.navy;
 const SW = 6;
 
-const EXEC = {pele: PELE, cabelo: "#3A2A20", roupa: "#2F3E55", detalhe: "#E8553D"};
-const EMPRES = {pele: "#E0B088", cabelo: "#7A7A86", roupa: "#5B4636", detalhe: "#E8553D"};
-const HOMEM = {pele: "#E0B088", cabelo: "#2B1B17", roupa: "#C9B58A", detalhe: "#6A6A8E"};
-const CLIENTE = (roupa: string, cabelo = "#4A2F1C") => ({pele: PELE, cabelo, roupa, detalhe: "#fff"});
+export const EXEC = {pele: PELE, cabelo: "#3A2A20", roupa: "#2F3E55", detalhe: "#E8553D"};
+export const EMPRES = {pele: "#E0B088", cabelo: "#7A7A86", roupa: "#5B4636", detalhe: "#E8553D"};
+export const HOMEM = {pele: "#E0B088", cabelo: "#2B1B17", roupa: "#C9B58A", detalhe: "#6A6A8E"};
+export const CLIENTE = (roupa: string, cabelo = "#4A2F1C") => ({pele: PELE, cabelo, roupa, detalhe: "#fff"});
 
 // ---------- peças ----------
 
-const Sutia: React.FC<{x: number; y: number; s?: number; cor?: string}> = ({x, y, s = 1, cor = "#E36FA0"}) => (
+export const Sutia: React.FC<{x: number; y: number; s?: number; cor?: string}> = ({x, y, s = 1, cor = "#E36FA0"}) => (
 	<g transform={`translate(${x} ${y}) scale(${s})`}>
 		<path d="M -56 -4 Q -80 -60 -56 -90 M 56 -4 Q 80 -60 56 -90" fill="none" stroke={N} strokeWidth={6} strokeLinecap="round" />
 		<path d="M -64 0 Q -66 -50 -10 -40 Q -12 8 -64 0 Z" fill={cor} stroke={N} strokeWidth={5} strokeLinejoin="round" />
@@ -30,7 +30,7 @@ const Sutia: React.FC<{x: number; y: number; s?: number; cor?: string}> = ({x, y
 	</g>
 );
 
-const Cabide: React.FC<{x: number; y: number; s?: number; cor?: string}> = ({x, y, s = 1, cor = "#E36FA0"}) => (
+export const Cabide: React.FC<{x: number; y: number; s?: number; cor?: string}> = ({x, y, s = 1, cor = "#E36FA0"}) => (
 	<g transform={`translate(${x} ${y}) scale(${s})`}>
 		<path d="M 0 -150 Q 0 -190 30 -190 Q 52 -190 52 -166" fill="none" stroke={N} strokeWidth={6} strokeLinecap="round" />
 		<path d="M 0 -150 L -92 -96 L 92 -96 Z" fill="none" stroke={N} strokeWidth={6} strokeLinejoin="round" />
@@ -38,7 +38,7 @@ const Cabide: React.FC<{x: number; y: number; s?: number; cor?: string}> = ({x, 
 	</g>
 );
 
-const SacolaCompras: React.FC<{x: number; y: number; s?: number; cor?: string}> = ({x, y, s = 1, cor = "#E36FA0"}) => (
+export const SacolaCompras: React.FC<{x: number; y: number; s?: number; cor?: string}> = ({x, y, s = 1, cor = "#E36FA0"}) => (
 	<g transform={`translate(${x} ${y}) scale(${s})`}>
 		<path d="M -18 -62 Q -18 -92 0 -92 Q 18 -92 18 -62" fill="none" stroke={N} strokeWidth={5} />
 		<rect x={-36} y={-64} width={72} height={64} rx={4} fill={cor} stroke={N} strokeWidth={5} />
@@ -46,7 +46,7 @@ const SacolaCompras: React.FC<{x: number; y: number; s?: number; cor?: string}> 
 	</g>
 );
 
-const BigBen: React.FC<{x: number; y: number; s?: number}> = ({x, y, s = 1}) => (
+export const BigBen: React.FC<{x: number; y: number; s?: number}> = ({x, y, s = 1}) => (
 	<g transform={`translate(${x} ${y}) scale(${s})`}>
 		<path d="M -40 0 L -40 -240 L -52 -240 L -52 -270 L 0 -380 L 52 -270 L 52 -240 L 40 -240 L 40 0 Z" fill="#D9B986" stroke={N} strokeWidth={SW} strokeLinejoin="round" />
 		<circle cx={0} cy={-200} r={32} fill="#fff" stroke={N} strokeWidth={5} />
@@ -72,7 +72,7 @@ const Onibus: React.FC<{x: number; y: number; s?: number}> = ({x, y, s = 1}) => 
 	</g>
 );
 
-const Loja: React.FC<{x: number; y: number; w?: number; toldo: string; fechada?: boolean}> = ({x, y, w = 150, toldo, fechada}) => (
+export const Loja: React.FC<{x: number; y: number; w?: number; toldo: string; fechada?: boolean}> = ({x, y, w = 150, toldo, fechada}) => (
 	<g transform={`translate(${x} ${y})`}>
 		<rect x={0} y={40} width={w} height={210} fill="#E8E0D0" stroke={N} strokeWidth={SW} />
 		<path d={`M -8 40 L ${w + 8} 40 L ${w + 14} 90 L -14 90 Z`} fill={toldo} stroke={N} strokeWidth={SW} strokeLinejoin="round" />
@@ -90,7 +90,7 @@ const Loja: React.FC<{x: number; y: number; w?: number; toldo: string; fechada?:
 	</g>
 );
 
-const Bandeira: React.FC<{x: number; y: number; s?: number}> = ({x, y, s = 1}) => (
+export const Bandeira: React.FC<{x: number; y: number; s?: number}> = ({x, y, s = 1}) => (
 	<g transform={`translate(${x} ${y}) scale(${s})`}>
 		<line x1={0} y1={0} x2={0} y2={-260} stroke={N} strokeWidth={8} />
 		<rect x={0} y={-260} width={170} height={110} fill="#fff" stroke={N} strokeWidth={4} />
@@ -106,7 +106,7 @@ const Bandeira: React.FC<{x: number; y: number; s?: number}> = ({x, y, s = 1}) =
 // ---------- cenas ----------
 
 // 2. Todo mundo jurava que essa marca era britânica. Era mentira, e a empresa deixava.
-const CenaBritanica: React.FC = () => (
+export const CenaBritanica: React.FC = () => (
 	<Cena fundo="#CFE8F7">
 		<Svg>
 			<rect width={W} height={H} fill="#CFE8F7" />
@@ -163,7 +163,7 @@ const CenaBritanica: React.FC = () => (
 );
 
 // 3. Anos 1980. As mulheres entravam no mercado, mas queriam poder sem perder a feminilidade.
-const CenaDilema80: React.FC = () => (
+export const CenaDilema80: React.FC = () => (
 	<Cena fundo="#E4E7F7">
 		<Svg>
 			<rect width={W} height={H} fill="#E4E7F7" />
@@ -225,7 +225,7 @@ const CenaDilema80: React.FC = () => (
 );
 
 // 4. Um empresário viu ali uma chance. Em 1982, comprou uma rede falida de seis lojas.
-const CenaSeisLojas: React.FC = () => (
+export const CenaSeisLojas: React.FC = () => (
 	<Cena fundo="#D8E6EA">
 		<Svg>
 			<rect width={W} height={H} fill="#D8E6EA" />
@@ -376,7 +376,7 @@ const CenaExperiencia: React.FC = () => (
 );
 
 // 8. Ele não vendia lingerie. Vendia sonho.
-const CenaSonho: React.FC = () => (
+export const CenaSonho: React.FC = () => (
 	<Cena fundo="#CDBFF0">
 		<Svg>
 			<rect width={W} height={H} fill="#CDBFF0" />
@@ -407,7 +407,7 @@ const CenaSonho: React.FC = () => (
 );
 
 // 9. Até o charme britânico era invenção. A sede sempre foi nos Estados Unidos.
-const CenaInvencao: React.FC = () => (
+export const CenaInvencao: React.FC = () => (
 	<Cena fundo="#CFE8F7">
 		<Svg>
 			<rect width={W} height={H} fill="#CFE8F7" />
@@ -467,7 +467,7 @@ const CenaDezVezes: React.FC = () => (
 );
 
 // 11. De 7 milhões de dólares para 1 bilhão e 800 milhões em dez anos.
-const CenaCrescimento: React.FC = () => (
+export const CenaCrescimento: React.FC = () => (
 	<Cena fundo="#E4E7F7">
 		<Svg>
 			<rect width={W} height={H} fill="#E4E7F7" />

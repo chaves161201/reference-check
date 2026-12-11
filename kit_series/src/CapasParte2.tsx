@@ -17,7 +17,7 @@ import {CapaFundoVictoriasSecret} from "./cenasVictoriasSecret";
 // mas SEM o nome da empresa (quem está no feed precisa assistir para saber). A frase-pista é "A empresa revelada" e a faixa troca o gancho por "Parte 2: a história completa".
 // A Parte 1 usa a própria capa do Instagram.
 
-const FaixaParte2: React.FC = () => (
+export const FaixaParte2: React.FC = () => (
 	<div
 		style={{
 			position: "absolute",

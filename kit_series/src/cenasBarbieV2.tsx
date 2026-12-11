@@ -12,9 +12,9 @@ import type {Quadro} from "./Storyboard";
 const N = COR.navy;
 const SW = 6;
 export const PELE = "#F2C6A0";
-const MAE_V = {pele: PELE, cabelo: "#4A2F1C", roupa: "#C9432E", detalhe: "#FFE135"};
-const MENINA_V = {pele: PELE, cabelo: "#2B1B17", roupa: "#FFE135", detalhe: "#E8553D"};
-const PAI_V = {pele: "#E0B088", cabelo: "#2B1B17", roupa: "#3B6EA5", detalhe: "#E8553D"};
+export const MAE_V = {pele: PELE, cabelo: "#4A2F1C", roupa: "#C9432E", detalhe: "#FFE135"};
+export const MENINA_V = {pele: PELE, cabelo: "#2B1B17", roupa: "#FFE135", detalhe: "#E8553D"};
+export const PAI_V = {pele: "#E0B088", cabelo: "#2B1B17", roupa: "#3B6EA5", detalhe: "#E8553D"};
 
 // Nas capas, a arte da cena é reaproveitada sem a marca d'água nem a tira de legenda.
 export const SemChrome = React.createContext(false);
@@ -39,7 +39,7 @@ export const Svg: React.FC<{children: React.ReactNode}> = ({children}) => (
 // ---------- peças ----------
 
 // Boneca adulta de moda genérica (rabo de cavalo, vestido). Origem: centro dos pés. Altura ~300 * s.
-const BonecaA: React.FC<{x: number; y: number; s?: number; vestido?: string; cabelo?: string}> = ({x, y, s = 1, vestido = "#3B8FD9", cabelo = "#6B4226"}) => (
+export const BonecaA: React.FC<{x: number; y: number; s?: number; vestido?: string; cabelo?: string}> = ({x, y, s = 1, vestido = "#3B8FD9", cabelo = "#6B4226"}) => (
 	<g transform={`translate(${x} ${y}) scale(${s})`}>
 		<rect x={-15} y={-70} width={12} height={70} fill={PELE} stroke={N} strokeWidth={4} />
 		<rect x={3} y={-70} width={12} height={70} fill={PELE} stroke={N} strokeWidth={4} />
@@ -72,7 +72,7 @@ const BoneBebe: React.FC<{x: number; y: number; s?: number; manta?: string; rot?
 );
 
 // Mulher recortada de revista (papel). Origem: pés.
-const Recorte: React.FC<{x: number; y: number; s?: number; vestido: string; rot?: number}> = ({x, y, s = 1, vestido, rot = 0}) => (
+export const Recorte: React.FC<{x: number; y: number; s?: number; vestido: string; rot?: number}> = ({x, y, s = 1, vestido, rot = 0}) => (
 	<g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
 		<path d="M -12 -150 L 12 -150 L 20 -100 L 70 0 L -70 0 L -20 -100 Z" fill={vestido} stroke="#fff" strokeWidth={9} strokeLinejoin="round" />
 		<circle cx={0} cy={-174} r={24} fill={PELE} stroke="#fff" strokeWidth={9} />
@@ -155,7 +155,7 @@ const Janela: React.FC<{x: number; y: number; w: number; h: number; cortina?: st
 	</g>
 );
 
-const SalaFundo: React.FC<{tapete?: string}> = ({tapete = "#C9432E"}) => (
+export const SalaFundo: React.FC<{tapete?: string}> = ({tapete = "#C9432E"}) => (
 	<Svg>
 		<rect width={W} height={H} fill="#FFE9C7" />
 		{Array.from({length: 11}).map((_, i) => (
@@ -229,7 +229,7 @@ const CenaGavetaV2: React.FC = () => (
 );
 
 // 3. Hoje, mais de 1 bilhão de unidades vendidas.
-const CenaBilhao: React.FC = () => {
+export const CenaBilhao: React.FC<{topo?: string}> = ({topo = "HOJE"}) => {
 	const cores = ["#E8553D", "#3B8FD9", "#9C7CD1", "#2DAF8A", "#F2A33A", "#E36FA0"];
 	return (
 		<Cena fundo="#FFE9C7">
@@ -247,7 +247,7 @@ const CenaBilhao: React.FC = () => {
 					)),
 				)}
 			</Svg>
-			<Cartao x={150} y={470} w={780} topo="HOJE" num="+1 BILHÃO" base="UNIDADES VENDIDAS" numFonte={150} baseFonte={46} />
+			<Cartao x={150} y={470} w={780} topo={topo} num="+1 BILHÃO" base="UNIDADES VENDIDAS" numFonte={150} baseFonte={46} />
 			<Estrela x={90} y={470} s={90} />
 			<Estrela x={930} y={540} s={80} />
 		</Cena>
@@ -369,7 +369,7 @@ const CenaRecortando: React.FC = () => (
 );
 
 // 6a. A mãe entendeu: a filha não queria brincar de ser mãe.
-const CenaMaeEntendeu: React.FC = () => (
+export const CenaMaeEntendeu: React.FC = () => (
 	<Cena>
 		<SalaFundo />
 		<Svg>
@@ -473,7 +473,7 @@ export const CenaMaridoNegou: React.FC = () => (
 );
 
 // 9. Em 1956, na Suíça, parou diante de uma vitrine.
-const CenaSuica: React.FC = () => (
+export const CenaSuica: React.FC = () => (
 	<Cena fundo="#CFE8F7">
 		<Svg>
 			<rect width={W} height={H} fill="#CFE8F7" />
@@ -522,7 +522,7 @@ const CenaSuica: React.FC = () => (
 );
 
 // 10. Lá estava, pronta, a boneca que só existia na sua cabeça.
-const CenaVitrineBoneca: React.FC = () => (
+export const CenaVitrineBoneca: React.FC = () => (
 	<Cena fundo="#F7C6CF">
 		<Svg>
 			<rect width={W} height={H} fill="#F7C6CF" />
@@ -552,7 +552,7 @@ const CenaVitrineBoneca: React.FC = () => (
 );
 
 // 11a. Voltou, usou aquela boneca como referência e lançou a sua em 1959,
-const CenaReferenciaV2: React.FC = () => (
+export const CenaReferenciaV2: React.FC = () => (
 	<Cena fundo="#FFE9C7">
 		<Svg>
 			<rect width={W} height={H} fill="#FFE9C7" />
@@ -587,7 +587,7 @@ const CenaReferenciaV2: React.FC = () => (
 );
 
 // 11b. numa feira de brinquedos em Nova York.
-const CenaFeiraNY: React.FC = () => (
+export const CenaFeiraNY: React.FC = () => (
 	<Cena fundo="#CFE0F7">
 		<Svg>
 			<rect width={W} height={H} fill="#CFE0F7" />
@@ -651,7 +651,7 @@ const CenaFeiraNY: React.FC = () => (
 );
 
 // 12. A pequena fábrica de casinhas de madeira do casal virou uma gigante dos brinquedos.
-const CenaGigante: React.FC = () => (
+export const CenaGigante: React.FC = () => (
 	<Cena fundo="#E4E7F7">
 		<Svg>
 			<rect width={W} height={H} fill="#E4E7F7" />
