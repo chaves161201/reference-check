@@ -9,6 +9,19 @@
   ],
   "producao": [
     {
+      "id": "94",
+      "empresa": "Ruth Handler / Barbie / Mattel",
+      "formatos": {
+        "anonima": {
+          "etapa": "final",
+          "capa_pista": "Ela criou um império",
+          "parte2": "final",
+          "tiktok": "final",
+          "obs": "Produção noturna 2026-12-11. Entregue em entregas/2026-12-11_Barbie_Anonima/ (Parte 1 Instagram, 30 s) e entregas/2026-12-11_Barbie_TikTok/ (Parte 1 TikTok 62 s + Parte 2 62 s). Card final da Parte 2 usa o nome 'BARBIE' (ver REVISAO.md). Crédito ElevenLabs: 143.798 -> 141.884 caracteres."
+        }
+      }
+    },
+    {
       "id": "143",
       "empresa": "Steve Jobs / Apple / iTunes",
       "formatos": {

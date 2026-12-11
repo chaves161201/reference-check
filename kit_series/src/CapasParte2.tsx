@@ -10,6 +10,7 @@ import {CapaFundoHabibs} from "./cenasHabibs";
 import {CapaFundoApple} from "./cenasApple";
 import {CapaFundoLocaliza} from "./cenasLocaliza";
 import {CapaFundoItunes} from "./cenasItunes";
+import {CapaFundoBarbie} from "./cenasBarbie";
 
 // Capas da Parte 2 do TikTok. Mesmo molde da capa da Parte 1 (cena da história, frase-pista, faixa de papel e marca no rodapé),
 // mas SEM o nome da empresa (quem está no feed precisa assistir para saber). A frase-pista é "A empresa revelada" e a faixa troca o gancho por "Parte 2: a história completa".
@@ -120,6 +121,18 @@ export const CapaParte2Itunes: React.FC = () => (
 			<circle cx={540} cy={900} r={470} fill="#FFE98A" />
 		</Bg>
 		<CapaFundoItunes />
+		<Pista linhas={["A empresa", "revelada"]} />
+		<FaixaParte2 />
+		<Rodape />
+	</Palco>
+);
+
+export const CapaParte2Barbie: React.FC = () => (
+	<Palco fundo="#FFE9C7">
+		<Bg>
+			<circle cx={540} cy={900} r={470} fill="#FFD9A0" />
+		</Bg>
+		<CapaFundoBarbie />
 		<Pista linhas={["A empresa", "revelada"]} />
 		<FaixaParte2 />
 		<Rodape />

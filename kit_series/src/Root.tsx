@@ -34,8 +34,13 @@ import {QUADROS_HABIBS_P2} from "./cenasHabibsP2";
 import {AnonimaApple, AnonimaAppleTT, FPS_APPLE, TOTAL_APPLE} from "./VideoApple";
 import {QUADROS_APPLE} from "./cenasApple";
 import {CapaAnonimaApple, CapaAnonimaAppleGrade} from "./CapasApple";
-import {AnonimaItunes30, AnonimaLocaliza30, FPS_30, TOTAL_30} from "./Videos30";
-import {CapaParte2Toyota, CapaParte2Gatorade, CapaParte2Haagen, CapaParte2Habibs, CapaParte2Apple, CapaParte2Localiza, CapaParte2Itunes} from "./CapasParte2";
+import {AnonimaItunes30, AnonimaLocaliza30, AnonimaBarbie30, FPS_30, TOTAL_30} from "./Videos30";
+import {CapaParte2Toyota, CapaParte2Gatorade, CapaParte2Haagen, CapaParte2Habibs, CapaParte2Apple, CapaParte2Localiza, CapaParte2Itunes, CapaParte2Barbie} from "./CapasParte2";
+import {AnonimaBarbie, AnonimaBarbieTT, FPS_BARBIE, TOTAL_BARBIE} from "./VideoBarbie";
+import {QUADROS_BARBIE} from "./cenasBarbie";
+import {CapaAnonimaBarbie, CapaAnonimaBarbieGrade} from "./CapasBarbie";
+import {Parte2Barbie, FPS_BARBIE_P2, TOTAL_BARBIE_P2} from "./VideoBarbieP2";
+import {QUADROS_BARBIE_P2} from "./cenasBarbieP2";
 import {AnonimaLocaliza, AnonimaLocalizaTT, FPS_LOCALIZA, TOTAL_LOCALIZA} from "./VideoLocaliza";
 import {QUADROS_LOCALIZA} from "./cenasLocaliza";
 import {CapaAnonimaLocaliza, CapaAnonimaLocalizaGrade} from "./CapasLocaliza";
@@ -132,6 +137,19 @@ export const RemotionRoot: React.FC = () => {
 			<Composition id="Parte2Itunes" component={Parte2Itunes} durationInFrames={TOTAL_ITUNES_P2} fps={FPS_ITUNES_P2} {...dim} />
 			{QUADROS_ITUNES_P2.map((q) => (
 				<Still key={q.n} id={`Itunes2Q${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
+			))}
+			<Composition id="AnonimaBarbie" component={AnonimaBarbie} durationInFrames={TOTAL_BARBIE} fps={FPS_BARBIE} {...dim} />
+			<Composition id="AnonimaBarbieTT" component={AnonimaBarbieTT} durationInFrames={TOTAL_BARBIE} fps={FPS_BARBIE} {...dim} />
+			<Composition id="AnonimaBarbie30" component={AnonimaBarbie30} durationInFrames={TOTAL_30} fps={FPS_30} {...dim} />
+			<Still id="CapaAnonimaBarbie" component={CapaAnonimaBarbie} {...dim} />
+			<Still id="CapaAnonimaBarbieGrade" component={CapaAnonimaBarbieGrade} width={W} height={1350} />
+			{QUADROS_BARBIE.map((q) => (
+				<Still key={q.n} id={`BarbieQ${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
+			))}
+			<Still id="CapaParte2Barbie" component={CapaParte2Barbie} {...dim} />
+			<Composition id="Parte2Barbie" component={Parte2Barbie} durationInFrames={TOTAL_BARBIE_P2} fps={FPS_BARBIE_P2} {...dim} />
+			{QUADROS_BARBIE_P2.map((q) => (
+				<Still key={q.n} id={`Barbie2Q${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
 			))}
 			<Composition id="Parte2Apple" component={Parte2Apple} durationInFrames={TOTAL_APPLE_P2} fps={FPS_APPLE_P2} {...dim} />
 			{QUADROS_APPLE_P2.map((q) => (
