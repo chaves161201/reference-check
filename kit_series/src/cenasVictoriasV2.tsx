@@ -522,7 +522,7 @@ const CenaHoje2: React.FC = () => {
 
 const gancho = QUADROS_VICTORIASSECRET[0].Cena;
 
-const BASE_VS_V2: Quadro[] = [
+export const BASE_VS_V2: Quadro[] = [
 	{n: 1, tempo: "0,5 s", titulo: "Gancho", texto: "Duvido você adivinhar o nome dessa empresa.", Cena: gancho},
 	{n: 2, tempo: "3 s", titulo: "Britânica", texto: "Todo mundo jurava que essa marca era britânica. Era mentira, e a empresa deixava.", Cena: com({antes: "Era ", destaque: "mentira"}, CenaBritanica)},
 	{n: 3, tempo: "8,3 s", titulo: "Dilema", texto: "Anos 1980. As mulheres entravam no mercado, mas queriam poder sem perder a feminilidade.", Cena: com({antes: "Poder sem perder a ", destaque: "feminilidade"}, CenaDilema80)},

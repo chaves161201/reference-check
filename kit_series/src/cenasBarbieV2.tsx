@@ -708,7 +708,7 @@ const CenaCtaV2: React.FC = () => null;
 
 const gancho = QUADROS_BARBIE[0].Cena;
 
-const BASE_BARBIE_V2: Quadro[] = [
+export const BASE_BARBIE_V2: Quadro[] = [
 	{n: 1, tempo: "0,5 s", titulo: "Gancho", texto: "Duvido você adivinhar o nome dessa empresa.", Cena: gancho},
 	{n: 2, tempo: "2,6 s", titulo: "Ideia engavetada", texto: "Uma ideia que o marido engavetou por ser cara demais.", Cena: com({antes: "O marido engavetou por ser ", destaque: "cara demais"}, CenaGavetaV2)},
 	{n: 3, tempo: "5,4 s", titulo: "1 bilhão", texto: "Hoje, mais de 1 bilhão de unidades vendidas.", Cena: com({antes: "Hoje, mais de ", destaque: "1 bilhão"}, CenaBilhao)},
