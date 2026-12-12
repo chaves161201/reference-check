@@ -61,3 +61,12 @@ Motivo (pedido do usuário): os primeiros segundos não prendiam e a empresa era
 
 ## Não verificado
 Não ouvi o áudio: a leitura de "Pepsi-Cola", "Root Glass Company", "MoMA" e "Asa Cadler" na Parte 2 e das letras "á, bê ou cê" no TikTok precisa ser conferida de ouvido.
+
+---
+
+# Ajuste do Instagram em 12/12/2026 (pedido do usuário): sem opções, sem garrafa nem cacau na tela
+
+- **Sem as 3 opções**: o Instagram volta ao modelo anterior, com a cena de CTA "Comenta aí! Que eu te conto a resposta no direct" e a frase falada "Comenta que eu te conto a resposta no direct." Usa a voz original da V3 (sem trocar o clipe do CTA), narração de 51,6 s, vídeo de 55,5 s. Legenda sem A/B/C. Motivo: com as opções a resposta fica fácil.
+- **Sem a garrafa na tela**: a última cena (antes a garrafa no pedestal) virou uma estrela dourada no pedestal com o cartão "Ícone do design de todos os tempos". A narração ainda diz "Essa garrafa se tornou um dos maiores ícones do design" (para tirar a palavra seria preciso gerar a voz de novo).
+- **Sem o desenho do cacau**: o cacau só é falado. A cena do cacau virou "?" ao lado da planta certa riscada, a prancheta do designer mostra só linhas de medida, o papel esquecido e o papel aprovado mostram "?" e um visto, e "forma perfeita" ganhou uma estrela.
+- **TikTok ainda não foi atualizado** (os arquivos em `Coca-Cola_TikTok` continuam com as opções e o cacau antigos). As cenas novas já estão no código compartilhado: ao renderizar o TikTok de novo, saem com as mudanças.

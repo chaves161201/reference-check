@@ -1,23 +1,19 @@
 import React from "react";
 import {COR, FONTE, H, W} from "./base";
 import {Estrela, FundoBiblioteca} from "./cenas";
-import {CardAnonima, Cartao, Etq, com, comCtaOpcoes} from "./cenasKit";
-import {Cena, Nuvem, PELE, Svg} from "./cenasBarbieV2";
+import {CardAnonima, Cartao, CtaDireto, Etq, com, comCtaOpcoes} from "./cenasKit";
+import {Cena, Nuvem, PELE, Pontos, Svg} from "./cenasBarbieV2";
 import {Pessoa} from "./pessoasV2";
 import {
 	ASSISTENTE,
 	CLIENTE_REP,
-	Cacau,
 	CenaAssistenteVai,
-	CenaBibliotecaConfuso,
-	CenaCacauErrado,
 	CenaFabricaVidro,
-	CenaNinguemNotou,
 	CenaNinguemSabia,
 	CenaPlantasNome,
+	PlantaCerta,
 	CenaPresidenteQuer,
 	DESIGNER,
-	GarrafaAnonima,
 	PRESIDENTE,
 } from "./cenasCocaColaV2";
 import type {Quadro} from "./Storyboard";
@@ -179,6 +175,65 @@ const CenaEscuroV3: React.FC = () => (
 	</Cena>
 );
 
+
+// Sem o desenho do cacau em nenhuma cena (pedido de 12/12/2026): a fruta só é dita, nunca mostrada.
+const Rabisco: React.FC<{x: number; y: number; w?: number}> = ({x, y, w = 110}) => (
+	<path d={`M ${x - w / 2} ${y} Q ${x - w / 4} ${y - 30} ${x} ${y} T ${x + w / 2} ${y}`} fill="none" stroke={N} strokeWidth={5} strokeLinecap="round" />
+);
+
+// 12. Ele não entendia de botânica
+const CenaBibliotecaConfusoV3: React.FC = () => (
+	<Cena fundo="#6B4A3A">
+		<FundoBiblioteca />
+		<Svg>
+			<Pessoa
+				x={500}
+				y={1190}
+				s={1.0}
+				tipo="pai"
+				expr="surpreso"
+				{...ASSISTENTE}
+				bracoD={[160, -500]}
+				bracoE={[-70, -240]}
+				frente={
+					<g transform="translate(160 -500) rotate(10)">
+						<rect x={-70} y={-50} width={140} height={100} rx={6} fill="#FFF6E3" stroke={N} strokeWidth={5} />
+						<Rabisco x={0} y={-15} w={90} />
+						<Rabisco x={0} y={20} w={90} />
+					</g>
+				}
+			/>
+			<Pontos de={[560, 700]} para={[680, 600]} />
+			<Nuvem cx={800} cy={520} rx={160} ry={100} />
+			<text x={800} y={540} textAnchor="middle" fontFamily={FONTE} fontWeight={700} fontSize={80} fill={COR.coral}>
+				?
+			</text>
+		</Svg>
+		<Etq x={60} y={440} texto="botânica? nada." cor="#fff" rot={-3} fonte={46} />
+	</Cena>
+);
+
+// 13. e trouxe a ilustração de um cacau. (o que ele trouxe fica escondido atrás de um "?")
+const CenaTrouxeMisterioV3: React.FC = () => (
+	<Cena fundo="#FFE9C7">
+		<Svg>
+			<rect width={W} height={H} fill="#FFE9C7" />
+			<rect x={120} y={560} width={400} height={480} rx={14} fill="#fff" stroke={N} strokeWidth={SW + 2} />
+			<rect x={560} y={560} width={400} height={480} rx={14} fill="#fff" stroke={N} strokeWidth={SW + 2} />
+			<text x={320} y={890} textAnchor="middle" fontFamily={FONTE} fontWeight={700} fontSize={300} fill={COR.coral}>
+				?
+			</text>
+		</Svg>
+		<Svg>
+			<PlantaCerta x={760} y={850} s={1.5} />
+			<line x1={660} y1={600} x2={860} y2={1000} stroke={COR.coral} strokeWidth={16} strokeLinecap="round" />
+			<line x1={860} y1={600} x2={660} y2={1000} stroke={COR.coral} strokeWidth={16} strokeLinecap="round" />
+		</Svg>
+		<Etq x={160} y={1070} texto="o que ele trouxe" cor={COR.amarelo} rot={-2} fonte={42} />
+		<Etq x={600} y={1070} texto="o que era certo" cor="#fff" rot={2} fonte={42} />
+	</Cena>
+);
+
 // 14. O designer usou aquele desenho mesmo assim, bojudo e cheio de gomos.
 const CenaDesignerUsaV3: React.FC = () => (
 	<Cena fundo="#CDE8D6">
@@ -187,10 +242,12 @@ const CenaDesignerUsaV3: React.FC = () => (
 			<rect x={0} y={980} width={W} height={H - 980} fill="#B58C5A" />
 			<rect x={0} y={972} width={W} height={10} fill={N} />
 			<path d="M 200 1180 L 300 640 L 760 640 L 700 1180 Z" fill="#fff" stroke={N} strokeWidth={SW + 2} strokeLinejoin="round" />
-			<Cacau x={490} y={900} s={1.5} />
-			{[-40, 0, 40].map((dx, i) => (
-				<line key={i} x1={490 + dx} y1={760} x2={490 + dx} y2={1040} stroke={COR.coral} strokeWidth={5} strokeDasharray="12 10" />
+			{/* guias de projeto: linhas de medida e arcos, sem desenhar a forma */}
+			{[760, 840, 920, 1000, 1080].map((yy, i) => (
+				<line key={i} x1={300 + (1180 - yy) * 0.1 - 70} y1={yy} x2={720 - (1180 - yy) * 0.1} y2={yy} stroke="#B9C4D6" strokeWidth={4} />
 			))}
+			<path d="M 380 1060 Q 490 700 600 1060" fill="none" stroke={COR.coral} strokeWidth={6} strokeDasharray="12 10" />
+			<path d="M 420 1060 Q 490 800 560 1060" fill="none" stroke={COR.coral} strokeWidth={6} strokeDasharray="12 10" />
 		</Svg>
 		<Svg>
 			<Pessoa x={860} y={1190} s={0.92} tipo="mae" expr="feliz" {...DESIGNER} tipoCabelo="coque" bracoE={[-340, -450]} bracoD={[90, -340]} />
@@ -208,7 +265,7 @@ const CenaAprovadoV3: React.FC = () => (
 			<rect x={0} y={994} width={W} height={10} fill={N} />
 			<rect x={150} y={940} width={780} height={60} fill="#8A5A3C" stroke={N} strokeWidth={SW} />
 			<rect x={440} y={780} width={200} height={160} rx={6} fill="#FFF6E3" stroke={N} strokeWidth={5} />
-			<Cacau x={540} y={860} s={0.5} />
+			<path d="M 480 860 L 520 900 L 600 810" fill="none" stroke={COR.turquesa} strokeWidth={14} strokeLinecap="round" strokeLinejoin="round" />
 		</Svg>
 		<Svg>
 			<Pessoa x={230} y={1190} s={0.8} tipo="pai" expr="feliz" {...PRESIDENTE} oculos bracoE={[-70, -250]} bracoD={[200, -480]} />
@@ -244,24 +301,48 @@ const CenaPerfeito: React.FC = () => (
 			<rect x={0} y={1060} width={W} height={H - 1060} fill="#E8D2A8" />
 			<rect x={0} y={1054} width={W} height={10} fill={N} />
 			<circle cx={540} cy={650} r={150} fill={COR.amarelo} opacity={0.5} />
-			<Cacau x={540} y={650} s={1.1} />
 		</Svg>
 		<Svg>
 			<Pessoa x={190} y={1190} s={0.72} tipo="pai" expr="feliz" {...PRESIDENTE} oculos bracoE={[-90, -420]} bracoD={[90, -420]} />
 			<Pessoa x={540} y={1190} s={0.72} tipo="mae" expr="feliz" {...DESIGNER} tipoCabelo="coque" bracoE={[-90, -420]} bracoD={[90, -420]} />
 			<Pessoa x={890} y={1190} s={0.72} tipo="pai" expr="feliz" {...CLIENTE_REP} bracoE={[-90, -420]} bracoD={[90, -420]} />
 		</Svg>
+		<Estrela x={540} y={650} s={190} />
 		<Estrela x={160} y={560} s={64} />
 		<Estrela x={920} y={540} s={64} />
 		<Etq x={330} y={430} texto="PERFEITA" cor={COR.amarelo} rot={-3} fonte={70} />
 	</Cena>
 );
 
-// 18. Essa garrafa se tornou um dos maiores ícones do design de todos os tempos. (a garrafa aparece AQUI)
+// 17. Ninguém notou o engano. (o papel esquecido no canto, sem o desenho)
+const CenaNinguemNotouV3: React.FC = () => (
+	<Cena fundo="#E4E7F7">
+		<Svg>
+			<rect width={W} height={H} fill="#E4E7F7" />
+			<rect x={0} y={1000} width={W} height={H - 1000} fill="#B8A98C" />
+			<rect x={0} y={994} width={W} height={10} fill={N} />
+			<g transform="rotate(-6 150 820)" opacity={0.85}>
+				<rect x={70} y={720} width={160} height={200} fill="#FFF6E3" stroke={N} strokeWidth={5} />
+				<text x={150} y={850} textAnchor="middle" fontFamily={FONTE} fontWeight={700} fontSize={120} fill={COR.coral}>
+					?
+				</text>
+			</g>
+			<circle cx={840} cy={820} r={90} fill={COR.amarelo} opacity={0.5} />
+		</Svg>
+		<Svg>
+			<Pessoa x={560} y={1190} s={0.85} tipo="pai" expr="feliz" {...PRESIDENTE} oculos bracoD={[160, -420]} bracoE={[-160, -420]} espelhar={false} />
+			<Pessoa x={820} y={1190} s={0.78} tipo="mae" expr="feliz" {...DESIGNER} tipoCabelo="coque" bracoD={[120, -400]} bracoE={[-80, -260]} />
+		</Svg>
+		<Etq x={70} y={760} texto="esquecido" cor="#fff" rot={-6} fonte={46} />
+	</Cena>
+);
+
+// 18. Essa garrafa se tornou um dos maiores ícones do design de todos os tempos. (sem mostrar a garrafa)
 export const CenaIconeV3: React.FC = () => (
 	<Cena fundo="#FFE9C7">
 		<Svg>
 			<rect width={W} height={H} fill="#FFE9C7" />
+			<path d="M 540 440 L 240 1180 L 840 1180 Z" fill="#fff" opacity={0.35} />
 			<rect x={340} y={1040} width={400} height={140} fill="#fff" stroke={N} strokeWidth={SW + 2} />
 			<rect x={280} y={1180} width={520} height={30} fill="#D9B986" stroke={N} strokeWidth={5} />
 			{[260, 820].map((x, i) => (
@@ -271,9 +352,7 @@ export const CenaIconeV3: React.FC = () => (
 				</g>
 			))}
 		</Svg>
-		<Svg>
-			<GarrafaAnonima x={540} y={1040} s={1.6} vidro="#F5F0E0" brilho />
-		</Svg>
+		<Estrela x={540} y={860} s={230} />
 		<Cartao x={60} y={430} w={400} topo="ÍCONE" num="DO DESIGN" base="DE TODOS OS TEMPOS" numFonte={64} baseFonte={30} />
 		<Estrela x={900} y={480} s={70} />
 		<Estrela x={920} y={720} s={50} />
@@ -281,6 +360,7 @@ export const CenaIconeV3: React.FC = () => (
 );
 
 const CenaCtaV3: React.FC = () => null;
+const CenaCtaDiretoV3: React.FC = () => <CtaDireto tipo="cliente" camisaCor={COR.coral} />;
 
 export const BASE_COCACOLA_V3: Quadro[] = [
 	{n: 1, tempo: "0,5 s", titulo: "Hook", texto: "Um assistente voltou da biblioteca", Cena: com({antes: "Um ", destaque: "assistente"}, CenaVoltaBiblioteca)},
@@ -294,12 +374,12 @@ export const BASE_COCACOLA_V3: Quadro[] = [
 	{n: 9, tempo: "24,5 s", titulo: "As plantas do nome", texto: "A fábrica decidiu se inspirar nas plantas que davam nome ao produto.", Cena: com({antes: "Nas ", destaque: "plantas que davam nome ao produto"}, CenaPlantasNome)},
 	{n: 10, tempo: "28 s", titulo: "Ninguém sabia", texto: "Só que ninguém sabia como essas plantas eram.", Cena: com({antes: "Ninguém ", destaque: "sabia"}, CenaNinguemSabia)},
 	{n: 11, tempo: "30,3 s", titulo: "Mandam o assistente", texto: "Mandaram um assistente pesquisar na biblioteca da cidade.", Cena: com({antes: "Pesquisar na ", destaque: "biblioteca"}, CenaAssistenteVai)},
-	{n: 12, tempo: "33 s", titulo: "Não entendia", texto: "Ele não entendia de botânica", Cena: com({antes: "Não entendia de ", destaque: "botânica"}, CenaBibliotecaConfuso)},
-	{n: 13, tempo: "34,9 s", titulo: "Trouxe um cacau", texto: "e trouxe a ilustração de um cacau.", Cena: com({antes: "Trouxe um ", destaque: "cacau"}, CenaCacauErrado)},
+	{n: 12, tempo: "33 s", titulo: "Não entendia", texto: "Ele não entendia de botânica", Cena: com({antes: "Não entendia de ", destaque: "botânica"}, CenaBibliotecaConfusoV3)},
+	{n: 13, tempo: "34,9 s", titulo: "Trouxe um cacau", texto: "e trouxe a ilustração de um cacau.", Cena: com({antes: "Trouxe um ", destaque: "cacau"}, CenaTrouxeMisterioV3)},
 	{n: 14, tempo: "36,7 s", titulo: "Designer usa mesmo assim", texto: "O designer usou aquele desenho mesmo assim, bojudo e cheio de gomos.", Cena: com({antes: "Bojudo e cheio de ", destaque: "gomos"}, CenaDesignerUsaV3)},
 	{n: 15, tempo: "40,3 s", titulo: "Aprovado", texto: "O cliente e os donos aprovaram.", Cena: com({antes: "Aprovaram ", destaque: "sem perceber"}, CenaAprovadoV3)},
 	{n: 16, tempo: "42,6 s", titulo: "Forma perfeita", texto: "Todos acharam a forma perfeita.", Cena: com({antes: "A forma era ", destaque: "perfeita"}, CenaPerfeito)},
-	{n: 17, tempo: "44 s", titulo: "Ninguém notou", texto: "Ninguém notou o engano.", Cena: com({antes: "Ninguém notou o ", destaque: "engano"}, CenaNinguemNotou)},
+	{n: 17, tempo: "44 s", titulo: "Ninguém notou", texto: "Ninguém notou o engano.", Cena: com({antes: "Ninguém notou o ", destaque: "engano"}, CenaNinguemNotouV3)},
 	{n: 18, tempo: "45,3 s", titulo: "A garrafa", texto: "Essa garrafa se tornou um dos maiores ícones do design de todos os tempos.", Cena: com({antes: "Um dos maiores ", destaque: "ícones do design"}, CenaIconeV3)},
 	{n: 19, tempo: "49,3 s", titulo: "CTA", texto: "Comenta que eu te conto a resposta no direct.", Cena: CenaCtaV3},
 	{n: 20, tempo: "52,5 s", titulo: "Card final", texto: "Chuta a Empresa, Você sabe qual é? (3 s)", Cena: CardAnonima},
@@ -309,3 +389,6 @@ export const BASE_COCACOLA_V3: Quadro[] = [
 // Correta em B (a mais recente foi C, Starbucks A, Coca-Cola C anterior). Registro em REVISAO.md.
 export const OPCOES_COCACOLA_V3: [string, string, string] = ["Pepsi", "Coca-Cola", "Dr Pepper"];
 export const QUADROS_COCACOLA_V3: Quadro[] = comCtaOpcoes(BASE_COCACOLA_V3, OPCOES_COCACOLA_V3, "direct");
+
+// Instagram (pedido de 12/12/2026): SEM as 3 opções, volta ao modelo anterior (CTA "Comenta que eu te conto a resposta no direct.").
+export const QUADROS_COCACOLA_V3_IG: Quadro[] = BASE_COCACOLA_V3.map((q) => (q.titulo === "CTA" ? {...q, Cena: CenaCtaDiretoV3} : q));

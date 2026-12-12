@@ -55,7 +55,7 @@ import {Parte2CocaCola} from "./VideoCocaColaP2";
 import {QUADROS_COCACOLA_P2} from "./cenasCocaColaP2";
 import {CapaParte2CocaCola} from "./CapasParte2CocaCola";
 import {AnonimaCocaColaV3, AnonimaCocaColaV3TT, TOTAL_COCACOLA_V3, FPS_COCACOLA_V3} from "./VideoCocaColaV3";
-import {QUADROS_COCACOLA_V3} from "./cenasCocaColaV3";
+import {QUADROS_COCACOLA_V3_IG} from "./cenasCocaColaV3";
 import {CapaAnonimaCocaColaV3, CapaAnonimaCocaColaV3Grade} from "./CapasCocaColaV3";
 import {Parte2CocaColaV3} from "./VideoCocaColaP2V3";
 import {QUADROS_COCACOLA_P2V3} from "./cenasCocaColaP2V3";
@@ -196,7 +196,7 @@ export const RemotionRoot: React.FC = () => {
 			))}
 			<Composition id="AnonimaCocaColaV3" component={AnonimaCocaColaV3} durationInFrames={TOTAL_COCACOLA_V3} fps={FPS_COCACOLA_V3} {...dim} />
 			<Composition id="AnonimaCocaColaV3TT" component={AnonimaCocaColaV3TT} durationInFrames={62 * 30} fps={30} {...dim} />
-			{QUADROS_COCACOLA_V3.map((q) => (
+			{QUADROS_COCACOLA_V3_IG.map((q) => (
 				<Still key={q.n} id={`CocaColaV3Q${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
 			))}
 			<Still id="CapaAnonimaCocaColaV3" component={CapaAnonimaCocaColaV3} {...dim} />

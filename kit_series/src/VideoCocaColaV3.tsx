@@ -1,14 +1,15 @@
 import {criarVideo} from "./VideoGen";
-import {BASE_COCACOLA_V3, OPCOES_COCACOLA_V3, QUADROS_COCACOLA_V3} from "./cenasCocaColaV3";
+import {BASE_COCACOLA_V3, OPCOES_COCACOLA_V3, QUADROS_COCACOLA_V3_IG} from "./cenasCocaColaV3";
 import {comCtaOpcoes} from "./cenasKit";
 import {COR} from "./base";
 import vozTT from "./data/anonima_coca-cola_v3_tt.json";
-import voz from "./data/anonima_coca-cola_v3_opc.json";
+import voz from "./data/anonima_coca-cola_v3.json";
 
 // Coca-Cola, versão 3 (12/12/2026): hook novo (aposta direta, sem "Duvido você adivinhar" falado) e categoria escondida.
-// Instagram: total = último fim do _opc.json (52,51 s) + 0,5 + 0,3 + 3 (card) = 56,31, arredondado para 56,5 s.
+// Instagram (pedido de 12/12/2026): SEM as 3 opções, volta ao modelo anterior. Usa a voz original com o CTA
+// "Comenta que eu te conto a resposta no direct." (9 palavras). total = último fim (51,60 s) + 0,5 + 0,3 + 3 = 55,4 -> 55,5 s.
 export const FPS_COCACOLA_V3 = 30;
-export const TOTAL_COCACOLA_V3 = 56.5 * FPS_COCACOLA_V3;
+export const TOTAL_COCACOLA_V3 = 55.5 * FPS_COCACOLA_V3;
 
 const PALAVRAS = [5, 4, 12, 15, 10, 7, 6, 8, 12, 8, 8, 5, 7, 12, 6, 5, 4, 14];
 const DESTAQUE = [
@@ -34,11 +35,11 @@ const DESTAQUE = [
 
 export const AnonimaCocaColaV3 = criarVideo({
 	voz,
-	mp3: "voz/anonima_coca-cola_v3_opc.mp3",
-	quadros: QUADROS_COCACOLA_V3,
-	palavrasPorFrase: [...PALAVRAS, 13],
+	mp3: "voz/anonima_coca-cola_v3.mp3",
+	quadros: QUADROS_COCACOLA_V3_IG,
+	palavrasPorFrase: [...PALAVRAS, 9],
 	destaque: [...DESTAQUE, ["comenta"]],
-	total: 56.5,
+	total: 55.5,
 	card: 3,
 });
 
