@@ -39,3 +39,14 @@ Voz da Parte 2: gerada a 51,46 s (abaixo de 52 s), ajustada com `atempo=0,97` (d
 ## Crédito ElevenLabs
 
 Início da sessão: 137.891 caracteres restantes (de um limite de 155.671). Depois da voz da Parte 1 (894 caracteres) e da Parte 2 (922 caracteres) - os CTAs de 3 opções reaproveitaram os clipes fixos `cta_opcoes_ig` e `cta_opcoes_tt`, sem gastar voz nova: **137.092 caracteres restantes**, renovação em 07/01/2027.
+
+# Instagram refeito em 12/12/2026 (V3): hook direto, categoria escondida, sem opções
+
+Pedido do usuário depois da Coca-Cola: o mesmo modelo novo. Só o Instagram (`Starbucks_Anonima_video.mp4`, capa e legenda). O TikTok (Parte 1 e Parte 2) continua na versão anterior, com as opções, até o usuário pedir.
+
+- **Hook direto**: a narração abre com a aposta, "Um gerente largou tudo numa única noite." O "Duvido você adivinhar a empresa" não é mais falado, só etiqueta na primeira cena e na faixa da capa.
+- **Categoria escondida**: sem "café", "cafeteira", "Seattle" nem "Starbucks" na narração, na tela ou na legenda. "Aparelhos" no lugar de cafeteiras; "grãos" continua só uma vez, com a lista de países de origem, porque está no `.md`. Cenas novas: caixas de papelão genéricas no contraste das 4 lojas contra a gigante, avião só com "?", pergunta e resposta do dono sem cafeteira nem xícara, "a pequena rede" sem cidade. Hashtag #cafe saiu da legenda.
+- **Sem opções A/B/C**: voltou o CTA "Comenta que eu te conto a resposta no direct." (cena "Comenta aí!"). Legenda sem A/B/C.
+- **Roteiro** `roteiros/anonima_starbucks_v3-falas.txt`: 152 palavras, narração até 53,3 s, vídeo de 57,5 s. Todos os fatos são do `.md` (início dos anos 1980, fabricante de utensílios de cozinha, 4 lojas x gigante do varejo, "não conseguia explicar", avião, "templo" implícito pela loja que o fez parar, grãos de 4 origens, prateleiras de madeira envelhecida, resposta do dono, ligação para a esposa na mesma noite, 15 mil lojas em 43 países no auge). Única frase de transição nova: "Precisava entender o que estava acontecendo." (liga "não conseguia explicar" ao avião, sem dado novo). O "Hoje, são mais de 40 mil lojas" segue a pesquisa registrada acima (40.990 lojas, FY2025, investor.starbucks.com).
+- **Capa**: cena real do vídeo (a ligação para a esposa, de noite), pista "Pediu demissão. / Virou 40 mil lojas".
+- **Voz**: ElevenLabs Lucas 0,9, 888 caracteres. Crédito: 135.523 -> cerca de 134.600.
