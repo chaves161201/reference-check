@@ -30,7 +30,7 @@ const Selo: React.FC<{top?: number}> = ({top = 324}) => (
 		<Etq x={0} y={0} texto="Parte 2" cor={COR.amarelo} rot={2} fonte={46} />
 	</div>
 );
-const p2 = (C: React.FC, top?: number): React.FC => {
+export const p2 = (C: React.FC, top?: number): React.FC => {
 	const W2: React.FC = () => (
 		<>
 			<C />
@@ -41,7 +41,7 @@ const p2 = (C: React.FC, top?: number): React.FC => {
 };
 
 // Rótulo flutuante com o nome, por cima de uma cena já existente (mesmo recurso de CenaFeiraBarbie/CenaMattel).
-const comRotulo = (C: React.FC, texto: string, left: number, top: number, w: number, fonte = 60): React.FC => {
+export const comRotulo = (C: React.FC, texto: string, left: number, top: number, w: number, fonte = 60): React.FC => {
 	const R: React.FC = () => (
 		<>
 			<C />
@@ -72,7 +72,7 @@ const comRotulo = (C: React.FC, texto: string, left: number, top: number, w: num
 };
 
 // 2. Era a Coca-Cola!
-const CenaRevelacaoCoca: React.FC = () => (
+export const CenaRevelacaoCoca: React.FC = () => (
 	<Cena fundo="#E8553D">
 		<Svg>
 			<rect width={W} height={H} fill="#E8553D" />
@@ -121,8 +121,8 @@ const CenaConsumidorConfuso: React.FC = () => (
 	</Cena>
 );
 
-const CenaCtaP2: React.FC = () => <CtaOriginal tipo="cliente" camisaCor={DESIGNER.roupa} peleCor={PELE} cabeloCor={DESIGNER.cabelo} />;
-const CenaCardP2: React.FC = () => <CardOriginal nome="COCA-COLA" fonte={140} />;
+export const CenaCtaP2: React.FC = () => <CtaOriginal tipo="cliente" camisaCor={DESIGNER.roupa} peleCor={PELE} cabeloCor={DESIGNER.cabelo} />;
+export const CenaCardP2: React.FC = () => <CardOriginal nome="COCA-COLA" fonte={140} />;
 
 export const QUADROS_COCACOLA_P2: Quadro[] = [
 	{n: 1, tempo: "0,5 s", titulo: "Recap", texto: "Parte 2. Lembra da garrafa inconfundível, nascida de um erro de biblioteca?", Cena: com({antes: "", destaque: "Parte 2"}, p2(CenaTeaser))},

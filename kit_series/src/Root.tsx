@@ -54,6 +54,12 @@ import {CapaAnonimaCocaCola, CapaAnonimaCocaColaGrade} from "./CapasCocaCola";
 import {Parte2CocaCola} from "./VideoCocaColaP2";
 import {QUADROS_COCACOLA_P2} from "./cenasCocaColaP2";
 import {CapaParte2CocaCola} from "./CapasParte2CocaCola";
+import {AnonimaCocaColaV3, AnonimaCocaColaV3TT, TOTAL_COCACOLA_V3, FPS_COCACOLA_V3} from "./VideoCocaColaV3";
+import {QUADROS_COCACOLA_V3} from "./cenasCocaColaV3";
+import {CapaAnonimaCocaColaV3, CapaAnonimaCocaColaV3Grade} from "./CapasCocaColaV3";
+import {Parte2CocaColaV3} from "./VideoCocaColaP2V3";
+import {QUADROS_COCACOLA_P2V3} from "./cenasCocaColaP2V3";
+import {CapaParte2CocaColaV3} from "./CapasParte2CocaColaV3";
 import {AnonimaStarbucksV2, AnonimaStarbucksV2TT, FPS_STARBUCKS, TOTAL_STARBUCKS} from "./VideoStarbucksV2";
 import {QUADROS_STARBUCKS_V2} from "./cenasStarbucksV2";
 import {CapaAnonimaStarbucks, CapaAnonimaStarbucksGrade} from "./CapasStarbucksV2";
@@ -188,6 +194,18 @@ export const RemotionRoot: React.FC = () => {
 			{QUADROS_COCACOLA_V2.map((q) => (
 				<Still key={q.n} id={`CocaColaV2Q${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
 			))}
+			<Composition id="AnonimaCocaColaV3" component={AnonimaCocaColaV3} durationInFrames={TOTAL_COCACOLA_V3} fps={FPS_COCACOLA_V3} {...dim} />
+			<Composition id="AnonimaCocaColaV3TT" component={AnonimaCocaColaV3TT} durationInFrames={62 * 30} fps={30} {...dim} />
+			{QUADROS_COCACOLA_V3.map((q) => (
+				<Still key={q.n} id={`CocaColaV3Q${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
+			))}
+			<Still id="CapaAnonimaCocaColaV3" component={CapaAnonimaCocaColaV3} {...dim} />
+			<Still id="CapaAnonimaCocaColaV3Grade" component={CapaAnonimaCocaColaV3Grade} width={W} height={1350} />
+			<Composition id="Parte2CocaColaV3" component={Parte2CocaColaV3} durationInFrames={62 * 30} fps={30} {...dim} />
+			{QUADROS_COCACOLA_P2V3.map((q) => (
+				<Still key={q.n} id={`CocaColaP2V3Q${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
+			))}
+			<Still id="CapaParte2CocaColaV3" component={CapaParte2CocaColaV3} {...dim} />
 			<Still id="CapaAnonimaCocaCola" component={CapaAnonimaCocaCola} {...dim} />
 			<Still id="CapaAnonimaCocaColaGrade" component={CapaAnonimaCocaColaGrade} width={W} height={1350} />
 			<Composition id="Parte2CocaCola" component={Parte2CocaCola} durationInFrames={62 * 30} fps={30} {...dim} />

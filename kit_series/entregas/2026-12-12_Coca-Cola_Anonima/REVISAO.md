@@ -42,3 +42,22 @@ A certa (Coca-Cola) + 2 refrigerantes bem conhecidos no Brasil, mesmo setor: Pep
 Antes desta produção: 139.048 caracteres restantes (plano Creator, renova em 07/01/2027).
 Gerações usadas: Parte 1 (1 geração, 935 caracteres, sem precisar de ajuste de velocidade), CTA com opções Instagram e TikTok (reaproveitados os clipes prontos `cta_opcoes_ig` e `cta_opcoes_tt`, sem gastar crédito novo), Parte 2 (2 gerações, 811 + 883 caracteres — a 2ª por causa do ajuste de duração).
 Depois desta produção: 137.891 caracteres restantes (`credito_elevenlabs.mjs`, sem argumento). Total gasto nesta história: 1.157 caracteres (935 da Parte 1 + 811 + 883 das duas gerações da Parte 2, descontado o que já estava contado antes do início).
+
+---
+
+# REFEITA em 12/12/2026 (V3, piloto do hook novo)
+
+Motivo (pedido do usuário): os primeiros segundos não prendiam e a empresa era fácil de adivinhar. Esta versão substitui a anterior (vídeos, capas, legendas e resposta do direct). Os arquivos antigos de código (`cenasCocaColaV2`, `VideoCocaCola`, etc.) continuam no repositório, sem uso.
+
+## O que mudou
+- **Hook**: a narração abre direto na aposta, sem "Duvido você adivinhar o nome dessa empresa": "Um assistente voltou da biblioteca com o desenho errado. Ninguém percebeu, e o erro virou um dos maiores ícones do design." O "Duvido você adivinhar a empresa" ficou só como etiqueta na tela da cena 1 e na faixa da capa. Primeira cena com 5 palavras (1,6 s) e as 3 primeiras cenas em 6,5 s (antes a 1ª cena era parada e durava uns 2 s só com o gancho falado).
+- **Menos adivinhável**: nenhuma frase fala "garrafa", "bebida" nem "vidro" até a virada final ("Essa garrafa se tornou um dos maiores ícones do design de todos os tempos"). Tiramos "garrafa mais famosa do mundo", "fábrica de bebidas", "fábrica de vidro" e "obra de arte pop num museu de Nova York". Nenhuma cena antes do fim mostra a garrafa: embalagens genéricas (caixinhas), silhueta coberta com "?", mão tateando no escuro. A garrafa só aparece na cena 18.
+- **Frases novas, todas do `.md`**: "Era difícil, para o consumidor, saber qual era a verdadeira" (O Problema) e "Todos acharam a forma perfeita" (A Virada). Roteiro: `roteiros/anonima_coca-cola_v3-falas.txt`, 152 palavras sem o CTA provisório (157 com ele), narração 52,51 s (Instagram) e 52,93 s (TikTok), sem ajuste de velocidade. Duas gerações de voz, 937 caracteres na última.
+- **Opções** (Pepsi, Coca-Cola, Dr Pepper): três refrigerantes do mesmo setor e do mesmo porte, e a certa NÃO é a mais óbvia do trio (antes, Guaraná Antarctica era de outro país e outra época e a Coca-Cola ficava em C). Certa em B. Pepsi-Cola aparece no `.md` como concorrente; Dr Pepper é só o nome de uma opção errada, sem dado nenhum.
+- **Capa**: cena real do vídeo (assistente voltando da biblioteca com o papel, sem etiqueta), pista "Erro de biblioteca / criou um ícone" (escolhida entre "O desenho errado / virou ícone", "Erro de biblioteca / criou um ícone" e "Voltou com a planta errada"; fala do erro e da promessa, e o `.md` sustenta o "ícone"). Capa da Parte 2: cena cacau x planta certa, pista "Pediram uma planta. / Veio um cacau.".
+- **Parte 2 nova** (`roteiros/parte2_cocacola_v3-falas.txt`, 152 palavras, narração 52,8 s): abre na revelação ("Era a Coca-Cola!", 1,2 s, sem "Parte 2. Lembra de...") e traz só o que a Parte 1 deixou de fora: Pepsi-Cola entre os concorrentes, Asa Cadler, Root Glass Company, noz de cola e folha de coca por nome, Andy Warhol e MoMA. A cena do selo "PARTE 2" continua.
+- `checar_fatos.mjs`: Parte 1 com 1 aviso esperado (Estados/Unidos, o `.md` diz EUA); Parte 2 sem avisos.
+- Nome "Asa Cadler" mantido como no `.md` (provável erro do livro para Candler), como na versão anterior.
+
+## Não verificado
+Não ouvi o áudio: a leitura de "Pepsi-Cola", "Root Glass Company", "MoMA" e "Asa Cadler" na Parte 2 e das letras "á, bê ou cê" no TikTok precisa ser conferida de ouvido.

@@ -226,16 +226,16 @@
    "formatos": {
     "anonima": {
      "etapa": "final",
-     "capa_pista": "A planta errada / criou um ícone",
+     "capa_pista": "Erro de biblioteca / criou um ícone",
      "parte2": "final",
      "tiktok": "final",
-     "obs": "Produção noturna 2026-12-12. Entregue em entregas/2026-12-12_Coca-Cola_Anonima/ (Parte 1 Instagram, 57 s) e entregas/2026-12-12_Coca-Cola_TikTok/ (Parte 1 TikTok 62 s + Parte 2 TikTok 62 s). Andy Warhol e o MoMA omitidos de propósito na Parte 1 (dica forte demais) e revelados na Parte 2 (ver REVISAO.md). Nome do presidente mantido como \"Asa Cadler\", grafia do .md (provável erro do livro para o nome real Asa Candler). Crédito ElevenLabs: 139.048 -> ver REVISAO.md para o saldo final.",
+     "obs": "Produção noturna 2026-12-12. Entregue em entregas/2026-12-12_Coca-Cola_Anonima/ (Parte 1 Instagram, 57 s) e entregas/2026-12-12_Coca-Cola_TikTok/ (Parte 1 TikTok 62 s + Parte 2 TikTok 62 s). Andy Warhol e o MoMA omitidos de propósito na Parte 1 (dica forte demais) e revelados na Parte 2 (ver REVISAO.md). Nome do presidente mantido como \"Asa Cadler\", grafia do .md (provável erro do livro para o nome real Asa Candler). Crédito ElevenLabs: 139.048 -> ver REVISAO.md para o saldo final. REFEITA em 12/12/2026 (V3, piloto do hook novo): narração abre direto na aposta (\"Um assistente voltou da biblioteca com o desenho errado...\"), \"Duvido você adivinhar\" só como etiqueta na tela, categoria (garrafa) só aparece perto do fim, sem Warhol/MoMA/vidro na Parte 1, opções Pepsi, Coca-Cola, Dr Pepper (certa em B), capa com a cena real (assistente na biblioteca), Parte 2 nova com revelação nos primeiros 1,2 s. Arquivos V3 (cenasCocaColaV3, VideoCocaColaV3, cenasCocaColaP2V3, VideoCocaColaP2V3). Aguardando OK do usuário para virar regra do manual.",
      "opcoes": [
       "Pepsi",
-      "Guaraná Antarctica",
-      "Coca-Cola"
+      "Coca-Cola",
+      "Dr Pepper"
      ],
-     "correta": "C"
+     "correta": "B"
     }
    }
   }
