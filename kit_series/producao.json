@@ -9,6 +9,25 @@
  ],
  "producao": [
   {
+   "id": "100",
+   "empresa": "Howard Schultz / Starbucks / Hammarplast",
+   "formatos": {
+    "anonima": {
+     "etapa": "final",
+     "capa_pista": "Pediu demissão. / Virou 40 mil lojas",
+     "parte2": "final",
+     "tiktok": "final",
+     "obs": "Produção noturna 2026-12-12 (2ª sessão, após a Coca-Cola da 1ª). Entregue em entregas/2026-12-12_Starbucks_Anonima/ (Parte 1 Instagram, 58 s) e entregas/2026-12-12_Starbucks_TikTok/ (Parte 1 TikTok 62 s + Parte 2 TikTok 62 s). Dado atual pesquisado na web (40.990 lojas no fim do FY2025, fonte investor.starbucks.com) usado na Parte 1 e retomado na Parte 2 (16.864 lojas nos EUA + 8.011 na China, mesma fonte). Ver REVISAO.md para detalhes e fontes. Crédito ElevenLabs: 137.891 -> 137.092 caracteres.",
+     "opcoes": [
+      "Starbucks",
+      "McCafé",
+      "Dunkin'"
+     ],
+     "correta": "A"
+    }
+   }
+  },
+  {
    "id": "80",
    "empresa": "Leslie Wexner / Victoria's Secret",
    "formatos": {
