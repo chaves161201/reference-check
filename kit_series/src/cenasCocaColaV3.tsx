@@ -337,7 +337,7 @@ const CenaNinguemNotouV3: React.FC = () => (
 	</Cena>
 );
 
-// 18. Essa garrafa se tornou um dos maiores ícones do design de todos os tempos. (sem mostrar a garrafa)
+// 18. Esse desenho se tornou um dos maiores ícones do design de todos os tempos. (nem a palavra nem a garrafa aparecem)
 export const CenaIconeV3: React.FC = () => (
 	<Cena fundo="#FFE9C7">
 		<Svg>
@@ -380,7 +380,7 @@ export const BASE_COCACOLA_V3: Quadro[] = [
 	{n: 15, tempo: "40,3 s", titulo: "Aprovado", texto: "O cliente e os donos aprovaram.", Cena: com({antes: "Aprovaram ", destaque: "sem perceber"}, CenaAprovadoV3)},
 	{n: 16, tempo: "42,6 s", titulo: "Forma perfeita", texto: "Todos acharam a forma perfeita.", Cena: com({antes: "A forma era ", destaque: "perfeita"}, CenaPerfeito)},
 	{n: 17, tempo: "44 s", titulo: "Ninguém notou", texto: "Ninguém notou o engano.", Cena: com({antes: "Ninguém notou o ", destaque: "engano"}, CenaNinguemNotouV3)},
-	{n: 18, tempo: "45,3 s", titulo: "A garrafa", texto: "Essa garrafa se tornou um dos maiores ícones do design de todos os tempos.", Cena: com({antes: "Um dos maiores ", destaque: "ícones do design"}, CenaIconeV3)},
+	{n: 18, tempo: "45,3 s", titulo: "A garrafa", texto: "Esse desenho se tornou um dos maiores ícones do design de todos os tempos.", Cena: com({antes: "Um dos maiores ", destaque: "ícones do design"}, CenaIconeV3)},
 	{n: 19, tempo: "49,3 s", titulo: "CTA", texto: "Comenta que eu te conto a resposta no direct.", Cena: CenaCtaV3},
 	{n: 20, tempo: "52,5 s", titulo: "Card final", texto: "Chuta a Empresa, Você sabe qual é? (3 s)", Cena: CardAnonima},
 ];
