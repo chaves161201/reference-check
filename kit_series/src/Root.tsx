@@ -57,6 +57,9 @@ import {CapaParte2CocaCola} from "./CapasParte2CocaCola";
 import {AnonimaStarbucksV2, AnonimaStarbucksV2TT, FPS_STARBUCKS, TOTAL_STARBUCKS} from "./VideoStarbucksV2";
 import {QUADROS_STARBUCKS_V2} from "./cenasStarbucksV2";
 import {CapaAnonimaStarbucks, CapaAnonimaStarbucksGrade} from "./CapasStarbucksV2";
+import {Parte2Starbucks, FPS_STARBUCKS_P2, TOTAL_STARBUCKS_P2} from "./VideoStarbucksP2";
+import {QUADROS_STARBUCKS_P2} from "./cenasStarbucksP2";
+import {CapaParte2Starbucks} from "./CapasParte2Starbucks";
 import {Parte2Barbie, FPS_BARBIE_P2, TOTAL_BARBIE_P2} from "./VideoBarbieP2";
 import {QUADROS_BARBIE_P2} from "./cenasBarbieP2";
 import {AnonimaVictoriasSecret, AnonimaVictoriasSecretTT, FPS_VICTORIASSECRET, TOTAL_VICTORIASSECRET} from "./VideoVictoriasSecret";
@@ -199,6 +202,11 @@ export const RemotionRoot: React.FC = () => {
 			))}
 			<Still id="CapaAnonimaStarbucks" component={CapaAnonimaStarbucks} {...dim} />
 			<Still id="CapaAnonimaStarbucksGrade" component={CapaAnonimaStarbucksGrade} width={W} height={1350} />
+			<Composition id="Parte2Starbucks" component={Parte2Starbucks} durationInFrames={TOTAL_STARBUCKS_P2} fps={FPS_STARBUCKS_P2} {...dim} />
+			{QUADROS_STARBUCKS_P2.map((q) => (
+				<Still key={q.n} id={`StarbucksP2Q${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
+			))}
+			<Still id="CapaParte2Starbucks" component={CapaParte2Starbucks} {...dim} />
 			<Composition id="AnonimaBarbieV2TT" component={AnonimaBarbieV2TT} durationInFrames={62 * 30} fps={30} {...dim} />
 			{QUADROS_VS_V2.map((q) => (
 				<Still key={q.n} id={`VSV2Q${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
