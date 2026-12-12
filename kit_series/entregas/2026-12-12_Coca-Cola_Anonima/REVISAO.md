@@ -41,4 +41,4 @@ A certa (Coca-Cola) + 2 refrigerantes bem conhecidos no Brasil, mesmo setor: Pep
 ## Crédito ElevenLabs
 Antes desta produção: 139.048 caracteres restantes (plano Creator, renova em 07/01/2027).
 Gerações usadas: Parte 1 (1 geração, 935 caracteres, sem precisar de ajuste de velocidade), CTA com opções Instagram e TikTok (reaproveitados os clipes prontos `cta_opcoes_ig` e `cta_opcoes_tt`, sem gastar crédito novo), Parte 2 (2 gerações, 811 + 883 caracteres — a 2ª por causa do ajuste de duração).
-Depois desta produção: ver linha final impressa por `credito_elevenlabs.mjs` (sem argumento) na entrega.
+Depois desta produção: 137.891 caracteres restantes (`credito_elevenlabs.mjs`, sem argumento). Total gasto nesta história: 1.157 caracteres (935 da Parte 1 + 811 + 883 das duas gerações da Parte 2, descontado o que já estava contado antes do início).
