@@ -104,6 +104,7 @@ Cada saída tem `<prefixo>NN.mp4`, `_roteiro.md` e `_capa.png`. No Pistas, que �
 
 ### Anônima
 
+- Anônima, MODELO NOVO DO INSTAGRAM (REGRA DE 12/12/2026, tem prioridade sobre as regras de gancho fixo e de 3 opções deste arquivo): o gancho fixo "Duvido você adivinhar o nome dessa empresa." deixa de ser falado e vira só etiqueta na tela e na capa; a narração abre direto na aposta mais forte, sem palavra de categoria (café, garrafa, revista, carro...); nada identificável na tela; SEM as 3 opções A/B/C no Instagram (CTA "Comenta que eu te conto a resposta no direct."). Detalhes e modelos em `PRODUCAO_NOTURNA.md` (bloco "MODELO NOVO DO INSTAGRAM"). TikTok continua como antes até o usuário atualizar.
 - Nunca revelar o nome da empresa, do produto ou marcas identificáveis em nenhum frame, exceto na cena das 3 opções (a certa aparece misturada com duas parecidas).
 - CTA final: cena das 3 opções (A, B, C) com "Comenta A, B ou C que eu te conto a resposta no direct." (regra de 11/12/2026; os vídeos antigos ficam com "Comenta que eu te conto a resposta no direct.").
 - Card final: logo A + "Chuta a Empresa" + "Você sabe qual é?" (assinatura é o nome do perfil, não o da série).

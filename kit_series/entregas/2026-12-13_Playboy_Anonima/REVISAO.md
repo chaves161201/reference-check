@@ -43,3 +43,15 @@ Mesmo cenário da capa da Parte 1 (`CenaNomeOcupado`, sem nome), frase-pista fix
 
 ## Crédito ElevenLabs
 Antes desta história: 133.949 caracteres restantes. Depois (Parte 1 + Parte 2, ~1.108 caracteres falados no total): **133.557 caracteres restantes** (plano Creator, renova em 07/01/2027).
+
+# Instagram refeito em 13/12/2026 (V3): hook direto, categoria escondida, sem opções
+
+Pedido do usuário: a produção da noite saiu no modelo antigo (hook fixo falado, "revista" na narração, 3 opções). Refeito só o Instagram; o TikTok (Parte 1 e Parte 2) continua na versão anterior até o usuário pedir.
+
+- **Hook direto**: abre com "Quase ficou sem nome." O "Duvido você adivinhar a empresa" virou só etiqueta na primeira cena.
+- **Categoria escondida**: a narração diz "publicação" em vez de "revista" (3 vezes), "o público masculino adulto" fica, a legenda não tem "revista" e sai a hashtag #revistas e #mercadoeditorial. Fica "fábrica de carro" porque é o coração da história (a virada do nome).
+- **Sem as 3 opções**: CTA "Comenta que eu te conto a resposta no direct." (cena "Comenta aí!"). Legenda sem A/B/C.
+- **Roteiro** `roteiros/anonima_playboy_v3-falas.txt`: 149 palavras, narração até 53,3 s, vídeo de 57,5 s. Frase nova com fato do `.md`: "Ele estava tão inseguro que nem numerou essa primeira edição." (seção Resultado). Tirei "comprou fotos ... para a primeira capa" (agora só "comprou fotos de uma modelo desconhecida") e "revista infantil" virou "publicação infantil".
+- **Cenas**: reaproveitei as da V2 (já sem nome nem logotipo), com 2 novas (hook com a etiqueta e "sem número"). Código em `src/cenasPlayboyV3.tsx` e `src/VideoPlayboyV3.tsx` (composição `AnonimaPlayboyV3`).
+- **Capa**: a mesma (cena "JÁ EXISTE!" com "Quase não / teve nome").
+- **Voz**: ElevenLabs Lucas 0,9, 907 caracteres na versão final (mais 980 de uma versão descartada que passava de 60 s).

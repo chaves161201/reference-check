@@ -70,6 +70,11 @@ import {QUADROS_STARBUCKS_V2} from "./cenasStarbucksV2";
 import {AnonimaPlayboyV2, AnonimaPlayboyV2TT, FPS_PLAYBOY_V2, TOTAL_PLAYBOY_V2} from "./VideoPlayboyV2";
 import {QUADROS_PLAYBOY_V2} from "./cenasPlayboyV2";
 import {CapaAnonimaPlayboy, CapaParte2Playboy} from "./CapasPlayboy";
+import {AnonimaPlayboyV3, TOTAL_PLAYBOY_V3, FPS_PLAYBOY_V3} from "./VideoPlayboyV3";
+import {BASE_PLAYBOY_V3} from "./cenasPlayboyV3";
+import {AnonimaToyotaLexusV3, TOTAL_TOYOTALEXUS_V3, FPS_TOYOTALEXUS_V3} from "./VideoToyotaLexusV3";
+import {BASE_TOYOTALEXUS_V3} from "./cenasToyotaLexusV3";
+import {CapaAnonimaToyotaLexusV3} from "./CapasToyotaLexusV3";
 import {Parte2PlayboyV2} from "./VideoPlayboyP2V2";
 import {QUADROS_PLAYBOY_P2V2} from "./cenasPlayboyP2V2";
 import {CapaAnonimaStarbucks, CapaAnonimaStarbucksGrade} from "./CapasStarbucksV2";
@@ -236,6 +241,15 @@ export const RemotionRoot: React.FC = () => {
 			))}
 			<Still id="CapaAnonimaPlayboy" component={CapaAnonimaPlayboy} {...dim} />
 			<Still id="CapaParte2Playboy" component={CapaParte2Playboy} {...dim} />
+			<Composition id="AnonimaPlayboyV3" component={AnonimaPlayboyV3} durationInFrames={TOTAL_PLAYBOY_V3} fps={FPS_PLAYBOY_V3} {...dim} />
+			{BASE_PLAYBOY_V3.map((q) => (
+				<Still key={q.n} id={`PlayboyV3Q${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
+			))}
+			<Composition id="AnonimaToyotaLexusV3" component={AnonimaToyotaLexusV3} durationInFrames={TOTAL_TOYOTALEXUS_V3} fps={FPS_TOYOTALEXUS_V3} {...dim} />
+			{BASE_TOYOTALEXUS_V3.map((q) => (
+				<Still key={q.n} id={`ToyotaLexusV3Q${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
+			))}
+			<Still id="CapaAnonimaToyotaLexusV3" component={CapaAnonimaToyotaLexusV3} {...dim} />
 			<Composition id="AnonimaPlayboyV2TT" component={AnonimaPlayboyV2TT} durationInFrames={62 * 30} fps={30} {...dim} />
 			<Composition id="Parte2PlayboyV2" component={Parte2PlayboyV2} durationInFrames={62 * 30} fps={30} {...dim} />
 			{QUADROS_PLAYBOY_P2V2.map((q) => (

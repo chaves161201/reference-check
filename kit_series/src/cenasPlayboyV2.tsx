@@ -147,7 +147,7 @@ export const Fabrica: React.FC<{x: number; y: number; s?: number; falida?: boole
 	</g>
 );
 
-const CarimboTexto: React.FC<{texto: string; cor: string; rot?: number; top?: number; left?: number; fonte?: number}> = ({texto, cor, rot = -10, top = 440, left = 160, fonte = 108}) => (
+export const CarimboTexto: React.FC<{texto: string; cor: string; rot?: number; top?: number; left?: number; fonte?: number}> = ({texto, cor, rot = -10, top = 440, left = 160, fonte = 108}) => (
 	<div style={{position: "absolute", left, top, transform: `rotate(${rot}deg)`, border: `14px solid ${cor}`, borderRadius: 18, padding: "6px 34px", fontFamily: FONTE, fontWeight: 700, fontSize: fonte, letterSpacing: 4, color: cor, background: "rgba(255,246,227,0.85)", whiteSpace: "nowrap"}}>
 		{texto}
 	</div>
@@ -156,7 +156,7 @@ const CarimboTexto: React.FC<{texto: string; cor: string; rot?: number; top?: nu
 // ---------- cenas ----------
 
 // 2. Essa revista quase não saiu com esse nome.
-const CenaTituloApagado: React.FC = () => (
+export const CenaTituloApagado: React.FC = () => (
 	<Cena fundo="#E4E7F7">
 		<Svg>
 			<rect width={W} height={H} fill="#E4E7F7" />
@@ -168,7 +168,7 @@ const CenaTituloApagado: React.FC = () => (
 );
 
 // 3. Na véspera do lançamento, tudo mudou em menos de 24 horas.
-const CenaRelogio24h: React.FC = () => (
+export const CenaRelogio24h: React.FC = () => (
 	<Cena fundo="#FFE9C7">
 		<Svg>
 			<rect width={W} height={H} fill="#FFE9C7" />
@@ -182,7 +182,7 @@ const CenaRelogio24h: React.FC = () => (
 );
 
 // 4. Em 1953, nos Estados Unidos, um editor de 27 anos trabalhava numa revista infantil.
-const CenaEditorInfantil: React.FC = () => (
+export const CenaEditorInfantil: React.FC = () => (
 	<Cena fundo="#CFE8F7">
 		<Svg>
 			<rect width={W} height={H} fill="#CFE8F7" />
@@ -207,7 +207,7 @@ const CenaEditorInfantil: React.FC = () => (
 );
 
 // 5. Ele enxergou um espaço vazio.
-const CenaEspacoVazio: React.FC = () => (
+export const CenaEspacoVazio: React.FC = () => (
 	<Cena fundo="#FFE9C7">
 		<Svg>
 			<rect width={W} height={H} fill="#FFE9C7" />
@@ -239,7 +239,7 @@ const CenaEspacoVazio: React.FC = () => (
 );
 
 // 6. Não existia ainda nenhuma revista de qualidade para o público masculino adulto.
-const CenaBancaMasculina: React.FC = () => (
+export const CenaBancaMasculina: React.FC = () => (
 	<Cena fundo="#D9F0E0">
 		<Svg>
 			<rect width={W} height={H} fill="#D9F0E0" />
@@ -261,7 +261,7 @@ const CenaBancaMasculina: React.FC = () => (
 );
 
 // 7. Juntou quinhentos dólares com amigos e comprou fotos de uma modelo desconhecida para a primeira capa.
-const CenaCompraFotos: React.FC = () => (
+export const CenaCompraFotos: React.FC = () => (
 	<Cena fundo="#F7C6CF">
 		<Svg>
 			<rect width={W} height={H} fill="#F7C6CF" />
@@ -291,7 +291,7 @@ export const CenaNomeOcupado: React.FC = () => (
 );
 
 // 9. Rabiscou nomes, nenhum convencia.
-const CenaRabiscos: React.FC = () => (
+export const CenaRabiscos: React.FC = () => (
 	<Cena fundo="#FFE9C7">
 		<Svg>
 			<rect width={W} height={H} fill="#FFE9C7" />
@@ -315,7 +315,7 @@ const CenaRabiscos: React.FC = () => (
 );
 
 // 10. Um amigo sugeriu um nome novo.
-const CenaAmigoSugere: React.FC = () => (
+export const CenaAmigoSugere: React.FC = () => (
 	<Cena fundo="#CDE8D6">
 		<Svg>
 			<rect width={W} height={H} fill="#CDE8D6" />
@@ -370,7 +370,7 @@ export const CenaFabricaFalida: React.FC = () => (
 );
 
 // 13. Ainda assim, o nome ficou. (virada, frase curta e forte)
-const CenaNomeFicou: React.FC = () => (
+export const CenaNomeFicou: React.FC = () => (
 	<Cena fundo="#FFE9C7">
 		<Svg>
 			<rect width={W} height={H} fill="#FFE9C7" />
@@ -385,7 +385,7 @@ const CenaNomeFicou: React.FC = () => (
 );
 
 // 14. A primeira edição saiu em dezembro daquele ano.
-const CenaImpressao: React.FC = () => (
+export const CenaImpressao: React.FC = () => (
 	<Cena fundo="#CFE8F7">
 		<Svg>
 			<rect width={W} height={H} fill="#CFE8F7" />
@@ -404,7 +404,7 @@ const CenaImpressao: React.FC = () => (
 );
 
 // 15. Dos 69.500 exemplares impressos, 54.175 foram vendidos em poucas semanas.
-const CenaNumeros: React.FC = () => (
+export const CenaNumeros: React.FC = () => (
 	<Cena fundo="#FFE9C7">
 		<Svg>
 			<rect width={W} height={H} fill="#FFE9C7" />
@@ -419,7 +419,7 @@ const CenaNumeros: React.FC = () => (
 );
 
 // 16. A revista chegou a ser o maior porta-voz do universo masculino.
-const CenaPortaVoz: React.FC = () => (
+export const CenaPortaVoz: React.FC = () => (
 	<Cena fundo="#D9F0E0">
 		<Svg>
 			<rect width={W} height={H} fill="#D9F0E0" />
@@ -446,7 +446,7 @@ const CenaPortaVoz: React.FC = () => (
 	</Cena>
 );
 
-const CenaCtaV2: React.FC = () => null;
+export const CenaCtaV2: React.FC = () => null;
 
 const gancho = QUADROS_BARBIE[0].Cena;
 

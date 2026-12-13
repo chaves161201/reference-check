@@ -48,3 +48,14 @@ Opções consideradas: (1) "Bateu os carros que copiou"; (2) "Virou o carro mais
 Antes desta produção: 135.132 caracteres restantes (consulta no início da sessão, plano Creator, renova em 07/01/2027).
 Gerações usadas: Parte 1 (1 geração, 913 caracteres + ajuste de velocidade sem gastar crédito novo), CTA das opções do Instagram e do TikTok (reaproveitados os clipes fixos `cta_opcoes_ig`/`cta_opcoes_tt`, sem gastar crédito novo), Parte 2 (1 geração, 816 caracteres).
 Depois desta produção: 134.371 caracteres restantes (conferido com `credito_elevenlabs.mjs`). Total gasto: 761 caracteres.
+
+# Instagram refeito em 13/12/2026 (V3): hook direto, categoria escondida, sem opções
+
+Pedido do usuário: a produção da noite saiu no modelo antigo (hook fixo falado, "montadora" e "carros" na narração e na tela, 3 opções Honda, Nissan e Toyota). Refeito só o Instagram; o TikTok (Parte 1 e Parte 2) continua na versão anterior até o usuário pedir.
+
+- **Hook direto**: abre com "Uma marca barata quis vencer as melhores." O "Duvido você adivinhar a empresa" virou só etiqueta na primeira cena e na faixa da capa.
+- **Categoria escondida**: sem "montadora", "carro" nem "motor" (narração, tela e legenda). Entram "marca", "produto", "rivais", "desempenho". Na tela, todos os carros viraram um produto genérico (caixa com faixa, `Produto` em `src/cenasToyotaLexusV3.tsx`). A legenda perdeu #carros e #automoveis. Ainda dá pista: "marcas alemãs consagradas", "bairro badalado da Califórnia" e "revista especializada" (todos do `.md`).
+- **Sem as 3 opções**: CTA "Comenta que eu te conto a resposta no direct." (cena "Comenta aí!"). Legenda sem A/B/C.
+- **Roteiro** `roteiros/anonima_toyotalexus_v3-falas.txt`: 155 palavras, narração até 54,6 s, vídeo de 58,5 s. Todos os fatos vêm do `.md` (anos 1980, imagem de econômico, rivais comprados e desmontados, casa na Califórnia onde a equipe viveu como rica, imagem pesava mais que o desempenho, tudo do zero, nome novo e "a inabalável busca da perfeição", 6 anos, 1989, venceu em todas as categorias). "Mandou engenheiros japoneses" ficou "mandou a equipe" para não entregar o país.
+- **Capa**: cena da virada (balança imagem x desempenho), pista "Estudou os rivais. / Depois os venceu".
+- **Voz**: ElevenLabs Lucas 0,9, 950 caracteres.
