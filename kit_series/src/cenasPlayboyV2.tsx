@@ -336,7 +336,7 @@ const CenaAmigoSugere: React.FC = () => (
 );
 
 // 11. Ele hesitou, achava que era nome de fábrica de carro.
-const CenaPensaFabrica: React.FC = () => (
+export const CenaPensaFabrica: React.FC = () => (
 	<Cena fundo="#CFE8F7">
 		<Svg>
 			<rect width={W} height={H} fill="#CFE8F7" />
@@ -351,7 +351,7 @@ const CenaPensaFabrica: React.FC = () => (
 );
 
 // 12. O amigo respondeu que a fábrica tinha falido fazia anos.
-const CenaFabricaFalida: React.FC = () => (
+export const CenaFabricaFalida: React.FC = () => (
 	<Cena fundo="#E4E7F7">
 		<Svg>
 			<rect width={W} height={H} fill="#E4E7F7" />
