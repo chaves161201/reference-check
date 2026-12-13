@@ -37,7 +37,7 @@ const PainelCena: React.FC<{escala: number; topoCena: number; alturaCena: number
 // nunca um ícone solto. A frase-pista não entrega a empresa.
 export const CapaAnonimaPlayboy: React.FC = () => (
 	<Palco fundo="#FFE9C7">
-		<Pista linhas={["Quase não", "teve nome"]} tamanho={108} />
+		<Pista linhas={["Uma das maiores revistas", "quase ficou sem nome"]} tamanho={72} />
 		<PainelCena escala={0.74} topoCena={392} alturaCena={812} fundo="#E4E7F7">
 			<CenaNomeOcupado />
 		</PainelCena>

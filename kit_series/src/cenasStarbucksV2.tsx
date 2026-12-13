@@ -358,7 +358,7 @@ export const CenaAuge: React.FC = () => (
 				return <path key={i} d={`M 540 760 L ${540 + Math.cos(a) * 1100} ${760 + Math.sin(a) * 1100} L ${540 + Math.cos(a + 0.12) * 1100} ${760 + Math.sin(a + 0.12) * 1100} Z`} fill="#FFD36E" opacity={0.5} />;
 			})}
 		</Svg>
-		<Cartao x={150} y={470} w={780} topo="NO AUGE" num="15 MIL" base="LOJAS EM 43 PAÍSES" numFonte={130} baseFonte={42} />
+		<Cartao x={150} y={470} w={780} topo="NA ÉPOCA" num="15 MIL" base="LOJAS EM 43 PAÍSES" numFonte={130} baseFonte={42} />
 		<Estrela x={90} y={470} s={90} />
 		<Estrela x={930} y={540} s={80} />
 	</Cena>
@@ -370,11 +370,11 @@ export const CenaHoje: React.FC = () => (
 		<Svg>
 			<rect width={W} height={H} fill="#CDE8D6" />
 			<rect x={0} y={1180} width={W} height={H - 1180} fill="#B58C5A" />
-			{/* barras comparando o auge (menor) com hoje (maior) */}
+			{/* barras comparando a época (menor) com hoje (maior) */}
 			<rect x={260} y={960} width={160} height={220} fill="#9AA3C7" stroke={N} strokeWidth={SW} />
 			<rect x={560} y={760} width={220} height={420} fill={COR.turquesa} stroke={N} strokeWidth={SW} />
 		</Svg>
-		<Etq x={240} y={880} texto="auge" cor="#fff" rot={-3} fonte={48} />
+		<Etq x={240} y={880} texto="na época" cor="#fff" rot={-3} fonte={48} />
 		<Etq x={560} y={680} texto="hoje" cor={COR.amarelo} rot={3} fonte={56} />
 		<Cartao x={60} y={420} w={520} topo="HOJE" num="+40 MIL" base="LOJAS" numFonte={110} baseFonte={40} />
 	</Cena>

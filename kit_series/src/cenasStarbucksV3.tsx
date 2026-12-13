@@ -199,7 +199,7 @@ export const BASE_STARBUCKS_V3: Quadro[] = [
 	{n: 10, tempo: "34 s", titulo: "A resposta do dono", texto: "O dono respondeu: os clientes queriam o melhor, preparado à mão.", Cena: com({antes: "Queriam o melhor, ", destaque: "preparado à mão"}, CenaRespostaV3)},
 	{n: 11, tempo: "38 s", titulo: "Liga para a esposa", texto: "Naquela mesma noite, ligou para a esposa: ia pedir demissão.", Cena: com({antes: "Ligou para a esposa: ia ", destaque: "pedir demissão"}, CenaLigaEsposa)},
 	{n: 12, tempo: "42 s", titulo: "Junta-se à rede", texto: "Ele se juntou àquela pequena rede.", Cena: com({antes: "Juntou-se à ", destaque: "pequena rede"}, CenaJuntouV3)},
-	{n: 13, tempo: "44 s", titulo: "No auge", texto: "Em seu auge, a empresa chegou a ter 15 mil lojas em 43 países.", Cena: com({antes: "Chegou a ter ", destaque: "15 mil lojas em 43 países"}, CenaAuge)},
+	{n: 13, tempo: "44 s", titulo: "Na época", texto: "Na época, a empresa já tinha 15 mil lojas em 43 países.", Cena: com({antes: "Na época, já tinha ", destaque: "15 mil lojas em 43 países"}, CenaAuge)},
 	{n: 14, tempo: "48,5 s", titulo: "Hoje", texto: "Hoje, são mais de 40 mil lojas.", Cena: com({antes: "Hoje, são mais de ", destaque: "40 mil lojas"}, CenaHoje)},
 	{n: 15, tempo: "50,8 s", titulo: "CTA", texto: "Comenta que eu te conto a resposta no direct.", Cena: CenaCtaDiretoSB},
 	{n: 16, tempo: "53,6 s", titulo: "Card final", texto: "Chuta a Empresa, Você sabe qual é? (3 s)", Cena: CardAnonima},
