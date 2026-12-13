@@ -59,3 +59,7 @@ Pedido do usuário: a produção da noite saiu no modelo antigo (hook fixo falad
 - **Roteiro** `roteiros/anonima_toyotalexus_v3-falas.txt`: 155 palavras, narração até 54,6 s, vídeo de 58,5 s. Todos os fatos vêm do `.md` (anos 1980, imagem de econômico, rivais comprados e desmontados, casa na Califórnia onde a equipe viveu como rica, imagem pesava mais que o desempenho, tudo do zero, nome novo e "a inabalável busca da perfeição", 6 anos, 1989, venceu em todas as categorias). "Mandou engenheiros japoneses" ficou "mandou a equipe" para não entregar o país.
 - **Capa**: cena da virada (balança imagem x desempenho), pista "Estudou os rivais. / Depois os venceu".
 - **Voz**: ElevenLabs Lucas 0,9, 950 caracteres.
+
+## Capa e legenda trocadas em 13/12/2026
+
+Pedido do usuário: "Estudou os rivais. Depois os venceu" não convidava a assistir; o mote é mudança de percepção. Capa nova: "Marca barata virou / o desejo dos ricos" (opção 2 aprovada). Legenda reescrita no mesmo mote.
