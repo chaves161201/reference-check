@@ -69,7 +69,7 @@ import {AnonimaStarbucksV2, AnonimaStarbucksV2TT, FPS_STARBUCKS, TOTAL_STARBUCKS
 import {QUADROS_STARBUCKS_V2} from "./cenasStarbucksV2";
 import {AnonimaPlayboyV2, AnonimaPlayboyV2TT, FPS_PLAYBOY_V2, TOTAL_PLAYBOY_V2} from "./VideoPlayboyV2";
 import {QUADROS_PLAYBOY_V2} from "./cenasPlayboyV2";
-import {CapaAnonimaPlayboy} from "./CapasPlayboy";
+import {CapaAnonimaPlayboy, CapaParte2Playboy} from "./CapasPlayboy";
 import {Parte2PlayboyV2} from "./VideoPlayboyP2V2";
 import {QUADROS_PLAYBOY_P2V2} from "./cenasPlayboyP2V2";
 import {CapaAnonimaStarbucks, CapaAnonimaStarbucksGrade} from "./CapasStarbucksV2";
@@ -235,6 +235,7 @@ export const RemotionRoot: React.FC = () => {
 				<Still key={q.n} id={`PlayboyV2Q${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
 			))}
 			<Still id="CapaAnonimaPlayboy" component={CapaAnonimaPlayboy} {...dim} />
+			<Still id="CapaParte2Playboy" component={CapaParte2Playboy} {...dim} />
 			<Composition id="AnonimaPlayboyV2TT" component={AnonimaPlayboyV2TT} durationInFrames={62 * 30} fps={30} {...dim} />
 			<Composition id="Parte2PlayboyV2" component={Parte2PlayboyV2} durationInFrames={62 * 30} fps={30} {...dim} />
 			{QUADROS_PLAYBOY_P2V2.map((q) => (

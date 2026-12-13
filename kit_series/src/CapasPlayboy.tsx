@@ -2,6 +2,7 @@ import React from "react";
 import {COR, H, W} from "./base";
 import {Palco} from "./cenas";
 import {FaixaGancho, Pista, Rodape} from "./Capas";
+import {FaixaParte2} from "./CapasParte2";
 import {CenaNomeOcupado, SemChrome} from "./cenasPlayboyV2";
 
 // Painel com a cena real do vídeo (sem marca nem legenda), usando o SemChrome deste módulo.
@@ -41,6 +42,19 @@ export const CapaAnonimaPlayboy: React.FC = () => (
 			<CenaNomeOcupado />
 		</PainelCena>
 		<FaixaGancho />
+		<Rodape />
+	</Palco>
+);
+
+// Capa da Parte 2 (TikTok): mesmo cenário da capa da Parte 1, sem nunca mostrar o nome da empresa,
+// com a faixa "Parte 2: a história completa" (regra de 11/12/2026).
+export const CapaParte2Playboy: React.FC = () => (
+	<Palco fundo="#FFE9C7">
+		<Pista linhas={["A empresa", "revelada"]} tamanho={112} />
+		<PainelCena escala={0.74} topoCena={392} alturaCena={812} fundo="#E4E7F7">
+			<CenaNomeOcupado />
+		</PainelCena>
+		<FaixaParte2 />
 		<Rodape />
 	</Palco>
 );
