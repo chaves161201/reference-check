@@ -60,6 +60,11 @@ import {CapaAnonimaCocaColaV3, CapaAnonimaCocaColaV3Grade} from "./CapasCocaCola
 import {Parte2CocaColaV3} from "./VideoCocaColaP2V3";
 import {QUADROS_COCACOLA_P2V3} from "./cenasCocaColaP2V3";
 import {CapaParte2CocaColaV3} from "./CapasParte2CocaColaV3";
+import {AnonimaToyotaLexusV2, AnonimaToyotaLexusV2TT, FPS_TOYOTALEXUS_V2, TOTAL_TOYOTALEXUS_V2} from "./VideoToyotaLexusV2";
+import {QUADROS_TOYOTALEXUS_V2} from "./cenasToyotaLexusV2";
+import {CapaAnonimaToyotaLexusV2, CapaParte2ToyotaLexusV2} from "./CapasToyotaLexus";
+import {Parte2ToyotaLexusV2} from "./VideoToyotaLexusP2V2";
+import {QUADROS_TOYOTALEXUS_P2V2} from "./cenasToyotaLexusP2V2";
 import {AnonimaStarbucksV2, AnonimaStarbucksV2TT, FPS_STARBUCKS, TOTAL_STARBUCKS} from "./VideoStarbucksV2";
 import {QUADROS_STARBUCKS_V2} from "./cenasStarbucksV2";
 import {CapaAnonimaStarbucks, CapaAnonimaStarbucksGrade} from "./CapasStarbucksV2";
@@ -209,6 +214,17 @@ export const RemotionRoot: React.FC = () => {
 				<Still key={q.n} id={`CocaColaP2V3Q${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
 			))}
 			<Still id="CapaParte2CocaColaV3" component={CapaParte2CocaColaV3} {...dim} />
+			<Composition id="AnonimaToyotaLexusV2" component={AnonimaToyotaLexusV2} durationInFrames={TOTAL_TOYOTALEXUS_V2} fps={FPS_TOYOTALEXUS_V2} {...dim} />
+			<Composition id="AnonimaToyotaLexusV2TT" component={AnonimaToyotaLexusV2TT} durationInFrames={62 * 30} fps={30} {...dim} />
+			{QUADROS_TOYOTALEXUS_V2.map((q) => (
+				<Still key={q.n} id={`ToyotaLexusV2Q${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
+			))}
+			<Still id="CapaAnonimaToyotaLexusV2" component={CapaAnonimaToyotaLexusV2} {...dim} />
+			<Composition id="Parte2ToyotaLexusV2" component={Parte2ToyotaLexusV2} durationInFrames={62 * 30} fps={30} {...dim} />
+			{QUADROS_TOYOTALEXUS_P2V2.map((q) => (
+				<Still key={q.n} id={`ToyotaLexusP2V2Q${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
+			))}
+			<Still id="CapaParte2ToyotaLexusV2" component={CapaParte2ToyotaLexusV2} {...dim} />
 			<Still id="CapaAnonimaCocaCola" component={CapaAnonimaCocaCola} {...dim} />
 			<Still id="CapaAnonimaCocaColaGrade" component={CapaAnonimaCocaColaGrade} width={W} height={1350} />
 			<Composition id="Parte2CocaCola" component={Parte2CocaCola} durationInFrames={62 * 30} fps={30} {...dim} />

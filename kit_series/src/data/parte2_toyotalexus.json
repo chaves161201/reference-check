@@ -1,0 +1,750 @@
+{
+  "duracao": 55.031,
+  "palavras": [
+    {
+      "palavra": "Parte",
+      "inicio": 0,
+      "fim": 0.488
+    },
+    {
+      "palavra": "2.",
+      "inicio": 0.58,
+      "fim": 1.057
+    },
+    {
+      "palavra": "Lembra",
+      "inicio": 1.219,
+      "fim": 1.544
+    },
+    {
+      "palavra": "da",
+      "inicio": 1.579,
+      "fim": 1.649
+    },
+    {
+      "palavra": "montadora",
+      "inicio": 1.695,
+      "fim": 2.113
+    },
+    {
+      "palavra": "que",
+      "inicio": 2.136,
+      "fim": 2.206
+    },
+    {
+      "palavra": "desmontou",
+      "inicio": 2.229,
+      "fim": 2.624
+    },
+    {
+      "palavra": "os",
+      "inicio": 2.647,
+      "fim": 2.694
+    },
+    {
+      "palavra": "rivais",
+      "inicio": 2.763,
+      "fim": 3.181
+    },
+    {
+      "palavra": "peça",
+      "inicio": 3.286,
+      "fim": 3.646
+    },
+    {
+      "palavra": "por",
+      "inicio": 3.715,
+      "fim": 3.866
+    },
+    {
+      "palavra": "peça",
+      "inicio": 3.936,
+      "fim": 4.331
+    },
+    {
+      "palavra": "e",
+      "inicio": 4.377,
+      "fim": 4.4
+    },
+    {
+      "palavra": "viveu",
+      "inicio": 4.435,
+      "fim": 4.69
+    },
+    {
+      "palavra": "como",
+      "inicio": 4.737,
+      "fim": 4.946
+    },
+    {
+      "palavra": "rica",
+      "inicio": 5.016,
+      "fim": 5.271
+    },
+    {
+      "palavra": "na",
+      "inicio": 5.306,
+      "fim": 5.364
+    },
+    {
+      "palavra": "Califórnia?",
+      "inicio": 5.399,
+      "fim": 6.118
+    },
+    {
+      "palavra": "Era",
+      "inicio": 6.153,
+      "fim": 6.362
+    },
+    {
+      "palavra": "a",
+      "inicio": 6.385,
+      "fim": 6.409
+    },
+    {
+      "palavra": "Toyota,",
+      "inicio": 6.478,
+      "fim": 6.989
+    },
+    {
+      "palavra": "criando",
+      "inicio": 7.012,
+      "fim": 7.372
+    },
+    {
+      "palavra": "o",
+      "inicio": 7.396,
+      "fim": 7.419
+    },
+    {
+      "palavra": "Lexus.",
+      "inicio": 7.512,
+      "fim": 8.173
+    },
+    {
+      "palavra": "Nos",
+      "inicio": 8.278,
+      "fim": 8.464
+    },
+    {
+      "palavra": "anos",
+      "inicio": 8.51,
+      "fim": 8.638
+    },
+    {
+      "palavra": "1980,",
+      "inicio": 8.731,
+      "fim": 9.729
+    },
+    {
+      "palavra": "a",
+      "inicio": 9.776,
+      "fim": 9.845
+    },
+    {
+      "palavra": "equipe",
+      "inicio": 9.868,
+      "fim": 10.182
+    },
+    {
+      "palavra": "seguiu",
+      "inicio": 10.217,
+      "fim": 10.461
+    },
+    {
+      "palavra": "um",
+      "inicio": 10.484,
+      "fim": 10.53
+    },
+    {
+      "palavra": "plano",
+      "inicio": 10.577,
+      "fim": 10.832
+    },
+    {
+      "palavra": "de",
+      "inicio": 10.879,
+      "fim": 10.925
+    },
+    {
+      "palavra": "4",
+      "inicio": 11.053,
+      "fim": 11.25
+    },
+    {
+      "palavra": "etapas:",
+      "inicio": 11.297,
+      "fim": 11.947
+    },
+    {
+      "palavra": "estudar",
+      "inicio": 11.993,
+      "fim": 12.446
+    },
+    {
+      "palavra": "a",
+      "inicio": 12.492,
+      "fim": 12.516
+    },
+    {
+      "palavra": "concorrência,",
+      "inicio": 12.585,
+      "fim": 13.444
+    },
+    {
+      "palavra": "entender",
+      "inicio": 13.491,
+      "fim": 13.932
+    },
+    {
+      "palavra": "o",
+      "inicio": 13.955,
+      "fim": 13.99
+    },
+    {
+      "palavra": "cliente",
+      "inicio": 14.013,
+      "fim": 14.42
+    },
+    {
+      "palavra": "rico,",
+      "inicio": 14.489,
+      "fim": 14.93
+    },
+    {
+      "palavra": "desenvolver",
+      "inicio": 14.965,
+      "fim": 15.476
+    },
+    {
+      "palavra": "um",
+      "inicio": 15.499,
+      "fim": 15.546
+    },
+    {
+      "palavra": "carro",
+      "inicio": 15.592,
+      "fim": 15.836
+    },
+    {
+      "palavra": "do",
+      "inicio": 15.906,
+      "fim": 15.975
+    },
+    {
+      "palavra": "zero",
+      "inicio": 16.057,
+      "fim": 16.324
+    },
+    {
+      "palavra": "e",
+      "inicio": 16.347,
+      "fim": 16.37
+    },
+    {
+      "palavra": "resolver",
+      "inicio": 16.393,
+      "fim": 16.707
+    },
+    {
+      "palavra": "o",
+      "inicio": 16.73,
+      "fim": 16.753
+    },
+    {
+      "palavra": "problema",
+      "inicio": 16.788,
+      "fim": 17.148
+    },
+    {
+      "palavra": "de",
+      "inicio": 17.194,
+      "fim": 17.264
+    },
+    {
+      "palavra": "imagem",
+      "inicio": 17.287,
+      "fim": 17.729
+    },
+    {
+      "palavra": "com",
+      "inicio": 17.775,
+      "fim": 17.868
+    },
+    {
+      "palavra": "uma",
+      "inicio": 17.891,
+      "fim": 18.007
+    },
+    {
+      "palavra": "marca",
+      "inicio": 18.054,
+      "fim": 18.344
+    },
+    {
+      "palavra": "nova.",
+      "inicio": 18.413,
+      "fim": 18.797
+    },
+    {
+      "palavra": "Os",
+      "inicio": 18.82,
+      "fim": 18.971
+    },
+    {
+      "palavra": "alvos",
+      "inicio": 19.064,
+      "fim": 19.249
+    },
+    {
+      "palavra": "escolhidos",
+      "inicio": 19.319,
+      "fim": 19.83
+    },
+    {
+      "palavra": "foram",
+      "inicio": 19.911,
+      "fim": 20.143
+    },
+    {
+      "palavra": "os",
+      "inicio": 20.178,
+      "fim": 20.236
+    },
+    {
+      "palavra": "2",
+      "inicio": 20.329,
+      "fim": 20.457
+    },
+    {
+      "palavra": "carros",
+      "inicio": 20.585,
+      "fim": 20.863
+    },
+    {
+      "palavra": "mais",
+      "inicio": 20.933,
+      "fim": 21.153
+    },
+    {
+      "palavra": "respeitados",
+      "inicio": 21.177,
+      "fim": 21.827
+    },
+    {
+      "palavra": "do",
+      "inicio": 21.85,
+      "fim": 21.908
+    },
+    {
+      "palavra": "segmento:",
+      "inicio": 21.978,
+      "fim": 22.581
+    },
+    {
+      "palavra": "o",
+      "inicio": 22.628,
+      "fim": 22.663
+    },
+    {
+      "palavra": "Mercedes",
+      "inicio": 22.732,
+      "fim": 23.313
+    },
+    {
+      "palavra": "S",
+      "inicio": 23.406,
+      "fim": 23.603
+    },
+    {
+      "palavra": "Class",
+      "inicio": 23.708,
+      "fim": 24.126
+    },
+    {
+      "palavra": "e",
+      "inicio": 24.253,
+      "fim": 24.381
+    },
+    {
+      "palavra": "o",
+      "inicio": 24.416,
+      "fim": 24.439
+    },
+    {
+      "palavra": "BMW",
+      "inicio": 24.509,
+      "fim": 25.089
+    },
+    {
+      "palavra": "7",
+      "inicio": 25.217,
+      "fim": 25.414
+    },
+    {
+      "palavra": "Series.",
+      "inicio": 25.612,
+      "fim": 26.204
+    },
+    {
+      "palavra": "6",
+      "inicio": 26.401,
+      "fim": 26.599
+    },
+    {
+      "palavra": "anos",
+      "inicio": 26.703,
+      "fim": 26.854
+    },
+    {
+      "palavra": "depois,",
+      "inicio": 26.9,
+      "fim": 27.492
+    },
+    {
+      "palavra": "a",
+      "inicio": 27.562,
+      "fim": 27.609
+    },
+    {
+      "palavra": "revista",
+      "inicio": 27.678,
+      "fim": 28.061
+    },
+    {
+      "palavra": "Car",
+      "inicio": 28.131,
+      "fim": 28.363
+    },
+    {
+      "palavra": "and",
+      "inicio": 28.386,
+      "fim": 28.468
+    },
+    {
+      "palavra": "Driver",
+      "inicio": 28.491,
+      "fim": 28.828
+    },
+    {
+      "palavra": "testou",
+      "inicio": 28.898,
+      "fim": 29.269
+    },
+    {
+      "palavra": "o",
+      "inicio": 29.292,
+      "fim": 29.316
+    },
+    {
+      "palavra": "Lexus",
+      "inicio": 29.385,
+      "fim": 29.861
+    },
+    {
+      "palavra": "LS",
+      "inicio": 30.059,
+      "fim": 30.326
+    },
+    {
+      "palavra": "400",
+      "inicio": 30.523,
+      "fim": 31.15
+    },
+    {
+      "palavra": "contra",
+      "inicio": 31.312,
+      "fim": 31.579
+    },
+    {
+      "palavra": "esses",
+      "inicio": 31.614,
+      "fim": 31.847
+    },
+    {
+      "palavra": "mesmos",
+      "inicio": 31.951,
+      "fim": 32.323
+    },
+    {
+      "palavra": "carros.",
+      "inicio": 32.404,
+      "fim": 32.996
+    },
+    {
+      "palavra": "O",
+      "inicio": 33.124,
+      "fim": 33.193
+    },
+    {
+      "palavra": "Lexus",
+      "inicio": 33.286,
+      "fim": 33.658
+    },
+    {
+      "palavra": "venceu",
+      "inicio": 33.727,
+      "fim": 33.994
+    },
+    {
+      "palavra": "em",
+      "inicio": 34.029,
+      "fim": 34.076
+    },
+    {
+      "palavra": "cada",
+      "inicio": 34.122,
+      "fim": 34.343
+    },
+    {
+      "palavra": "categoria",
+      "inicio": 34.377,
+      "fim": 34.865
+    },
+    {
+      "palavra": "avaliada,",
+      "inicio": 34.888,
+      "fim": 35.597
+    },
+    {
+      "palavra": "incluindo",
+      "inicio": 35.666,
+      "fim": 36.212
+    },
+    {
+      "palavra": "o",
+      "inicio": 36.235,
+      "fim": 36.258
+    },
+    {
+      "palavra": "BMW",
+      "inicio": 36.328,
+      "fim": 36.908
+    },
+    {
+      "palavra": "735i",
+      "inicio": 37.175,
+      "fim": 38.464
+    },
+    {
+      "palavra": "e",
+      "inicio": 38.487,
+      "fim": 38.615
+    },
+    {
+      "palavra": "o",
+      "inicio": 38.65,
+      "fim": 38.673
+    },
+    {
+      "palavra": "Mercedes",
+      "inicio": 38.72,
+      "fim": 39.242
+    },
+    {
+      "palavra": "420",
+      "inicio": 39.405,
+      "fim": 40.368
+    },
+    {
+      "palavra": "SEL.",
+      "inicio": 40.566,
+      "fim": 41.285
+    },
+    {
+      "palavra": "O",
+      "inicio": 41.355,
+      "fim": 41.425
+    },
+    {
+      "palavra": "slogan",
+      "inicio": 41.564,
+      "fim": 41.947
+    },
+    {
+      "palavra": "da",
+      "inicio": 41.982,
+      "fim": 42.063
+    },
+    {
+      "palavra": "marca",
+      "inicio": 42.133,
+      "fim": 42.4
+    },
+    {
+      "palavra": "nova",
+      "inicio": 42.47,
+      "fim": 42.713
+    },
+    {
+      "palavra": "dizia:",
+      "inicio": 42.76,
+      "fim": 43.317
+    },
+    {
+      "palavra": "a",
+      "inicio": 43.364,
+      "fim": 43.445
+    },
+    {
+      "palavra": "inabalável",
+      "inicio": 43.491,
+      "fim": 44.211
+    },
+    {
+      "palavra": "busca",
+      "inicio": 44.292,
+      "fim": 44.652
+    },
+    {
+      "palavra": "da",
+      "inicio": 44.687,
+      "fim": 44.768
+    },
+    {
+      "palavra": "perfeição.",
+      "inicio": 44.815,
+      "fim": 45.628
+    },
+    {
+      "palavra": "A",
+      "inicio": 45.72,
+      "fim": 45.79
+    },
+    {
+      "palavra": "lição",
+      "inicio": 45.883,
+      "fim": 46.196
+    },
+    {
+      "palavra": "ficou:",
+      "inicio": 46.231,
+      "fim": 46.777
+    },
+    {
+      "palavra": "para",
+      "inicio": 46.823,
+      "fim": 46.974
+    },
+    {
+      "palavra": "vencer",
+      "inicio": 47.02,
+      "fim": 47.287
+    },
+    {
+      "palavra": "um",
+      "inicio": 47.311,
+      "fim": 47.369
+    },
+    {
+      "palavra": "mercado",
+      "inicio": 47.392,
+      "fim": 47.763
+    },
+    {
+      "palavra": "novo,",
+      "inicio": 47.81,
+      "fim": 48.112
+    },
+    {
+      "palavra": "não",
+      "inicio": 48.135,
+      "fim": 48.263
+    },
+    {
+      "palavra": "bastava",
+      "inicio": 48.297,
+      "fim": 48.797
+    },
+    {
+      "palavra": "um",
+      "inicio": 48.82,
+      "fim": 48.866
+    },
+    {
+      "palavra": "motor",
+      "inicio": 48.889,
+      "fim": 49.18
+    },
+    {
+      "palavra": "melhor,",
+      "inicio": 49.203,
+      "fim": 49.679
+    },
+    {
+      "palavra": "era",
+      "inicio": 49.725,
+      "fim": 49.911
+    },
+    {
+      "palavra": "preciso",
+      "inicio": 49.958,
+      "fim": 50.376
+    },
+    {
+      "palavra": "mudar",
+      "inicio": 50.41,
+      "fim": 50.701
+    },
+    {
+      "palavra": "a",
+      "inicio": 50.77,
+      "fim": 50.84
+    },
+    {
+      "palavra": "própria",
+      "inicio": 50.968,
+      "fim": 51.409
+    },
+    {
+      "palavra": "imagem.",
+      "inicio": 51.444,
+      "fim": 52.071
+    },
+    {
+      "palavra": "Salva",
+      "inicio": 52.163,
+      "fim": 52.605
+    },
+    {
+      "palavra": "e",
+      "inicio": 52.674,
+      "fim": 52.709
+    },
+    {
+      "palavra": "comenta:",
+      "inicio": 52.779,
+      "fim": 53.371
+    },
+    {
+      "palavra": "qual",
+      "inicio": 53.406,
+      "fim": 53.58
+    },
+    {
+      "palavra": "empresa",
+      "inicio": 53.615,
+      "fim": 54.021
+    },
+    {
+      "palavra": "você",
+      "inicio": 54.056,
+      "fim": 54.207
+    },
+    {
+      "palavra": "quer",
+      "inicio": 54.277,
+      "fim": 54.381
+    },
+    {
+      "palavra": "ver",
+      "inicio": 54.427,
+      "fim": 54.567
+    },
+    {
+      "palavra": "aqui?",
+      "inicio": 54.59,
+      "fim": 55.031
+    }
+  ]
+}
