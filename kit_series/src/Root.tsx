@@ -69,6 +69,7 @@ import {AnonimaStarbucksV2, AnonimaStarbucksV2TT, FPS_STARBUCKS, TOTAL_STARBUCKS
 import {QUADROS_STARBUCKS_V2} from "./cenasStarbucksV2";
 import {AnonimaPlayboyV2, FPS_PLAYBOY_V2, TOTAL_PLAYBOY_V2} from "./VideoPlayboyV2";
 import {QUADROS_PLAYBOY_V2} from "./cenasPlayboyV2";
+import {CapaAnonimaPlayboy} from "./CapasPlayboy";
 import {CapaAnonimaStarbucks, CapaAnonimaStarbucksGrade} from "./CapasStarbucksV2";
 import {AnonimaStarbucksV3, TOTAL_STARBUCKS_V3, FPS_STARBUCKS_V3} from "./VideoStarbucksV3";
 import {BASE_STARBUCKS_V3} from "./cenasStarbucksV3";
@@ -231,6 +232,7 @@ export const RemotionRoot: React.FC = () => {
 			{QUADROS_PLAYBOY_V2.map((q) => (
 				<Still key={q.n} id={`PlayboyV2Q${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
 			))}
+			<Still id="CapaAnonimaPlayboy" component={CapaAnonimaPlayboy} {...dim} />
 			<Still id="CapaAnonimaCocaCola" component={CapaAnonimaCocaCola} {...dim} />
 			<Still id="CapaAnonimaCocaColaGrade" component={CapaAnonimaCocaColaGrade} width={W} height={1350} />
 			<Composition id="Parte2CocaCola" component={Parte2CocaCola} durationInFrames={62 * 30} fps={30} {...dim} />

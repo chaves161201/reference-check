@@ -275,7 +275,7 @@ const CenaCompraFotos: React.FC = () => (
 );
 
 // 8. Na véspera de lançar, descobriu que o nome escolhido já pertencia a outra revista.
-const CenaNomeOcupado: React.FC = () => (
+export const CenaNomeOcupado: React.FC = () => (
 	<Cena fundo="#E4E7F7">
 		<Svg>
 			<rect width={W} height={H} fill="#E4E7F7" />
