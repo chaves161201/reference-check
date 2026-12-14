@@ -31,3 +31,11 @@ Avisos esperados (e só esses): número 100 e "DADO DATADO" na Parte 1 (dado pes
 
 ## Duração final
 Parte 1 Instagram: 58,01 s. Parte 1 TikTok: 62,01 s (card de 5,5 s). Parte 2 TikTok: 62,01 s (card de 4,5 s, padrão).
+
+## Instagram ajustado em 14/12/2026 (pedido do usuário): "caneta" na narração e valor de mercado no fim
+
+- **Caneta**: com muitas marcas (várias europeias), esconder a categoria deixou o vídeo esquisito. Agora a narração fala "caneta" (hook "Ele inventou uma caneta.", "A caneta que ele usava...", "lançou a caneta com o próprio sobrenome"). Na tela, caneta genérica (corpo escuro, clipe amarelo), sem desenho de marca. Legenda também fala "caneta".
+- **Final**: saiu "mais de 100 bilhões de unidades" (dava para confundir com outras marcas) e entrou o valor de mercado: "Hoje, a empresa vale cerca de dois bilhões e meio de euros em bolsa." Cartão "€ 2,5 BI / VALOR DE MERCADO EM BOLSA".
+- **Fonte do dado (regra DADOS ATUAIS, pesquisado em 14/12/2026)**: valor de mercado da Société BIC, Euronext Paris (BB), 2026: Investing.com Brasil ~2,53 bi de euros (https://br.investing.com/equities/societe-bic); Simply Wall St 2,6 bi (https://simplywall.st/stocks/fr/commercial-services/epa-bb/societe-bic-shares); Disfold 2,75 bi em 02/08/2026 (https://disfold.com/company/societe-bic-sa/marketcap/); StockAnalysis 2,2 bi em fev/2026. Faixa 2,2 a 2,75 bi, usei "cerca de 2,5 bilhões" (arredondado, número varia com a cotação do dia). Nenhuma fonte tem data de dezembro; se quiser número exato, conferir a cotação BB.
+- **Roteiro** `roteiros/anonima_bic_ig-falas.txt`: 153 palavras, voz `anonima_bic_ig` (ElevenLabs Lucas 0,9, 829 caracteres, atempo 0,92), narração até 53,5 s, vídeo de 57,5 s. Composição `AnonimaBicIG` (`src/VideoBicV3.tsx`, cenas em `BASE_BIC_IG`). Áudio ainda não ouvido.
+- **TikTok** (Parte 1 e Parte 2) não foi mexido: segue com "100 bilhões" e sem "caneta" até o usuário pedir.

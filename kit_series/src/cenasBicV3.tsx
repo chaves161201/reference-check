@@ -283,6 +283,86 @@ const CenaHojeBilhoes: React.FC = () => (
 	</Cena>
 );
 
+// ---- Versão Instagram 14/12/2026 (ajuste do usuário): a narração fala "caneta" (ficou esquisito esconder a
+// categoria, e há muitas marcas, inclusive europeias) e termina com o VALOR DE MERCADO, não com as unidades
+// vendidas (100 bilhões de unidades dava para confundir com outras marcas). A caneta é genérica (corpo escuro,
+// clipe amarelo), nunca com o desenho de uma marca. O TikTok segue com o BASE_BIC_V3.
+const Caneta: React.FC<{x: number; y: number; s?: number; rot?: number}> = ({x, y, s = 1, rot = 0}) => (
+	<g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
+		<rect x={-130} y={-16} width={210} height={32} rx={8} fill="#2E3558" stroke={N} strokeWidth={6} />
+		<rect x={-130} y={-16} width={70} height={32} rx={8} fill={COR.coral} stroke={N} strokeWidth={6} />
+		<rect x={-110} y={-26} width={90} height={10} rx={4} fill={COR.amarelo} stroke={N} strokeWidth={4} />
+		<path d="M 80 -16 L 126 -4 L 126 4 L 80 16 Z" fill="#C9CCE0" stroke={N} strokeWidth={6} strokeLinejoin="round" />
+		<circle cx={128} cy={0} r={5} fill={N} />
+	</g>
+);
+
+// 1. Ele inventou uma caneta. (hook)
+const CenaCanetaHook: React.FC = () => (
+	<Cena fundo="#171A2E">
+		<Svg>
+			<rect width={W} height={H} fill="#171A2E" />
+			<path d="M 540 260 L 260 820 L 820 820 Z" fill="#242A45" opacity={0.75} />
+			<rect x={0} y={1180} width={W} height={H - 1180} fill="#2A2F45" />
+		</Svg>
+		<Svg>
+			<Pessoa x={540} y={1190} s={1.1} tipo="pai" expr="feliz" {...BIRO} bracoD={[120, -620]} bracoE={[-120, -620]} />
+			<Caneta x={540} y={560} s={1.7} rot={-28} />
+		</Svg>
+		<Etq x={90} y={430} texto="Duvido você adivinhar a empresa" cor={COR.amarelo} rot={-2} fonte={40} />
+	</Cena>
+);
+
+// 4. A caneta que ele usava no trabalho vazava sem parar e pedia recarga toda hora.
+const CenaCanetaVazava: React.FC = () => (
+	<Cena fundo="#D8E6EA">
+		<Svg>
+			<rect width={W} height={H} fill="#D8E6EA" />
+			<rect x={0} y={1120} width={W} height={H - 1120} fill="#9AA3C7" />
+			<rect x={300} y={900} width={480} height={200} fill="#FFF6E3" stroke={N} strokeWidth={5} />
+			{[0, 1].map((i) => (
+				<ellipse key={i} cx={420 + i * 220} cy={990} rx={30} ry={18} fill="#3B6EA5" opacity={0.75} />
+			))}
+		</Svg>
+		<Svg>
+			<Pessoa
+				x={540}
+				y={1190}
+				s={1.05}
+				tipo="pai"
+				expr="bravo"
+				{...BIRO}
+				oculos
+				bracoE={[-130, -480]}
+				bracoD={[60, -320]}
+				frente={
+					<g transform="translate(-130 -480)">
+						<Caneta x={0} y={-10} s={1.1} rot={90} />
+						{[0, 1, 2].map((i) => (
+							<ellipse key={i} cx={-8 + i * 16} cy={170 + i * 60} rx={11} ry={16} fill="#3B6EA5" />
+						))}
+					</g>
+				}
+			/>
+		</Svg>
+	</Cena>
+);
+
+// 12. Hoje, a empresa vale cerca de dois bilhões e meio de euros em bolsa.
+const CenaHojeValor: React.FC = () => (
+	<Cena fundo="#7FD1C7">
+		<Svg>
+			<rect width={W} height={H} fill="#7FD1C7" />
+			<circle cx={540} cy={760} r={340} fill="none" stroke="#fff" strokeWidth={6} opacity={0.6} />
+			<path d="M 200 760 L 880 760 M 540 420 L 540 1100" stroke="#fff" strokeWidth={4} opacity={0.5} />
+		</Svg>
+		<Cartao x={150} y={470} w={780} topo="HOJE VALE CERCA DE" num="€ 2,5 BI" base="VALOR DE MERCADO EM BOLSA" numFonte={150} baseFonte={36} />
+		<Estrela x={130} y={900} s={1} />
+		<Estrela x={900} y={420} s={0.9} />
+		<Estrela x={880} y={980} s={1.1} />
+	</Cena>
+);
+
 const CenaCtaDiretoBic: React.FC = () => <CtaDireto tipo="cliente" camisaCor={COR.coral} />;
 
 export const BASE_BIC_V3: Quadro[] = [
@@ -303,3 +383,12 @@ export const BASE_BIC_V3: Quadro[] = [
 ];
 
 export const OPCOES_BIC_V3: [string, string, string] = ["Pilot", "Bic", "Faber-Castell"];
+
+// Base do Instagram (14/12/2026): cenas 1, 4, 11 e 12 trocadas (fala "caneta" e termina no valor de mercado).
+export const BASE_BIC_IG: Quadro[] = BASE_BIC_V3.map((q) => {
+	if (q.n === 1) return {...q, texto: "Ele inventou uma caneta.", Cena: com({antes: "Ele inventou uma ", destaque: "caneta"}, CenaCanetaHook)};
+	if (q.n === 4) return {...q, texto: "A caneta que ele usava no trabalho vazava sem parar e pedia recarga toda hora.", Cena: com({antes: "A caneta que ele usava no trabalho ", destaque: "vazava sem parar"}, CenaCanetaVazava)};
+	if (q.n === 11) return {...q, texto: "O comprador lançou a caneta com o próprio sobrenome, só tirando uma letra."};
+	if (q.n === 12) return {...q, titulo: "Valor de mercado", texto: "Hoje, a empresa vale cerca de dois bilhões e meio de euros em bolsa.", Cena: com({antes: "Hoje, a empresa vale cerca de ", destaque: "2,5 bilhões de euros"}, CenaHojeValor)};
+	return q;
+});

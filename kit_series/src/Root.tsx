@@ -58,8 +58,8 @@ import {AnonimaCocaColaV3, AnonimaCocaColaV3TT, TOTAL_COCACOLA_V3, FPS_COCACOLA_
 import {QUADROS_COCACOLA_V3_IG} from "./cenasCocaColaV3";
 import {CapaAnonimaCocaColaV3, CapaAnonimaCocaColaV3Grade} from "./CapasCocaColaV3";
 import {Parte2CocaColaV3} from "./VideoCocaColaP2V3";
-import {AnonimaBicV3, AnonimaBicV3TT, TOTAL_BIC_V3, FPS_BIC_V3} from "./VideoBicV3";
-import {BASE_BIC_V3} from "./cenasBicV3";
+import {AnonimaBicV3, AnonimaBicV3TT, AnonimaBicIG, TOTAL_BIC_IG, FPS_BIC_IG, TOTAL_BIC_V3, FPS_BIC_V3} from "./VideoBicV3";
+import {BASE_BIC_V3, BASE_BIC_IG} from "./cenasBicV3";
 import {CapaAnonimaBicV3, CapaAnonimaBicV3Grade} from "./CapasBicV3";
 import {Parte2Bic} from "./VideoBicP2";
 import {QUADROS_BIC_P2} from "./cenasBicP2";
@@ -237,9 +237,13 @@ export const RemotionRoot: React.FC = () => {
 			))}
 			<Still id="CapaParte2CocaColaV3" component={CapaParte2CocaColaV3} {...dim} />
 			<Composition id="AnonimaBicV3" component={AnonimaBicV3} durationInFrames={TOTAL_BIC_V3} fps={FPS_BIC_V3} {...dim} />
+			<Composition id="AnonimaBicIG" component={AnonimaBicIG} durationInFrames={TOTAL_BIC_IG} fps={FPS_BIC_IG} {...dim} />
 			<Composition id="AnonimaBicV3TT" component={AnonimaBicV3TT} durationInFrames={62 * 30} fps={30} {...dim} />
 			{BASE_BIC_V3.map((q) => (
 				<Still key={q.n} id={`BicV3Q${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
+			))}
+			{BASE_BIC_IG.map((q) => (
+				<Still key={q.n} id={`BicIGQ${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
 			))}
 			<Still id="CapaAnonimaBicV3" component={CapaAnonimaBicV3} {...dim} />
 			<Still id="CapaAnonimaBicV3Grade" component={CapaAnonimaBicV3Grade} width={W} height={1350} />
