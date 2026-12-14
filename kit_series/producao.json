@@ -299,6 +299,26 @@
      "opcoes_instagram": null
     }
    }
+  },
+  {
+   "id": "77",
+   "empresa": "Jerry Baldwin, Gordon Bowker, Zev Siegl / Starbucks",
+   "formatos": {
+    "anonima": {
+     "etapa": "final",
+     "capa_pista": "Três amigos leigos. Criaram um gigante.",
+     "opcoes": [
+      "Fran's Café",
+      "Octavio Café",
+      "Starbucks"
+     ],
+     "correta": "C",
+     "parte2": "final",
+     "tiktok": "final",
+     "obs": "Produção noturna 2026-12-14 (2ª sessão da noite, após a Bic da 1ª). Entregue em entregas/2026-12-14_Starbucks-Origem_Anonima/ (Parte 1 Instagram, 58,01 s) e entregas/2026-12-14_Starbucks-Origem_TikTok/ (Parte 1 TikTok 62,01 s + Parte 2 TikTok 62,01 s). ATENÇÃO: segunda história de Starbucks na série (história 100, Howard Schultz, já está 'final') - histórias/ângulos diferentes do livro (fundação em 1971 x chegada de Schultz em 1987), seletor não tem regra de empresa repetida; decisão registrada no REVISAO.md para o usuário avaliar espaçamento de publicação. Modelo novo do Instagram seguido: hook só etiqueta na tela, categoria escondida (nunca 'café'/'chá'/'Seattle'/'Starbucks' na Parte 1), sem opções no Instagram (CTA direto), opções A/B/C só no TikTok (correta em C, alternando de Bic que estava em B). Dado atual pesquisado hoje (41.118 lojas no mundo, fim do trimestre de 28/12/2025), fonte Starbucks Investor Relations - Q1 Fiscal Year 2026 Results (investor.starbucks.com), pesquisado em 14/12/2026 - ver REVISAO.md. Parte 2 acelerada em 1,0275x (57,03 s -> 55,50 s) dentro do limite de 1,08x. Crédito ElevenLabs: 24.888 -> 25.714 (gasto 826 caracteres cobrados; restam 129.957, renova em 2027-01-07).",
+     "opcoes_instagram": null
+    }
+   }
   }
  ]
 }

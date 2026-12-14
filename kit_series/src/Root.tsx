@@ -66,6 +66,12 @@ import {QUADROS_BIC_P2} from "./cenasBicP2";
 import {CapaParte2Bic} from "./CapasParte2Bic";
 import {QUADROS_COCACOLA_P2V3} from "./cenasCocaColaP2V3";
 import {CapaParte2CocaColaV3} from "./CapasParte2CocaColaV3";
+import {AnonimaStarbucksOrigemV3, AnonimaStarbucksOrigemV3TT, TOTAL_STARBUCKSORIGEM_V3, FPS_STARBUCKSORIGEM_V3} from "./VideoStarbucksOrigemV3";
+import {BASE_STARBUCKSORIGEM_V3} from "./cenasStarbucksOrigemV3";
+import {CapaAnonimaStarbucksOrigemV3, CapaAnonimaStarbucksOrigemV3Grade} from "./CapasStarbucksOrigemV3";
+import {Parte2StarbucksOrigem} from "./VideoStarbucksOrigemP2";
+import {QUADROS_STARBUCKSORIGEM_P2} from "./cenasStarbucksOrigemP2";
+import {CapaParte2StarbucksOrigem} from "./CapasParte2StarbucksOrigem";
 import {AnonimaToyotaLexusV2, AnonimaToyotaLexusV2TT, FPS_TOYOTALEXUS_V2, TOTAL_TOYOTALEXUS_V2} from "./VideoToyotaLexusV2";
 import {QUADROS_TOYOTALEXUS_V2} from "./cenasToyotaLexusV2";
 import {CapaAnonimaToyotaLexusV2, CapaParte2ToyotaLexusV2} from "./CapasToyotaLexus";
@@ -242,6 +248,18 @@ export const RemotionRoot: React.FC = () => {
 				<Still key={q.n} id={`BicP2Q${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
 			))}
 			<Still id="CapaParte2Bic" component={CapaParte2Bic} {...dim} />
+			<Composition id="AnonimaStarbucksOrigemV3" component={AnonimaStarbucksOrigemV3} durationInFrames={TOTAL_STARBUCKSORIGEM_V3} fps={FPS_STARBUCKSORIGEM_V3} {...dim} />
+			<Composition id="AnonimaStarbucksOrigemV3TT" component={AnonimaStarbucksOrigemV3TT} durationInFrames={62 * 30} fps={30} {...dim} />
+			{BASE_STARBUCKSORIGEM_V3.map((q) => (
+				<Still key={q.n} id={`StarbucksOrigemV3Q${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
+			))}
+			<Still id="CapaAnonimaStarbucksOrigemV3" component={CapaAnonimaStarbucksOrigemV3} {...dim} />
+			<Still id="CapaAnonimaStarbucksOrigemV3Grade" component={CapaAnonimaStarbucksOrigemV3Grade} width={W} height={1350} />
+			<Composition id="Parte2StarbucksOrigem" component={Parte2StarbucksOrigem} durationInFrames={62 * 30} fps={30} {...dim} />
+			{QUADROS_STARBUCKSORIGEM_P2.map((q) => (
+				<Still key={q.n} id={`StarbucksOrigemP2Q${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
+			))}
+			<Still id="CapaParte2StarbucksOrigem" component={CapaParte2StarbucksOrigem} {...dim} />
 			<Composition id="AnonimaToyotaLexusV2" component={AnonimaToyotaLexusV2} durationInFrames={TOTAL_TOYOTALEXUS_V2} fps={FPS_TOYOTALEXUS_V2} {...dim} />
 			<Composition id="AnonimaToyotaLexusV2TT" component={AnonimaToyotaLexusV2TT} durationInFrames={62 * 30} fps={30} {...dim} />
 			{QUADROS_TOYOTALEXUS_V2.map((q) => (
