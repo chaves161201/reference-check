@@ -1,6 +1,7 @@
 import type { ScoreDimensions, EvidenceLevel } from "./scoring";
 import type {
   RecommendedReference,
+  DimensionScores,
   Justification,
   SupportingSignal,
   RecommendationGroup,
@@ -40,6 +41,7 @@ export interface ReferenceSearchResponse {
 
 export type {
   RecommendedReference,
+  DimensionScores,
   Justification,
   SupportingSignal,
   RecommendationGroup,
