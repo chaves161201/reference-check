@@ -279,6 +279,26 @@
      "opcoes_instagram": null
     }
    }
+  },
+  {
+   "id": "84",
+   "empresa": "László Biró / Marcel Bich / Bic",
+   "formatos": {
+    "anonima": {
+     "etapa": "final",
+     "capa_pista": "A ideia foi dele. A fama foi de outro.",
+     "opcoes": [
+      "Pilot",
+      "Bic",
+      "Faber-Castell"
+     ],
+     "correta": "B",
+     "parte2": "final",
+     "tiktok": "final",
+     "obs": "Produção noturna 2026-12-14 (sessão automática, fork). Entregue em entregas/2026-12-14_Bic_Anonima/ (Parte 1 Instagram, 58,01 s) e entregas/2026-12-14_Bic_TikTok/ (Parte 1 TikTok 62,01 s + Parte 2 TikTok 62,01 s). Modelo novo do Instagram (12/12/2026) seguido conforme prioridade do manual, mesmo o disparo da rotina pedindo 3 opções no Instagram (ver REVISAO.md): CTA direto sem A/B/C no Instagram, opções A/B/C (correta em B, alternando de Playboy que estava em A) só no TikTok. Categoria (caneta) nunca nomeada nem desenhada de forma reconhecível na Parte 1. Dados atuais pesquisados hoje (100 bilhões de unidades vendidas da Bic Cristal e ano de lançamento 1950), fonte comunicado da Bic via ThisDay Live, 25/06/2025 - ver REVISAO.md. Crédito ElevenLabs: 24.137 -> 24.888 (gasto 751 caracteres; restam 130.783, renova em 2027-01-07).",
+     "opcoes_instagram": null
+    }
+   }
   }
  ]
 }
