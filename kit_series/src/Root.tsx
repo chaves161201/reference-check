@@ -122,7 +122,7 @@ import {Parte2Haagen, FPS_HAAGEN_P2, TOTAL_HAAGEN_P2} from "./VideoHaagenP2";
 import {QUADROS_HAAGEN_P2} from "./cenasHaagenP2";
 import {QUADROS_TOYOTA_P2} from "./cenasToyotaP2";
 import {FotoPerfil, FotoPerfilMarinho, LogoOpcoes, LogoZona} from "./Logo";
-import {AnonimaOBoticario, TOTAL_OBOTICARIO, FPS_OBOTICARIO} from "./VideoOBoticario";
+import {AnonimaOBoticario, AnonimaOBoticarioTT, TOTAL_OBOTICARIO, FPS_OBOTICARIO} from "./VideoOBoticario";
 import {BASE_OBOTICARIO} from "./cenasOBoticario";
 import {CapaAnonimaOBoticario, CapaAnonimaOBoticarioGrade} from "./CapasOBoticario";
 import {PistaSlide1, PistaSlide2, PistaSlide3, PistaSlide4, PistaSlide5, PranchaPistasNintendo, SH, SW} from "./PistasNintendo";
@@ -254,6 +254,7 @@ export const RemotionRoot: React.FC = () => {
 			))}
 			<Still id="CapaAnonimaOBoticario" component={CapaAnonimaOBoticario} {...dim} />
 			<Still id="CapaAnonimaOBoticarioGrade" component={CapaAnonimaOBoticarioGrade} width={W} height={1350} />
+			<Composition id="AnonimaOBoticarioTT" component={AnonimaOBoticarioTT} durationInFrames={62 * 30} fps={30} {...dim} />
 			<Composition id="AnonimaBicV3" component={AnonimaBicV3} durationInFrames={TOTAL_BIC_V3} fps={FPS_BIC_V3} {...dim} />
 			<Composition id="AnonimaBicIG" component={AnonimaBicIG} durationInFrames={TOTAL_BIC_IG} fps={FPS_BIC_IG} {...dim} />
 			<Composition id="AnonimaBicV3TT" component={AnonimaBicV3TT} durationInFrames={62 * 30} fps={30} {...dim} />

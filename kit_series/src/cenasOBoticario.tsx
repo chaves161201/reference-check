@@ -357,6 +357,11 @@ const CenaCtaDiretoOB: React.FC = () => <CtaDireto tipo="cliente" camisaCor={COR
 
 export {CenaClientesEsperam as CenaCapaOB, CenaAeroportoOB as CenaCapaOBParte2};
 
+// 3 opções (regra de 11/12/2026, só na Parte 1 do TikTok): a certa (O Boticário) + 2 marcas reais e
+// conhecidas no Brasil, do mesmo setor e fama parecida. Posição alternada (ver producao.json: Starbucks
+// usou C, Bic usou B; esta usa B de novo para não repetir C duas vezes seguidas).
+export const OPCOES_OBOTICARIO: [string, string, string] = ["Natura", "O Boticário", "Avon"];
+
 export const BASE_OBOTICARIO: Quadro[] = [
 	{n: 1, tempo: "0,5 s", titulo: "Hook", texto: "O ponto que ele alugou era péssimo.", Cena: com({antes: "O ponto que ele alugou era ", destaque: "péssimo"}, CenaHookOBHook)},
 	{n: 2, tempo: "2,6 s", titulo: "Ladeira", texto: "Ficava numa ladeira tão íngreme que quase ninguém queria aquele aluguel.", Cena: com({antes: "Tão íngreme que quase ", destaque: "ninguém queria"}, CenaLadeiraIngreme)},
