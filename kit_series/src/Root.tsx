@@ -62,6 +62,8 @@ import {EscadaBoticario, TOTAL_ESCADA, FPS_ESCADA} from "./VideoEscadaBoticario"
 import {BASE_ESCADA_BOTICARIO} from "./cenasEscadaBoticario";
 import {CapaEscadaBoticario, CapaEscadaBoticarioGrade} from "./CapasEscadaBoticario";
 import {EscadaBoticarioV2, TOTAL_ESCADA2, FPS_ESCADA2} from "./VideoEscadaBoticarioV2";
+import {EscadaVespa, TOTAL_ESCADA_VESPA, FPS_ESCADA_VESPA} from "./VideoEscadaVespa";
+import {CapaEscadaVespa, CapaEscadaVespaGrade} from "./CapasEscadaVespa";
 import {AnonimaPostit, TOTAL_POSTIT, FPS_POSTIT} from "./VideoPostitV3";
 import {BASE_POSTIT_V3} from "./cenasPostitV3";
 import {CapaAnonimaPostit, CapaAnonimaPostitGrade} from "./CapasPostitV3";
@@ -255,12 +257,15 @@ export const RemotionRoot: React.FC = () => {
 				<Still key={q.n} id={`CocaColaP2V3Q${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
 			))}
 			<Still id="CapaParte2CocaColaV3" component={CapaParte2CocaColaV3} {...dim} />
+			<Composition id="EscadaVespa" component={EscadaVespa} durationInFrames={TOTAL_ESCADA_VESPA} fps={FPS_ESCADA_VESPA} {...dim} />
 			<Composition id="EscadaBoticarioV2" component={EscadaBoticarioV2} durationInFrames={TOTAL_ESCADA2} fps={FPS_ESCADA2} {...dim} />
 			<Composition id="EscadaBoticario" component={EscadaBoticario} durationInFrames={TOTAL_ESCADA} fps={FPS_ESCADA} {...dim} />
 			{BASE_ESCADA_BOTICARIO.map((q) => (
 				<Still key={q.n} id={`EscadaQ${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
 			))}
 			<Still id="CapaEscadaBoticario" component={CapaEscadaBoticario} {...dim} />
+			<Still id="CapaEscadaVespa" component={CapaEscadaVespa} {...dim} />
+			<Still id="CapaEscadaVespaGrade" component={CapaEscadaVespaGrade} width={W} height={1350} />
 			<Still id="CapaEscadaBoticarioGrade" component={CapaEscadaBoticarioGrade} width={W} height={1350} />
 			<Composition id="AnonimaPostit" component={AnonimaPostit} durationInFrames={TOTAL_POSTIT} fps={FPS_POSTIT} {...dim} />
 			{BASE_POSTIT_V3.map((q) => (

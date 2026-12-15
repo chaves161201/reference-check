@@ -408,6 +408,17 @@
           "correta": "A"
         }
       }
+    },
+    {
+      "id": "124",
+      "empresa": "Enrico Piaggio / Vespa",
+      "formatos": {
+        "escada": {
+          "etapa": "final",
+          "capa_pista": "Veículo de / 19 milhões",
+          "obs": "Primeira Escada pelo manual (15/12/2026), só Instagram, 83 s. Entrega em entregas/2026-12-15_Vespa_Escada/. Número do gancho (mais de 19 milhões de unidades, 2021) veio de trechos de busca; página oficial da Piaggio não abriu, confirmar (ver REVISAO.md). História 51 (Ronald McDonald) pulada: sem número nem etapas. Sem CTA falado, sem resposta_direct, sem pasta em posts/. Áudio não ouvido. Aguardando aprovação."
+        }
+      }
     }
   ]
 }
