@@ -1,0 +1,835 @@
+{
+  "duracao": 51.873,
+  "palavras": [
+    {
+      "palavra": "Vendia",
+      "inicio": 0,
+      "fim": 0.464
+    },
+    {
+      "palavra": "rolhas",
+      "inicio": 0.511,
+      "fim": 0.848
+    },
+    {
+      "palavra": "e",
+      "inicio": 0.882,
+      "fim": 0.906
+    },
+    {
+      "palavra": "vivia",
+      "inicio": 0.94,
+      "fim": 1.254
+    },
+    {
+      "palavra": "com",
+      "inicio": 1.3,
+      "fim": 1.416
+    },
+    {
+      "palavra": "medo",
+      "inicio": 1.463,
+      "fim": 1.66
+    },
+    {
+      "palavra": "do",
+      "inicio": 1.707,
+      "fim": 1.776
+    },
+    {
+      "palavra": "futuro.",
+      "inicio": 1.811,
+      "fim": 2.368
+    },
+    {
+      "palavra": "O",
+      "inicio": 2.403,
+      "fim": 2.45
+    },
+    {
+      "palavra": "salário",
+      "inicio": 2.543,
+      "fim": 2.949
+    },
+    {
+      "palavra": "vinha",
+      "inicio": 2.995,
+      "fim": 3.297
+    },
+    {
+      "palavra": "e",
+      "inicio": 3.332,
+      "fim": 3.402
+    },
+    {
+      "palavra": "ia,",
+      "inicio": 3.425,
+      "fim": 3.773
+    },
+    {
+      "palavra": "sem",
+      "inicio": 3.808,
+      "fim": 3.982
+    },
+    {
+      "palavra": "nenhuma",
+      "inicio": 4.005,
+      "fim": 4.354
+    },
+    {
+      "palavra": "garantia",
+      "inicio": 4.389,
+      "fim": 4.76
+    },
+    {
+      "palavra": "de",
+      "inicio": 4.795,
+      "fim": 4.841
+    },
+    {
+      "palavra": "verdade.",
+      "inicio": 4.876,
+      "fim": 5.48
+    },
+    {
+      "palavra": "Final",
+      "inicio": 5.503,
+      "fim": 5.817
+    },
+    {
+      "palavra": "do",
+      "inicio": 5.851,
+      "fim": 5.921
+    },
+    {
+      "palavra": "século",
+      "inicio": 5.991,
+      "fim": 6.304
+    },
+    {
+      "palavra": "19,",
+      "inicio": 6.351,
+      "fim": 6.745
+    },
+    {
+      "palavra": "nos",
+      "inicio": 6.769,
+      "fim": 6.873
+    },
+    {
+      "palavra": "Estados",
+      "inicio": 6.908,
+      "fim": 7.175
+    },
+    {
+      "palavra": "Unidos,",
+      "inicio": 7.221,
+      "fim": 7.488
+    },
+    {
+      "palavra": "ele",
+      "inicio": 7.512,
+      "fim": 7.616
+    },
+    {
+      "palavra": "queria",
+      "inicio": 7.651,
+      "fim": 7.86
+    },
+    {
+      "palavra": "uma",
+      "inicio": 7.883,
+      "fim": 7.953
+    },
+    {
+      "palavra": "ideia",
+      "inicio": 7.988,
+      "fim": 8.243
+    },
+    {
+      "palavra": "que",
+      "inicio": 8.29,
+      "fim": 8.382
+    },
+    {
+      "palavra": "rendesse",
+      "inicio": 8.429,
+      "fim": 8.824
+    },
+    {
+      "palavra": "dinheiro",
+      "inicio": 8.893,
+      "fim": 9.334
+    },
+    {
+      "palavra": "sem",
+      "inicio": 9.416,
+      "fim": 9.578
+    },
+    {
+      "palavra": "parar.",
+      "inicio": 9.648,
+      "fim": 10.136
+    },
+    {
+      "palavra": "Um",
+      "inicio": 10.17,
+      "fim": 10.24
+    },
+    {
+      "palavra": "amigo",
+      "inicio": 10.275,
+      "fim": 10.588
+    },
+    {
+      "palavra": "tinha",
+      "inicio": 10.623,
+      "fim": 10.786
+    },
+    {
+      "palavra": "enriquecido",
+      "inicio": 10.809,
+      "fim": 11.517
+    },
+    {
+      "palavra": "vendendo",
+      "inicio": 11.587,
+      "fim": 11.9
+    },
+    {
+      "palavra": "tampinhas",
+      "inicio": 11.97,
+      "fim": 12.423
+    },
+    {
+      "palavra": "descartáveis",
+      "inicio": 12.457,
+      "fim": 13.224
+    },
+    {
+      "palavra": "para",
+      "inicio": 13.293,
+      "fim": 13.398
+    },
+    {
+      "palavra": "garrafas.",
+      "inicio": 13.444,
+      "fim": 14.106
+    },
+    {
+      "palavra": "Ele",
+      "inicio": 14.141,
+      "fim": 14.338
+    },
+    {
+      "palavra": "deu",
+      "inicio": 14.385,
+      "fim": 14.501
+    },
+    {
+      "palavra": "um",
+      "inicio": 14.524,
+      "fim": 14.571
+    },
+    {
+      "palavra": "conselho:",
+      "inicio": 14.64,
+      "fim": 15.337
+    },
+    {
+      "palavra": "crie",
+      "inicio": 15.372,
+      "fim": 15.673
+    },
+    {
+      "palavra": "algo",
+      "inicio": 15.743,
+      "fim": 15.952
+    },
+    {
+      "palavra": "que",
+      "inicio": 15.999,
+      "fim": 16.08
+    },
+    {
+      "palavra": "as",
+      "inicio": 16.103,
+      "fim": 16.161
+    },
+    {
+      "palavra": "pessoas",
+      "inicio": 16.208,
+      "fim": 16.567
+    },
+    {
+      "palavra": "usem",
+      "inicio": 16.672,
+      "fim": 16.904
+    },
+    {
+      "palavra": "e",
+      "inicio": 16.939,
+      "fim": 16.962
+    },
+    {
+      "palavra": "joguem",
+      "inicio": 16.997,
+      "fim": 17.31
+    },
+    {
+      "palavra": "fora.",
+      "inicio": 17.403,
+      "fim": 17.845
+    },
+    {
+      "palavra": "A",
+      "inicio": 17.879,
+      "fim": 17.949
+    },
+    {
+      "palavra": "frase",
+      "inicio": 18.042,
+      "fim": 18.309
+    },
+    {
+      "palavra": "não",
+      "inicio": 18.332,
+      "fim": 18.437
+    },
+    {
+      "palavra": "saía",
+      "inicio": 18.471,
+      "fim": 18.669
+    },
+    {
+      "palavra": "da",
+      "inicio": 18.704,
+      "fim": 18.773
+    },
+    {
+      "palavra": "cabeça",
+      "inicio": 18.808,
+      "fim": 19.191
+    },
+    {
+      "palavra": "dele",
+      "inicio": 19.261,
+      "fim": 19.447
+    },
+    {
+      "palavra": "de",
+      "inicio": 19.493,
+      "fim": 19.551
+    },
+    {
+      "palavra": "jeito",
+      "inicio": 19.632,
+      "fim": 19.888
+    },
+    {
+      "palavra": "nenhum.",
+      "inicio": 19.934,
+      "fim": 20.259
+    },
+    {
+      "palavra": "Toda",
+      "inicio": 20.283,
+      "fim": 20.55
+    },
+    {
+      "palavra": "manhã,",
+      "inicio": 20.596,
+      "fim": 20.817
+    },
+    {
+      "palavra": "pensava",
+      "inicio": 20.84,
+      "fim": 21.188
+    },
+    {
+      "palavra": "nisso",
+      "inicio": 21.235,
+      "fim": 21.432
+    },
+    {
+      "palavra": "enquanto",
+      "inicio": 21.455,
+      "fim": 21.734
+    },
+    {
+      "palavra": "se",
+      "inicio": 21.757,
+      "fim": 21.827
+    },
+    {
+      "palavra": "arrumava",
+      "inicio": 21.862,
+      "fim": 22.268
+    },
+    {
+      "palavra": "com",
+      "inicio": 22.314,
+      "fim": 22.407
+    },
+    {
+      "palavra": "o",
+      "inicio": 22.43,
+      "fim": 22.465
+    },
+    {
+      "palavra": "instrumento",
+      "inicio": 22.5,
+      "fim": 22.895
+    },
+    {
+      "palavra": "comum",
+      "inicio": 22.918,
+      "fim": 23.208
+    },
+    {
+      "palavra": "da",
+      "inicio": 23.255,
+      "fim": 23.347
+    },
+    {
+      "palavra": "época.",
+      "inicio": 23.44,
+      "fim": 23.858
+    },
+    {
+      "palavra": "Era",
+      "inicio": 23.893,
+      "fim": 24.102
+    },
+    {
+      "palavra": "grande,",
+      "inicio": 24.172,
+      "fim": 24.717
+    },
+    {
+      "palavra": "difícil",
+      "inicio": 24.764,
+      "fim": 25.17
+    },
+    {
+      "palavra": "de",
+      "inicio": 25.205,
+      "fim": 25.251
+    },
+    {
+      "palavra": "manusear",
+      "inicio": 25.286,
+      "fim": 25.89
+    },
+    {
+      "palavra": "e",
+      "inicio": 25.936,
+      "fim": 26.018
+    },
+    {
+      "palavra": "vivia",
+      "inicio": 26.053,
+      "fim": 26.378
+    },
+    {
+      "palavra": "precisando",
+      "inicio": 26.424,
+      "fim": 26.935
+    },
+    {
+      "palavra": "de",
+      "inicio": 26.981,
+      "fim": 27.063
+    },
+    {
+      "palavra": "reparo.",
+      "inicio": 27.109,
+      "fim": 27.655
+    },
+    {
+      "palavra": "Num",
+      "inicio": 27.69,
+      "fim": 27.852
+    },
+    {
+      "palavra": "dia",
+      "inicio": 27.899,
+      "fim": 28.073
+    },
+    {
+      "palavra": "qualquer,",
+      "inicio": 28.119,
+      "fim": 28.572
+    },
+    {
+      "palavra": "se",
+      "inicio": 28.607,
+      "fim": 28.711
+    },
+    {
+      "palavra": "distraiu",
+      "inicio": 28.758,
+      "fim": 29.257
+    },
+    {
+      "palavra": "e",
+      "inicio": 29.303,
+      "fim": 29.327
+    },
+    {
+      "palavra": "se",
+      "inicio": 29.35,
+      "fim": 29.419
+    },
+    {
+      "palavra": "cortou.",
+      "inicio": 29.466,
+      "fim": 30.012
+    },
+    {
+      "palavra": "Ficou",
+      "inicio": 30.046,
+      "fim": 30.325
+    },
+    {
+      "palavra": "bastante",
+      "inicio": 30.371,
+      "fim": 30.778
+    },
+    {
+      "palavra": "irritado",
+      "inicio": 30.801,
+      "fim": 31.265
+    },
+    {
+      "palavra": "com",
+      "inicio": 31.312,
+      "fim": 31.382
+    },
+    {
+      "palavra": "aquilo.",
+      "inicio": 31.416,
+      "fim": 31.916
+    },
+    {
+      "palavra": "Mas",
+      "inicio": 31.939,
+      "fim": 32.148
+    },
+    {
+      "palavra": "aquilo",
+      "inicio": 32.217,
+      "fim": 32.415
+    },
+    {
+      "palavra": "também",
+      "inicio": 32.45,
+      "fim": 32.659
+    },
+    {
+      "palavra": "o",
+      "inicio": 32.693,
+      "fim": 32.717
+    },
+    {
+      "palavra": "fez",
+      "inicio": 32.763,
+      "fim": 32.914
+    },
+    {
+      "palavra": "pensar",
+      "inicio": 32.96,
+      "fim": 33.262
+    },
+    {
+      "palavra": "bem",
+      "inicio": 33.309,
+      "fim": 33.483
+    },
+    {
+      "palavra": "melhor.",
+      "inicio": 33.506,
+      "fim": 33.947
+    },
+    {
+      "palavra": "Ali",
+      "inicio": 33.982,
+      "fim": 34.261
+    },
+    {
+      "palavra": "mesmo,",
+      "inicio": 34.33,
+      "fim": 34.714
+    },
+    {
+      "palavra": "sem",
+      "inicio": 34.737,
+      "fim": 34.911
+    },
+    {
+      "palavra": "pensar",
+      "inicio": 34.946,
+      "fim": 35.294
+    },
+    {
+      "palavra": "duas",
+      "inicio": 35.341,
+      "fim": 35.619
+    },
+    {
+      "palavra": "vezes,",
+      "inicio": 35.689,
+      "fim": 36.002
+    },
+    {
+      "palavra": "decidiu",
+      "inicio": 36.025,
+      "fim": 36.478
+    },
+    {
+      "palavra": "agir",
+      "inicio": 36.559,
+      "fim": 36.861
+    },
+    {
+      "palavra": "direto.",
+      "inicio": 36.908,
+      "fim": 37.465
+    },
+    {
+      "palavra": "Ainda",
+      "inicio": 37.512,
+      "fim": 37.848
+    },
+    {
+      "palavra": "com",
+      "inicio": 37.895,
+      "fim": 38.011
+    },
+    {
+      "palavra": "sangue",
+      "inicio": 38.057,
+      "fim": 38.289
+    },
+    {
+      "palavra": "no",
+      "inicio": 38.336,
+      "fim": 38.417
+    },
+    {
+      "palavra": "rosto,",
+      "inicio": 38.452,
+      "fim": 38.789
+    },
+    {
+      "palavra": "esboçou",
+      "inicio": 38.812,
+      "fim": 39.288
+    },
+    {
+      "palavra": "outro",
+      "inicio": 39.381,
+      "fim": 39.683
+    },
+    {
+      "palavra": "projeto:",
+      "inicio": 39.717,
+      "fim": 40.344
+    },
+    {
+      "palavra": "pequeno,",
+      "inicio": 40.472,
+      "fim": 41.111
+    },
+    {
+      "palavra": "seguro",
+      "inicio": 41.145,
+      "fim": 41.621
+    },
+    {
+      "palavra": "e",
+      "inicio": 41.645,
+      "fim": 41.668
+    },
+    {
+      "palavra": "descartável.",
+      "inicio": 41.703,
+      "fim": 42.515
+    },
+    {
+      "palavra": "Levou",
+      "inicio": 42.55,
+      "fim": 42.887
+    },
+    {
+      "palavra": "5",
+      "inicio": 42.991,
+      "fim": 43.154
+    },
+    {
+      "palavra": "anos",
+      "inicio": 43.282,
+      "fim": 43.398
+    },
+    {
+      "palavra": "para",
+      "inicio": 43.444,
+      "fim": 43.549
+    },
+    {
+      "palavra": "sair",
+      "inicio": 43.595,
+      "fim": 43.769
+    },
+    {
+      "palavra": "do",
+      "inicio": 43.793,
+      "fim": 43.851
+    },
+    {
+      "palavra": "papel.",
+      "inicio": 43.897,
+      "fim": 44.361
+    },
+    {
+      "palavra": "Vendeu",
+      "inicio": 44.408,
+      "fim": 44.686
+    },
+    {
+      "palavra": "milhões",
+      "inicio": 44.721,
+      "fim": 45.046
+    },
+    {
+      "palavra": "de",
+      "inicio": 45.07,
+      "fim": 45.128
+    },
+    {
+      "palavra": "unidades",
+      "inicio": 45.151,
+      "fim": 45.511
+    },
+    {
+      "palavra": "só",
+      "inicio": 45.534,
+      "fim": 45.638
+    },
+    {
+      "palavra": "nos",
+      "inicio": 45.685,
+      "fim": 45.778
+    },
+    {
+      "palavra": "Estados",
+      "inicio": 45.813,
+      "fim": 46.138
+    },
+    {
+      "palavra": "Unidos.",
+      "inicio": 46.207,
+      "fim": 46.637
+    },
+    {
+      "palavra": "O",
+      "inicio": 46.66,
+      "fim": 46.695
+    },
+    {
+      "palavra": "nome",
+      "inicio": 46.776,
+      "fim": 46.962
+    },
+    {
+      "palavra": "dele",
+      "inicio": 46.985,
+      "fim": 47.171
+    },
+    {
+      "palavra": "virou",
+      "inicio": 47.206,
+      "fim": 47.368
+    },
+    {
+      "palavra": "sinônimo",
+      "inicio": 47.415,
+      "fim": 47.844
+    },
+    {
+      "palavra": "do",
+      "inicio": 47.868,
+      "fim": 47.937
+    },
+    {
+      "palavra": "produto",
+      "inicio": 47.984,
+      "fim": 48.402
+    },
+    {
+      "palavra": "que",
+      "inicio": 48.425,
+      "fim": 48.495
+    },
+    {
+      "palavra": "ele",
+      "inicio": 48.518,
+      "fim": 48.622
+    },
+    {
+      "palavra": "mesmo",
+      "inicio": 48.669,
+      "fim": 48.947
+    },
+    {
+      "palavra": "inventou.",
+      "inicio": 48.971,
+      "fim": 49.574
+    },
+    {
+      "palavra": "Comenta",
+      "inicio": 49.621,
+      "fim": 49.969
+    },
+    {
+      "palavra": "que",
+      "inicio": 50.004,
+      "fim": 50.073
+    },
+    {
+      "palavra": "eu",
+      "inicio": 50.097,
+      "fim": 50.155
+    },
+    {
+      "palavra": "te",
+      "inicio": 50.201,
+      "fim": 50.259
+    },
+    {
+      "palavra": "conto",
+      "inicio": 50.306,
+      "fim": 50.526
+    },
+    {
+      "palavra": "a",
+      "inicio": 50.55,
+      "fim": 50.573
+    },
+    {
+      "palavra": "resposta",
+      "inicio": 50.596,
+      "fim": 51.095
+    },
+    {
+      "palavra": "no",
+      "inicio": 51.142,
+      "fim": 51.2
+    },
+    {
+      "palavra": "direct.",
+      "inicio": 51.246,
+      "fim": 51.873
+    }
+  ]
+}
