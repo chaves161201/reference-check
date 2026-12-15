@@ -5,7 +5,7 @@ import {Pista, Rodape} from "./Capas";
 import {PainelCena} from "./CapasBarbie";
 import {Sequence} from "remotion";
 import {MundoEscada} from "./EscadaMundo";
-import voz from "./data/escada_boticario_v2.json";
+import voz from "./data/escada_boticario_v2b.json";
 
 // início de cada frase da V2 (mesma conta do criarVideo): a capa congela o mundo no fim da cena 12 ("o ponto que ninguém quer").
 const PPF = [4, 6, 6, 6, 6, 7, 6, 5, 5, 6, 6, 7, 5, 5, 7, 6, 7, 8, 8, 5, 5, 5, 4, 7, 5, 5, 5, 5, 4, 4, 5, 6, 6, 7, 5, 4, 4, 6, 8, 7, 7];
@@ -16,7 +16,7 @@ const INICIOS_V2 = (() => {
 		i += n;
 		return a;
 	});
-	return [0, ...ini.slice(1).map((a) => a - 0.1), 75.5, 78.5];
+	return [0, ...ini.slice(1).map((a) => a - 0.1), 82, 85];
 })();
 const CenaMundoFixa: React.FC = () => (
 	<Sequence from={-Math.round(20.2 * 30)}>

@@ -1,5 +1,8 @@
 # Revisão - Boticário (modelo ESCADA, V2) - 15/12/2026
 
+## Ajuste de ritmo (pedido do usuário)
+Pausas na voz depois dos pontos de virada, pra não ficar encavalado: 1 s depois de "Esse é o ponto que ninguém quer", "Essa é a sala de espera que vende", "Esse é o ponto impossível", "Essa é a propaganda que voa" e "Essa é a franquia"; 0,8 s depois do gancho ("que eu te conto qual é") e depois de "sem gastar com propaganda?". Voz `escada_boticario_v2b` (mesma fala com silêncio inserido, tempos das palavras deslocados), vídeo agora com 85 s. Os rótulos ficam na tela durante a pausa. Áudio não ouvido.
+
 ## V2 (pedido do usuário: roteiro de passo a passo, 1 troca a cada ~2 s, história contínua)
 - Roteiro novo em `roteiros/escada_boticario_v2.md` (aprovado pelo usuário): 41 frases curtas, 235 palavras, 1.319 caracteres de voz (Lucas 0,9, sem ajuste), narração até 74,8 s, vídeo de 78,5 s (composição `EscadaBoticarioV2`, ver `src/EscadaMundo.tsx` e `src/VideoEscadaBoticarioV2.tsx`).
 - Design novo: UM mundo só (centro de Curitiba, morro, loja, aeroporto, mapa do Brasil) e uma câmera que anda. Cada frase é um movimento de câmera ou um objeto novo no mesmo cenário (a ladeira do começo é a mesma do fim; a loja do morro vira "casa de boneca" por dentro; o aeroporto fica ao lado do morro; o avião voa até o mapa). Rótulos "Esse é o..." em cada etapa.
