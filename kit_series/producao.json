@@ -365,6 +365,25 @@
      "obs": "Descartada na seleção de 2026-12-15 (produção noturna): tema de SAÚDE (remédio para espasmos nas pálpebras, toxina botulínica, aplicações médicas como enxaqueca e redução de estômago) — critério de descarte explícito do passo 1 do manual (política partidária, saúde ou promessa financeira)."
     }
    }
+  },
+  {
+   "id": "47",
+   "empresa": "Miguel Krigsner / O Boticário",
+   "formatos": {
+    "anonima": {
+     "etapa": "final",
+     "capa_pista": "Ninguém queria subir. / Virou 4 mil lojas",
+     "parte2": "final",
+     "tiktok": "final",
+     "obs": "Produção noturna 2026-12-15. Entregue em entregas/2026-12-15_OBoticario_Anonima/ (Parte 1 Instagram, 58,01 s, modelo novo de 12/12: sem opções, categoria escondida) e entregas/2026-12-15_OBoticario_TikTok/ (Parte 1 TikTok 62,01 s com as 3 opções + Parte 2 TikTok 62,01 s). Descartadas antes desta história: Tupperware (id 61) e Coca-Cola/Eisenhower (id 123), por falta de material novo para a Parte 2; Botox (id 67), por ser tema de saúde. DECISÃO: a rotina pedia 3 opções também no Instagram, mas o manual (MODELO NOVO DO INSTAGRAM, 12/12/2026) tem prioridade explícita e remove as opções do Instagram; apliquei as opções só na Parte 1 do TikTok, como o manual manda. Dado atual pesquisado na web (ver REVISAO.md): Relato Integrado Executivo 2025 do Grupo Boticário (+4 mil lojas, +40 países) e estudo da Euromonitor via Forbes Brasil (maior varejista de beleza do mundo em número de lojas). Crédito ElevenLabs: 26.483 -> 27.693 caracteres usados (restam 127.978 de 155.671; renova em 2027-01-07).",
+     "opcoes": [
+      "Natura",
+      "O Boticário",
+      "Avon"
+     ],
+     "correta": "B"
+    }
+   }
   }
  ]
 }
