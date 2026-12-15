@@ -20,7 +20,7 @@ export const CLIENTE2 = {pele: "#C78A5E", cabelo: "#1C1C1C", roupa: "#9C7CD1", d
 export const COMISSARIA = {pele: "#F2C6A0", cabelo: "#4A2F1C", roupa: "#14142B", detalhe: COR.coral};
 
 // Rua em ladeira (prédios inclinados num morro), sem nome de cidade.
-const FundoLadeira: React.FC<{fundo?: string}> = ({fundo = "#D9F0FF"}) => (
+export const FundoLadeira: React.FC<{fundo?: string}> = ({fundo = "#D9F0FF"}) => (
 	<Svg>
 		<rect width={W} height={H} fill={fundo} />
 		{/* morro inclinado */}
@@ -44,7 +44,7 @@ const FundoLadeira: React.FC<{fundo?: string}> = ({fundo = "#D9F0FF"}) => (
 );
 
 // Caixa genérica (produto não identificável).
-const Caixa: React.FC<{x: number; y: number; w?: number; h?: number; cor?: string}> = ({x, y, w = 90, h = 110, cor = "#F4A6B8"}) => (
+export const Caixa: React.FC<{x: number; y: number; w?: number; h?: number; cor?: string}> = ({x, y, w = 90, h = 110, cor = "#F4A6B8"}) => (
 	<g>
 		<rect x={x} y={y} width={w} height={h} rx={6} fill={cor} stroke={N} strokeWidth={5} />
 		<rect x={x} y={y + h * 0.3} width={w} height={h * 0.18} fill="#fff" opacity={0.8} />
@@ -270,7 +270,7 @@ const CenaVazioOB: React.FC = () => (
 );
 
 // Pino de localização genérico (sem mapa, só o ícone).
-const Pino: React.FC<{x: number; y: number; s?: number}> = ({x, y, s = 1}) => (
+export const Pino: React.FC<{x: number; y: number; s?: number}> = ({x, y, s = 1}) => (
 	<g transform={`translate(${x} ${y}) scale(${s})`}>
 		<path d="M0 -40 Q 30 -40 30 -10 Q 30 20 0 50 Q -30 20 -30 -10 Q -30 -40 0 -40 Z" fill={COR.amarelo} stroke={N} strokeWidth={5} />
 		<circle cx={0} cy={-10} r={11} fill={N} />
