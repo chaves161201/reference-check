@@ -79,6 +79,16 @@ anterior mais recente, O Boticário, usou B; esta alterna para A).
 Usados antes desta história: 27.693 caracteres. Usados após a Parte 1 (2 gerações) e a Parte 2
 (1 geração): 28.863. Restam 126.808 de 155.671 (renova em 2027-01-07).
 
+## Bug encontrado e corrigido (Parte 2)
+
+Na 1ª renderização da Parte 2, a cena 1 ("Recap") juntava duas frases da voz ("Parte 2." + "Lembra
+do vendedor...") num único quadro visual, mas `palavrasPorFrase`/`destaque` tinham uma entrada para
+cada frase separadamente (13 entradas para 12 quadros falados). Isso desalinhava a contagem de
+quadros com os tempos da voz e fazia o vídeo cortar para tela preta a partir de ~56 s (o card final
+não cobria até os 62 s). Corrigido somando as duas contagens de palavras num só item (2+10=12) em
+`src/VideoGilletteP2.tsx`, re-renderizado e conferido quadro a quadro (3 s, 20 s, 40 s, 54 s, 56 s,
+58 s, 60 s e 61,5 s): sem tela preta, card final cobrindo até o fim.
+
 ## Dúvidas / pontos de atenção para o usuário
 
 - Confira a pronúncia de "William Painter" e "Procter e Gamble" na voz gerada (nomes estrangeiros).

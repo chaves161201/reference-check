@@ -390,8 +390,17 @@
    "empresa": "King Camp Gillette / Gillette",
    "formatos": {
     "anonima": {
-     "etapa": "video_ig_entregue",
-     "obs": "Produção noturna 2026-12-15 (2ª sessão). Parte 1 Instagram entregue (entregas/2026-12-15_Gillette_Anonima/, 58,51 s, modelo novo de 12/12: sem opções, categoria escondida). Faltam: Parte 1 TikTok (renderizando), Parte 2 TikTok, producao.json final com opcoes/correta. Dado atual pesquisado na web para a Parte 2 (ver REVISAO.md): aquisição da Gillette pela Procter & Gamble em 2005, por 57 bilhões de dólares (fonte: SEC 8-K/10-K da P&G). Opções (Parte 1 TikTok): A) Gillette B) Bic C) Prestobarba, correta A."
+     "etapa": "final",
+     "obs": "Produção noturna 2026-12-15 (2ª sessão). Entregue em entregas/2026-12-15_Gillette_Anonima/ (Parte 1 Instagram, 58,51 s, modelo novo de 12/12: sem opções, categoria escondida) e entregas/2026-12-15_Gillette_TikTok/ (Parte 1 TikTok 62,01 s com as 3 opções + Parte 2 TikTok 62,01 s). Dado atual pesquisado na web (ver REVISAO.md): aquisição da Gillette pela Procter & Gamble em 2005, por 57 bilhões de dólares (fonte: SEC 8-K/10-K da P&G). Bug corrigido: desalinhamento de quadros/falas na Parte 2 causava tela preta no final; corrigido e reconferido (ver REVISAO.md). Voz desacelerada em 0,95x (Parte 1) e 0,945x (Parte 2), dentro da faixa permitida, para os cards do TikTok caberem entre 4,5 e 7 s. Crédito ElevenLabs: 27.693 -> 28.863 caracteres usados (restam 126.808 de 155.671; renova em 2027-01-07).",
+     "capa_pista": "Um corte por acaso / criou o produto",
+     "parte2": "final",
+     "tiktok": "final",
+     "opcoes": [
+      "Gillette",
+      "Bic",
+      "Prestobarba"
+     ],
+     "correta": "A"
     }
    }
   }
