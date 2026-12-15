@@ -1,0 +1,800 @@
+{
+  "duracao": 54.939,
+  "palavras": [
+    {
+      "palavra": "Parte",
+      "inicio": 0,
+      "fim": 0.441
+    },
+    {
+      "palavra": "2.",
+      "inicio": 0.546,
+      "fim": 0.906
+    },
+    {
+      "palavra": "Lembra",
+      "inicio": 0.998,
+      "fim": 1.289
+    },
+    {
+      "palavra": "do",
+      "inicio": 1.312,
+      "fim": 1.382
+    },
+    {
+      "palavra": "rapaz",
+      "inicio": 1.416,
+      "fim": 1.8
+    },
+    {
+      "palavra": "que",
+      "inicio": 1.846,
+      "fim": 1.927
+    },
+    {
+      "palavra": "só",
+      "inicio": 1.95,
+      "fim": 2.055
+    },
+    {
+      "palavra": "conseguiu",
+      "inicio": 2.136,
+      "fim": 2.519
+    },
+    {
+      "palavra": "alugar",
+      "inicio": 2.554,
+      "fim": 2.821
+    },
+    {
+      "palavra": "o",
+      "inicio": 2.856,
+      "fim": 2.902
+    },
+    {
+      "palavra": "pior",
+      "inicio": 2.949,
+      "fim": 3.239
+    },
+    {
+      "palavra": "ponto",
+      "inicio": 3.32,
+      "fim": 3.564
+    },
+    {
+      "palavra": "da",
+      "inicio": 3.599,
+      "fim": 3.68
+    },
+    {
+      "palavra": "cidade?",
+      "inicio": 3.715,
+      "fim": 4.319
+    },
+    {
+      "palavra": "Era",
+      "inicio": 4.389,
+      "fim": 4.598
+    },
+    {
+      "palavra": "Miguel",
+      "inicio": 4.644,
+      "fim": 4.911
+    },
+    {
+      "palavra": "Krigsner,",
+      "inicio": 4.981,
+      "fim": 5.526
+    },
+    {
+      "palavra": "um",
+      "inicio": 5.654,
+      "fim": 5.735
+    },
+    {
+      "palavra": "bioquímico",
+      "inicio": 5.782,
+      "fim": 6.316
+    },
+    {
+      "palavra": "recém-formado,",
+      "inicio": 6.362,
+      "fim": 7.326
+    },
+    {
+      "palavra": "e",
+      "inicio": 7.349,
+      "fim": 7.419
+    },
+    {
+      "palavra": "o",
+      "inicio": 7.442,
+      "fim": 7.465
+    },
+    {
+      "palavra": "negócio",
+      "inicio": 7.5,
+      "fim": 7.872
+    },
+    {
+      "palavra": "virou",
+      "inicio": 7.906,
+      "fim": 8.115
+    },
+    {
+      "palavra": "O",
+      "inicio": 8.22,
+      "fim": 8.255
+    },
+    {
+      "palavra": "Boticário.",
+      "inicio": 8.382,
+      "fim": 9.125
+    },
+    {
+      "palavra": "Tudo",
+      "inicio": 9.16,
+      "fim": 9.404
+    },
+    {
+      "palavra": "aconteceu",
+      "inicio": 9.427,
+      "fim": 9.845
+    },
+    {
+      "palavra": "em",
+      "inicio": 9.868,
+      "fim": 9.915
+    },
+    {
+      "palavra": "Curitiba,",
+      "inicio": 9.95,
+      "fim": 10.646
+    },
+    {
+      "palavra": "no",
+      "inicio": 10.693,
+      "fim": 10.774
+    },
+    {
+      "palavra": "fim",
+      "inicio": 10.82,
+      "fim": 10.96
+    },
+    {
+      "palavra": "dos",
+      "inicio": 10.983,
+      "fim": 11.111
+    },
+    {
+      "palavra": "anos",
+      "inicio": 11.192,
+      "fim": 11.366
+    },
+    {
+      "palavra": "1970.",
+      "inicio": 11.471,
+      "fim": 12.829
+    },
+    {
+      "palavra": "O",
+      "inicio": 12.852,
+      "fim": 12.887
+    },
+    {
+      "palavra": "nome",
+      "inicio": 12.957,
+      "fim": 13.131
+    },
+    {
+      "palavra": "da",
+      "inicio": 13.177,
+      "fim": 13.259
+    },
+    {
+      "palavra": "marca",
+      "inicio": 13.328,
+      "fim": 13.607
+    },
+    {
+      "palavra": "é",
+      "inicio": 13.642,
+      "fim": 13.677
+    },
+    {
+      "palavra": "uma",
+      "inicio": 13.7,
+      "fim": 13.781
+    },
+    {
+      "palavra": "homenagem",
+      "inicio": 13.805,
+      "fim": 14.327
+    },
+    {
+      "palavra": "aos",
+      "inicio": 14.35,
+      "fim": 14.443
+    },
+    {
+      "palavra": "antigos",
+      "inicio": 14.49,
+      "fim": 14.873
+    },
+    {
+      "palavra": "boticários,",
+      "inicio": 14.942,
+      "fim": 15.802
+    },
+    {
+      "palavra": "os",
+      "inicio": 15.848,
+      "fim": 15.976
+    },
+    {
+      "palavra": "primeiros",
+      "inicio": 16.022,
+      "fim": 16.347
+    },
+    {
+      "palavra": "profissionais",
+      "inicio": 16.394,
+      "fim": 17.067
+    },
+    {
+      "palavra": "a",
+      "inicio": 17.137,
+      "fim": 17.16
+    },
+    {
+      "palavra": "preparar",
+      "inicio": 17.206,
+      "fim": 17.624
+    },
+    {
+      "palavra": "remédios",
+      "inicio": 17.648,
+      "fim": 18.147
+    },
+    {
+      "palavra": "e",
+      "inicio": 18.193,
+      "fim": 18.216
+    },
+    {
+      "palavra": "perfumes.",
+      "inicio": 18.263,
+      "fim": 19.168
+    },
+    {
+      "palavra": "Ele",
+      "inicio": 19.401,
+      "fim": 19.598
+    },
+    {
+      "palavra": "apostou",
+      "inicio": 19.621,
+      "fim": 20.004
+    },
+    {
+      "palavra": "na",
+      "inicio": 20.039,
+      "fim": 20.086
+    },
+    {
+      "palavra": "expansão",
+      "inicio": 20.109,
+      "fim": 20.62
+    },
+    {
+      "palavra": "dentro",
+      "inicio": 20.689,
+      "fim": 20.91
+    },
+    {
+      "palavra": "do",
+      "inicio": 20.956,
+      "fim": 21.038
+    },
+    {
+      "palavra": "aeroporto",
+      "inicio": 21.061,
+      "fim": 21.583
+    },
+    {
+      "palavra": "Afonso",
+      "inicio": 21.665,
+      "fim": 22.106
+    },
+    {
+      "palavra": "Pena,",
+      "inicio": 22.199,
+      "fim": 22.663
+    },
+    {
+      "palavra": "também",
+      "inicio": 22.756,
+      "fim": 23.127
+    },
+    {
+      "palavra": "em",
+      "inicio": 23.151,
+      "fim": 23.197
+    },
+    {
+      "palavra": "Curitiba.",
+      "inicio": 23.244,
+      "fim": 23.963
+    },
+    {
+      "palavra": "Passageiros",
+      "inicio": 24.091,
+      "fim": 24.695
+    },
+    {
+      "palavra": "compravam",
+      "inicio": 24.741,
+      "fim": 25.182
+    },
+    {
+      "palavra": "os",
+      "inicio": 25.206,
+      "fim": 25.264
+    },
+    {
+      "palavra": "produtos",
+      "inicio": 25.31,
+      "fim": 25.74
+    },
+    {
+      "palavra": "e",
+      "inicio": 25.786,
+      "fim": 25.809
+    },
+    {
+      "palavra": "levavam",
+      "inicio": 25.844,
+      "fim": 26.204
+    },
+    {
+      "palavra": "para",
+      "inicio": 26.251,
+      "fim": 26.39
+    },
+    {
+      "palavra": "as",
+      "inicio": 26.413,
+      "fim": 26.471
+    },
+    {
+      "palavra": "próprias",
+      "inicio": 26.541,
+      "fim": 26.854
+    },
+    {
+      "palavra": "cidades,",
+      "inicio": 26.877,
+      "fim": 27.574
+    },
+    {
+      "palavra": "espalhando",
+      "inicio": 27.62,
+      "fim": 28.166
+    },
+    {
+      "palavra": "a",
+      "inicio": 28.212,
+      "fim": 28.236
+    },
+    {
+      "palavra": "marca",
+      "inicio": 28.305,
+      "fim": 28.607
+    },
+    {
+      "palavra": "pelo",
+      "inicio": 28.654,
+      "fim": 28.828
+    },
+    {
+      "palavra": "país.",
+      "inicio": 28.874,
+      "fim": 29.571
+    },
+    {
+      "palavra": "Muita",
+      "inicio": 29.652,
+      "fim": 29.873
+    },
+    {
+      "palavra": "gente",
+      "inicio": 29.919,
+      "fim": 30.117
+    },
+    {
+      "palavra": "duvidou",
+      "inicio": 30.163,
+      "fim": 30.523
+    },
+    {
+      "palavra": "que",
+      "inicio": 30.569,
+      "fim": 30.639
+    },
+    {
+      "palavra": "desse",
+      "inicio": 30.685,
+      "fim": 30.906
+    },
+    {
+      "palavra": "certo",
+      "inicio": 30.941,
+      "fim": 31.266
+    },
+    {
+      "palavra": "vender",
+      "inicio": 31.289,
+      "fim": 31.545
+    },
+    {
+      "palavra": "ali",
+      "inicio": 31.568,
+      "fim": 31.707
+    },
+    {
+      "palavra": "dentro.",
+      "inicio": 31.777,
+      "fim": 32.195
+    },
+    {
+      "palavra": "Mas",
+      "inicio": 32.299,
+      "fim": 32.52
+    },
+    {
+      "palavra": "vieram",
+      "inicio": 32.589,
+      "fim": 32.822
+    },
+    {
+      "palavra": "convites",
+      "inicio": 32.856,
+      "fim": 33.274
+    },
+    {
+      "palavra": "para",
+      "inicio": 33.309,
+      "fim": 33.437
+    },
+    {
+      "palavra": "abrir",
+      "inicio": 33.46,
+      "fim": 33.704
+    },
+    {
+      "palavra": "franquias",
+      "inicio": 33.739,
+      "fim": 34.308
+    },
+    {
+      "palavra": "em",
+      "inicio": 34.354,
+      "fim": 34.412
+    },
+    {
+      "palavra": "outros",
+      "inicio": 34.482,
+      "fim": 34.726
+    },
+    {
+      "palavra": "aeroportos",
+      "inicio": 34.772,
+      "fim": 35.329
+    },
+    {
+      "palavra": "do",
+      "inicio": 35.353,
+      "fim": 35.411
+    },
+    {
+      "palavra": "país.",
+      "inicio": 35.48,
+      "fim": 36.061
+    },
+    {
+      "palavra": "Um",
+      "inicio": 36.142,
+      "fim": 36.293
+    },
+    {
+      "palavra": "estudo",
+      "inicio": 36.328,
+      "fim": 36.653
+    },
+    {
+      "palavra": "recente",
+      "inicio": 36.676,
+      "fim": 37.036
+    },
+    {
+      "palavra": "da",
+      "inicio": 37.071,
+      "fim": 37.141
+    },
+    {
+      "palavra": "consultoria",
+      "inicio": 37.187,
+      "fim": 37.779
+    },
+    {
+      "palavra": "Euromonitor",
+      "inicio": 37.872,
+      "fim": 38.673
+    },
+    {
+      "palavra": "colocou",
+      "inicio": 38.743,
+      "fim": 39.149
+    },
+    {
+      "palavra": "O",
+      "inicio": 39.184,
+      "fim": 39.265
+    },
+    {
+      "palavra": "Boticário",
+      "inicio": 39.312,
+      "fim": 39.881
+    },
+    {
+      "palavra": "como",
+      "inicio": 39.915,
+      "fim": 40.066
+    },
+    {
+      "palavra": "a",
+      "inicio": 40.09,
+      "fim": 40.113
+    },
+    {
+      "palavra": "maior",
+      "inicio": 40.148,
+      "fim": 40.426
+    },
+    {
+      "palavra": "rede",
+      "inicio": 40.473,
+      "fim": 40.658
+    },
+    {
+      "palavra": "de",
+      "inicio": 40.705,
+      "fim": 40.786
+    },
+    {
+      "palavra": "lojas",
+      "inicio": 40.856,
+      "fim": 41.193
+    },
+    {
+      "palavra": "de",
+      "inicio": 41.227,
+      "fim": 41.274
+    },
+    {
+      "palavra": "beleza",
+      "inicio": 41.343,
+      "fim": 41.715
+    },
+    {
+      "palavra": "do",
+      "inicio": 41.761,
+      "fim": 41.854
+    },
+    {
+      "palavra": "mundo.",
+      "inicio": 41.924,
+      "fim": 42.365
+    },
+    {
+      "palavra": "A",
+      "inicio": 42.458,
+      "fim": 42.528
+    },
+    {
+      "palavra": "marca",
+      "inicio": 42.632,
+      "fim": 42.899
+    },
+    {
+      "palavra": "está",
+      "inicio": 42.922,
+      "fim": 43.073
+    },
+    {
+      "palavra": "presente",
+      "inicio": 43.143,
+      "fim": 43.573
+    },
+    {
+      "palavra": "em",
+      "inicio": 43.596,
+      "fim": 43.642
+    },
+    {
+      "palavra": "mais",
+      "inicio": 43.712,
+      "fim": 43.944
+    },
+    {
+      "palavra": "de",
+      "inicio": 43.967,
+      "fim": 44.025
+    },
+    {
+      "palavra": "40",
+      "inicio": 44.153,
+      "fim": 44.478
+    },
+    {
+      "palavra": "países.",
+      "inicio": 44.583,
+      "fim": 45.326
+    },
+    {
+      "palavra": "A",
+      "inicio": 45.419,
+      "fim": 45.465
+    },
+    {
+      "palavra": "ladeira",
+      "inicio": 45.558,
+      "fim": 45.895
+    },
+    {
+      "palavra": "que",
+      "inicio": 45.918,
+      "fim": 45.987
+    },
+    {
+      "palavra": "ninguém",
+      "inicio": 46.022,
+      "fim": 46.254
+    },
+    {
+      "palavra": "queria",
+      "inicio": 46.289,
+      "fim": 46.545
+    },
+    {
+      "palavra": "foi",
+      "inicio": 46.591,
+      "fim": 46.73
+    },
+    {
+      "palavra": "só",
+      "inicio": 46.765,
+      "fim": 46.951
+    },
+    {
+      "palavra": "o",
+      "inicio": 46.986,
+      "fim": 47.009
+    },
+    {
+      "palavra": "começo.",
+      "inicio": 47.044,
+      "fim": 47.659
+    },
+    {
+      "palavra": "Virou,",
+      "inicio": 47.787,
+      "fim": 48.147
+    },
+    {
+      "palavra": "com",
+      "inicio": 48.182,
+      "fim": 48.344
+    },
+    {
+      "palavra": "o",
+      "inicio": 48.379,
+      "fim": 48.402
+    },
+    {
+      "palavra": "tempo,",
+      "inicio": 48.472,
+      "fim": 48.762
+    },
+    {
+      "palavra": "uma",
+      "inicio": 48.785,
+      "fim": 48.913
+    },
+    {
+      "palavra": "das",
+      "inicio": 48.948,
+      "fim": 49.087
+    },
+    {
+      "palavra": "marcas",
+      "inicio": 49.157,
+      "fim": 49.459
+    },
+    {
+      "palavra": "mais",
+      "inicio": 49.528,
+      "fim": 49.737
+    },
+    {
+      "palavra": "queridas",
+      "inicio": 49.784,
+      "fim": 50.19
+    },
+    {
+      "palavra": "e",
+      "inicio": 50.237,
+      "fim": 50.26
+    },
+    {
+      "palavra": "conhecidas",
+      "inicio": 50.295,
+      "fim": 50.759
+    },
+    {
+      "palavra": "do",
+      "inicio": 50.794,
+      "fim": 50.84
+    },
+    {
+      "palavra": "Brasil.",
+      "inicio": 50.875,
+      "fim": 51.491
+    },
+    {
+      "palavra": "Salva",
+      "inicio": 51.618,
+      "fim": 52.118
+    },
+    {
+      "palavra": "e",
+      "inicio": 52.187,
+      "fim": 52.234
+    },
+    {
+      "palavra": "comenta:",
+      "inicio": 52.303,
+      "fim": 52.953
+    },
+    {
+      "palavra": "qual",
+      "inicio": 53.035,
+      "fim": 53.209
+    },
+    {
+      "palavra": "empresa",
+      "inicio": 53.244,
+      "fim": 53.662
+    },
+    {
+      "palavra": "você",
+      "inicio": 53.696,
+      "fim": 53.882
+    },
+    {
+      "palavra": "quer",
+      "inicio": 53.952,
+      "fim": 54.068
+    },
+    {
+      "palavra": "ver",
+      "inicio": 54.114,
+      "fim": 54.254
+    },
+    {
+      "palavra": "aqui?",
+      "inicio": 54.3,
+      "fim": 54.939
+    }
+  ]
+}

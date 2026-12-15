@@ -335,6 +335,74 @@
      "obs": "Sessão interativa 14/12/2026, só Instagram (pedido do usuário, no lugar do Starbucks-Origem descartado). Modelo novo: hook 'Um fracasso ficou esquecido por 11 anos.', sem opções, CTA direto. Sem dado financeiro/posição (nada a pesquisar). TikTok (Parte 1 e Parte 2) NÃO feito, aguardando o usuário. Voz anonima_postit (918 caracteres, sem ajuste de velocidade, narração até 55,1 s)."
     }
    }
+  },
+  {
+   "id": "61",
+   "empresa": "Earl Silas Tupper / Du Pont / Tupperware",
+   "formatos": {
+    "anonima": {
+     "etapa": "descartada",
+     "obs": "Descartada na seleção de 2026-12-15 (produção noturna): o .md não deixa sobrar informação nova para a Parte 2. Quase todo fato do arquivo (pedido das sobras de polietano, diálogo com o chefe, meses de experiência em casa, a máquina de moldar, fundação em 1948) precisa entrar na Parte 1 para a história fazer sentido; não há nomes extras, números extras nem citação além do que a Parte 1 já usaria."
+    }
+   }
+  },
+  {
+   "id": "123",
+   "empresa": "Robert Woodruff / Coca-Cola / Eisenhower",
+   "formatos": {
+    "anonima": {
+     "etapa": "descartada",
+     "obs": "Descartada na seleção de 2026-12-15 (produção noturna): mesmo motivo de material insuficiente para a Parte 2. Woodruff, Eisenhower, os 5 centavos, as 64 engarrafadoras móveis e o financiamento do governo são todos fatos que a Parte 1 precisa usar para fechar a história; não sobra material novo. Também evita repetir marca (Coca-Cola já produzida em 2026-12-12, id 65)."
+    }
+   }
+  },
+  {
+   "id": "67",
+   "empresa": "Jean Carruthers / Alastair Carruthers / Botox",
+   "formatos": {
+    "anonima": {
+     "etapa": "descartada",
+     "obs": "Descartada na seleção de 2026-12-15 (produção noturna): tema de SAÚDE (remédio para espasmos nas pálpebras, toxina botulínica, aplicações médicas como enxaqueca e redução de estômago) — critério de descarte explícito do passo 1 do manual (política partidária, saúde ou promessa financeira)."
+    }
+   }
+  },
+  {
+   "id": "47",
+   "empresa": "Miguel Krigsner / O Boticário",
+   "formatos": {
+    "anonima": {
+     "etapa": "final",
+     "capa_pista": "Ninguém queria subir. / Virou 4 mil lojas",
+     "parte2": "final",
+     "tiktok": "final",
+     "obs": "Produção noturna 2026-12-15. Entregue em entregas/2026-12-15_OBoticario_Anonima/ (Parte 1 Instagram, 58,01 s, modelo novo de 12/12: sem opções, categoria escondida) e entregas/2026-12-15_OBoticario_TikTok/ (Parte 1 TikTok 62,01 s com as 3 opções + Parte 2 TikTok 62,01 s). Descartadas antes desta história: Tupperware (id 61) e Coca-Cola/Eisenhower (id 123), por falta de material novo para a Parte 2; Botox (id 67), por ser tema de saúde. DECISÃO: a rotina pedia 3 opções também no Instagram, mas o manual (MODELO NOVO DO INSTAGRAM, 12/12/2026) tem prioridade explícita e remove as opções do Instagram; apliquei as opções só na Parte 1 do TikTok, como o manual manda. Dado atual pesquisado na web (ver REVISAO.md): Relato Integrado Executivo 2025 do Grupo Boticário (+4 mil lojas, +40 países) e estudo da Euromonitor via Forbes Brasil (maior varejista de beleza do mundo em número de lojas). Crédito ElevenLabs: 26.483 -> 27.693 caracteres usados (restam 127.978 de 155.671; renova em 2027-01-07).",
+     "opcoes": [
+      "Natura",
+      "O Boticário",
+      "Avon"
+     ],
+     "correta": "B"
+    }
+   }
+  },
+  {
+   "id": "73",
+   "empresa": "King Camp Gillette / Gillette",
+   "formatos": {
+    "anonima": {
+     "etapa": "final",
+     "obs": "Produção noturna 2026-12-15 (2ª sessão). Entregue em entregas/2026-12-15_Gillette_Anonima/ (Parte 1 Instagram, 58,51 s, modelo novo de 12/12: sem opções, categoria escondida) e entregas/2026-12-15_Gillette_TikTok/ (Parte 1 TikTok 62,01 s com as 3 opções + Parte 2 TikTok 62,01 s). Dado atual pesquisado na web (ver REVISAO.md): aquisição da Gillette pela Procter & Gamble em 2005, por 57 bilhões de dólares (fonte: SEC 8-K/10-K da P&G). Bug corrigido: desalinhamento de quadros/falas na Parte 2 causava tela preta no final; corrigido e reconferido (ver REVISAO.md). Voz desacelerada em 0,95x (Parte 1) e 0,945x (Parte 2), dentro da faixa permitida, para os cards do TikTok caberem entre 4,5 e 7 s. Crédito ElevenLabs: 27.693 -> 28.863 caracteres usados (restam 126.808 de 155.671; renova em 2027-01-07).",
+     "capa_pista": "Um corte por acaso / criou o produto",
+     "parte2": "final",
+     "tiktok": "final",
+     "opcoes": [
+      "Gillette",
+      "Bic",
+      "Prestobarba"
+     ],
+     "correta": "A"
+    }
+   }
   }
  ]
 }

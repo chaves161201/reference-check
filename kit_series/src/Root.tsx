@@ -122,6 +122,18 @@ import {Parte2Haagen, FPS_HAAGEN_P2, TOTAL_HAAGEN_P2} from "./VideoHaagenP2";
 import {QUADROS_HAAGEN_P2} from "./cenasHaagenP2";
 import {QUADROS_TOYOTA_P2} from "./cenasToyotaP2";
 import {FotoPerfil, FotoPerfilMarinho, LogoOpcoes, LogoZona} from "./Logo";
+import {AnonimaOBoticario, AnonimaOBoticarioTT, TOTAL_OBOTICARIO, FPS_OBOTICARIO} from "./VideoOBoticario";
+import {BASE_OBOTICARIO} from "./cenasOBoticario";
+import {CapaAnonimaOBoticario, CapaAnonimaOBoticarioGrade} from "./CapasOBoticario";
+import {Parte2OBoticario} from "./VideoOBoticarioP2";
+import {QUADROS_OBOTICARIO_P2} from "./cenasOBoticarioP2";
+import {CapaParte2OBoticario} from "./CapasOBoticarioP2";
+import {AnonimaGillette, AnonimaGilletteTT, TOTAL_GILLETTE, FPS_GILLETTE} from "./VideoGillette";
+import {BASE_GILLETTE} from "./cenasGillette";
+import {CapaAnonimaGillette, CapaAnonimaGilletteGrade} from "./CapasGillette";
+import {Parte2Gillette} from "./VideoGilletteP2";
+import {QUADROS_GILLETTE_P2} from "./cenasGilletteP2";
+import {CapaParte2Gillette} from "./CapasGilletteP2";
 import {PistaSlide1, PistaSlide2, PistaSlide3, PistaSlide4, PistaSlide5, PranchaPistasNintendo, SH, SW} from "./PistasNintendo";
 import {PistaSlide1 as HavSlide1, PistaSlide2 as HavSlide2, PistaSlide3 as HavSlide3, PistaSlide4 as HavSlide4, PistaSlide5 as HavSlide5} from "./PistasHavaianas";
 import {PistaSlide1 as JeepSlide1, PistaSlide2 as JeepSlide2, PistaSlide3 as JeepSlide3, PistaSlide4 as JeepSlide4, PistaSlide5 as JeepSlide5} from "./PistasJeep";
@@ -245,6 +257,30 @@ export const RemotionRoot: React.FC = () => {
 			))}
 			<Still id="CapaAnonimaPostit" component={CapaAnonimaPostit} {...dim} />
 			<Still id="CapaAnonimaPostitGrade" component={CapaAnonimaPostitGrade} width={W} height={1350} />
+			<Composition id="AnonimaOBoticario" component={AnonimaOBoticario} durationInFrames={TOTAL_OBOTICARIO} fps={FPS_OBOTICARIO} {...dim} />
+			{BASE_OBOTICARIO.map((q) => (
+				<Still key={q.n} id={`OBoticarioQ${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
+			))}
+			<Still id="CapaAnonimaOBoticario" component={CapaAnonimaOBoticario} {...dim} />
+			<Still id="CapaAnonimaOBoticarioGrade" component={CapaAnonimaOBoticarioGrade} width={W} height={1350} />
+			<Composition id="AnonimaOBoticarioTT" component={AnonimaOBoticarioTT} durationInFrames={62 * 30} fps={30} {...dim} />
+			<Composition id="Parte2OBoticario" component={Parte2OBoticario} durationInFrames={62 * 30} fps={30} {...dim} />
+			{QUADROS_OBOTICARIO_P2.map((q) => (
+				<Still key={q.n} id={`OBoticarioP2Q${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
+			))}
+			<Still id="CapaParte2OBoticario" component={CapaParte2OBoticario} {...dim} />
+			<Composition id="AnonimaGillette" component={AnonimaGillette} durationInFrames={TOTAL_GILLETTE} fps={FPS_GILLETTE} {...dim} />
+			{BASE_GILLETTE.map((q) => (
+				<Still key={q.n} id={`GilletteQ${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
+			))}
+			<Still id="CapaAnonimaGillette" component={CapaAnonimaGillette} {...dim} />
+			<Still id="CapaAnonimaGilletteGrade" component={CapaAnonimaGilletteGrade} width={W} height={1350} />
+			<Composition id="AnonimaGilletteTT" component={AnonimaGilletteTT} durationInFrames={62 * 30} fps={30} {...dim} />
+			<Composition id="Parte2Gillette" component={Parte2Gillette} durationInFrames={62 * 30} fps={30} {...dim} />
+			{QUADROS_GILLETTE_P2.map((q) => (
+				<Still key={q.n} id={`GilletteP2Q${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
+			))}
+			<Still id="CapaParte2Gillette" component={CapaParte2Gillette} {...dim} />
 			<Composition id="AnonimaBicV3" component={AnonimaBicV3} durationInFrames={TOTAL_BIC_V3} fps={FPS_BIC_V3} {...dim} />
 			<Composition id="AnonimaBicIG" component={AnonimaBicIG} durationInFrames={TOTAL_BIC_IG} fps={FPS_BIC_IG} {...dim} />
 			<Composition id="AnonimaBicV3TT" component={AnonimaBicV3TT} durationInFrames={62 * 30} fps={30} {...dim} />
