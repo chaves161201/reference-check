@@ -335,6 +335,36 @@
      "obs": "Sessão interativa 14/12/2026, só Instagram (pedido do usuário, no lugar do Starbucks-Origem descartado). Modelo novo: hook 'Um fracasso ficou esquecido por 11 anos.', sem opções, CTA direto. Sem dado financeiro/posição (nada a pesquisar). TikTok (Parte 1 e Parte 2) NÃO feito, aguardando o usuário. Voz anonima_postit (918 caracteres, sem ajuste de velocidade, narração até 55,1 s)."
     }
    }
+  },
+  {
+   "id": "61",
+   "empresa": "Earl Silas Tupper / Du Pont / Tupperware",
+   "formatos": {
+    "anonima": {
+     "etapa": "descartada",
+     "obs": "Descartada na seleção de 2026-12-15 (produção noturna): o .md não deixa sobrar informação nova para a Parte 2. Quase todo fato do arquivo (pedido das sobras de polietano, diálogo com o chefe, meses de experiência em casa, a máquina de moldar, fundação em 1948) precisa entrar na Parte 1 para a história fazer sentido; não há nomes extras, números extras nem citação além do que a Parte 1 já usaria."
+    }
+   }
+  },
+  {
+   "id": "123",
+   "empresa": "Robert Woodruff / Coca-Cola / Eisenhower",
+   "formatos": {
+    "anonima": {
+     "etapa": "descartada",
+     "obs": "Descartada na seleção de 2026-12-15 (produção noturna): mesmo motivo de material insuficiente para a Parte 2. Woodruff, Eisenhower, os 5 centavos, as 64 engarrafadoras móveis e o financiamento do governo são todos fatos que a Parte 1 precisa usar para fechar a história; não sobra material novo. Também evita repetir marca (Coca-Cola já produzida em 2026-12-12, id 65)."
+    }
+   }
+  },
+  {
+   "id": "67",
+   "empresa": "Jean Carruthers / Alastair Carruthers / Botox",
+   "formatos": {
+    "anonima": {
+     "etapa": "descartada",
+     "obs": "Descartada na seleção de 2026-12-15 (produção noturna): tema de SAÚDE (remédio para espasmos nas pálpebras, toxina botulínica, aplicações médicas como enxaqueca e redução de estômago) — critério de descarte explícito do passo 1 do manual (política partidária, saúde ou promessa financeira)."
+    }
+   }
   }
  ]
 }
