@@ -126,7 +126,7 @@ const CenaAntigosBoticarios: React.FC = () => (
 );
 
 // 5. Ele apostou na expansão dentro do aeroporto Afonso Pena, também em Curitiba.
-const CenaAfonsoPena: React.FC = () => (
+export const CenaAfonsoPena: React.FC = () => (
 	<Cena fundo="#CFE8F7">
 		<Svg>
 			<rect width={W} height={H} fill="#CFE8F7" />
