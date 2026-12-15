@@ -124,6 +124,7 @@ import {QUADROS_TOYOTA_P2} from "./cenasToyotaP2";
 import {FotoPerfil, FotoPerfilMarinho, LogoOpcoes, LogoZona} from "./Logo";
 import {AnonimaOBoticario, TOTAL_OBOTICARIO, FPS_OBOTICARIO} from "./VideoOBoticario";
 import {BASE_OBOTICARIO} from "./cenasOBoticario";
+import {CapaAnonimaOBoticario, CapaAnonimaOBoticarioGrade} from "./CapasOBoticario";
 import {PistaSlide1, PistaSlide2, PistaSlide3, PistaSlide4, PistaSlide5, PranchaPistasNintendo, SH, SW} from "./PistasNintendo";
 import {PistaSlide1 as HavSlide1, PistaSlide2 as HavSlide2, PistaSlide3 as HavSlide3, PistaSlide4 as HavSlide4, PistaSlide5 as HavSlide5} from "./PistasHavaianas";
 import {PistaSlide1 as JeepSlide1, PistaSlide2 as JeepSlide2, PistaSlide3 as JeepSlide3, PistaSlide4 as JeepSlide4, PistaSlide5 as JeepSlide5} from "./PistasJeep";
@@ -251,6 +252,8 @@ export const RemotionRoot: React.FC = () => {
 			{BASE_OBOTICARIO.map((q) => (
 				<Still key={q.n} id={`OBoticarioQ${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
 			))}
+			<Still id="CapaAnonimaOBoticario" component={CapaAnonimaOBoticario} {...dim} />
+			<Still id="CapaAnonimaOBoticarioGrade" component={CapaAnonimaOBoticarioGrade} width={W} height={1350} />
 			<Composition id="AnonimaBicV3" component={AnonimaBicV3} durationInFrames={TOTAL_BIC_V3} fps={FPS_BIC_V3} {...dim} />
 			<Composition id="AnonimaBicIG" component={AnonimaBicIG} durationInFrames={TOTAL_BIC_IG} fps={FPS_BIC_IG} {...dim} />
 			<Composition id="AnonimaBicV3TT" component={AnonimaBicV3TT} durationInFrames={62 * 30} fps={30} {...dim} />
