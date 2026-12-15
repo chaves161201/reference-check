@@ -27,6 +27,9 @@ type Cfg = {
 	destaque: string[][];
 	total?: number; // duração em segundos (padrão 62)
 	card?: number; // duração do card final em segundos (padrão 4,5)
+	// Modo "mundo contínuo" (escada V2): um único componente desenha todas as cenas (câmera que se move) e recebe o início de cada frase.
+	// Nesse modo quadros[0] é só o card final.
+	mundo?: React.FC<{inicios: number[]}>;
 };
 
 const CenaAnimada: React.FC<{dur: number; children: React.ReactNode}> = ({dur, children}) => {
@@ -112,10 +115,26 @@ export const criarVideo = (cfg: Cfg): React.FC => {
 		);
 	};
 
+	const CardQ: React.FC = () => {
+		const C = cfg.quadros[0].Cena;
+		return <C />;
+	};
 	const Video: React.FC = () => (
 		<ModoVideo.Provider value={true}>
 			<AbsoluteFill style={{background: "#000"}}>
-				{cfg.quadros.map((q, i) => {
+				{cfg.mundo && (
+					<>
+						<Sequence from={0} durationInFrames={Math.round(INICIOS[FRASES.length] * FPS_GEN)}>
+							<cfg.mundo inicios={INICIOS} />
+						</Sequence>
+						<Sequence from={Math.round(INICIOS[FRASES.length] * FPS_GEN)}>
+							<CenaAnimada dur={Math.round((TOTAL - INICIOS[FRASES.length]) * FPS_GEN)}>
+								<CardQ />
+							</CenaAnimada>
+						</Sequence>
+					</>
+				)}
+				{!cfg.mundo && cfg.quadros.map((q, i) => {
 					const from = Math.round(INICIOS[i] * FPS_GEN);
 					const dur = Math.round(INICIOS[i + 1] * FPS_GEN) - from;
 					const ultima = i === cfg.quadros.length - 1;

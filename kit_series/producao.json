@@ -386,7 +386,7 @@
         "escada": {
           "etapa": "final",
           "capa_pista": "Empresa de quase 40 bilhões",
-          "obs": "Teste do modelo ESCADA (15/12/2026), só Instagram, 81,5 s. Entrega em entregas/2026-12-15_Boticario_Escada/. Dado: vendas ao consumidor do Grupo Boticário em 2025 (R$ 38,1 bi), pesquisado em 15/12 (ver REVISAO.md). Sem CTA falado, sem resposta_direct, sem pasta em posts/. Aguardando aprovação do usuário. Atenção: já existe a Anônima noturna do Boticário (mesma história)."
+          "obs": "V2 (15/12/2026): roteiro novo de passo a passo (41 frases, ~2 s cada), mundo contínuo com câmera (src/EscadaMundo.tsx), 78,5 s, só Instagram. Entrega em entregas/2026-12-15_Boticario_Escada/. A V1 foi retirada de Aprovados a pedido do usuário. Dado: vendas ao consumidor do Grupo Boticário em 2025 (R$ 38,1 bi), pesquisado em 15/12 (ver REVISAO.md). Sem CTA falado, sem resposta_direct, sem pasta em posts/. Aguardando aprovação. Atenção: já existe a Anônima noturna do Boticário (mesma história)."
         }
       }
     },

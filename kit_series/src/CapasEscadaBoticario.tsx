@@ -3,7 +3,26 @@ import {COR, FONTE, W, H} from "./base";
 import {Palco} from "./cenas";
 import {Pista, Rodape} from "./Capas";
 import {PainelCena} from "./CapasBarbie";
-import {CenaRotulo1} from "./cenasEscadaBoticario";
+import {Sequence} from "remotion";
+import {MundoEscada} from "./EscadaMundo";
+import voz from "./data/escada_boticario_v2.json";
+
+// início de cada frase da V2 (mesma conta do criarVideo): a capa congela o mundo no fim da cena 12 ("o ponto que ninguém quer").
+const PPF = [4, 6, 6, 6, 6, 7, 6, 5, 5, 6, 6, 7, 5, 5, 7, 6, 7, 8, 8, 5, 5, 5, 4, 7, 5, 5, 5, 5, 4, 4, 5, 6, 6, 7, 5, 4, 4, 6, 8, 7, 7];
+const INICIOS_V2 = (() => {
+	let i = 0;
+	const ini = PPF.map((n) => {
+		const a = voz.palavras[i].inicio + 0.5;
+		i += n;
+		return a;
+	});
+	return [0, ...ini.slice(1).map((a) => a - 0.1), 75.5, 78.5];
+})();
+const CenaMundoFixa: React.FC = () => (
+	<Sequence from={-Math.round(20.2 * 30)}>
+		<MundoEscada inicios={INICIOS_V2} />
+	</Sequence>
+);
 
 // Capa do modelo "escada" (O Boticário): número absurdo + a lojinha minúscula, sem nome. A faixa promete a revelação.
 const FaixaEscada: React.FC = () => (
@@ -34,9 +53,9 @@ const FaixaEscada: React.FC = () => (
 
 export const CapaEscadaBoticario: React.FC = () => (
 	<Palco fundo="#FFE9C7">
-		<Pista linhas={["Empresa de", "40 bilhões"]} tamanho={112} />
+		<Pista linhas={["Empresa de quase", "40 bilhões"]} tamanho={104} />
 		<PainelCena escala={0.74} topoCena={400} alturaCena={800} fundo="#FFE9C7">
-			<CenaRotulo1 />
+			<CenaMundoFixa />
 		</PainelCena>
 		<FaixaEscada />
 		<Rodape />
