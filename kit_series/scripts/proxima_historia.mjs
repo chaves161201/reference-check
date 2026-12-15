@@ -1,5 +1,5 @@
 // Escolhe a próxima história do Anônima (único formato ativo), sem repetir nenhuma história já produzida em qualquer formato.
-// Uso: node scripts/proxima_historia.mjs anonima [--pular=12,34] [--reserva]
+// Uso: node scripts/proxima_historia.mjs anonima|escada [--pular=12,34] [--reserva]
 // Faixas em formatos.json: A (melhor), B, C (só com adaptação), D (reserva, só com --reserva).
 // Uma história começada e não terminada (etapa diferente de "final"/"descartada") volta primeiro, com retomar:true.
 // Critério: faixa A, B, C; dentro da faixa, potencial alto, reconhecimento alto, material suficiente; desempate pelo id.
@@ -10,10 +10,10 @@ import {fileURLToPath} from "node:url";
 const raiz = join(dirname(fileURLToPath(import.meta.url)), "..");
 const formato = (process.argv[2] || "").toLowerCase();
 const pular = new Set(((process.argv.find((a) => a.startsWith("--pular=")) || "").split("=")[1] || "").split(",").filter(Boolean));
-const NOME = {anonima: "Anônima"};
+const NOME = {anonima: "Anônima", escada: "Escada"};
 const reserva = process.argv.includes("--reserva");
 if (!NOME[formato]) {
-	console.error("Uso: node scripts/proxima_historia.mjs anonima");
+	console.error("Uso: node scripts/proxima_historia.mjs anonima|escada");
 	process.exit(1);
 }
 const lista = JSON.parse(readFileSync(join(raiz, "formatos.json"), "utf8"));

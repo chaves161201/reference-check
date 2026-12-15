@@ -1,5 +1,8 @@
 # Chuta a Empresa: resumo do sistema
 
+> **TESTE ESCADA (15/12/2026).** Cada noite agora tem 2 sessões diferentes: 00:23 = Anônima (Instagram + TikTok, como antes) e 02:11 = Escada (só Instagram, o formato do Boticário, manual `PRODUCAO_ESCADA.md`). Teste de 2 semanas, veredito em 02/01/2027 (`relatorios/decisoes/2026-12-15_decisao.md`). Análise semanal: Muse sábado 07:00, Claude sábado 09:59 (`RELATORIO_SEMANAL.md`, `DECISAO_SEMANAL.md`).
+
+
 > **MUDANÇA DE ESTRATÉGIA (08/12/2026): só existe o formato Anônima.** Original e Pistas (Três Dicas) foram desativados e as rotinas de produção deles foram apagadas. O que já foi postado no Instagram fica. Instagram: só Reels Anônima levando para o direct (fluxo da Gaio igual). TikTok: só vídeos, e cada Anônima ganha uma Parte 2 que revela a empresa e conta a história, postada junto com a Parte 1 (formato da Parte 2 em definição). `formatos.json` foi recategorizado: todas as histórias viram Anônima, com faixa A (melhor), B, C (só com adaptação) e D (reserva). O seletor `scripts/proxima_historia.mjs anonima` já segue isso e pula qualquer história já produzida em outro formato. Onde este documento falar de Original e Pistas, vale só como histórico.
 
 Atualizado em 07/12/2026. Perfil @chutaaempresa, série "Oportunidades Disfarçadas", baseada no livro de Carlos Domingos (crédito na bio e nas hashtags).

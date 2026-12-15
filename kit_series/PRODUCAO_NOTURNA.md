@@ -1,5 +1,8 @@
 # Produção noturna (2 histórias por noite, só formato Anônima)
 
+> **TESTE ESCADA (15/12/2026, decisão do Arthur, ver `relatorios/decisoes/2026-12-15_decisao.md`).** Esta sessão (00:23) continua fazendo a Anônima como descrito aqui. A sessão das 02:11 passou a fazer 1 vídeo no formato Escada (o do Boticário) seguindo `PRODUCAO_ESCADA.md`, só Instagram. Quem roda a Anônima não toca nesse formato.
+
+
 > **Estratégia (08/12/2026): só existe o formato Anônima.** Original e Pistas foram desativados (rotinas apagadas; o que já saiu no Instagram fica). Cada história gera 3 vídeos:
 > 1. **Parte 1 Instagram, de 30 s a 1 min** (Reels Anônima; o tempo é o que a história pede, mínimo 30 s e máximo 60 s; CTA com as 3 opções; fluxo da Gaio igual).
 > 2. **Parte 1 TikTok, 62 s**: o MESMO vídeo (mesmas cenas, mesma voz), só com o final trocado ("Comenta A, B ou C. A resposta está na Parte 2.") e o card final mais longo para fechar 62 s.
