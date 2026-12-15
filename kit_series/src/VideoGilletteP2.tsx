@@ -10,9 +10,11 @@ export const Parte2Gillette = criarVideo({
 	quadros: QUADROS_GILLETTE_P2,
 	total: 62,
 	card: 6.5,
-	palavrasPorFrase: [2, 10, 13, 10, 16, 8, 15, 12, 18, 19, 14, 9, 9],
+	// Quadro 1 ("Recap") cobre 2 frases da voz ("Parte 2." + "Lembra..."): por isso as contagens
+	// de palavras são somadas num único item (2+10=12) para bater 1:1 com os quadros (regra do
+	// criarVideo: um item de palavrasPorFrase/destaque por quadro falado, na mesma ordem).
+	palavrasPorFrase: [12, 13, 10, 16, 8, 15, 12, 18, 19, 14, 9, 9],
 	destaque: [
-		["parte", "2"],
 		["medo", "do", "futuro"],
 		["king", "camp", "gillette"],
 		["william", "painter"],
