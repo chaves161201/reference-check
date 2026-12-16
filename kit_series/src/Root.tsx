@@ -143,6 +143,9 @@ import {CapaParte2Gillette} from "./CapasGilletteP2";
 import {PistaSlide1, PistaSlide2, PistaSlide3, PistaSlide4, PistaSlide5, PranchaPistasNintendo, SH, SW} from "./PistasNintendo";
 import {PistaSlide1 as HavSlide1, PistaSlide2 as HavSlide2, PistaSlide3 as HavSlide3, PistaSlide4 as HavSlide4, PistaSlide5 as HavSlide5} from "./PistasHavaianas";
 import {PistaSlide1 as JeepSlide1, PistaSlide2 as JeepSlide2, PistaSlide3 as JeepSlide3, PistaSlide4 as JeepSlide4, PistaSlide5 as JeepSlide5} from "./PistasJeep";
+import {AnonimaMcdonaldsV2, AnonimaMcdonaldsV2TT, FPS_MCDONALDS_V2, TOTAL_MCDONALDS_V2} from "./VideoMcdonaldsV2";
+import {BASE_MCDONALDS_V2} from "./cenasMcdonaldsV2";
+import {CapaAnonimaMcdonaldsV2, CapaAnonimaMcdonaldsV2Grade} from "./CapasMcdonaldsV2";
 
 export const RemotionRoot: React.FC = () => {
 	const dim = {width: W, height: H};
@@ -498,6 +501,13 @@ export const RemotionRoot: React.FC = () => {
 			<Still id="LogoZona" component={LogoZona} {...dim} />
 			<Still id="FotoPerfil" component={FotoPerfil} width={1080} height={1080} />
 			<Still id="FotoPerfilMarinho" component={FotoPerfilMarinho} width={1080} height={1080} />
+			<Composition id="AnonimaMcdonaldsV2" component={AnonimaMcdonaldsV2} durationInFrames={TOTAL_MCDONALDS_V2} fps={FPS_MCDONALDS_V2} {...dim} />
+			{BASE_MCDONALDS_V2.map((q) => (
+				<Still key={q.n} id={`McdonaldsV2Q${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
+			))}
+			<Still id="CapaAnonimaMcdonaldsV2" component={CapaAnonimaMcdonaldsV2} {...dim} />
+			<Still id="CapaAnonimaMcdonaldsV2Grade" component={CapaAnonimaMcdonaldsV2Grade} width={W} height={1350} />
+			<Composition id="AnonimaMcdonaldsV2TT" component={AnonimaMcdonaldsV2TT} durationInFrames={62 * 30} fps={30} {...dim} />
 		</>
 	);
 };
