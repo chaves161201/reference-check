@@ -1,0 +1,1060 @@
+{
+	"duracao": 67.551,
+	"palavras": [
+		{
+			"palavra": "Como",
+			"inicio": 0,
+			"fim": 0.29
+		},
+		{
+			"palavra": "criar",
+			"inicio": 0.313,
+			"fim": 0.511
+		},
+		{
+			"palavra": "uma",
+			"inicio": 0.534,
+			"fim": 0.604
+		},
+		{
+			"palavra": "empresa",
+			"inicio": 0.627,
+			"fim": 0.987
+		},
+		{
+			"palavra": "de",
+			"inicio": 1.022,
+			"fim": 1.08
+		},
+		{
+			"palavra": "quase",
+			"inicio": 1.126,
+			"fim": 1.347
+		},
+		{
+			"palavra": "185",
+			"inicio": 1.37,
+			"fim": 1.997
+		},
+		{
+			"palavra": "bilhões",
+			"inicio": 2.125,
+			"fim": 2.543
+		},
+		{
+			"palavra": "de",
+			"inicio": 2.566,
+			"fim": 2.624
+		},
+		{
+			"palavra": "dólares?",
+			"inicio": 2.694,
+			"fim": 3.297
+		},
+		{
+			"palavra": "Fica",
+			"inicio": 3.32,
+			"fim": 3.541
+		},
+		{
+			"palavra": "até",
+			"inicio": 3.564,
+			"fim": 3.715
+		},
+		{
+			"palavra": "o",
+			"inicio": 3.762,
+			"fim": 3.785
+		},
+		{
+			"palavra": "final",
+			"inicio": 3.808,
+			"fim": 4.029
+		},
+		{
+			"palavra": "do",
+			"inicio": 4.052,
+			"fim": 4.133
+		},
+		{
+			"palavra": "vídeo",
+			"inicio": 4.203,
+			"fim": 4.423
+		},
+		{
+			"palavra": "que",
+			"inicio": 4.458,
+			"fim": 4.528
+		},
+		{
+			"palavra": "eu",
+			"inicio": 4.551,
+			"fim": 4.598
+		},
+		{
+			"palavra": "te",
+			"inicio": 4.632,
+			"fim": 4.69
+		},
+		{
+			"palavra": "conto",
+			"inicio": 4.737,
+			"fim": 5.027
+		},
+		{
+			"palavra": "qual",
+			"inicio": 5.097,
+			"fim": 5.306
+		},
+		{
+			"palavra": "é.",
+			"inicio": 5.352,
+			"fim": 5.631
+		},
+		{
+			"palavra": "Primeiro,",
+			"inicio": 6.166,
+			"fim": 6.63
+		},
+		{
+			"palavra": "você",
+			"inicio": 6.653,
+			"fim": 6.839
+		},
+		{
+			"palavra": "quer",
+			"inicio": 6.909,
+			"fim": 7.002
+		},
+		{
+			"palavra": "criar",
+			"inicio": 7.025,
+			"fim": 7.245
+		},
+		{
+			"palavra": "o",
+			"inicio": 7.28,
+			"fim": 7.315
+		},
+		{
+			"palavra": "carro",
+			"inicio": 7.35,
+			"fim": 7.617
+		},
+		{
+			"palavra": "perfeito.",
+			"inicio": 7.663,
+			"fim": 8.36
+		},
+		{
+			"palavra": "Pesquisa",
+			"inicio": 8.464,
+			"fim": 8.952
+		},
+		{
+			"palavra": "o",
+			"inicio": 8.987,
+			"fim": 9.01
+		},
+		{
+			"palavra": "gosto",
+			"inicio": 9.08,
+			"fim": 9.335
+		},
+		{
+			"palavra": "do",
+			"inicio": 9.382,
+			"fim": 9.463
+		},
+		{
+			"palavra": "público,",
+			"inicio": 9.533,
+			"fim": 10.032
+		},
+		{
+			"palavra": "capricha",
+			"inicio": 10.067,
+			"fim": 10.566
+		},
+		{
+			"palavra": "na",
+			"inicio": 10.601,
+			"fim": 10.67
+		},
+		{
+			"palavra": "qualidade",
+			"inicio": 10.717,
+			"fim": 11.344
+		},
+		{
+			"palavra": "e",
+			"inicio": 11.39,
+			"fim": 11.437
+		},
+		{
+			"palavra": "batiza",
+			"inicio": 11.506,
+			"fim": 11.913
+		},
+		{
+			"palavra": "o",
+			"inicio": 11.936,
+			"fim": 11.959
+		},
+		{
+			"palavra": "carro",
+			"inicio": 12.005,
+			"fim": 12.261
+		},
+		{
+			"palavra": "com",
+			"inicio": 12.307,
+			"fim": 12.423
+		},
+		{
+			"palavra": "o",
+			"inicio": 12.447,
+			"fim": 12.47
+		},
+		{
+			"palavra": "nome",
+			"inicio": 12.516,
+			"fim": 12.714
+		},
+		{
+			"palavra": "do",
+			"inicio": 12.749,
+			"fim": 12.807
+		},
+		{
+			"palavra": "seu",
+			"inicio": 12.853,
+			"fim": 12.993
+		},
+		{
+			"palavra": "herdeiro.",
+			"inicio": 13.039,
+			"fim": 13.631
+		},
+		{
+			"palavra": "Esse",
+			"inicio": 13.759,
+			"fim": 14.026
+		},
+		{
+			"palavra": "é",
+			"inicio": 14.049,
+			"fim": 14.072
+		},
+		{
+			"palavra": "o",
+			"inicio": 14.107,
+			"fim": 14.13
+		},
+		{
+			"palavra": "carro",
+			"inicio": 14.177,
+			"fim": 14.409
+		},
+		{
+			"palavra": "que",
+			"inicio": 14.444,
+			"fim": 14.514
+		},
+		{
+			"palavra": "não",
+			"inicio": 14.56,
+			"fim": 14.653
+		},
+		{
+			"palavra": "pode",
+			"inicio": 14.699,
+			"fim": 14.897
+		},
+		{
+			"palavra": "falhar.",
+			"inicio": 14.943,
+			"fim": 15.454
+		},
+		{
+			"palavra": "Mas,",
+			"inicio": 16.024,
+			"fim": 16.291
+		},
+		{
+			"palavra": "em",
+			"inicio": 16.314,
+			"fim": 16.384
+		},
+		{
+			"palavra": "1957,",
+			"inicio": 16.418,
+			"fim": 17.754
+		},
+		{
+			"palavra": "você",
+			"inicio": 17.835,
+			"fim": 18.067
+		},
+		{
+			"palavra": "lança",
+			"inicio": 18.148,
+			"fim": 18.311
+		},
+		{
+			"palavra": "esse",
+			"inicio": 18.334,
+			"fim": 18.508
+		},
+		{
+			"palavra": "carro",
+			"inicio": 18.578,
+			"fim": 18.845
+		},
+		{
+			"palavra": "no",
+			"inicio": 18.891,
+			"fim": 18.961
+		},
+		{
+			"palavra": "mercado.",
+			"inicio": 18.996,
+			"fim": 19.658
+		},
+		{
+			"palavra": "E",
+			"inicio": 19.681,
+			"fim": 19.75
+		},
+		{
+			"palavra": "o",
+			"inicio": 19.82,
+			"fim": 19.843
+		},
+		{
+			"palavra": "público",
+			"inicio": 19.878,
+			"fim": 20.226
+		},
+		{
+			"palavra": "vira",
+			"inicio": 20.273,
+			"fim": 20.47
+		},
+		{
+			"palavra": "as",
+			"inicio": 20.493,
+			"fim": 20.563
+		},
+		{
+			"palavra": "costas.",
+			"inicio": 20.644,
+			"fim": 21.167
+		},
+		{
+			"palavra": "As",
+			"inicio": 21.236,
+			"fim": 21.411
+		},
+		{
+			"palavra": "pesquisas",
+			"inicio": 21.457,
+			"fim": 21.921
+		},
+		{
+			"palavra": "mostravam",
+			"inicio": 22.003,
+			"fim": 22.409
+		},
+		{
+			"palavra": "um",
+			"inicio": 22.432,
+			"fim": 22.479
+		},
+		{
+			"palavra": "carro",
+			"inicio": 22.548,
+			"fim": 22.815
+		},
+		{
+			"palavra": "preso",
+			"inicio": 22.885,
+			"fim": 23.199
+		},
+		{
+			"palavra": "ao",
+			"inicio": 23.222,
+			"fim": 23.268
+		},
+		{
+			"palavra": "passado.",
+			"inicio": 23.315,
+			"fim": 23.976
+		},
+		{
+			"palavra": "O",
+			"inicio": 24.011,
+			"fim": 24.034
+		},
+		{
+			"palavra": "nome",
+			"inicio": 24.116,
+			"fim": 24.302
+		},
+		{
+			"palavra": "dele",
+			"inicio": 24.336,
+			"fim": 24.534
+		},
+		{
+			"palavra": "vira",
+			"inicio": 24.569,
+			"fim": 24.754
+		},
+		{
+			"palavra": "sinônimo",
+			"inicio": 24.801,
+			"fim": 25.242
+		},
+		{
+			"palavra": "de",
+			"inicio": 25.288,
+			"fim": 25.358
+		},
+		{
+			"palavra": "produto",
+			"inicio": 25.428,
+			"fim": 25.927
+		},
+		{
+			"palavra": "ruim",
+			"inicio": 25.962,
+			"fim": 26.159
+		},
+		{
+			"palavra": "da",
+			"inicio": 26.194,
+			"fim": 26.275
+		},
+		{
+			"palavra": "noite",
+			"inicio": 26.345,
+			"fim": 26.577
+		},
+		{
+			"palavra": "pro",
+			"inicio": 26.612,
+			"fim": 26.809
+		},
+		{
+			"palavra": "dia.",
+			"inicio": 26.879,
+			"fim": 27.286
+		},
+		{
+			"palavra": "Esse",
+			"inicio": 27.332,
+			"fim": 27.599
+		},
+		{
+			"palavra": "é",
+			"inicio": 27.622,
+			"fim": 27.645
+		},
+		{
+			"palavra": "o",
+			"inicio": 27.692,
+			"fim": 27.715
+		},
+		{
+			"palavra": "fracasso",
+			"inicio": 27.75,
+			"fim": 28.249
+		},
+		{
+			"palavra": "que",
+			"inicio": 28.272,
+			"fim": 28.354
+		},
+		{
+			"palavra": "ninguém",
+			"inicio": 28.4,
+			"fim": 28.621
+		},
+		{
+			"palavra": "esquece.",
+			"inicio": 28.644,
+			"fim": 29.317
+		},
+		{
+			"palavra": "Pronto,",
+			"inicio": 30.015,
+			"fim": 30.409
+		},
+		{
+			"palavra": "parece",
+			"inicio": 30.433,
+			"fim": 30.676
+		},
+		{
+			"palavra": "que",
+			"inicio": 30.7,
+			"fim": 30.781
+		},
+		{
+			"palavra": "acabou",
+			"inicio": 30.804,
+			"fim": 31.141
+		},
+		{
+			"palavra": "tudo.",
+			"inicio": 31.222,
+			"fim": 31.605
+		},
+		{
+			"palavra": "Um",
+			"inicio": 31.686,
+			"fim": 31.768
+		},
+		{
+			"palavra": "fracasso",
+			"inicio": 31.803,
+			"fim": 32.29
+		},
+		{
+			"palavra": "desse",
+			"inicio": 32.337,
+			"fim": 32.569
+		},
+		{
+			"palavra": "tamanho",
+			"inicio": 32.638,
+			"fim": 33.022
+		},
+		{
+			"palavra": "não",
+			"inicio": 33.045,
+			"fim": 33.161
+		},
+		{
+			"palavra": "tem",
+			"inicio": 33.207,
+			"fim": 33.347
+		},
+		{
+			"palavra": "conserto.",
+			"inicio": 33.393,
+			"fim": 34.055
+		},
+		{
+			"palavra": "Até",
+			"inicio": 34.194,
+			"fim": 34.45
+		},
+		{
+			"palavra": "que",
+			"inicio": 34.496,
+			"fim": 34.577
+		},
+		{
+			"palavra": "surge",
+			"inicio": 34.624,
+			"fim": 34.856
+		},
+		{
+			"palavra": "a",
+			"inicio": 34.879,
+			"fim": 34.902
+		},
+		{
+			"palavra": "pergunta:",
+			"inicio": 34.949,
+			"fim": 35.529
+		},
+		{
+			"palavra": "e",
+			"inicio": 35.576,
+			"fim": 35.657
+		},
+		{
+			"palavra": "se",
+			"inicio": 35.727,
+			"fim": 35.796
+		},
+		{
+			"palavra": "esse",
+			"inicio": 35.82,
+			"fim": 35.994
+		},
+		{
+			"palavra": "erro",
+			"inicio": 36.029,
+			"fim": 36.145
+		},
+		{
+			"palavra": "virar",
+			"inicio": 36.18,
+			"fim": 36.412
+		},
+		{
+			"palavra": "mapa?",
+			"inicio": 36.458,
+			"fim": 36.934
+		},
+		{
+			"palavra": "Então,",
+			"inicio": 37.597,
+			"fim": 37.945
+		},
+		{
+			"palavra": "você",
+			"inicio": 37.968,
+			"fim": 38.166
+		},
+		{
+			"palavra": "reúne",
+			"inicio": 38.2,
+			"fim": 38.467
+		},
+		{
+			"palavra": "a",
+			"inicio": 38.491,
+			"fim": 38.514
+		},
+		{
+			"palavra": "equipe",
+			"inicio": 38.549,
+			"fim": 38.839
+		},
+		{
+			"palavra": "pra",
+			"inicio": 38.874,
+			"fim": 38.978
+		},
+		{
+			"palavra": "estudar",
+			"inicio": 39.002,
+			"fim": 39.338
+		},
+		{
+			"palavra": "cada",
+			"inicio": 39.373,
+			"fim": 39.698
+		},
+		{
+			"palavra": "erro.",
+			"inicio": 39.767,
+			"fim": 40.058
+		},
+		{
+			"palavra": "Descobre",
+			"inicio": 40.092,
+			"fim": 40.592
+		},
+		{
+			"palavra": "que",
+			"inicio": 40.626,
+			"fim": 40.696
+		},
+		{
+			"palavra": "seguiu",
+			"inicio": 40.731,
+			"fim": 41.01
+		},
+		{
+			"palavra": "a",
+			"inicio": 41.056,
+			"fim": 41.079
+		},
+		{
+			"palavra": "pesquisa",
+			"inicio": 41.114,
+			"fim": 41.578
+		},
+		{
+			"palavra": "sem",
+			"inicio": 41.625,
+			"fim": 41.776
+		},
+		{
+			"palavra": "ouvir",
+			"inicio": 41.857,
+			"fim": 42.124
+		},
+		{
+			"palavra": "o",
+			"inicio": 42.159,
+			"fim": 42.182
+		},
+		{
+			"palavra": "que",
+			"inicio": 42.217,
+			"fim": 42.298
+		},
+		{
+			"palavra": "o",
+			"inicio": 42.322,
+			"fim": 42.368
+		},
+		{
+			"palavra": "público",
+			"inicio": 42.414,
+			"fim": 42.832
+		},
+		{
+			"palavra": "queria.",
+			"inicio": 42.879,
+			"fim": 43.413
+		},
+		{
+			"palavra": "Vira",
+			"inicio": 43.506,
+			"fim": 43.773
+		},
+		{
+			"palavra": "a",
+			"inicio": 43.796,
+			"fim": 43.819
+		},
+		{
+			"palavra": "página",
+			"inicio": 43.889,
+			"fim": 44.318
+		},
+		{
+			"palavra": "e",
+			"inicio": 44.342,
+			"fim": 44.365
+		},
+		{
+			"palavra": "desenha",
+			"inicio": 44.4,
+			"fim": 44.76
+		},
+		{
+			"palavra": "um",
+			"inicio": 44.783,
+			"fim": 44.829
+		},
+		{
+			"palavra": "carro",
+			"inicio": 44.876,
+			"fim": 45.154
+		},
+		{
+			"palavra": "novo,",
+			"inicio": 45.224,
+			"fim": 45.619
+		},
+		{
+			"palavra": "do",
+			"inicio": 45.665,
+			"fim": 45.816
+		},
+		{
+			"palavra": "zero.",
+			"inicio": 45.909,
+			"fim": 46.339
+		},
+		{
+			"palavra": "Essa",
+			"inicio": 46.385,
+			"fim": 46.652
+		},
+		{
+			"palavra": "é",
+			"inicio": 46.675,
+			"fim": 46.698
+		},
+		{
+			"palavra": "a",
+			"inicio": 46.745,
+			"fim": 46.768
+		},
+		{
+			"palavra": "sala",
+			"inicio": 46.815,
+			"fim": 47.035
+		},
+		{
+			"palavra": "que",
+			"inicio": 47.07,
+			"fim": 47.14
+		},
+		{
+			"palavra": "virou",
+			"inicio": 47.174,
+			"fim": 47.383
+		},
+		{
+			"palavra": "o",
+			"inicio": 47.407,
+			"fim": 47.43
+		},
+		{
+			"palavra": "plano.",
+			"inicio": 47.465,
+			"fim": 47.883
+		},
+		{
+			"palavra": "Sete",
+			"inicio": 48.429,
+			"fim": 48.777
+		},
+		{
+			"palavra": "anos",
+			"inicio": 48.801,
+			"fim": 48.928
+		},
+		{
+			"palavra": "depois,",
+			"inicio": 48.963,
+			"fim": 49.393
+		},
+		{
+			"palavra": "você",
+			"inicio": 49.416,
+			"fim": 49.602
+		},
+		{
+			"palavra": "lança",
+			"inicio": 49.671,
+			"fim": 49.846
+		},
+		{
+			"palavra": "um",
+			"inicio": 49.88,
+			"fim": 49.927
+		},
+		{
+			"palavra": "carro",
+			"inicio": 49.973,
+			"fim": 50.24
+		},
+		{
+			"palavra": "completamente",
+			"inicio": 50.287,
+			"fim": 50.972
+		},
+		{
+			"palavra": "novo.",
+			"inicio": 51.041,
+			"fim": 51.459
+		},
+		{
+			"palavra": "Vinte",
+			"inicio": 51.541,
+			"fim": 51.854
+		},
+		{
+			"palavra": "e",
+			"inicio": 51.877,
+			"fim": 51.901
+		},
+		{
+			"palavra": "dois",
+			"inicio": 51.947,
+			"fim": 52.156
+		},
+		{
+			"palavra": "mil",
+			"inicio": 52.226,
+			"fim": 52.365
+		},
+		{
+			"palavra": "carros",
+			"inicio": 52.411,
+			"fim": 52.702
+		},
+		{
+			"palavra": "vendidos",
+			"inicio": 52.771,
+			"fim": 53.247
+		},
+		{
+			"palavra": "só",
+			"inicio": 53.282,
+			"fim": 53.445
+		},
+		{
+			"palavra": "no",
+			"inicio": 53.537,
+			"fim": 53.607
+		},
+		{
+			"palavra": "primeiro",
+			"inicio": 53.654,
+			"fim": 53.99
+		},
+		{
+			"palavra": "dia.",
+			"inicio": 54.06,
+			"fim": 54.489
+		},
+		{
+			"palavra": "Esse",
+			"inicio": 54.722,
+			"fim": 55
+		},
+		{
+			"palavra": "é",
+			"inicio": 55.024,
+			"fim": 55.047
+		},
+		{
+			"palavra": "o",
+			"inicio": 55.093,
+			"fim": 55.116
+		},
+		{
+			"palavra": "carro",
+			"inicio": 55.163,
+			"fim": 55.372
+		},
+		{
+			"palavra": "que",
+			"inicio": 55.407,
+			"fim": 55.476
+		},
+		{
+			"palavra": "todo",
+			"inicio": 55.511,
+			"fim": 55.72
+		},
+		{
+			"palavra": "mundo",
+			"inicio": 55.767,
+			"fim": 55.917
+		},
+		{
+			"palavra": "queria.",
+			"inicio": 55.941,
+			"fim": 56.486
+		},
+		{
+			"palavra": "Em",
+			"inicio": 57.219,
+			"fim": 57.335
+		},
+		{
+			"palavra": "2024,",
+			"inicio": 57.416,
+			"fim": 58.403
+		},
+		{
+			"palavra": "essa",
+			"inicio": 58.449,
+			"fim": 58.647
+		},
+		{
+			"palavra": "empresa",
+			"inicio": 58.67,
+			"fim": 59.03
+		},
+		{
+			"palavra": "teve",
+			"inicio": 59.076,
+			"fim": 59.308
+		},
+		{
+			"palavra": "quase",
+			"inicio": 59.355,
+			"fim": 59.703
+		},
+		{
+			"palavra": "185",
+			"inicio": 59.784,
+			"fim": 60.644
+		},
+		{
+			"palavra": "bilhões",
+			"inicio": 60.771,
+			"fim": 61.201
+		},
+		{
+			"palavra": "de",
+			"inicio": 61.224,
+			"fim": 61.282
+		},
+		{
+			"palavra": "dólares",
+			"inicio": 61.352,
+			"fim": 61.758
+		},
+		{
+			"palavra": "em",
+			"inicio": 61.828,
+			"fim": 61.874
+		},
+		{
+			"palavra": "receita.",
+			"inicio": 61.909,
+			"fim": 62.652
+		},
+		{
+			"palavra": "Tudo",
+			"inicio": 62.791,
+			"fim": 63.058
+		},
+		{
+			"palavra": "nasceu",
+			"inicio": 63.128,
+			"fim": 63.418
+		},
+		{
+			"palavra": "de",
+			"inicio": 63.453,
+			"fim": 63.5
+		},
+		{
+			"palavra": "um",
+			"inicio": 63.534,
+			"fim": 63.581
+		},
+		{
+			"palavra": "carro",
+			"inicio": 63.627,
+			"fim": 63.871
+		},
+		{
+			"palavra": "fracassado.",
+			"inicio": 63.906,
+			"fim": 64.777
+		},
+		{
+			"palavra": "Pronto.",
+			"inicio": 64.87,
+			"fim": 65.415
+		},
+		{
+			"palavra": "Você",
+			"inicio": 65.647,
+			"fim": 65.914
+		},
+		{
+			"palavra": "acabou",
+			"inicio": 65.961,
+			"fim": 66.286
+		},
+		{
+			"palavra": "de",
+			"inicio": 66.321,
+			"fim": 66.367
+		},
+		{
+			"palavra": "criar",
+			"inicio": 66.39,
+			"fim": 66.611
+		},
+		{
+			"palavra": "a",
+			"inicio": 66.634,
+			"fim": 66.669
+		},
+		{
+			"palavra": "Ford.",
+			"inicio": 66.774,
+			"fim": 67.551
+		}
+	]
+}
