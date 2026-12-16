@@ -438,6 +438,17 @@
           "obs": "Primeira Escada pelo manual (15/12/2026), só Instagram, 83 s. Entrega em entregas/2026-12-15_Vespa_Escada/. Número do gancho (mais de 19 milhões de unidades, 2021) veio de trechos de busca; página oficial da Piaggio não abriu, confirmar (ver REVISAO.md). História 51 (Ronald McDonald) pulada: sem número nem etapas. Sem CTA falado, sem resposta_direct, sem pasta em posts/. Áudio não ouvido. Aguardando aprovação."
         }
       }
+    },
+    {
+      "id": "85",
+      "empresa": "Ford (Edsel/Mustang)",
+      "formatos": {
+        "escada": {
+          "etapa": "final",
+          "capa_pista": "Empresa de quase 185 bilhões",
+          "obs": "Produção noturna 2026-12-16 (sessão 02:11), formato Escada, só Instagram. Roteiro de 39 frases (~2 s cada), mundo contínuo com câmera (src/EscadaMundoFord.tsx: estúdio de projeto -> salão de lançamento -> sala de reunião -> fábrica nova), vídeo de 71,5 s. Entrega em entregas/2026-12-16_Ford_Escada/. Dado atual pesquisado na web: receita recorde da Ford em 2024, US$ 184,992 bi (ver REVISAO.md, fonte Ford Q4 2024 Earnings Press Release). Sem CTA falado, sem resposta_direct, sem pasta em posts/, sem TikTok. Esta história não saiu em nenhum outro formato até agora. Crédito ElevenLabs: 32.320 usados (restam 123.351 de 155.671; renova em 2027-01-07)."
+        }
+      }
     }
   ]
 }
