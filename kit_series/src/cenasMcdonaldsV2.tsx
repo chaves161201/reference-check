@@ -21,7 +21,7 @@ const MENINA_B = {pele: "#C98F63", cabelo: "#4A2F1C", roupa: COR.turquesa, detal
 const MENINA_C = {pele: "#F2C6A0", cabelo: "#D9A441", roupa: "#E36FA0", detalhe: "#fff", tc: "ondas" as const};
 
 // Fachada genérica de loja (sem nome, sem logotipo): toldo listrado, porta e vitrine.
-const Fachada: React.FC<{x: number; w: number; cor?: string}> = ({x, w, cor = "#F2A33A"}) => (
+export const Fachada: React.FC<{x: number; w: number; cor?: string}> = ({x, w, cor = "#F2A33A"}) => (
 	<g>
 		<rect x={x} y={760} width={w} height={420} fill="#F4E4C7" stroke={N} strokeWidth={SW + 2} />
 		{Array.from({length: 7}).map((_, i) => (
@@ -42,7 +42,7 @@ const AntenaTV: React.FC<{x: number; y: number}> = ({x, y}) => (
 );
 
 // Tela de TV genérica (sem logotipo de emissora).
-const TVCaixa: React.FC<{x: number; y: number; s?: number; estatica?: boolean}> = ({x, y, s = 1, estatica}) => (
+export const TVCaixa: React.FC<{x: number; y: number; s?: number; estatica?: boolean}> = ({x, y, s = 1, estatica}) => (
 	<g transform={`translate(${x} ${y}) scale(${s})`}>
 		<rect x={-170} y={-130} width={340} height={260} rx={16} fill="#5A5A6E" stroke={N} strokeWidth={SW + 2} />
 		<rect x={-140} y={-100} width={280} height={200} fill={estatica ? "#CFCFCF" : "#BFE6F2"} stroke={N} strokeWidth={6} />
@@ -56,7 +56,7 @@ const TVCaixa: React.FC<{x: number; y: number; s?: number; estatica?: boolean}> 
 );
 
 // Palhaço genérico (peruca, nariz redondo, roupa listrada) — não é nenhum personagem específico.
-const Palhaco: React.FC<{x: number; y: number; s?: number; espelhar?: boolean; expr?: "feliz" | "surpreso" | "neutro"}> = ({x, y, s = 1, espelhar, expr = "feliz"}) => (
+export const Palhaco: React.FC<{x: number; y: number; s?: number; espelhar?: boolean; expr?: "feliz" | "surpreso" | "neutro"}> = ({x, y, s = 1, espelhar, expr = "feliz"}) => (
 	<g transform={`translate(${x} ${y}) scale(${espelhar ? -s : s} ${s})`}>
 		<Pessoa x={0} y={0} s={1} tipo="pai" expr={expr} pele="#F6D8C0" cabelo="#E8553D" tipoCabelo="ondas" roupa="#FFE135" detalhe="#E8553D" chapeu={undefined} oculos={false} />
 		<circle cx={0} cy={-466} r={22} fill="#E8553D" stroke={N} strokeWidth={5} />
@@ -125,7 +125,7 @@ const CenaDoisPalhacos: React.FC = () => (
 );
 
 // 3. Em 1963, em Washington, o dono de um estabelecimento media o sucesso pelas crianças.
-const CenaLoja1963: React.FC = () => (
+export const CenaLoja1963: React.FC = () => (
 	<Cena fundo="#FFE9C7">
 		<Svg>
 			<rect width={W} height={H} fill="#FFE9C7" />
@@ -260,7 +260,7 @@ const CenaIdeiaGerente: React.FC = () => (
 );
 
 // 9. Por que não? Palhaço é tudo igual, disse ele. A gente dá outro nome.
-const CenaDialogoBalao: React.FC = () => (
+export const CenaDialogoBalao: React.FC = () => (
 	<Cena fundo="#CDE8D6">
 		<Svg>
 			<rect width={W} height={H} fill="#CDE8D6" />
@@ -306,7 +306,7 @@ const CenaDialogoBalao: React.FC = () => (
 );
 
 // 10. Contrataram o ator, de 25 anos, deram um nome novo ao personagem e levaram os shows para dentro da loja.
-const CenaAtorContratado: React.FC = () => (
+export const CenaAtorContratado: React.FC = () => (
 	<Cena fundo="#FFE9C7">
 		<Svg>
 			<rect width={W} height={H} fill="#FFE9C7" />
@@ -331,7 +331,7 @@ const CenaAtorContratado: React.FC = () => (
 );
 
 // 11. A ideia funcionou tão bem que a matriz global adotou o personagem em todos os países.
-const CenaMapaMundial: React.FC = () => (
+export const CenaMapaMundial: React.FC = () => (
 	<Cena fundo="#CFE8F7">
 		<Svg>
 			<rect width={W} height={H} fill="#CFE8F7" />
@@ -358,7 +358,7 @@ const CenaMapaMundial: React.FC = () => (
 );
 
 // 12. Uma pesquisa mostrou que ele ficou mais reconhecido no mundo do que o palhaço original que o inspirou.
-const CenaComparacaoFama: React.FC = () => (
+export const CenaComparacaoFama: React.FC<{rotuloOriginal?: string; rotuloNovo?: string}> = ({rotuloOriginal = "original", rotuloNovo}) => (
 	<Cena fundo="#FFE9C7">
 		<Svg>
 			<rect width={W} height={H} fill="#FFE9C7" />
@@ -374,7 +374,8 @@ const CenaComparacaoFama: React.FC = () => (
 			<Estrela x={900} y={1100} s={50} />
 			<Estrela x={560} y={920} s={44} />
 		</Svg>
-		<Etq x={120} y={1050} texto="original" cor="#fff" rot={-3} fonte={40} />
+		<Etq x={120} y={1050} texto={rotuloOriginal} cor="#fff" rot={-3} fonte={40} />
+		{rotuloNovo && <Etq x={520} y={1030} texto={rotuloNovo} cor={COR.amarelo} rot={3} fonte={34} />}
 	</Cena>
 );
 

@@ -145,7 +145,9 @@ import {PistaSlide1 as HavSlide1, PistaSlide2 as HavSlide2, PistaSlide3 as HavSl
 import {PistaSlide1 as JeepSlide1, PistaSlide2 as JeepSlide2, PistaSlide3 as JeepSlide3, PistaSlide4 as JeepSlide4, PistaSlide5 as JeepSlide5} from "./PistasJeep";
 import {AnonimaMcdonaldsV2, AnonimaMcdonaldsV2TT, FPS_MCDONALDS_V2, TOTAL_MCDONALDS_V2} from "./VideoMcdonaldsV2";
 import {BASE_MCDONALDS_V2} from "./cenasMcdonaldsV2";
-import {CapaAnonimaMcdonaldsV2, CapaAnonimaMcdonaldsV2Grade} from "./CapasMcdonaldsV2";
+import {CapaAnonimaMcdonaldsV2, CapaAnonimaMcdonaldsV2Grade, CapaParte2McdonaldsV2} from "./CapasMcdonaldsV2";
+import {Parte2McdonaldsV2} from "./VideoMcdonaldsP2V2";
+import {QUADROS_MCDONALDS_P2V2} from "./cenasMcdonaldsP2V2";
 
 export const RemotionRoot: React.FC = () => {
 	const dim = {width: W, height: H};
@@ -508,6 +510,11 @@ export const RemotionRoot: React.FC = () => {
 			<Still id="CapaAnonimaMcdonaldsV2" component={CapaAnonimaMcdonaldsV2} {...dim} />
 			<Still id="CapaAnonimaMcdonaldsV2Grade" component={CapaAnonimaMcdonaldsV2Grade} width={W} height={1350} />
 			<Composition id="AnonimaMcdonaldsV2TT" component={AnonimaMcdonaldsV2TT} durationInFrames={62 * 30} fps={30} {...dim} />
+			<Still id="CapaParte2McdonaldsV2" component={CapaParte2McdonaldsV2} {...dim} />
+			<Composition id="Parte2McdonaldsV2" component={Parte2McdonaldsV2} durationInFrames={62 * 30} fps={30} {...dim} />
+			{QUADROS_MCDONALDS_P2V2.map((q) => (
+				<Still key={q.n} id={`McdonaldsP2V2Q${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
+			))}
 		</>
 	);
 };

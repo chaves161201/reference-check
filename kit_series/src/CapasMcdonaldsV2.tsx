@@ -2,6 +2,7 @@ import React from "react";
 import {W, H} from "./base";
 import {Palco} from "./cenas";
 import {FaixaGancho, Pista, Rodape} from "./Capas";
+import {FaixaParte2} from "./CapasParte2";
 import {PainelCena} from "./CapasBarbie";
 import {CenaForaDoAr} from "./cenasMcdonaldsV2";
 
@@ -23,4 +24,16 @@ export const CapaAnonimaMcdonaldsV2Grade: React.FC = () => (
 			<CapaAnonimaMcdonaldsV2 />
 		</div>
 	</div>
+);
+
+// Capa da Parte 2 (TikTok): mesmo cenário da Parte 1, sem revelar a empresa (faixa "Parte 2: a história completa").
+export const CapaParte2McdonaldsV2: React.FC = () => (
+	<Palco fundo="#2A2F45">
+		<Pista linhas={["A empresa", "revelada"]} tamanho={108} />
+		<PainelCena escala={0.74} topoCena={400} alturaCena={800} fundo="#2A2F45">
+			<CenaForaDoAr />
+		</PainelCena>
+		<FaixaParte2 />
+		<Rodape />
+	</Palco>
 );

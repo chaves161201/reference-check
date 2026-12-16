@@ -1,0 +1,845 @@
+{
+  "duracao": 55.49,
+  "palavras": [
+    {
+      "palavra": "Parte",
+      "inicio": 0.0,
+      "fim": 0.433
+    },
+    {
+      "palavra": "2.",
+      "inicio": 0.52,
+      "fim": 0.942
+    },
+    {
+      "palavra": "Lembra",
+      "inicio": 1.094,
+      "fim": 1.365
+    },
+    {
+      "palavra": "do",
+      "inicio": 1.397,
+      "fim": 1.451
+    },
+    {
+      "palavra": "personagem",
+      "inicio": 1.484,
+      "fim": 1.982
+    },
+    {
+      "palavra": "que",
+      "inicio": 2.014,
+      "fim": 2.079
+    },
+    {
+      "palavra": "nasceu",
+      "inicio": 2.112,
+      "fim": 2.436
+    },
+    {
+      "palavra": "porque",
+      "inicio": 2.48,
+      "fim": 2.621
+    },
+    {
+      "palavra": "uma",
+      "inicio": 2.643,
+      "fim": 2.707
+    },
+    {
+      "palavra": "emissora",
+      "inicio": 2.729,
+      "fim": 3.097
+    },
+    {
+      "palavra": "cancelou",
+      "inicio": 3.129,
+      "fim": 3.563
+    },
+    {
+      "palavra": "um",
+      "inicio": 3.585,
+      "fim": 3.628
+    },
+    {
+      "palavra": "programa",
+      "inicio": 3.66,
+      "fim": 3.996
+    },
+    {
+      "palavra": "de",
+      "inicio": 4.029,
+      "fim": 4.072
+    },
+    {
+      "palavra": "TV?",
+      "inicio": 4.115,
+      "fim": 4.581
+    },
+    {
+      "palavra": "Era",
+      "inicio": 4.733,
+      "fim": 4.917
+    },
+    {
+      "palavra": "o",
+      "inicio": 4.938,
+      "fim": 4.96
+    },
+    {
+      "palavra": "Ronald",
+      "inicio": 5.025,
+      "fim": 5.295
+    },
+    {
+      "palavra": "McDonald,",
+      "inicio": 5.361,
+      "fim": 5.988
+    },
+    {
+      "palavra": "da",
+      "inicio": 6.021,
+      "fim": 6.097
+    },
+    {
+      "palavra": "rede",
+      "inicio": 6.14,
+      "fim": 6.314
+    },
+    {
+      "palavra": "McDonald's.",
+      "inicio": 6.378,
+      "fim": 7.202
+    },
+    {
+      "palavra": "O",
+      "inicio": 7.289,
+      "fim": 7.332
+    },
+    {
+      "palavra": "programa",
+      "inicio": 7.418,
+      "fim": 7.71
+    },
+    {
+      "palavra": "cancelado",
+      "inicio": 7.733,
+      "fim": 8.208
+    },
+    {
+      "palavra": "se",
+      "inicio": 8.231,
+      "fim": 8.274
+    },
+    {
+      "palavra": "chamava",
+      "inicio": 8.295,
+      "fim": 8.772
+    },
+    {
+      "palavra": "O",
+      "inicio": 8.837,
+      "fim": 8.924
+    },
+    {
+      "palavra": "Circo",
+      "inicio": 9.01,
+      "fim": 9.314
+    },
+    {
+      "palavra": "do",
+      "inicio": 9.345,
+      "fim": 9.422
+    },
+    {
+      "palavra": "Bozo,",
+      "inicio": 9.497,
+      "fim": 9.941
+    },
+    {
+      "palavra": "exibido",
+      "inicio": 10.061,
+      "fim": 10.515
+    },
+    {
+      "palavra": "em",
+      "inicio": 10.538,
+      "fim": 10.58
+    },
+    {
+      "palavra": "Washington",
+      "inicio": 10.656,
+      "fim": 11.013
+    },
+    {
+      "palavra": "at\u00e9",
+      "inicio": 11.036,
+      "fim": 11.241
+    },
+    {
+      "palavra": "1963.",
+      "inicio": 11.328,
+      "fim": 12.855
+    },
+    {
+      "palavra": "Para",
+      "inicio": 12.876,
+      "fim": 13.028
+    },
+    {
+      "palavra": "n\u00e3o",
+      "inicio": 13.061,
+      "fim": 13.136
+    },
+    {
+      "palavra": "perder",
+      "inicio": 13.179,
+      "fim": 13.396
+    },
+    {
+      "palavra": "as",
+      "inicio": 13.417,
+      "fim": 13.482
+    },
+    {
+      "palavra": "crian\u00e7as,",
+      "inicio": 13.515,
+      "fim": 14.035
+    },
+    {
+      "palavra": "o",
+      "inicio": 14.067,
+      "fim": 14.089
+    },
+    {
+      "palavra": "dono",
+      "inicio": 14.132,
+      "fim": 14.295
+    },
+    {
+      "palavra": "da",
+      "inicio": 14.338,
+      "fim": 14.403
+    },
+    {
+      "palavra": "filial",
+      "inicio": 14.468,
+      "fim": 14.825
+    },
+    {
+      "palavra": "decidiu",
+      "inicio": 14.868,
+      "fim": 15.215
+    },
+    {
+      "palavra": "recontratar",
+      "inicio": 15.258,
+      "fim": 15.8
+    },
+    {
+      "palavra": "o",
+      "inicio": 15.832,
+      "fim": 15.876
+    },
+    {
+      "palavra": "pr\u00f3prio",
+      "inicio": 15.941,
+      "fim": 16.255
+    },
+    {
+      "palavra": "ator",
+      "inicio": 16.298,
+      "fim": 16.526
+    },
+    {
+      "palavra": "do",
+      "inicio": 16.558,
+      "fim": 16.623
+    },
+    {
+      "palavra": "palha\u00e7o:",
+      "inicio": 16.666,
+      "fim": 17.327
+    },
+    {
+      "palavra": "Willard",
+      "inicio": 17.619,
+      "fim": 17.944
+    },
+    {
+      "palavra": "Scott,",
+      "inicio": 18.063,
+      "fim": 18.627
+    },
+    {
+      "palavra": "de",
+      "inicio": 18.724,
+      "fim": 18.789
+    },
+    {
+      "palavra": "apenas",
+      "inicio": 18.832,
+      "fim": 19.244
+    },
+    {
+      "palavra": "25",
+      "inicio": 19.32,
+      "fim": 19.85
+    },
+    {
+      "palavra": "anos.",
+      "inicio": 19.969,
+      "fim": 20.435
+    },
+    {
+      "palavra": "A",
+      "inicio": 20.554,
+      "fim": 20.63
+    },
+    {
+      "palavra": "frase",
+      "inicio": 20.717,
+      "fim": 20.955
+    },
+    {
+      "palavra": "que",
+      "inicio": 20.976,
+      "fim": 21.041
+    },
+    {
+      "palavra": "resolveu",
+      "inicio": 21.063,
+      "fim": 21.377
+    },
+    {
+      "palavra": "tudo",
+      "inicio": 21.453,
+      "fim": 21.68
+    },
+    {
+      "palavra": "foi",
+      "inicio": 21.746,
+      "fim": 21.864
+    },
+    {
+      "palavra": "do",
+      "inicio": 21.886,
+      "fim": 21.94
+    },
+    {
+      "palavra": "gerente:",
+      "inicio": 21.984,
+      "fim": 22.677
+    },
+    {
+      "palavra": "palha\u00e7o",
+      "inicio": 23.207,
+      "fim": 23.64
+    },
+    {
+      "palavra": "\u00e9",
+      "inicio": 23.662,
+      "fim": 23.684
+    },
+    {
+      "palavra": "tudo",
+      "inicio": 23.727,
+      "fim": 23.912
+    },
+    {
+      "palavra": "igual,",
+      "inicio": 23.933,
+      "fim": 24.42
+    },
+    {
+      "palavra": "a",
+      "inicio": 24.507,
+      "fim": 24.572
+    },
+    {
+      "palavra": "gente",
+      "inicio": 24.636,
+      "fim": 24.864
+    },
+    {
+      "palavra": "d\u00e1",
+      "inicio": 24.908,
+      "fim": 24.972
+    },
+    {
+      "palavra": "outro",
+      "inicio": 25.016,
+      "fim": 25.232
+    },
+    {
+      "palavra": "nome.",
+      "inicio": 25.275,
+      "fim": 25.719
+    },
+    {
+      "palavra": "Deram",
+      "inicio": 25.937,
+      "fim": 26.196
+    },
+    {
+      "palavra": "um",
+      "inicio": 26.217,
+      "fim": 26.261
+    },
+    {
+      "palavra": "nome",
+      "inicio": 26.327,
+      "fim": 26.532
+    },
+    {
+      "palavra": "novo",
+      "inicio": 26.576,
+      "fim": 26.825
+    },
+    {
+      "palavra": "ao",
+      "inicio": 26.846,
+      "fim": 26.889
+    },
+    {
+      "palavra": "personagem",
+      "inicio": 26.922,
+      "fim": 27.593
+    },
+    {
+      "palavra": "e",
+      "inicio": 27.626,
+      "fim": 27.647
+    },
+    {
+      "palavra": "levaram",
+      "inicio": 27.691,
+      "fim": 28.026
+    },
+    {
+      "palavra": "os",
+      "inicio": 28.07,
+      "fim": 28.113
+    },
+    {
+      "palavra": "shows",
+      "inicio": 28.157,
+      "fim": 28.395
+    },
+    {
+      "palavra": "para",
+      "inicio": 28.46,
+      "fim": 28.579
+    },
+    {
+      "palavra": "dentro",
+      "inicio": 28.644,
+      "fim": 28.871
+    },
+    {
+      "palavra": "das",
+      "inicio": 28.915,
+      "fim": 29.077
+    },
+    {
+      "palavra": "pr\u00f3prias",
+      "inicio": 29.153,
+      "fim": 29.521
+    },
+    {
+      "palavra": "lojas,",
+      "inicio": 29.586,
+      "fim": 30.019
+    },
+    {
+      "palavra": "em",
+      "inicio": 30.041,
+      "fim": 30.116
+    },
+    {
+      "palavra": "vez",
+      "inicio": 30.182,
+      "fim": 30.323
+    },
+    {
+      "palavra": "de",
+      "inicio": 30.355,
+      "fim": 30.398
+    },
+    {
+      "palavra": "depender",
+      "inicio": 30.463,
+      "fim": 30.864
+    },
+    {
+      "palavra": "da",
+      "inicio": 30.886,
+      "fim": 30.95
+    },
+    {
+      "palavra": "televis\u00e3o.",
+      "inicio": 30.994,
+      "fim": 31.774
+    },
+    {
+      "palavra": "A",
+      "inicio": 32.109,
+      "fim": 32.196
+    },
+    {
+      "palavra": "ideia",
+      "inicio": 32.282,
+      "fim": 32.488
+    },
+    {
+      "palavra": "funcionou",
+      "inicio": 32.521,
+      "fim": 32.943
+    },
+    {
+      "palavra": "t\u00e3o",
+      "inicio": 33.019,
+      "fim": 33.214
+    },
+    {
+      "palavra": "bem",
+      "inicio": 33.257,
+      "fim": 33.409
+    },
+    {
+      "palavra": "que,",
+      "inicio": 33.452,
+      "fim": 33.582
+    },
+    {
+      "palavra": "pouco",
+      "inicio": 33.647,
+      "fim": 33.907
+    },
+    {
+      "palavra": "depois,",
+      "inicio": 33.95,
+      "fim": 34.459
+    },
+    {
+      "palavra": "a",
+      "inicio": 34.524,
+      "fim": 34.568
+    },
+    {
+      "palavra": "matriz",
+      "inicio": 34.643,
+      "fim": 35.023
+    },
+    {
+      "palavra": "global",
+      "inicio": 35.055,
+      "fim": 35.412
+    },
+    {
+      "palavra": "do",
+      "inicio": 35.456,
+      "fim": 35.51
+    },
+    {
+      "palavra": "McDonald's",
+      "inicio": 35.553,
+      "fim": 36.17
+    },
+    {
+      "palavra": "adotou",
+      "inicio": 36.29,
+      "fim": 36.766
+    },
+    {
+      "palavra": "o",
+      "inicio": 36.885,
+      "fim": 36.95
+    },
+    {
+      "palavra": "Ronald",
+      "inicio": 37.025,
+      "fim": 37.297
+    },
+    {
+      "palavra": "McDonald",
+      "inicio": 37.394,
+      "fim": 37.936
+    },
+    {
+      "palavra": "nas",
+      "inicio": 38.054,
+      "fim": 38.174
+    },
+    {
+      "palavra": "campanhas",
+      "inicio": 38.239,
+      "fim": 38.693
+    },
+    {
+      "palavra": "em",
+      "inicio": 38.759,
+      "fim": 38.813
+    },
+    {
+      "palavra": "todos",
+      "inicio": 38.888,
+      "fim": 39.148
+    },
+    {
+      "palavra": "os",
+      "inicio": 39.214,
+      "fim": 39.278
+    },
+    {
+      "palavra": "pa\u00edses.",
+      "inicio": 39.355,
+      "fim": 40.101
+    },
+    {
+      "palavra": "Anos",
+      "inicio": 40.394,
+      "fim": 40.643
+    },
+    {
+      "palavra": "mais",
+      "inicio": 40.718,
+      "fim": 40.859
+    },
+    {
+      "palavra": "tarde,",
+      "inicio": 40.924,
+      "fim": 41.238
+    },
+    {
+      "palavra": "Willard",
+      "inicio": 41.259,
+      "fim": 41.52
+    },
+    {
+      "palavra": "Scott",
+      "inicio": 41.639,
+      "fim": 41.921
+    },
+    {
+      "palavra": "voltou",
+      "inicio": 41.996,
+      "fim": 42.288
+    },
+    {
+      "palavra": "\u00e0",
+      "inicio": 42.353,
+      "fim": 42.375
+    },
+    {
+      "palavra": "fama,",
+      "inicio": 42.494,
+      "fim": 42.917
+    },
+    {
+      "palavra": "agora",
+      "inicio": 43.014,
+      "fim": 43.307
+    },
+    {
+      "palavra": "como",
+      "inicio": 43.35,
+      "fim": 43.502
+    },
+    {
+      "palavra": "apresentador",
+      "inicio": 43.523,
+      "fim": 44.108
+    },
+    {
+      "palavra": "de",
+      "inicio": 44.129,
+      "fim": 44.195
+    },
+    {
+      "palavra": "previs\u00e3o",
+      "inicio": 44.259,
+      "fim": 44.736
+    },
+    {
+      "palavra": "do",
+      "inicio": 44.768,
+      "fim": 44.844
+    },
+    {
+      "palavra": "tempo",
+      "inicio": 44.931,
+      "fim": 45.267
+    },
+    {
+      "palavra": "numa",
+      "inicio": 45.31,
+      "fim": 45.461
+    },
+    {
+      "palavra": "rede",
+      "inicio": 45.505,
+      "fim": 45.732
+    },
+    {
+      "palavra": "de",
+      "inicio": 45.797,
+      "fim": 45.863
+    },
+    {
+      "palavra": "TV",
+      "inicio": 45.905,
+      "fim": 46.122
+    },
+    {
+      "palavra": "americana.",
+      "inicio": 46.198,
+      "fim": 46.837
+    },
+    {
+      "palavra": "Uma",
+      "inicio": 46.902,
+      "fim": 47.086
+    },
+    {
+      "palavra": "pesquisa",
+      "inicio": 47.129,
+      "fim": 47.476
+    },
+    {
+      "palavra": "mostrou",
+      "inicio": 47.508,
+      "fim": 47.768
+    },
+    {
+      "palavra": "que",
+      "inicio": 47.812,
+      "fim": 47.876
+    },
+    {
+      "palavra": "o",
+      "inicio": 47.909,
+      "fim": 47.931
+    },
+    {
+      "palavra": "Ronald",
+      "inicio": 47.974,
+      "fim": 48.191
+    },
+    {
+      "palavra": "McDonald",
+      "inicio": 48.278,
+      "fim": 48.83
+    },
+    {
+      "palavra": "ficou",
+      "inicio": 48.927,
+      "fim": 49.187
+    },
+    {
+      "palavra": "mais",
+      "inicio": 49.23,
+      "fim": 49.382
+    },
+    {
+      "palavra": "reconhecido",
+      "inicio": 49.425,
+      "fim": 49.88
+    },
+    {
+      "palavra": "no",
+      "inicio": 49.945,
+      "fim": 50.021
+    },
+    {
+      "palavra": "mundo",
+      "inicio": 50.086,
+      "fim": 50.389
+    },
+    {
+      "palavra": "do",
+      "inicio": 50.432,
+      "fim": 50.498
+    },
+    {
+      "palavra": "que",
+      "inicio": 50.54,
+      "fim": 50.616
+    },
+    {
+      "palavra": "o",
+      "inicio": 50.649,
+      "fim": 50.681
+    },
+    {
+      "palavra": "pr\u00f3prio",
+      "inicio": 50.747,
+      "fim": 51.104
+    },
+    {
+      "palavra": "Bozo",
+      "inicio": 51.169,
+      "fim": 51.472
+    },
+    {
+      "palavra": "que",
+      "inicio": 51.515,
+      "fim": 51.602
+    },
+    {
+      "palavra": "o",
+      "inicio": 51.623,
+      "fim": 51.656
+    },
+    {
+      "palavra": "inspirou.",
+      "inicio": 51.677,
+      "fim": 52.284
+    },
+    {
+      "palavra": "Salva",
+      "inicio": 52.403,
+      "fim": 52.815
+    },
+    {
+      "palavra": "e",
+      "inicio": 52.837,
+      "fim": 52.858
+    },
+    {
+      "palavra": "comenta:",
+      "inicio": 52.901,
+      "fim": 53.519
+    },
+    {
+      "palavra": "qual",
+      "inicio": 53.606,
+      "fim": 53.789
+    },
+    {
+      "palavra": "empresa",
+      "inicio": 53.822,
+      "fim": 54.266
+    },
+    {
+      "palavra": "voc\u00ea",
+      "inicio": 54.299,
+      "fim": 54.472
+    },
+    {
+      "palavra": "quer",
+      "inicio": 54.559,
+      "fim": 54.677
+    },
+    {
+      "palavra": "ver",
+      "inicio": 54.721,
+      "fim": 54.851
+    },
+    {
+      "palavra": "aqui?",
+      "inicio": 54.872,
+      "fim": 55.49
+    }
+  ]
+}
