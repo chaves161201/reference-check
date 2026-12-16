@@ -9,6 +9,25 @@
   ],
   "producao": [
     {
+      "id": "51",
+      "empresa": "Willard Scott / Ronald McDonald / McDonald's",
+      "formatos": {
+        "anonima": {
+          "etapa": "final",
+          "capa_pista": "O show acabou. / Virou o mais famoso",
+          "parte2": "final",
+          "tiktok": "final",
+          "obs": "Produção noturna 2026-12-16 (sessão 00:23). Entregue em entregas/2026-12-16_McDonalds_Anonima/ (Parte 1 Instagram, 57,5 s) e entregas/2026-12-16_McDonalds_TikTok/ (Parte 1 TikTok 62 s + Parte 2 TikTok 62 s). Modelo novo do Instagram (12/12/2026): hook direto na aposta, categoria escondida, sem as 3 opções no Instagram (CTA 'Comenta que eu te conto a resposta no direct.'); TikTok Parte 1 mantém as 3 opções. Nenhum dado financeiro/posição no .md desta história, então a regra DADOS ATUAIS não se aplicou. Ver REVISAO.md para detalhes, inclusive o falso positivo do checar_fatos.mjs com o apóstrofo de McDonald's. Crédito ElevenLabs: 125.055 -> 123.844 caracteres restantes.",
+          "opcoes": [
+            "Burger King",
+            "McDonald's",
+            "Bob's"
+          ],
+          "correta": "B"
+        }
+      }
+    },
+    {
       "id": "100",
       "empresa": "Howard Schultz / Starbucks / Hammarplast",
       "formatos": {
