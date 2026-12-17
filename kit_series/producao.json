@@ -9,6 +9,25 @@
   ],
   "producao": [
     {
+      "id": "88",
+      "empresa": "Kimberly-Clark / Kleenex",
+      "formatos": {
+        "anonima": {
+          "etapa": "final",
+          "capa_pista": "Usavam errado. / Virou sucesso",
+          "parte2": "final",
+          "tiktok": "final",
+          "obs": "Produção noturna 2026-12-17 (sessão 00:23). Entregue em entregas/2026-12-17_Kleenex_Anonima/ (Parte 1 Instagram, 55,5 s) e entregas/2026-12-17_Kleenex_TikTok/ (Parte 1 TikTok 62 s + Parte 2 TikTok 62 s). Antes de chegar aqui, a história 110 (Louis Vuitton) foi descartada por falta de material para a Parte 2 (ver producao.json). Modelo novo do Instagram (12/12/2026): hook direto na aposta, categoria escondida (nunca lenço/papel/tecido/Cellucoton/Kleenex/Kimberly-Clark), sem as 3 opções no Instagram; TikTok Parte 1 mantém as 3 opções. Risco registrado no REVISAO.md: Kleenex é marca genericizada no Brasil, então o fato central (usavam para assoar o nariz) pode entregar a resposta antes do fim — mantido mesmo assim por ser o próprio fato surpresa da história. Nenhum dado financeiro/posição datado confiável encontrado na pesquisa (DADOS ATUAIS) para o Kleenex especificamente; mantido só o dado qualitativo do livro. Crédito ElevenLabs: 32.320 -> 33.122 caracteres usados (802 gastos).",
+          "opcoes": [
+            "Kleenex",
+            "Scott",
+            "Snob"
+          ],
+          "correta": "A"
+        }
+      }
+    },
+    {
       "id": "110",
       "empresa": "Louis Vuitton",
       "formatos": {
