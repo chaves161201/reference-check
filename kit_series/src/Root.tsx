@@ -150,6 +150,11 @@ import {BASE_MCDONALDS_V2} from "./cenasMcdonaldsV2";
 import {CapaAnonimaMcdonaldsV2, CapaAnonimaMcdonaldsV2Grade, CapaParte2McdonaldsV2} from "./CapasMcdonaldsV2";
 import {Parte2McdonaldsV2} from "./VideoMcdonaldsP2V2";
 import {QUADROS_MCDONALDS_P2V2} from "./cenasMcdonaldsP2V2";
+import {AnonimaKleenexV2, AnonimaKleenexV2TT, FPS_KLEENEX_V2, TOTAL_KLEENEX_V2} from "./VideoKleenexV2";
+import {BASE_KLEENEX_V2} from "./cenasKleenexV2";
+import {CapaAnonimaKleenexV2, CapaAnonimaKleenexV2Grade, CapaParte2KleenexV2} from "./CapasKleenexV2";
+import {Parte2KleenexV2} from "./VideoKleenexP2V2";
+import {QUADROS_KLEENEX_P2V2} from "./cenasKleenexP2V2";
 
 export const RemotionRoot: React.FC = () => {
 	const dim = {width: W, height: H};
@@ -519,6 +524,18 @@ export const RemotionRoot: React.FC = () => {
 			<Composition id="Parte2McdonaldsV2" component={Parte2McdonaldsV2} durationInFrames={62 * 30} fps={30} {...dim} />
 			{QUADROS_MCDONALDS_P2V2.map((q) => (
 				<Still key={q.n} id={`McdonaldsP2V2Q${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
+			))}
+			<Composition id="AnonimaKleenexV2" component={AnonimaKleenexV2} durationInFrames={TOTAL_KLEENEX_V2} fps={FPS_KLEENEX_V2} {...dim} />
+			{BASE_KLEENEX_V2.map((q) => (
+				<Still key={q.n} id={`KleenexV2Q${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
+			))}
+			<Still id="CapaAnonimaKleenexV2" component={CapaAnonimaKleenexV2} {...dim} />
+			<Still id="CapaAnonimaKleenexV2Grade" component={CapaAnonimaKleenexV2Grade} width={W} height={1350} />
+			<Composition id="AnonimaKleenexV2TT" component={AnonimaKleenexV2TT} durationInFrames={62 * 30} fps={30} {...dim} />
+			<Still id="CapaParte2KleenexV2" component={CapaParte2KleenexV2} {...dim} />
+			<Composition id="Parte2KleenexV2" component={Parte2KleenexV2} durationInFrames={62 * 30} fps={30} {...dim} />
+			{QUADROS_KLEENEX_P2V2.map((q) => (
+				<Still key={q.n} id={`KleenexP2V2Q${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
 			))}
 		</>
 	);

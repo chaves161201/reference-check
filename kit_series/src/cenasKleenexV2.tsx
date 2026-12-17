@@ -2,7 +2,7 @@ import React from "react";
 import {COR, FONTE, H, W} from "./base";
 import {Estrela} from "./cenas";
 import {CardAnonima, Cartao, Etq, com, CtaDireto} from "./cenasKit";
-import {Cena, Nuvem, Pontos, Svg} from "./cenasBarbieV2";
+import {Cena, Pontos, Svg} from "./cenasBarbieV2";
 import {Pessoa} from "./pessoasV2";
 import type {Quadro} from "./Storyboard";
 
@@ -58,7 +58,7 @@ export const GalpaoFundo: React.FC<{cor?: string}> = ({cor = "#8A8FA8"}) => (
 );
 
 // Chaminés ao fundo, clima de fábrica do início do século XX.
-const Chamines: React.FC = () => (
+export const Chamines: React.FC = () => (
 	<g>
 		{[160, 330, 900].map((x, i) => (
 			<g key={i}>
@@ -157,16 +157,32 @@ const CenaEngenheiroSubstituto: React.FC = () => (
 			<rect x={0} y={1320} width={W} height={H - 1320} fill="#C99A62" />
 		</Svg>
 		<Svg>
-			<Pessoa x={540} y={1480} s={1.1} tipo="pai" expr="surpreso" pele={DONO.pele} cabelo="#2B1B17" roupa="#3B6EA5" detalhe="#fff" oculos frente={<rect x={-30} y={-620} width={160} height={70} rx={20} fill="#fff" stroke={N} strokeWidth={5} />} bracoE={[-80, -700]} bracoD={[120, -680]} />
-			<g transform="translate(680,1150)">
-				<rect x={0} y={0} width={30} height={30} rx={10} fill="#fff" stroke={N} strokeWidth={5} />
+			<Pessoa
+				x={460}
+				y={1480}
+				s={1.1}
+				tipo="pai"
+				expr="surpreso"
+				pele={DONO.pele}
+				cabelo="#2B1B17"
+				roupa="#3B6EA5"
+				detalhe="#fff"
+				oculos
+				frente={
+					<g transform="translate(150,-680) rotate(-8)">
+						<rect x={-26} y={-90} width={52} height={180} rx={26} fill="#fff" stroke={N} strokeWidth={6} />
+						<path d="M -26 -60 Q 0 -72 26 -60" stroke={N} strokeWidth={4} fill="none" />
+						<path d="M -26 -10 Q 0 -22 26 -10" stroke={N} strokeWidth={4} fill="none" />
+						<path d="M -26 40 Q 0 28 26 40" stroke={N} strokeWidth={4} fill="none" />
+					</g>
+				}
+				bracoE={[-80, -260]}
+				bracoD={[150, -660]}
+			/>
+			<g transform="translate(760,620)">
+				<circle r={60} fill={COR.amarelo} stroke={N} strokeWidth={SW} />
+				<rect x={-16} y={55} width={32} height={26} rx={6} fill="#D9B986" stroke={N} strokeWidth={5} />
 			</g>
-			<svg x={1000} y={320} width={70} height={46} style={{position: "absolute"}}>
-				<rect width={70} height={46} fill="#3B6EA5" />
-				{Array.from({length: 7}).map((_, i) => (
-					<polygon key={i} points={`${(i * 10) + 5},0 ${(i * 10) + 8},5 ${(i * 10) + 2},5`} fill="#fff" />
-				))}
-			</svg>
 		</Svg>
 		<Etq x={60} y={440} texto="substituto macio" cor={COR.amarelo} rot={-3} fonte={38} />
 	</Cena>
@@ -214,7 +230,7 @@ const CenaRemovedorMaquiagem: React.FC = () => (
 );
 
 // 7. Nos testes, as clientes aprovaram. Mas, nas lojas, quase ninguém comprava.
-const CenaTesteELoja: React.FC = () => (
+export const CenaTesteELoja: React.FC = () => (
 	<Cena fundo="#CDE8D6">
 		<Svg>
 			<rect width={W} height={H} fill="#CDE8D6" />
@@ -300,7 +316,7 @@ const CenaRespostaSurpresa: React.FC = () => (
 );
 
 // 10. Usavam o produto para limpar o nariz, não para a maquiagem.
-const CenaUsoReal: React.FC = () => (
+export const CenaUsoReal: React.FC = () => (
 	<Cena fundo="#CFE0F7">
 		<Svg>
 			<rect width={W} height={H} fill="#CFE0F7" />
