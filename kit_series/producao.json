@@ -478,6 +478,17 @@
           "obs": "Produção noturna 2026-12-16 (sessão 02:11), formato Escada, só Instagram. Roteiro de 39 frases (~2 s cada), mundo contínuo com câmera (src/EscadaMundoFord.tsx: estúdio de projeto -> salão de lançamento -> sala de reunião -> fábrica nova), vídeo de 71,5 s. Entrega em entregas/2026-12-16_Ford_Escada/. Dado atual pesquisado na web: receita recorde da Ford em 2024, US$ 184,992 bi (ver REVISAO.md, fonte Ford Q4 2024 Earnings Press Release). Sem CTA falado, sem resposta_direct, sem pasta em posts/, sem TikTok. Esta história não saiu em nenhum outro formato até agora. Crédito ElevenLabs: 32.320 usados (restam 123.351 de 155.671; renova em 2027-01-07)."
         }
       }
+    },
+    {
+      "id": "42",
+      "empresa": "Harley-Davidson / Vaughn Beals",
+      "formatos": {
+        "escada": {
+          "etapa": "final",
+          "capa_pista": "Empresa de quase 4,5 bilhões",
+          "obs": "Produção noturna 2026-12-17 (sessão 02:11), formato Escada, só Instagram. Roteiro de 39 frases (~2 s cada), mundo contínuo com câmera (src/EscadaMundoHarley.tsx: fábrica em crise -> encontro de motoqueiros na estrada -> oficina -> sede do clube), vídeo de 80,5 s. Entrega em entregas/2026-12-17_Harley-Davidson_Escada/. Dado atual pesquisado na web: receita de 2025 da Harley-Davidson, Inc., US$ 4,473 bi (ver REVISAO.md, fonte: comunicado de resultados do 4º tri/ano fiscal 2025 da empresa, fev/2026). Sem CTA falado, sem resposta_direct, sem pasta em posts/, sem TikTok. Esta história não saiu em nenhum outro formato até agora. Crédito ElevenLabs: ~1.282 caracteres usados nesta história (restam ~121.267 de 155.671; renova em 2027-01-07)."
+        }
+      }
     }
   ]
 }
