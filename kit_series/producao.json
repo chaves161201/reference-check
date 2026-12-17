@@ -9,6 +9,16 @@
   ],
   "producao": [
     {
+      "id": "110",
+      "empresa": "Louis Vuitton",
+      "formatos": {
+        "anonima": {
+          "etapa": "descartada",
+          "obs": "Produção noturna 2026-12-17 (sessão 00:23). Descartada: o .md (oportunidades-disfarçadas/historias/110-louis-vuitton.md) não traz fatos suficientes para a Parte 2 (sem ano de fundação, sem números, sem citação, sem desfecho além do que a Parte 1 já usaria; Problema/Virada/Resultado repetem as mesmas poucas informações). Não há como completar com pesquisa porque a regra DADOS ATUAIS só vale para dado financeiro ou de posição, e aqui faltam fatos biográficos/históricos básicos que não podem ser inventados. Seguiu para a próxima história (88, Kleenex)."
+        }
+      }
+    },
+    {
       "id": "51",
       "empresa": "Willard Scott / Ronald McDonald / McDonald's",
       "formatos": {
