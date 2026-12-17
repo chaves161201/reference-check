@@ -23,17 +23,17 @@ const CLI3 = {pele: "#F2C6A0", cabelo: "#B5651D", roupa: "#3B2A24", detalhe: "#f
 const POSES: Pose[] = [
 	[950, 850, 0.42], [950, 850, 0.42], [950, 820, 0.46], [950, 820, 0.46], // 1-4 gancho: panorama fábrica+estrada
 	[430, 950, 0.85], [430, 950, 0.9], // 5-6 sua fábrica perde espaço
-	[640, 900, 0.85], [640, 860, 0.95], // 7-8 motos rivais, menos defeito
-	[470, 830, 0.9], [470, 800, 0.98], // 9-10 vaza óleo, barulho
-	[430, 830, 0.95], // 11 clientes fiéis reclamam
-	[470, 800, 1.0], // 12 rótulo etapa 1
+	[820, 920, 0.72], [820, 880, 0.8], // 7-8 motos rivais, menos defeito
+	[440, 870, 0.85], [440, 840, 0.95], // 9-10 vaza óleo, barulho
+	[420, 870, 0.95], // 11 clientes fiéis reclamam
+	[450, 840, 1.0], // 12 rótulo etapa 1
 	[900, 900, 0.6], // 13 sai da sala fechada
-	[1550, 900, 0.6], // 14 encontros dos motoqueiros
+	[1700, 920, 0.5], // 14 encontros dos motoqueiros
 	[1680, 950, 0.78], // 15 ouve quem anda na estrada
 	[1780, 880, 0.85], // 16 não só relatório
-	[1560, 820, 0.78], // 17 descobre o cliente
-	[1620, 800, 0.9], // 18 moto customizada
-	[1620, 780, 1.0], // 19 rótulo etapa 2
+	[1650, 820, 0.68], // 17 descobre o cliente
+	[1770, 950, 0.78], // 18 moto customizada
+	[1770, 900, 0.85], // 19 rótulo etapa 2
 	[2050, 760, 0.5], // 20 falsa conclusão
 	[2050, 700, 0.55], // 21 surge a dúvida
 	[2050, 640, 0.6], // 22 interrogação
@@ -56,19 +56,25 @@ const POSES: Pose[] = [
 	[1600, 850, 0.46], // 39 revelação
 ];
 
-// moto de ilustração plana, sem marca nem logotipo (origem = ponto de contato das rodas com o chão)
+// moto de ilustração plana, estilo ícone (poucas formas grandes, lê bem mesmo pequena), sem marca nem logotipo
+// (origem = ponto de contato das rodas com o chão)
 const Moto: React.FC<{x: number; y: number; s?: number; cor?: string; cromado?: boolean; chama?: boolean; espelhar?: boolean}> = ({x, y, s = 1, cor = "#8C93A8", cromado = false, chama = false, espelhar = false}) => (
 	<g transform={`translate(${x} ${y}) scale(${(espelhar ? -1 : 1) * s} ${s})`}>
-		<circle cx={-78} cy={-46} r={46} fill={N} />
-		<circle cx={-78} cy={-46} r={19} fill={cromado ? "#EDEFF5" : "#B8B8CC"} />
-		<circle cx={78} cy={-46} r={46} fill={N} />
-		<circle cx={78} cy={-46} r={19} fill={cromado ? "#EDEFF5" : "#B8B8CC"} />
-		<path d="M -78 -92 L -24 -158 Q -4 -180 26 -158 L 78 -92 Z" fill={cor} stroke={N} strokeWidth={7} strokeLinejoin="round" />
-		{chama && <path d="M -10 -96 Q -26 -130 -4 -160 Q 6 -136 20 -138 Q 10 -118 22 -98 Q 0 -108 -10 -96 Z" fill={COR.amarelo} stroke={N} strokeWidth={3} strokeLinejoin="round" />}
-		<rect x={-44} y={-176} width={88} height={26} rx={11} fill="#2B2320" stroke={N} strokeWidth={5} />
-		<path d="M 64 -156 L 96 -198" stroke={cromado ? "#EDEFF5" : N} strokeWidth={9} strokeLinecap="round" />
-		<circle cx={100} cy={-198} r={15} fill="#FFF6E3" stroke={N} strokeWidth={4} />
-		{cromado && <path d="M -78 -92 L -92 -40" stroke="#EDEFF5" strokeWidth={8} strokeLinecap="round" />}
+		{/* rodas, grandes, estilo ícone */}
+		<circle cx={-96} cy={-60} r={60} fill={N} />
+		<circle cx={-96} cy={-60} r={27} fill={cromado ? "#EDEFF5" : "#B8B8CC"} />
+		<circle cx={96} cy={-60} r={60} fill={N} />
+		<circle cx={96} cy={-60} r={27} fill={cromado ? "#EDEFF5" : "#B8B8CC"} />
+		{/* corpo: tanque + quadro como UMA só forma sólida, pra ler bem pequena */}
+		<path d="M -96 -60 L -60 -150 Q -30 -200 20 -190 Q 66 -182 70 -150 L 96 -60 L 56 -60 L 56 -96 L -40 -96 L -40 -60 Z" fill={cor} stroke={N} strokeWidth={9} strokeLinejoin="round" />
+		{/* banco */}
+		<path d="M -62 -156 L 34 -176 Q 58 -178 60 -156 L 56 -140 L -50 -140 Z" fill="#2B2320" stroke={N} strokeWidth={7} strokeLinejoin="round" />
+		{chama && <path d="M -10 -130 Q -28 -154 -4 -178 Q 6 -158 20 -160 Q 10 -142 22 -124 Q 2 -134 -10 -130 Z" fill={COR.amarelo} stroke={N} strokeWidth={4} strokeLinejoin="round" />}
+		{/* garfo e guidão */}
+		<path d="M 64 -148 L 112 -210" stroke={N} strokeWidth={13} strokeLinecap="round" />
+		<path d="M 90 -186 L 134 -176" stroke={cromado ? "#EDEFF5" : N} strokeWidth={11} strokeLinecap="round" />
+		<circle cx={140} cy={-173} r={19} fill="#FFF6E3" stroke={N} strokeWidth={5} />
+		{cromado && <path d="M -96 -32 L -134 -6" stroke="#EDEFF5" strokeWidth={11} strokeLinecap="round" />}
 	</g>
 );
 
@@ -81,8 +87,8 @@ const Predio: React.FC<{cx: number; chao: number; w?: number; h?: number; cor?: 
 		<rect x={cx + 30} y={chao - 210} width={110} height={210} fill="#BFE6F2" stroke={N} strokeWidth={6} />
 		{rotulo && (
 			<>
-				<rect x={cx - 170} y={chao - h - 20} width={340} height={56} rx={8} fill="#fff" stroke={N} strokeWidth={5} />
-				<text x={cx} y={chao - h + 18} textAnchor="middle" fontFamily={FONTE} fontWeight={700} fontSize={34} fill={N} letterSpacing={2}>
+				<rect x={cx - 170} y={chao - h - 130} width={340} height={56} rx={8} fill="#fff" stroke={N} strokeWidth={5} />
+				<text x={cx} y={chao - h - 92} textAnchor="middle" fontFamily={FONTE} fontWeight={700} fontSize={34} fill={N} letterSpacing={2}>
 					{rotulo}
 				</text>
 			</>
@@ -121,25 +127,25 @@ export const MundoHarley: React.FC<{inicios: number[]}> = ({inicios: S}) => {
 				{/* ===== Z1: fábrica em crise (x ~200-800) ===== */}
 				<Predio cx={500} chao={1200} w={560} h={440} cor="#9AA3C7" rotulo="FÁBRICA" />
 				{/* motos rivais, mais novas e cromadas (cena 7) */}
-				<Pop t={t} de={A(7)} ox={690} oy={1150}>
-					<Moto x={690} y={1150} s={0.56} cor={COR.turquesa} cromado />
+				<Pop t={t} de={A(7)} ox={700} oy={1150}>
+					<Moto x={700} y={1150} s={1.0} cor={COR.turquesa} cromado />
 				</Pop>
-				<Pop t={t} de={A(7) + 0.2} ox={790} oy={1150}>
-					<Moto x={790} y={1150} s={0.5} cor="#9BD0F0" cromado espelhar />
+				<Pop t={t} de={A(7) + 0.2} ox={950} oy={1150}>
+					<Moto x={950} y={1150} s={0.92} cor="#9BD0F0" cromado espelhar />
 				</Pop>
 				{/* sua moto, mais velha, vazando óleo e com linhas de barulho (cenas 9-10) */}
-				<Pop t={t} de={A(9) - 0.1} ox={470} oy={1150}>
-					<Moto x={470} y={1150} s={0.62} cor="#8C93A8" />
+				<Pop t={t} de={A(9) - 0.1} ox={440} oy={1150}>
+					<Moto x={440} y={1150} s={1.0} cor="#8C93A8" />
 				</Pop>
 				{t >= A(9) && (
 					<g>
-						<path d="M 440 1160 Q 448 1180 438 1196 Q 428 1180 440 1160 Z" fill="#9BD0F0" stroke={N} strokeWidth={3} opacity={0.5 + 0.5 * Math.sin(t * 4)} />
+						<path d="M 404 1160 Q 412 1180 402 1196 Q 392 1180 404 1160 Z" fill="#9BD0F0" stroke={N} strokeWidth={3} opacity={0.5 + 0.5 * Math.sin(t * 4)} />
 					</g>
 				)}
 				{t >= A(10) && t < A(12) && (
 					<g stroke={N} strokeWidth={5} strokeLinecap="round" opacity={0.7}>
-						<path d="M 540 1020 Q 570 1000 560 970" fill="none" />
-						<path d="M 560 1040 Q 596 1030 592 995" fill="none" />
+						<path d="M 500 970 Q 530 950 520 920" fill="none" />
+						<path d="M 520 990 Q 556 980 552 945" fill="none" />
 					</g>
 				)}
 				{/* você no estúdio da fábrica (cenas 5-12) */}
@@ -166,13 +172,13 @@ export const MundoHarley: React.FC<{inicios: number[]}> = ({inicios: S}) => {
 				))}
 				{/* fileira de motos customizadas estacionadas */}
 				{[
-					{x: 1480, cor: COR.coral, chama: true},
-					{x: 1620, cor: COR.amarelo, chama: false},
-					{x: 1760, cor: COR.turquesa, chama: true},
-					{x: 1900, cor: "#C9A6F4", chama: false},
+					{x: 1540, cor: COR.coral, chama: true},
+					{x: 1770, cor: COR.amarelo, chama: false},
+					{x: 1980, cor: COR.turquesa, chama: true},
+					{x: 2160, cor: "#C9A6F4", chama: false},
 				].map((m, i) => (
 					<Pop key={i} t={t} de={A(14) + 0.15 * i} ox={m.x} oy={1150}>
-						<Moto x={m.x} y={1150} s={0.56} cor={m.cor} cromado chama={m.chama} />
+						<Moto x={m.x} y={1150} s={0.85} cor={m.cor} cromado chama={m.chama} />
 					</Pop>
 				))}
 				{/* você chegando com a prancheta, ouvindo o motoqueiro (cenas 13-18) */}
@@ -226,7 +232,7 @@ export const MundoHarley: React.FC<{inicios: number[]}> = ({inicios: S}) => {
 				{/* moto na bancada, ganhando as peças (cenas 23-28) */}
 				{t >= A(23) && (
 					<Pop t={t} de={A(23)} ox={2600} oy={1120}>
-						<Moto x={2600} y={1120} s={0.78} cor="#8C93A8" cromado={t >= A(27)} chama={t >= A(26)} />
+						<Moto x={2600} y={1120} s={1.15} cor="#8C93A8" cromado={t >= A(27)} chama={t >= A(26)} />
 					</Pop>
 				)}
 				{t >= A(23) && (
@@ -278,7 +284,7 @@ export const MundoHarley: React.FC<{inicios: number[]}> = ({inicios: S}) => {
 
 				{/* ===== Z4: sede do clube e fila de membros (x ~3100-3800) ===== */}
 				<Predio cx={3450} chao={1200} w={700} h={460} cor={COR.amarelo} rotulo="CLUBE" />
-				<Emblema x={3450} y={610} s={0.62} />
+				<Emblema x={3450} y={520} s={0.62} />
 				{/* araras de roupa e acessórios colecionáveis (cena 32) */}
 				<Pop t={t} de={A(32)} ox={3220} oy={1130}>
 					<g transform="translate(3220 1130)">
@@ -333,7 +339,7 @@ export const MundoHarley: React.FC<{inicios: number[]}> = ({inicios: S}) => {
 			<Sobre t={t} de={A(34) + 0.2} ate={A(36)} oy={450}>
 				<Etq x={70} y={430} texto="Esse é o clube que virou receita" cor={COR.amarelo} rot={-3} fonte={44} />
 			</Sobre>
-			<Sobre t={t} de={A(35) + 0.3} ate={A(38) - 0.05} oy={650}>
+			<Sobre t={t} de={A(36) + 0.2} ate={A(38) - 0.05} oy={650}>
 				<Cartao x={130} y={480} w={820} topo="HOJE, A EMPRESA FATURA" num="US$ 4,5 BI" base="POR ANO" numFonte={128} baseFonte={40} />
 			</Sobre>
 			<Sobre t={t} de={A(38) + 0.2} ate={A(39)} oy={450}>
