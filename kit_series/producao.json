@@ -508,6 +508,17 @@
           "obs": "Produção noturna 2026-12-17 (sessão 02:11), formato Escada, só Instagram. Roteiro de 39 frases (~2 s cada), mundo contínuo com câmera (src/EscadaMundoHarley.tsx: fábrica em crise -> encontro de motoqueiros na estrada -> oficina -> sede do clube), vídeo de 80,5 s. Entrega em entregas/2026-12-17_Harley-Davidson_Escada/. Dado atual pesquisado na web: receita de 2025 da Harley-Davidson, Inc., US$ 4,473 bi (ver REVISAO.md, fonte: comunicado de resultados do 4º tri/ano fiscal 2025 da empresa, fev/2026). Sem CTA falado, sem resposta_direct, sem pasta em posts/, sem TikTok. Esta história não saiu em nenhum outro formato até agora. Crédito ElevenLabs: ~1.282 caracteres usados nesta história (restam ~121.267 de 155.671; renova em 2027-01-07)."
         }
       }
+    },
+    {
+      "id": "45",
+      "empresa": "Ray Kroc / Harry Sonneborn / McDonald's",
+      "formatos": {
+        "escada": {
+          "etapa": "final",
+          "capa_pista": "Empresa de quase 140 bilhões",
+          "obs": "Produção noturna 2026-12-18 (sessão 02:11). Roteiro de passo a passo, 35 frases, mundo contínuo com câmera (src/EscadaMundoMcdonalds.tsx), 85,5 s, só Instagram. Entrega em entregas/2026-12-18_McDonalds_Escada/. Dado atual pesquisado em 18/12/2026 (ver REVISAO.md): vendas do sistema global do McDonald's em 2025, mais de US$ 139 bi (release oficial Q4/ano fiscal 2025). Sem CTA falado, sem resposta_direct, sem pasta em posts/. Aguardando aprovação."
+        }
+      }
     }
   ]
 }
