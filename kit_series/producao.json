@@ -9,6 +9,25 @@
   ],
   "producao": [
     {
+      "id": "82",
+      "empresa": "Bette Graham / Liquid Paper (Mistake Out Company)",
+      "formatos": {
+        "anonima": {
+          "etapa": "final",
+          "capa_pista": "Tinha vergonha. / Virou milhões.",
+          "parte2": "final",
+          "tiktok": "final",
+          "obs": "Produção noturna 2026-12-18 (sessão 00:23). Entregue em entregas/2026-12-18_LiquidPaper_Anonima/ (Parte 1 Instagram, 58 s) e entregas/2026-12-18_LiquidPaper_TikTok/ (Parte 1 TikTok 62 s + Parte 2 TikTok 62 s). Nenhuma história descartada nesta sessão (a 82 foi a primeira sugestão do seletor e tinha material suficiente). Modelo novo do Instagram (12/12/2026): hook direto na aposta, categoria escondida (nunca corretivo/papelaria/Liquid Paper/Mistake Out Company), sem as 3 opções no Instagram; TikTok Parte 1 mantém as 3 opções. Cidade (Dallas) reservada para a Parte 2 e a resposta do direct por decisão conservadora, mesmo constando nas Pistas Progressivas do .md. Nenhum dado financeiro/posição datado exigiu pesquisa DADOS ATUAIS (só a venda histórica de 1979, já datada); pesquisei o dono atual da marca (Newell Brands) só para registro no REVISAO.md, sem usar no vídeo. Crédito ElevenLabs: 33.686 -> 34.464 caracteres usados (778 gastos).",
+          "opcoes": [
+            "BIC",
+            "Liquid Paper",
+            "Mercur"
+          ],
+          "correta": "B"
+        }
+      }
+    },
+    {
       "id": "88",
       "empresa": "Kimberly-Clark / Kleenex",
       "formatos": {

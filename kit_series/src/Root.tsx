@@ -157,6 +157,11 @@ import {BASE_KLEENEX_V2} from "./cenasKleenexV2";
 import {CapaAnonimaKleenexV2, CapaAnonimaKleenexV2Grade, CapaParte2KleenexV2} from "./CapasKleenexV2";
 import {Parte2KleenexV2} from "./VideoKleenexP2V2";
 import {QUADROS_KLEENEX_P2V2} from "./cenasKleenexP2V2";
+import {AnonimaLiquidPaperV2, AnonimaLiquidPaperV2TT, FPS_LIQUIDPAPER_V2, TOTAL_LIQUIDPAPER_V2} from "./VideoLiquidPaperV2";
+import {BASE_LIQUIDPAPER_V2} from "./cenasLiquidPaperV2";
+import {CapaAnonimaLiquidPaperV2, CapaAnonimaLiquidPaperV2Grade, CapaParte2LiquidPaperV2} from "./CapasLiquidPaperV2";
+import {Parte2LiquidPaperV2} from "./VideoLiquidPaperP2V2";
+import {QUADROS_LIQUIDPAPER_P2V2} from "./cenasLiquidPaperP2V2";
 
 export const RemotionRoot: React.FC = () => {
 	const dim = {width: W, height: H};
@@ -541,6 +546,18 @@ export const RemotionRoot: React.FC = () => {
 			<Composition id="Parte2KleenexV2" component={Parte2KleenexV2} durationInFrames={62 * 30} fps={30} {...dim} />
 			{QUADROS_KLEENEX_P2V2.map((q) => (
 				<Still key={q.n} id={`KleenexP2V2Q${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
+			))}
+			<Composition id="AnonimaLiquidPaperV2" component={AnonimaLiquidPaperV2} durationInFrames={TOTAL_LIQUIDPAPER_V2} fps={FPS_LIQUIDPAPER_V2} {...dim} />
+			{BASE_LIQUIDPAPER_V2.map((q) => (
+				<Still key={q.n} id={`LiquidPaperV2Q${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
+			))}
+			<Still id="CapaAnonimaLiquidPaperV2" component={CapaAnonimaLiquidPaperV2} {...dim} />
+			<Still id="CapaAnonimaLiquidPaperV2Grade" component={CapaAnonimaLiquidPaperV2Grade} width={W} height={1350} />
+			<Composition id="AnonimaLiquidPaperV2TT" component={AnonimaLiquidPaperV2TT} durationInFrames={62 * 30} fps={30} {...dim} />
+			<Still id="CapaParte2LiquidPaperV2" component={CapaParte2LiquidPaperV2} {...dim} />
+			<Composition id="Parte2LiquidPaperV2" component={Parte2LiquidPaperV2} durationInFrames={62 * 30} fps={30} {...dim} />
+			{QUADROS_LIQUIDPAPER_P2V2.map((q) => (
+				<Still key={q.n} id={`LiquidPaperP2V2Q${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
 			))}
 		</>
 	);
