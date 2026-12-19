@@ -519,6 +519,25 @@
           "obs": "Produção noturna 2026-12-18 (sessão 02:11). Roteiro de passo a passo, 35 frases, mundo contínuo com câmera (src/EscadaMundoMcdonalds.tsx), 85,5 s, só Instagram. Entrega em entregas/2026-12-18_McDonalds_Escada/. Dado atual pesquisado em 18/12/2026 (ver REVISAO.md): vendas do sistema global do McDonald's em 2025, mais de US$ 139 bi (release oficial Q4/ano fiscal 2025). Sem CTA falado, sem resposta_direct, sem pasta em posts/. Aguardando aprovação."
         }
       }
+    },
+    {
+      "id": "144",
+      "empresa": "Bill Gates / Microsoft / IBM",
+      "formatos": {
+        "anonima": {
+          "etapa": "final",
+          "capa_pista": "Blefou duas vezes. / Virou bilionário.",
+          "opcoes": [
+            "Apple",
+            "Google",
+            "Microsoft"
+          ],
+          "correta": "C",
+          "parte2": "final",
+          "tiktok": "final",
+          "obs": "Produção noturna 2026-12-19 (sessão automática). Entregue em entregas/2026-12-19_Microsoft_Anonima/ (Parte 1 Instagram, 58,5 s) e entregas/2026-12-19_Microsoft_TikTok/ (Parte 1 TikTok 62,01 s + Parte 2 TikTok 62,01 s). Modelo novo do Instagram seguido (hook so etiqueta na tela, categoria escondida -- nunca \"sistema operacional\", \"software\", \"computador\" nem \"programa\" --, sem as 3 opcoes no Instagram, CTA direto); opcoes A/B/C so na Parte 1 do TikTok (certa em C, alternando de Gillette que estava em A). Nunca revela Bill Gates, Microsoft, IBM, MS-DOS nem Apple na Parte 1 (Apple e uma das 3 opcoes); todos revelados na Parte 2 com informacao nova (rivalidade com a Apple, citacao exata do executivo da IBM, a frase \"um dos maiores erros estrategicos do mundo corporativo\" guardada de proposito para la, dado atual de capitalizacao de mercado). Roteiro Parte 1 com 2 geracoes de voz (1a ficou curta, 46,3s; acrescentei 2 frases em vez de desacelerar alem do permitido). Parte 2 desacelerada em 0,9315x (dentro da faixa). Dados atuais pesquisados hoje (ver REVISAO.md): patrimonio de Bill Gates (~105 bi, Forbes, fonte sem data exata de dezembro/2026 -- avisar o usuario para conferir) e capitalizacao de mercado da Microsoft (~4 tri, out/2026). Credito ElevenLabs: 35.042 -> 36.245 caracteres usados (restam 119.426 de 155.671; renova em 2027-01-07)."
+        }
+      }
     }
   ]
 }

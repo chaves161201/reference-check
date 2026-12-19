@@ -164,6 +164,12 @@ import {BASE_LIQUIDPAPER_V2} from "./cenasLiquidPaperV2";
 import {CapaAnonimaLiquidPaperV2, CapaAnonimaLiquidPaperV2Grade, CapaParte2LiquidPaperV2} from "./CapasLiquidPaperV2";
 import {Parte2LiquidPaperV2} from "./VideoLiquidPaperP2V2";
 import {QUADROS_LIQUIDPAPER_P2V2} from "./cenasLiquidPaperP2V2";
+import {AnonimaGates, AnonimaGatesTT, TOTAL_GATES, FPS_GATES} from "./VideoGates";
+import {BASE_GATES} from "./cenasGates";
+import {CapaAnonimaGates, CapaAnonimaGatesGrade} from "./CapasGates";
+import {Parte2Gates} from "./VideoGatesP2";
+import {QUADROS_GATES_P2} from "./cenasGatesP2";
+import {CapaParte2Gates} from "./CapasGatesP2";
 
 export const RemotionRoot: React.FC = () => {
 	const dim = {width: W, height: H};
@@ -564,6 +570,18 @@ export const RemotionRoot: React.FC = () => {
 			{QUADROS_LIQUIDPAPER_P2V2.map((q) => (
 				<Still key={q.n} id={`LiquidPaperP2V2Q${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
 			))}
+			<Composition id="AnonimaGates" component={AnonimaGates} durationInFrames={TOTAL_GATES} fps={FPS_GATES} {...dim} />
+			{BASE_GATES.map((q) => (
+				<Still key={q.n} id={`GatesQ${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
+			))}
+			<Still id="CapaAnonimaGates" component={CapaAnonimaGates} {...dim} />
+			<Still id="CapaAnonimaGatesGrade" component={CapaAnonimaGatesGrade} width={W} height={1350} />
+			<Composition id="AnonimaGatesTT" component={AnonimaGatesTT} durationInFrames={62 * 30} fps={30} {...dim} />
+			<Composition id="Parte2Gates" component={Parte2Gates} durationInFrames={62 * 30} fps={30} {...dim} />
+			{QUADROS_GATES_P2.map((q) => (
+				<Still key={q.n} id={`GatesP2Q${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
+			))}
+			<Still id="CapaParte2Gates" component={CapaParte2Gates} {...dim} />
 		</>
 	);
 };

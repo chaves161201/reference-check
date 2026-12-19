@@ -1,0 +1,790 @@
+{
+  "duracao": 55.538,
+  "palavras": [
+    {
+      "palavra": "Parte",
+      "inicio": 0.0,
+      "fim": 0.449
+    },
+    {
+      "palavra": "2.",
+      "inicio": 0.549,
+      "fim": 0.935
+    },
+    {
+      "palavra": "Lembra",
+      "inicio": 1.109,
+      "fim": 1.396
+    },
+    {
+      "palavra": "do",
+      "inicio": 1.446,
+      "fim": 1.52
+    },
+    {
+      "palavra": "blefe",
+      "inicio": 1.571,
+      "fim": 1.882
+    },
+    {
+      "palavra": "que",
+      "inicio": 1.907,
+      "fim": 1.982
+    },
+    {
+      "palavra": "ganhou",
+      "inicio": 2.057,
+      "fim": 2.256
+    },
+    {
+      "palavra": "duas",
+      "inicio": 2.306,
+      "fim": 2.568
+    },
+    {
+      "palavra": "vezes?",
+      "inicio": 2.642,
+      "fim": 3.191
+    },
+    {
+      "palavra": "Era",
+      "inicio": 3.266,
+      "fim": 3.502
+    },
+    {
+      "palavra": "Bill",
+      "inicio": 3.577,
+      "fim": 3.777
+    },
+    {
+      "palavra": "Gates,",
+      "inicio": 3.851,
+      "fim": 4.175
+    },
+    {
+      "palavra": "blefando",
+      "inicio": 4.213,
+      "fim": 4.649
+    },
+    {
+      "palavra": "com",
+      "inicio": 4.699,
+      "fim": 4.774
+    },
+    {
+      "palavra": "a",
+      "inicio": 4.799,
+      "fim": 4.823
+    },
+    {
+      "palavra": "IBM",
+      "inicio": 4.874,
+      "fim": 5.259
+    },
+    {
+      "palavra": "para",
+      "inicio": 5.397,
+      "fim": 5.534
+    },
+    {
+      "palavra": "criar",
+      "inicio": 5.572,
+      "fim": 5.883
+    },
+    {
+      "palavra": "a",
+      "inicio": 5.932,
+      "fim": 5.983
+    },
+    {
+      "palavra": "Microsoft.",
+      "inicio": 6.057,
+      "fim": 6.943
+    },
+    {
+      "palavra": "Em",
+      "inicio": 7.079,
+      "fim": 7.216
+    },
+    {
+      "palavra": "1980,",
+      "inicio": 7.254,
+      "fim": 8.127
+    },
+    {
+      "palavra": "a",
+      "inicio": 8.176,
+      "fim": 8.214
+    },
+    {
+      "palavra": "IBM",
+      "inicio": 8.238,
+      "fim": 8.55
+    },
+    {
+      "palavra": "queria",
+      "inicio": 8.649,
+      "fim": 8.849
+    },
+    {
+      "palavra": "lançar",
+      "inicio": 8.887,
+      "fim": 9.16
+    },
+    {
+      "palavra": "seu",
+      "inicio": 9.186,
+      "fim": 9.285
+    },
+    {
+      "palavra": "computador",
+      "inicio": 9.323,
+      "fim": 9.747
+    },
+    {
+      "palavra": "pessoal",
+      "inicio": 9.796,
+      "fim": 10.407
+    },
+    {
+      "palavra": "antes",
+      "inicio": 10.544,
+      "fim": 10.844
+    },
+    {
+      "palavra": "que",
+      "inicio": 10.918,
+      "fim": 10.993
+    },
+    {
+      "palavra": "a",
+      "inicio": 11.031,
+      "fim": 11.068
+    },
+    {
+      "palavra": "Apple",
+      "inicio": 11.105,
+      "fim": 11.355
+    },
+    {
+      "palavra": "dominasse",
+      "inicio": 11.379,
+      "fim": 11.878
+    },
+    {
+      "palavra": "o",
+      "inicio": 11.903,
+      "fim": 11.928
+    },
+    {
+      "palavra": "mercado.",
+      "inicio": 11.966,
+      "fim": 12.601
+    },
+    {
+      "palavra": "Gates",
+      "inicio": 12.675,
+      "fim": 12.962
+    },
+    {
+      "palavra": "soube",
+      "inicio": 12.988,
+      "fim": 13.249
+    },
+    {
+      "palavra": "do",
+      "inicio": 13.286,
+      "fim": 13.373
+    },
+    {
+      "palavra": "plano",
+      "inicio": 13.424,
+      "fim": 13.885
+    },
+    {
+      "palavra": "e",
+      "inicio": 13.959,
+      "fim": 14.072
+    },
+    {
+      "palavra": "ligou",
+      "inicio": 14.146,
+      "fim": 14.37
+    },
+    {
+      "palavra": "direto",
+      "inicio": 14.408,
+      "fim": 14.757
+    },
+    {
+      "palavra": "para",
+      "inicio": 14.794,
+      "fim": 14.894
+    },
+    {
+      "palavra": "os",
+      "inicio": 14.919,
+      "fim": 14.968
+    },
+    {
+      "palavra": "executivos,",
+      "inicio": 14.994,
+      "fim": 15.829
+    },
+    {
+      "palavra": "dizendo",
+      "inicio": 15.866,
+      "fim": 16.228
+    },
+    {
+      "palavra": "que",
+      "inicio": 16.265,
+      "fim": 16.34
+    },
+    {
+      "palavra": "tinha",
+      "inicio": 16.39,
+      "fim": 16.589
+    },
+    {
+      "palavra": "o",
+      "inicio": 16.614,
+      "fim": 16.639
+    },
+    {
+      "palavra": "sistema",
+      "inicio": 16.689,
+      "fim": 17.076
+    },
+    {
+      "palavra": "operacional",
+      "inicio": 17.1,
+      "fim": 17.636
+    },
+    {
+      "palavra": "perfeito.",
+      "inicio": 17.661,
+      "fim": 18.458
+    },
+    {
+      "palavra": "Não",
+      "inicio": 18.558,
+      "fim": 18.733
+    },
+    {
+      "palavra": "tinha",
+      "inicio": 18.758,
+      "fim": 18.982
+    },
+    {
+      "palavra": "nada.",
+      "inicio": 19.032,
+      "fim": 19.493
+    },
+    {
+      "palavra": "Na",
+      "inicio": 19.593,
+      "fim": 19.742
+    },
+    {
+      "palavra": "reunião,",
+      "inicio": 19.767,
+      "fim": 20.142
+    },
+    {
+      "palavra": "quando",
+      "inicio": 20.166,
+      "fim": 20.34
+    },
+    {
+      "palavra": "ofereceram",
+      "inicio": 20.366,
+      "fim": 20.864
+    },
+    {
+      "palavra": "comprar",
+      "inicio": 20.889,
+      "fim": 21.188
+    },
+    {
+      "palavra": "os",
+      "inicio": 21.213,
+      "fim": 21.275
+    },
+    {
+      "palavra": "direitos,",
+      "inicio": 21.326,
+      "fim": 21.824
+    },
+    {
+      "palavra": "ele",
+      "inicio": 21.849,
+      "fim": 22.011
+    },
+    {
+      "palavra": "recusou:",
+      "inicio": 22.035,
+      "fim": 22.697
+    },
+    {
+      "palavra": "queria",
+      "inicio": 22.771,
+      "fim": 23.095
+    },
+    {
+      "palavra": "só",
+      "inicio": 23.17,
+      "fim": 23.295
+    },
+    {
+      "palavra": "licenciar,",
+      "inicio": 23.37,
+      "fim": 24.105
+    },
+    {
+      "palavra": "para",
+      "inicio": 24.142,
+      "fim": 24.292
+    },
+    {
+      "palavra": "vender",
+      "inicio": 24.341,
+      "fim": 24.628
+    },
+    {
+      "palavra": "a",
+      "inicio": 24.653,
+      "fim": 24.69
+    },
+    {
+      "palavra": "outros",
+      "inicio": 24.778,
+      "fim": 25.003
+    },
+    {
+      "palavra": "fabricantes.",
+      "inicio": 25.052,
+      "fim": 25.887
+    },
+    {
+      "palavra": "Um",
+      "inicio": 25.937,
+      "fim": 26.012
+    },
+    {
+      "palavra": "executivo",
+      "inicio": 26.049,
+      "fim": 26.572
+    },
+    {
+      "palavra": "da",
+      "inicio": 26.61,
+      "fim": 26.685
+    },
+    {
+      "palavra": "IBM",
+      "inicio": 26.722,
+      "fim": 27.059
+    },
+    {
+      "palavra": "disse:",
+      "inicio": 27.196,
+      "fim": 27.582
+    },
+    {
+      "palavra": "Como",
+      "inicio": 27.656,
+      "fim": 27.881
+    },
+    {
+      "palavra": "os",
+      "inicio": 27.907,
+      "fim": 27.956
+    },
+    {
+      "palavra": "nossos",
+      "inicio": 28.005,
+      "fim": 28.305
+    },
+    {
+      "palavra": "lucros",
+      "inicio": 28.355,
+      "fim": 28.642
+    },
+    {
+      "palavra": "estão",
+      "inicio": 28.667,
+      "fim": 28.866
+    },
+    {
+      "palavra": "na",
+      "inicio": 28.903,
+      "fim": 28.978
+    },
+    {
+      "palavra": "venda",
+      "inicio": 29.053,
+      "fim": 29.278
+    },
+    {
+      "palavra": "dos",
+      "inicio": 29.315,
+      "fim": 29.389
+    },
+    {
+      "palavra": "computadores",
+      "inicio": 29.464,
+      "fim": 30.187
+    },
+    {
+      "palavra": "e",
+      "inicio": 30.224,
+      "fim": 30.262
+    },
+    {
+      "palavra": "não",
+      "inicio": 30.3,
+      "fim": 30.399
+    },
+    {
+      "palavra": "nesse",
+      "inicio": 30.424,
+      "fim": 30.611
+    },
+    {
+      "palavra": "negócio",
+      "inicio": 30.648,
+      "fim": 31.072
+    },
+    {
+      "palavra": "de",
+      "inicio": 31.122,
+      "fim": 31.197
+    },
+    {
+      "palavra": "software,",
+      "inicio": 31.271,
+      "fim": 31.882
+    },
+    {
+      "palavra": "tudo",
+      "inicio": 31.919,
+      "fim": 32.157
+    },
+    {
+      "palavra": "bem.",
+      "inicio": 32.231,
+      "fim": 32.53
+    },
+    {
+      "palavra": "Gates",
+      "inicio": 32.63,
+      "fim": 32.954
+    },
+    {
+      "palavra": "saiu",
+      "inicio": 32.979,
+      "fim": 33.203
+    },
+    {
+      "palavra": "correndo,",
+      "inicio": 33.253,
+      "fim": 33.814
+    },
+    {
+      "palavra": "comprou",
+      "inicio": 33.852,
+      "fim": 34.163
+    },
+    {
+      "palavra": "um",
+      "inicio": 34.188,
+      "fim": 34.237
+    },
+    {
+      "palavra": "sistema",
+      "inicio": 34.275,
+      "fim": 34.599
+    },
+    {
+      "palavra": "de",
+      "inicio": 34.637,
+      "fim": 34.686
+    },
+    {
+      "palavra": "um",
+      "inicio": 34.712,
+      "fim": 34.761
+    },
+    {
+      "palavra": "programador,",
+      "inicio": 34.786,
+      "fim": 35.521
+    },
+    {
+      "palavra": "por",
+      "inicio": 35.572,
+      "fim": 35.683
+    },
+    {
+      "palavra": "50",
+      "inicio": 35.783,
+      "fim": 36.157
+    },
+    {
+      "palavra": "mil",
+      "inicio": 36.269,
+      "fim": 36.419
+    },
+    {
+      "palavra": "dólares,",
+      "inicio": 36.456,
+      "fim": 37.042
+    },
+    {
+      "palavra": "e",
+      "inicio": 37.067,
+      "fim": 37.116
+    },
+    {
+      "palavra": "rebatizou",
+      "inicio": 37.167,
+      "fim": 37.79
+    },
+    {
+      "palavra": "de",
+      "inicio": 37.84,
+      "fim": 37.914
+    },
+    {
+      "palavra": "MS-DOS.",
+      "inicio": 37.952,
+      "fim": 38.887
+    },
+    {
+      "palavra": "Foi",
+      "inicio": 38.998,
+      "fim": 39.16
+    },
+    {
+      "palavra": "considerado",
+      "inicio": 39.198,
+      "fim": 39.697
+    },
+    {
+      "palavra": "um",
+      "inicio": 39.722,
+      "fim": 39.771
+    },
+    {
+      "palavra": "dos",
+      "inicio": 39.797,
+      "fim": 39.909
+    },
+    {
+      "palavra": "maiores",
+      "inicio": 39.984,
+      "fim": 40.357
+    },
+    {
+      "palavra": "erros",
+      "inicio": 40.444,
+      "fim": 40.619
+    },
+    {
+      "palavra": "estratégicos",
+      "inicio": 40.657,
+      "fim": 41.442
+    },
+    {
+      "palavra": "do",
+      "inicio": 41.466,
+      "fim": 41.554
+    },
+    {
+      "palavra": "mundo",
+      "inicio": 41.591,
+      "fim": 41.779
+    },
+    {
+      "palavra": "corporativo.",
+      "inicio": 41.828,
+      "fim": 42.837
+    },
+    {
+      "palavra": "Enquanto",
+      "inicio": 42.913,
+      "fim": 43.374
+    },
+    {
+      "palavra": "os",
+      "inicio": 43.399,
+      "fim": 43.448
+    },
+    {
+      "palavra": "fabricantes",
+      "inicio": 43.499,
+      "fim": 44.059
+    },
+    {
+      "palavra": "de",
+      "inicio": 44.084,
+      "fim": 44.134
+    },
+    {
+      "palavra": "computador",
+      "inicio": 44.209,
+      "fim": 44.783
+    },
+    {
+      "palavra": "se",
+      "inicio": 44.819,
+      "fim": 44.894
+    },
+    {
+      "palavra": "multiplicaram,",
+      "inicio": 44.932,
+      "fim": 45.841
+    },
+    {
+      "palavra": "o",
+      "inicio": 45.916,
+      "fim": 45.954
+    },
+    {
+      "palavra": "software",
+      "inicio": 46.003,
+      "fim": 46.465
+    },
+    {
+      "palavra": "ficou",
+      "inicio": 46.49,
+      "fim": 46.689
+    },
+    {
+      "palavra": "com",
+      "inicio": 46.739,
+      "fim": 46.889
+    },
+    {
+      "palavra": "um",
+      "inicio": 46.938,
+      "fim": 47.001
+    },
+    {
+      "palavra": "único",
+      "inicio": 47.051,
+      "fim": 47.375
+    },
+    {
+      "palavra": "dono:",
+      "inicio": 47.449,
+      "fim": 47.798
+    },
+    {
+      "palavra": "a",
+      "inicio": 47.849,
+      "fim": 47.898
+    },
+    {
+      "palavra": "Microsoft.",
+      "inicio": 47.998,
+      "fim": 48.945
+    },
+    {
+      "palavra": "Hoje,",
+      "inicio": 49.02,
+      "fim": 49.382
+    },
+    {
+      "palavra": "a",
+      "inicio": 49.406,
+      "fim": 49.431
+    },
+    {
+      "palavra": "empresa",
+      "inicio": 49.456,
+      "fim": 49.83
+    },
+    {
+      "palavra": "vale",
+      "inicio": 49.868,
+      "fim": 50.055
+    },
+    {
+      "palavra": "mais",
+      "inicio": 50.104,
+      "fim": 50.341
+    },
+    {
+      "palavra": "de",
+      "inicio": 50.366,
+      "fim": 50.428
+    },
+    {
+      "palavra": "4",
+      "inicio": 50.578,
+      "fim": 50.827
+    },
+    {
+      "palavra": "trilhões",
+      "inicio": 50.915,
+      "fim": 51.426
+    },
+    {
+      "palavra": "de",
+      "inicio": 51.45,
+      "fim": 51.5
+    },
+    {
+      "palavra": "dólares.",
+      "inicio": 51.575,
+      "fim": 52.199
+    },
+    {
+      "palavra": "Salva",
+      "inicio": 52.297,
+      "fim": 52.834
+    },
+    {
+      "palavra": "e",
+      "inicio": 52.908,
+      "fim": 52.959
+    },
+    {
+      "palavra": "comenta:",
+      "inicio": 53.033,
+      "fim": 53.669
+    },
+    {
+      "palavra": "qual",
+      "inicio": 53.706,
+      "fim": 53.918
+    },
+    {
+      "palavra": "empresa",
+      "inicio": 53.968,
+      "fim": 54.317
+    },
+    {
+      "palavra": "você",
+      "inicio": 54.354,
+      "fim": 54.529
+    },
+    {
+      "palavra": "quer",
+      "inicio": 54.603,
+      "fim": 54.716
+    },
+    {
+      "palavra": "ver",
+      "inicio": 54.765,
+      "fim": 54.903
+    },
+    {
+      "palavra": "aqui?",
+      "inicio": 54.978,
+      "fim": 55.538
+    }
+  ]
+}
