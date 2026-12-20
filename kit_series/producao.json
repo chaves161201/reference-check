@@ -549,6 +549,25 @@
           "obs": "Produção noturna 2026-12-19 (sessão 02:11). Roteiro de passo a passo, 36 frases, mundo contínuo com câmera (src/EscadaMundoXerox.tsx), 88,5 s, só Instagram. Entrega em entregas/2026-12-19_Xerox_Escada/. Dado atual pesquisado em 19/12/2026 (ver REVISAO.md): receita anual de 2025 da Xerox Holdings, mais de US$ 7 bi (busca web citando o release oficial de resultados do 4º trimestre/ano fiscal 2025; não consegui abrir investors.xerox.com diretamente nesta sessão). Sem CTA falado, sem resposta_direct, sem pasta em posts/. Aguardando aprovação."
         }
       }
+    },
+    {
+      "id": "32",
+      "empresa": "Apple / Steve Jobs / iPod",
+      "formatos": {
+        "anonima": {
+          "etapa": "final",
+          "capa_pista": "Reclamação virou / o maior sucesso.",
+          "opcoes": [
+            "Samsung",
+            "Apple",
+            "Sony"
+          ],
+          "correta": "B",
+          "parte2": "final",
+          "tiktok": "final",
+          "obs": "Produção noturna 2026-12-20 (sessão automática). Entregue em entregas/2026-12-20_Apple-iPod_Anonima/ (Parte 1 Instagram, 58,01 s) e entregas/2026-12-20_Apple-iPod_TikTok/ (Parte 1 TikTok 62,01 s + Parte 2 TikTok 62,01 s). Nome de entrega \"Apple-iPod\" (nao \"Apple\" puro) de proposito, para nao colidir com entregas/2026-12-09_Apple_Anonima (outra historia, Jobs demitido e volta via NeXT/Pixar) nem com posts/Apple_Anonima/ (automacao da Gaio ja ativa para aquele post); slug de codigo \"ipod\" em roteiros/ e src/. Modelo novo do Instagram seguido (hook so etiqueta na tela, categoria escondida -- nunca \"computador\", \"iMac\", \"iPod\", \"MP3\", \"CD\" nem \"disquete\" --, sem as 3 opcoes no Instagram, CTA direto); opcoes A/B/C so na Parte 1 do TikTok (certa em B, alternando de Microsoft que estava em C). Nunca revela Apple, Steve Jobs, iMac nem iPod na Parte 1; todos revelados na Parte 2 com informacao nova (defeito exato do iMac, citacao do walkman atribuida a Jobs, retirada da palavra \"computer\" do nome da empresa, total historico de 450+ milhoes de iPods vendidos ate a descontinuacao em 2022, morte de Steve Jobs em 2011, design da rodinha giratoria). Roteiro Parte 2 com 2 geracoes de voz (1a ficou curta, 47,0s; acrescentei a frase da morte de Jobs em vez de desacelerar alem do permitido). Card final da Parte 2 do TikTok ficou em 7,5s (um pouco acima do teto usual de 7s; ver REVISAO.md). Dado atual pesquisado hoje (ver REVISAO.md): total historico de iPods vendidos (~450 milhoes, Wikipedia/Statista, ate a descontinuacao em 10/05/2022); pesquisei tambem a capitalizacao de mercado da Apple (5+ tri, out/2026) mas preferi o dado mais especifico da propria historia. Credito ElevenLabs: 37.509 -> 38.599 caracteres usados (restam 117.072 de 155.671; renova em 2027-01-07)."
+        }
+      }
     }
   ]
 }
