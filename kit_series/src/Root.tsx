@@ -172,6 +172,12 @@ import {CapaAnonimaGates, CapaAnonimaGatesGrade} from "./CapasGates";
 import {Parte2Gates} from "./VideoGatesP2";
 import {QUADROS_GATES_P2} from "./cenasGatesP2";
 import {CapaParte2Gates} from "./CapasGatesP2";
+import {AnonimaIpod, AnonimaIpodTT, TOTAL_IPOD, FPS_IPOD} from "./VideoIpod";
+import {BASE_IPOD} from "./cenasIpod";
+import {CapaAnonimaIpod, CapaAnonimaIpodGrade} from "./CapasIpod";
+import {Parte2Ipod} from "./VideoIpodP2";
+import {QUADROS_IPOD_P2} from "./cenasIpodP2";
+import {CapaParte2Ipod} from "./CapasIpodP2";
 
 export const RemotionRoot: React.FC = () => {
 	const dim = {width: W, height: H};
@@ -587,6 +593,18 @@ export const RemotionRoot: React.FC = () => {
 				<Still key={q.n} id={`GatesP2Q${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
 			))}
 			<Still id="CapaParte2Gates" component={CapaParte2Gates} {...dim} />
+			<Composition id="AnonimaIpod" component={AnonimaIpod} durationInFrames={TOTAL_IPOD} fps={FPS_IPOD} {...dim} />
+			{BASE_IPOD.map((q) => (
+				<Still key={q.n} id={`IpodQ${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
+			))}
+			<Still id="CapaAnonimaIpod" component={CapaAnonimaIpod} {...dim} />
+			<Still id="CapaAnonimaIpodGrade" component={CapaAnonimaIpodGrade} width={W} height={1350} />
+			<Composition id="AnonimaIpodTT" component={AnonimaIpodTT} durationInFrames={62 * 30} fps={30} {...dim} />
+			<Composition id="Parte2Ipod" component={Parte2Ipod} durationInFrames={62 * 30} fps={30} {...dim} />
+			{QUADROS_IPOD_P2.map((q) => (
+				<Still key={q.n} id={`IpodP2Q${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
+			))}
+			<Still id="CapaParte2Ipod" component={CapaParte2Ipod} {...dim} />
 		</>
 	);
 };
