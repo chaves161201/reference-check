@@ -9,7 +9,7 @@ import {CenaDuvida} from "./cenasLevi";
 // Capa Instagram e Parte 1 TikTok (cópia): cena real do vídeo (o alfaiate duvidando), sem revelar a empresa.
 export const CapaAnonimaLevi: React.FC = () => (
 	<Palco fundo="#FFE9C7">
-		<Pista linhas={["Alfaiate duvidou.", "Nasceu um clássico."]} tamanho={104} />
+		<Pista linhas={["Ele duvidou.", "Virou um ícone."]} tamanho={100} />
 		<PainelCena escala={0.74} topoCena={392} alturaCena={812} fundo="#FFE9C7">
 			<CenaDuvida />
 		</PainelCena>

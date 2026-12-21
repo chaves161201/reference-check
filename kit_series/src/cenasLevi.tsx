@@ -14,12 +14,12 @@ import type {Quadro} from "./Storyboard";
 const N = COR.navy;
 const SW = 6;
 
-const JOVEM = {pele: "#E0B088", cabelo: "#2B1B17", roupa: "#2F3E55", detalhe: "#D9C7A0"};
-const GARIMPEIRO = {pele: "#C98F63", cabelo: "#5A3A24", roupa: "#8A5A3C", detalhe: "#D9C7A0"};
-const COSTUREIRO = {pele: "#F2C6A0", cabelo: "#4A2F1C", roupa: "#3B6EA5", detalhe: "#fff"};
+export const JOVEM = {pele: "#E0B088", cabelo: "#2B1B17", roupa: "#2F3E55", detalhe: "#D9C7A0"};
+export const GARIMPEIRO = {pele: "#C98F63", cabelo: "#5A3A24", roupa: "#8A5A3C", detalhe: "#D9C7A0"};
+export const COSTUREIRO = {pele: "#F2C6A0", cabelo: "#4A2F1C", roupa: "#3B6EA5", detalhe: "#fff"};
 
 // Rolo de lona grossa (o material da história, nunca a peça final).
-const Rolo: React.FC<{x: number; y: number; w?: number; rot?: number}> = ({x, y, w = 150, rot = 0}) => (
+export const Rolo: React.FC<{x: number; y: number; w?: number; rot?: number}> = ({x, y, w = 150, rot = 0}) => (
 	<g transform={`translate(${x} ${y}) rotate(${rot})`}>
 		<rect x={-w / 2} y={-w * 0.32} width={w} height={w * 0.64} rx={w * 0.32} fill="#D9C7A0" stroke={N} strokeWidth={SW} />
 		<ellipse cx={-w / 2} cy={0} rx={w * 0.1} ry={w * 0.32} fill="#C7B386" stroke={N} strokeWidth={5} />
@@ -37,7 +37,7 @@ const Tenda: React.FC<{x: number; y: number; w?: number}> = ({x, y, w = 220}) =>
 );
 
 // Pepita de ouro.
-const Pepita: React.FC<{x: number; y: number; s?: number}> = ({x, y, s = 1}) => (
+export const Pepita: React.FC<{x: number; y: number; s?: number}> = ({x, y, s = 1}) => (
 	<path transform={`translate(${x} ${y}) scale(${s})`} d="M -14 2 Q -18 -10 -6 -14 Q 6 -20 14 -8 Q 20 2 8 10 Q -4 18 -14 2 Z" fill={COR.amarelo} stroke={N} strokeWidth={4} strokeLinejoin="round" />
 );
 

@@ -116,6 +116,8 @@ import {Parte2Starbucks, FPS_STARBUCKS_P2, TOTAL_STARBUCKS_P2} from "./VideoStar
 import {AnonimaLevi, AnonimaLeviTT, TOTAL_LEVI, FPS_LEVI} from "./VideoLevi";
 import {BASE_LEVI} from "./cenasLevi";
 import {CapaAnonimaLevi, CapaAnonimaLeviGrade, CapaParte2Levi} from "./CapasLevi";
+import {Parte2Levi, FPS_LEVI_P2, TOTAL_LEVI_P2} from "./VideoLeviP2";
+import {BASE_LEVI_P2} from "./cenasLeviP2";
 import {QUADROS_STARBUCKS_P2} from "./cenasStarbucksP2";
 import {CapaParte2Starbucks} from "./CapasParte2Starbucks";
 import {Parte2Barbie, FPS_BARBIE_P2, TOTAL_BARBIE_P2} from "./VideoBarbieP2";
@@ -620,6 +622,10 @@ export const RemotionRoot: React.FC = () => {
 			<Still id="CapaAnonimaLevi" component={CapaAnonimaLevi} {...dim} />
 			<Still id="CapaAnonimaLeviGrade" component={CapaAnonimaLeviGrade} width={W} height={1350} />
 			<Composition id="AnonimaLeviTT" component={AnonimaLeviTT} durationInFrames={62 * 30} fps={30} {...dim} />
+			<Composition id="Parte2Levi" component={Parte2Levi} durationInFrames={TOTAL_LEVI_P2} fps={FPS_LEVI_P2} {...dim} />
+			{BASE_LEVI_P2.map((q) => (
+				<Still key={q.n} id={`LeviP2Q${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
+			))}
 			<Still id="CapaParte2Levi" component={CapaParte2Levi} {...dim} />
 		</>
 	);
