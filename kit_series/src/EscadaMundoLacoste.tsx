@@ -64,12 +64,41 @@ const JORN = {pele: "#C78A5E", cabelo: "#2B1B17", roupa: "#5B6B4F", detalhe: "#E
 // ---------- peças locais ----------
 const Quadra: React.FC<{cx: number; chao: number}> = ({cx, chao}) => (
 	<g>
-		<rect x={cx - 340} y={chao - 16} width={680} height={16} fill="#C96A4A" stroke={N} strokeWidth={5} />
-		<rect x={cx - 300} y={chao - 10} width={600} height={6} fill="#fff" opacity={0.8} />
-		<line x1={cx} y1={chao - 150} x2={cx} y2={chao - 16} stroke={N} strokeWidth={6} />
-		<g stroke={N} strokeWidth={3} opacity={0.6}>
-			{[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
-				<line key={i} x1={cx - 20 + i * 5} y1={chao - 150} x2={cx - 20 + i * 5} y2={chao - 16} />
+		{/* piso da quadra: verde-grama, bem contrastado com o chão de terra do resto do mundo */}
+		<rect x={cx - 420} y={chao - 150} width={840} height={150} fill="#7FAE5B" stroke={N} strokeWidth={SW} />
+		<rect x={cx - 420} y={chao - 150} width={840} height={16} fill="#6F9A4E" opacity={0.6} />
+		{/* linhas brancas da quadra */}
+		<rect x={cx - 380} y={chao - 130} width={760} height={110} fill="none" stroke="#fff" strokeWidth={6} />
+		<line x1={cx - 380} y1={chao - 75} x2={cx + 380} y2={chao - 75} stroke="#fff" strokeWidth={5} />
+		<line x1={cx} y1={chao - 130} x2={cx} y2={chao - 20} stroke="#fff" strokeWidth={5} />
+		{/* rede, afastada do centro pra não ficar atrás do jogador */}
+		<g transform={`translate(${cx + 190} 0)`}>
+			<rect x={-6} y={chao - 240} width={12} height={240} fill="#8A5A3C" stroke={N} strokeWidth={4} />
+			<rect x={-70} y={chao - 230} width={140} height={100} fill="#fff" opacity={0.2} stroke={N} strokeWidth={4} />
+			<g stroke={N} strokeWidth={2} opacity={0.75}>
+				{[0, 1, 2, 3, 4, 5].map((i) => (
+					<line key={`v${i}`} x1={-70 + i * 28} y1={chao - 230} x2={-70 + i * 28} y2={chao - 130} />
+				))}
+				{[0, 1, 2, 3, 4].map((i) => (
+					<line key={`h${i}`} x1={-70} y1={chao - 230 + i * 25} x2={70} y2={chao - 230 + i * 25} />
+				))}
+			</g>
+			<rect x={-76} y={chao - 236} width={152} height={10} fill="#fff" stroke={N} strokeWidth={4} />
+		</g>
+	</g>
+);
+
+// raquete de tênis, encaixada na mão (via `frente`, com `bracoD` apontando pra posição certa)
+const Raquete: React.FC<{x: number; y: number; rot?: number}> = ({x, y, rot = -20}) => (
+	<g transform={`translate(${x} ${y}) rotate(${rot})`}>
+		<rect x={-7} y={0} width={14} height={66} rx={6} fill="#8A5A3C" stroke={N} strokeWidth={4} />
+		<ellipse cx={0} cy={-56} rx={40} ry={54} fill="none" stroke={N} strokeWidth={7} />
+		<g stroke={N} strokeWidth={2} opacity={0.7}>
+			{[-24, -12, 0, 12, 24].map((d) => (
+				<line key={d} x1={d} y1={-100} x2={d} y2={-12} />
+			))}
+			{[-86, -70, -54, -38, -22].map((d) => (
+				<line key={d} x1={-38} y1={d} x2={38} y2={d} />
 			))}
 		</g>
 	</g>
@@ -188,19 +217,9 @@ export const MundoLacoste: React.FC<{inicios: number[]}> = ({inicios: S}) => {
 	const CX_ATE = 2600;
 	const CHAO = 1200;
 
-	// você: sempre o mesmo personagem, muda de posição e expressão
-	const voce = (() => {
-		if (t < A(5)) return null;
-		if (t < A(13)) return {x: CX_QUADRA, y: CHAO, expr: t < A(6) ? "feliz" : t < A(9) ? "neutro" : t < A(10) ? "triste" : t < A(11) ? "bravo" : "pensativo"};
-		if (t < A(19)) return {x: CX_QUADRA + 30, y: CHAO, expr: "feliz"};
-		if (t < A(20)) return {x: CX_QUADRA, y: CHAO, expr: "feliz"};
-		if (t < A(25)) return null; // câmera na arquibancada, você fica fora de quadro
-		if (t < A(29)) return {x: CX_COR + 60, y: CHAO, expr: t < A(26) ? "pensativo" : t < A(27) ? "surpreso" : "feliz"};
-		if (t < A(31)) return {x: CX_QUADRA, y: CHAO, expr: "feliz"};
-		if (t < A(34)) return {x: CX_ATE, y: CHAO, expr: t < A(33) ? "sonhando" : "feliz"};
-		if (t < A(35)) return {x: CX_ATE - 40, y: CHAO, expr: "feliz"};
-		return null;
-	})();
+	// você: sempre o mesmo personagem (VOCE), uma única posição calculada por vez, pra nunca desenhar duas cópias.
+	// Na quadra (cenas 5-19), expressão por sub-trecho; no corredor (25-28) e no ateliê (31-34), expr própria de cada bloco.
+	const exprQuadra1 = t < A(6) ? "feliz" : t < A(9) ? "neutro" : t < A(10) ? "triste" : t < A(11) ? "bravo" : "pensativo";
 
 	return (
 		<AbsoluteFill style={{background: "#CFE8F7"}}>
@@ -214,6 +233,20 @@ export const MundoLacoste: React.FC<{inicios: number[]}> = ({inicios: S}) => {
 
 				{/* quadra de tênis, 1926 */}
 				<Quadra cx={CX_QUADRA} chao={CHAO} />
+
+				{/* você, na quadra (cenas 5-19), sempre com a raquete na mão */}
+				{t >= A(5) && t < A(20) && (
+					<Pessoa
+						x={t < A(13) ? CX_QUADRA : CX_QUADRA + 30}
+						y={CHAO}
+						s={0.9}
+						tipo="pai"
+						expr={t < A(13) ? exprQuadra1 : "feliz"}
+						{...VOCE}
+						bracoD={[90, -300]}
+						frente={<Raquete x={96} y={-312} />}
+					/>
+				)}
 
 				{/* arquibancada, atrás e acima da quadra */}
 				<Arquibancada cx={CX_ARQ - 140} chao={CHAO} cor="#9BD0F0" />
@@ -236,8 +269,8 @@ export const MundoLacoste: React.FC<{inicios: number[]}> = ({inicios: S}) => {
 						</g>
 					</Pop>
 				)}
-				{/* o dono de confecção, sentado na primeira fila (cenas 20 em diante) */}
-				{t >= A(20) && t < A(25) && <Pessoa x={CX_ARQ} y={CHAO - 90} s={0.5} tipo="pai" sentada expr={t < A(22) ? "pensativo" : "feliz"} {...DONO} />}
+				{/* o dono de confecção, de pé na primeira fileira da arquibancada (cenas 20 em diante) */}
+				{t >= A(20) && t < A(25) && <Pessoa x={CX_ARQ} y={CHAO - 180} s={0.55} tipo="pai" expr={t < A(22) ? "pensativo" : "feliz"} {...DONO} />}
 
 				{/* jornalistas perto da quadra (cena 17) */}
 				{t >= A(17) && t < A(20) && (
@@ -269,6 +302,9 @@ export const MundoLacoste: React.FC<{inicios: number[]}> = ({inicios: S}) => {
 				{/* corredor do clube (cenas 25-28) */}
 				<Corredor cx={CX_COR} chao={CHAO} />
 				{t >= A(25) && t < A(29) && <Pessoa x={CX_COR - 60} y={CHAO} s={0.78} tipo="pai" expr={t < A(27) ? "neutro" : "feliz"} {...DONO} />}
+				{t >= A(25) && t < A(29) && (
+					<Pessoa x={CX_COR + 60} y={CHAO} s={0.9} tipo="pai" expr={t < A(26) ? "pensativo" : t < A(27) ? "surpreso" : "feliz"} {...VOCE} />
+				)}
 				<Pop t={t} de={A(26) + 0.1} ate={A(28)} ox={CX_COR} oy={CHAO - 260}>
 					<Balao x={CX_COR} y={CHAO - 260}>
 						<path d="M -40 10 L -10 36 L 44 -24" fill="none" stroke={N} strokeWidth={14} strokeLinecap="round" strokeLinejoin="round" />
@@ -285,7 +321,9 @@ export const MundoLacoste: React.FC<{inicios: number[]}> = ({inicios: S}) => {
 						<g>
 							<Pessoa x={CX_QUADRA + 250} y={CHAO} s={0.55} tipo="pai" expr="surpreso" {...JORN} />
 							<Pessoa x={CX_QUADRA + 330} y={CHAO} s={0.55} tipo="mae" expr="surpreso" {...JORN} espelhar />
-							<Etq x={-80} y={-560} texto="?!" cor={COR.amarelo} rot={-4} fonte={60} />
+							<text x={CX_QUADRA + 290} y={CHAO - 560} textAnchor="middle" fontFamily={FONTE} fontWeight={700} fontSize={80} fill={COR.amarelo} stroke={N} strokeWidth={5} paintOrder="stroke" transform={`rotate(-4 ${CX_QUADRA + 290} ${CHAO - 560})`}>
+								?!
+							</text>
 						</g>
 					</Pop>
 				)}
@@ -317,15 +355,12 @@ export const MundoLacoste: React.FC<{inicios: number[]}> = ({inicios: S}) => {
 					</g>
 				)}
 
-				{/* você */}
-				{voce && <Pessoa x={voce.x} y={voce.y} s={0.9} tipo="pai" expr={voce.expr as "neutro" | "triste" | "pensativo" | "sonhando" | "feliz" | "surpreso" | "bravo"} {...VOCE} />}
-
-				{/* carimbo "VAIA" / "BRAVO!" para reforçar a cena 15-16 sem precisar de áudio extra */}
-				<Pop t={t} de={A(15) + 0.3} ate={A(17)} ox={CX_ARQ - 180} oy={CHAO - 420}>
-					<Carimbo x={CX_ARQ - 180} y={CHAO - 420} texto="VAIA" cor={COR.coral} />
+				{/* carimbo "VAIA" / "BRAVO!" para reforçar a cena 15-16, bem acima das cabeças da torcida */}
+				<Pop t={t} de={A(15) + 0.3} ate={A(17)} ox={CX_ARQ - 145} oy={CHAO - 500}>
+					<Carimbo x={CX_ARQ - 145} y={CHAO - 500} texto="VAIA" cor={COR.coral} />
 				</Pop>
-				<Pop t={t} de={A(16) + 0.3} ate={A(18)} ox={CX_ARQ + 180} oy={CHAO - 420}>
-					<Carimbo x={CX_ARQ + 180} y={CHAO - 420} texto="BRAVO!" cor={COR.turquesa} />
+				<Pop t={t} de={A(16) + 0.3} ate={A(18)} ox={CX_ARQ + 140} oy={CHAO - 500}>
+					<Carimbo x={CX_ARQ + 140} y={CHAO - 500} texto="BRAVO!" cor={COR.turquesa} />
 				</Pop>
 
 				{/* interrogação da falsa conclusão (cena 20-21) */}
