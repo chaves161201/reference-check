@@ -598,6 +598,26 @@
      "correta": "A"
     }
    }
+  },
+  {
+   "id": "46",
+   "empresa": "Roberto Sampaio Ferreira / Bombril",
+   "formatos": {
+    "escada": {
+     "etapa": "descartada",
+     "obs": "Sessão Escada 2026-12-21 02:11. Descartada: a empresa atualmente está em recuperação judicial (pedido em fev/2025, contingências de ~R$ 2,3 bi, prejuízo líquido de R$ 1,55 bi em 2024 segundo release 4T25/stockanalysis.com) e a receita líquida de hoje (R$ 1,73 bi em 2025) não sustenta um gancho de número gigante no estilo \"quase N bilhões\" do formato Escada; a conquista real da história (recall de marca vs. Coca-Cola) não é numérica e não achei pesquisa confiável de 2024/2025 que confirme esse recorde hoje. Decisão conservadora: não forçar o molde de número com uma empresa em situação financeira delicada. Rodando o seletor de novo com --pular=46."
+    }
+   }
+  },
+  {
+   "id": "112",
+   "empresa": "Bill Gates / Paul Allen / Microsoft",
+   "formatos": {
+    "escada": {
+     "etapa": "descartada",
+     "obs": "Sessão Escada 2026-12-21 02:11. Descartada (regra conservadora, não automática): a mesma empresa (Microsoft) já foi revelada há 2 dias na história 144 (Bill Gates / Microsoft / IBM), formato Anônima, entregue em 2026-12-19. O seletor não bloqueia porque são ids diferentes, mas revelar a mesma empresa de novo tão perto no Instagram ia parecer repetitivo. Pulando para outra história com --pular=46,112."
+    }
+   }
   }
  ]
 }
