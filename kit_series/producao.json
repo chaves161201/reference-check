@@ -618,6 +618,17 @@
      "obs": "Sessão Escada 2026-12-21 02:11. Descartada (regra conservadora, não automática): a mesma empresa (Microsoft) já foi revelada há 2 dias na história 144 (Bill Gates / Microsoft / IBM), formato Anônima, entregue em 2026-12-19. O seletor não bloqueia porque são ids diferentes, mas revelar a mesma empresa de novo tão perto no Instagram ia parecer repetitivo. Pulando para outra história com --pular=46,112."
     }
    }
+  },
+  {
+   "id": "105",
+   "empresa": "Jean René Lacoste / Lacoste",
+   "formatos": {
+    "escada": {
+     "etapa": "final",
+     "capa_pista": "Marca de quase / 3 bilhões de euros",
+     "obs": "Produção noturna 2026-12-21 (sessão 02:11). Entregue em entregas/2026-12-21_Lacoste_Escada/ (Instagram, 84,5 s). Antes de chegar aqui, a história 46 (Bombril) foi descartada por estar em recuperação judicial e não ter número grande o suficiente, e a 112 (Bill Gates/Paul Allen/Microsoft) foi descartada por decisão conservadora (mesma empresa final, Microsoft, já revelada 2 dias antes na história 144, Anônima). Dado de hoje pesquisado: vendas globais da Lacoste perto de 3 bilhões de euros em 2024 (fonte: Jing Daily/FashionUnited, fev/2025); não achei o consolidado de 2025 porque corporate.lacoste.com nao carregou nesta sessao. Jacaré/crocodilo escondido ate a ultima cena (nem a palavra nem o desenho aparecem antes). Credito ElevenLabs: 115.306 -> 114.034 caracteres restantes (1.272 gastos)."
+    }
+   }
   }
  ]
 }
