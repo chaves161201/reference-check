@@ -45,6 +45,13 @@ describe("cadastro da empresa", () => {
     const [m] = await db.select().from(schema.companyMembers);
     expect(m.role).toBe("owner");
   });
+  it("Receita fora do ar não trava: entra como não verificada pra revisão manual", async () => {
+    const [u] = await db.insert(schema.users).values({ name: "Z" }).returning();
+    const r = await registerCompany(db, u.id, { ...input, slug: "fora-do-ar" }, async () => "unavailable");
+    expect(r.ok).toBe(true);
+    const [c] = await db.select().from(schema.companies).where((await import("drizzle-orm")).eq(schema.companies.slug, "fora-do-ar"));
+    expect(c.receitaStatus).toBe("NAO_VERIFICADO");
+  });
   it("recusa Gmail, CNPJ baixado, nome diferente e slug repetido", async () => {
     const [u] = await db.insert(schema.users).values({ name: "B" }).returning();
     expect(await registerCompany(db, u.id, { ...input, email: "b@gmail.com" }, ativa)).toMatchObject({ reason: "email_free_provider" });

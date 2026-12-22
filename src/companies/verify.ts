@@ -63,13 +63,58 @@ export interface ReceitaRecord {
   legalName: string;
   status: string; // "ATIVA", "BAIXADA"...
 }
-export type ReceitaLookup = (cnpj: string) => Promise<ReceitaRecord | null>;
+/** record: achou. null: o provedor respondeu que o CNPJ não existe. "unavailable": não deu pra consultar. */
+export type ReceitaLookup = (cnpj: string) => Promise<ReceitaRecord | null | "unavailable">;
 
-/** Consulta pública (BrasilAPI). Retorna null se não achar ou se a consulta falhar. */
-export const lookupBrasilApi: ReceitaLookup = async (cnpj) => {
-  const res = await fetch(`https://brasilapi.com.br/api/cnpj/v1/${cnpjDigits(cnpj)}`).catch(() => null);
-  if (!res || !res.ok) return null;
-  const d = (await res.json()) as { razao_social?: string; descricao_situacao_cadastral?: string };
-  if (!d.razao_social) return null;
-  return { legalName: d.razao_social, status: String(d.descricao_situacao_cadastral ?? "").toUpperCase() };
+type Provider = (digits: string) => Promise<ReceitaRecord | null | "unavailable">;
+
+async function getJson(url: string): Promise<{ status: number; body: Record<string, unknown> | null } | null> {
+  try {
+    const res = await fetch(url, { headers: { accept: "application/json", "user-agent": "trust-work/1.0" }, signal: AbortSignal.timeout(8000) });
+    const body = res.ok ? ((await res.json()) as Record<string, unknown>) : null;
+    return { status: res.status, body };
+  } catch {
+    return null;
+  }
+}
+
+const brasilApi: Provider = async (d) => {
+  const r = await getJson(`https://brasilapi.com.br/api/cnpj/v1/${d}`);
+  if (!r) return "unavailable";
+  if (r.status === 404) return null;
+  if (!r.body?.razao_social) return "unavailable";
+  return { legalName: String(r.body.razao_social), status: String(r.body.descricao_situacao_cadastral ?? "").toUpperCase() };
 };
+
+const cnpjWs: Provider = async (d) => {
+  const r = await getJson(`https://publica.cnpj.ws/cnpj/${d}`);
+  if (!r) return "unavailable";
+  if (r.status === 404) return null;
+  const b = r.body as { razao_social?: string; estabelecimento?: { situacao_cadastral?: string } } | null;
+  if (!b?.razao_social) return "unavailable";
+  return { legalName: b.razao_social, status: String(b.estabelecimento?.situacao_cadastral ?? "").toUpperCase() };
+};
+
+const receitaWs: Provider = async (d) => {
+  const r = await getJson(`https://receitaws.com.br/v1/cnpj/${d}`);
+  if (!r || !r.body) return "unavailable";
+  const b = r.body as { nome?: string; situacao?: string; status?: string };
+  if (b.status === "ERROR" || !b.nome) return "unavailable";
+  return { legalName: b.nome, status: String(b.situacao ?? "").toUpperCase() };
+};
+
+/** Tenta BrasilAPI, CNPJ.ws e ReceitaWS em ordem. Só diz que não existe se um provedor confirmar. */
+export const lookupReceita: ReceitaLookup = async (cnpj) => {
+  const d = cnpjDigits(cnpj);
+  let sawNotFound = false;
+  for (const p of [brasilApi, cnpjWs, receitaWs]) {
+    const r = await p(d);
+    if (r === "unavailable") continue;
+    if (r === null) { sawNotFound = true; continue; }
+    return r;
+  }
+  return sawNotFound ? null : "unavailable";
+};
+
+/** Compatibilidade com o nome antigo. */
+export const lookupBrasilApi = lookupReceita;

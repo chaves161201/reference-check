@@ -34,7 +34,7 @@ async function Inner() {
         {pending.map((c) => (
           <li key={c.id} className="rounded-xl bg-white p-5">
             <div className="text-lg font-medium">{c.name}</div>
-            <div className="text-sm text-[var(--tw-body)]">{c.website} · {c.emailDomain} · CNPJ {c.cnpj} · {c.legalName} ({c.receitaStatus})</div>
+            <div className="text-sm text-[var(--tw-body)]">{c.website} · {c.emailDomain} · CNPJ {c.cnpj} · {c.legalName || "razão social não verificada"} ({c.receitaStatus === "NAO_VERIFICADO" ? "Receita fora do ar: conferir na mão" : c.receitaStatus})</div>
             <form action={decidir} className="mt-3 flex gap-3">
               <input type="hidden" name="id" value={c.id} />
               <button name="ok" value="1" className="h-10 rounded-[10px] bg-[var(--tw-or)] px-5 text-white">Aprovar</button>

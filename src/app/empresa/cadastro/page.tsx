@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 import { db } from "@/db";
 import { registerCompany } from "@/companies/register";
-import { lookupBrasilApi } from "@/companies/verify";
+import { lookupReceita } from "@/companies/verify";
 
 export const metadata = { title: "Cadastrar empresa | Trust Work" };
 
@@ -12,7 +12,7 @@ const ERR: Record<string, string> = {
   email_domain_mismatch: "O domínio do e-mail precisa ser o mesmo do site da empresa.",
   email_invalid: "Esse e-mail não parece válido.",
   cnpj_invalid: "Esse CNPJ não é válido. Confira os números.",
-  cnpj_not_found: "Não achamos esse CNPJ na Receita agora. Tente de novo em instantes.",
+  cnpj_not_found: "Esse CNPJ não existe na Receita. Confira os números.",
   cnpj_inactive: "A Receita mostra esse CNPJ como inativo. Só aceitamos empresas com CNPJ ativo.",
   cnpj_name_mismatch: "Esse CNPJ está em nome de outra empresa. Confira o número.",
   slug_taken: "Já existe uma empresa com esse nome na plataforma.",
@@ -41,7 +41,7 @@ async function Inner({ searchParams }: { searchParams: Promise<{ erro?: string }
         cnpj: String(form.get("cnpj") ?? ""),
         linkedinUrl: String(form.get("linkedin") ?? "") || undefined,
       },
-      lookupBrasilApi,
+      lookupReceita,
     );
     redirect(r.ok ? "/empresa" : `/empresa/cadastro?erro=${encodeURIComponent(ERR[r.reason] ?? "Não foi possível cadastrar.")}`);
   }

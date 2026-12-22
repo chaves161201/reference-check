@@ -43,11 +43,15 @@ export async function registerCompany(
   if (mail === "invalid") return { ok: false, reason: "email_invalid" };
   if (!cnpjIsValid(input.cnpj)) return { ok: false, reason: "cnpj_invalid" };
 
-  const rec = await lookup(input.cnpj);
-  if (!rec) return { ok: false, reason: "cnpj_not_found" };
-  if (rec.status !== "ATIVA") return { ok: false, reason: "cnpj_inactive", detail: rec.status.toLowerCase() };
-  if (!legalNameMatches(rec.legalName, input.name, aliases))
-    return { ok: false, reason: "cnpj_name_mismatch", detail: rec.legalName };
+  const found = await lookup(input.cnpj);
+  if (found === null) return { ok: false, reason: "cnpj_not_found" };
+  // Receita fora do ar: segue como não verificado. A revisão manual confere antes de aprovar.
+  const rec = found === "unavailable" ? { legalName: "", status: "NAO_VERIFICADO" } : found;
+  if (found !== "unavailable") {
+    if (rec.status !== "ATIVA") return { ok: false, reason: "cnpj_inactive", detail: rec.status.toLowerCase() };
+    if (!legalNameMatches(rec.legalName, input.name, aliases))
+      return { ok: false, reason: "cnpj_name_mismatch", detail: rec.legalName };
+  }
 
   const [taken] = await db.select({ id: companies.id }).from(companies).where(eq(companies.slug, input.slug));
   if (taken) return { ok: false, reason: "slug_taken" };
