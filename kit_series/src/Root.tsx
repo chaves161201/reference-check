@@ -189,6 +189,7 @@ import {QUADROS_IPOD_P2} from "./cenasIpodP2";
 import {CapaParte2Ipod} from "./CapasIpodP2";
 import {AnonimaDisneyV2, FPS_DISNEY_V2, TOTAL_DISNEY_V2} from "./VideoDisney";
 import {BASE_DISNEY_V2} from "./cenasDisney";
+import {CapaAnonimaDisneyV2, CapaAnonimaDisneyV2Grade, CapaParte2DisneyV2} from "./CapasDisney";
 
 export const RemotionRoot: React.FC = () => {
 	const dim = {width: W, height: H};
@@ -638,6 +639,9 @@ export const RemotionRoot: React.FC = () => {
 			{BASE_DISNEY_V2.map((q) => (
 				<Still key={q.n} id={`DisneyV2Q${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
 			))}
+			<Still id="CapaAnonimaDisneyV2" component={CapaAnonimaDisneyV2} {...dim} />
+			<Still id="CapaAnonimaDisneyV2Grade" component={CapaAnonimaDisneyV2Grade} width={W} height={1350} />
+			<Still id="CapaParte2DisneyV2" component={CapaParte2DisneyV2} {...dim} />
 		</>
 	);
 };

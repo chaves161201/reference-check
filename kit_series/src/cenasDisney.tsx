@@ -210,7 +210,7 @@ const CenaTremV2: React.FC = () => (
 );
 
 // 8. Lembrou de um quarto cheio de ratos onde tinha dormido.
-const CenaQuartoRatos: React.FC = () => (
+export const CenaQuartoRatos: React.FC = () => (
 	<Cena fundo="#9AA3C7">
 		<Svg>
 			<rect width={W} height={H} fill="#9AA3C7" />
