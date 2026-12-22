@@ -1,0 +1,131 @@
+import { Suspense } from "react";
+import { redirect } from "next/navigation";
+import { revalidatePath } from "next/cache";
+import { desc, eq } from "drizzle-orm";
+import { auth } from "@/auth";
+import { db } from "@/db";
+import { applications, jobs, users } from "@/db/schema";
+import { myCompany } from "@/companies/access";
+import { moveApplication } from "@/jobs/funnel";
+import { publishJob } from "@/jobs/jobs";
+
+export const metadata = { title: "Painel da empresa | Trust Work" };
+
+const STAGES = [["new", "Novos"], ["review", "Em análise"], ["interview", "Entrevista"], ["offer", "Proposta"], ["hired", "Contratados"]] as const;
+const PUB_ERR = { not_found: "Vaga não encontrada.", company_not_approved: "Sua empresa ainda está em análise. Você publica assim que for aprovada.", plan_limit: "Você chegou no limite de vagas do plano gratuito (5)." } as const;
+
+async function Inner({ searchParams }: { searchParams: Promise<{ erro?: string }> }) {
+  const session = await auth();
+  const userId = (session?.user as { id?: string } | undefined)?.id;
+  if (!userId) redirect("/entrar?next=/empresa");
+  const mine = await myCompany(db(), userId);
+  if (!mine) redirect("/empresa/cadastro");
+  const { company } = mine;
+  const { erro } = await searchParams;
+
+  const myJobs = await db().select().from(jobs).where(eq(jobs.companyId, company.id)).orderBy(desc(jobs.createdAt));
+  const apps = await db()
+    .select({ id: applications.id, stage: applications.stage, jobTitle: jobs.title, name: users.name })
+    .from(applications)
+    .innerJoin(jobs, eq(jobs.id, applications.jobId))
+    .innerJoin(users, eq(users.id, applications.candidateId))
+    .where(eq(jobs.companyId, company.id));
+
+  async function novaVaga(form: FormData) {
+    "use server";
+    const title = String(form.get("title") ?? "").trim();
+    if (!title) return;
+    await db().insert(jobs).values({
+      companyId: company.id,
+      title,
+      description: String(form.get("description") ?? ""),
+      workModel: String(form.get("workModel") ?? "hybrid"),
+      exclusive: form.get("exclusive") === "on",
+    });
+    revalidatePath("/empresa");
+  }
+  async function publicar(form: FormData) {
+    "use server";
+    const r = await publishJob(db(), String(form.get("id")));
+    revalidatePath("/empresa");
+    if (!r.ok) redirect(`/empresa?erro=${encodeURIComponent(PUB_ERR[r.reason])}`);
+  }
+  async function mover(form: FormData) {
+    "use server";
+    const stage = String(form.get("stage")) as "new" | "review" | "interview" | "offer" | "hired" | "rejected";
+    if (stage === "rejected") {
+      const r = await moveApplication(db(), String(form.get("id")), stage, {
+        reason: String(form.get("reason") ?? ""),
+        message: String(form.get("message") ?? ""),
+      });
+      if (r === "reason_required") redirect(`/empresa?erro=${encodeURIComponent("Recusa precisa de motivo e mensagem pro candidato.")}`);
+    } else {
+      await moveApplication(db(), String(form.get("id")), stage);
+    }
+    revalidatePath("/empresa");
+  }
+
+  const f = "rounded-[10px] border border-[var(--tw-rule)] bg-white px-3 py-2";
+  return (
+    <main className="mx-auto max-w-5xl px-6 py-10 tracking-tight">
+      <h1 className="text-3xl font-medium">{company.name}</h1>
+      {company.status === "pending" && (
+        <p className="mt-3 rounded-xl bg-[#fffaeb] p-4 text-[#b54708]">Cadastro em análise, em até 1 dia útil. Você já pode montar vagas, mas só publica depois da aprovação.</p>
+      )}
+      {company.status === "rejected" && <p className="mt-3 rounded-xl bg-[#fef3f2] p-4 text-[#d92d20]">Não conseguimos aprovar esse cadastro. Fale com a gente.</p>}
+      {erro && <p role="alert" className="mt-3 rounded-xl bg-[#fef3f2] p-4 text-[#d92d20]">{erro}</p>}
+
+      <h2 className="mt-8 text-xl font-medium">Candidatos</h2>
+      <div className="mt-3 grid gap-3 md:grid-cols-5">
+        {STAGES.map(([k, label]) => (
+          <section key={k} className="rounded-xl bg-[var(--tw-wash)] p-3">
+            <div className="font-mono text-xs uppercase text-[var(--tw-mute)]">{label}</div>
+            {apps.filter((a) => a.stage === k).map((a) => (
+              <form key={a.id} action={mover} className="mt-2 rounded-lg bg-white p-3 text-sm">
+                <input type="hidden" name="id" value={a.id} />
+                <div className="font-medium">{a.name}</div>
+                <div className="text-[var(--tw-body)]">{a.jobTitle}</div>
+                <select name="stage" defaultValue={k} className={`${f} mt-2 w-full`}>
+                  {STAGES.map(([s, l]) => <option key={s} value={s}>{l}</option>)}
+                  <option value="rejected">Recusar</option>
+                </select>
+                <input name="reason" placeholder="Motivo (se recusar)" className={`${f} mt-2 w-full`} />
+                <input name="message" placeholder="Mensagem (se recusar)" className={`${f} mt-2 w-full`} />
+                <button className="mt-2 h-9 w-full rounded-[10px] bg-[var(--tw-dk)] text-white">Mover</button>
+              </form>
+            ))}
+          </section>
+        ))}
+      </div>
+
+      <h2 className="mt-10 text-xl font-medium">Vagas</h2>
+      <ul className="mt-3 space-y-2">
+        {myJobs.map((j) => (
+          <li key={j.id} className="flex items-center justify-between rounded-xl bg-white p-4">
+            <span>{j.title} <span className="text-sm text-[var(--tw-mute)]">· {j.status === "open" ? "aberta" : "rascunho"}</span></span>
+            {j.status !== "open" && (
+              <form action={publicar}><input type="hidden" name="id" value={j.id} /><button className="h-9 rounded-[10px] bg-[var(--tw-or)] px-4 text-white">Publicar</button></form>
+            )}
+          </li>
+        ))}
+      </ul>
+      <form action={novaVaga} className="mt-4 grid gap-3 rounded-xl bg-[var(--tw-wash)] p-4">
+        <input name="title" required placeholder="Título da vaga" className={f} />
+        <textarea name="description" rows={3} placeholder="Descrição" className={f} />
+        <div className="flex flex-wrap items-center gap-3">
+          <select name="workModel" className={f}><option value="remote">Remoto</option><option value="hybrid">Híbrido</option><option value="onsite">Presencial</option></select>
+          <label className="text-sm"><input type="checkbox" name="exclusive" /> Vaga exclusiva</label>
+          <button className="h-10 rounded-[10px] bg-[var(--tw-dk)] px-5 text-white">Criar vaga</button>
+        </div>
+      </form>
+    </main>
+  );
+}
+
+export default function Empresa(props: { searchParams: Promise<{ erro?: string }> }) {
+  return (
+    <Suspense fallback={null}>
+      <Inner {...props} />
+    </Suspense>
+  );
+}
