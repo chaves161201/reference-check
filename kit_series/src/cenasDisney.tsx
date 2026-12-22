@@ -54,7 +54,7 @@ export const SilhuetaBicho: React.FC<{x: number; y: number; s?: number; cor?: st
 );
 
 // Rabisco de um coelho simples numa folha (sem nome, só o traço).
-const RabiscoCoelho: React.FC<{x?: number; y?: number; s?: number}> = ({x = 0, y = 0, s = 1}) => (
+export const RabiscoCoelho: React.FC<{x?: number; y?: number; s?: number}> = ({x = 0, y = 0, s = 1}) => (
 	<g transform={`translate(${x} ${y}) scale(${s})`}>
 		<ellipse cx={-14} cy={-50} rx={10} ry={34} fill="#fff" stroke={N} strokeWidth={4} />
 		<ellipse cx={14} cy={-50} rx={10} ry={34} fill="#fff" stroke={N} strokeWidth={4} />
@@ -86,7 +86,7 @@ export const CenaOdioV2: React.FC<{hook?: boolean}> = ({hook = true}) => (
 const CenaOdioHook: React.FC = () => <CenaOdioV2 hook />;
 
 // 2. Em 1928, um criador de 26 anos trabalhava sozinho numa garagem modesta.
-const CenaGaragem: React.FC = () => (
+export const CenaGaragem: React.FC = () => (
 	<Cena fundo="#D9C7A5">
 		<Svg>
 			<rect width={W} height={H} fill="#D9C7A5" />
@@ -190,7 +190,7 @@ const CenaTraido: React.FC = () => (
 );
 
 // 7. Na longa viagem de trem de volta para casa, pensou em um novo personagem.
-const CenaTremV2: React.FC = () => (
+export const CenaTremV2: React.FC = () => (
 	<Cena fundo="#CFE8F7">
 		<Svg>
 			<rect width={W} height={H} fill="#CFE8F7" />
@@ -261,7 +261,7 @@ const CenaRepugnante: React.FC = () => (
 );
 
 // 10. Ele decidiu desenhar um ratinho íntegro, divertido e confiável, o oposto da fama do bicho.
-const CenaDesenhaRatinho: React.FC = () => (
+export const CenaDesenhaRatinho: React.FC = () => (
 	<Cena fundo="#FFE9C7">
 		<Svg>
 			<rect width={W} height={H} fill="#FFE9C7" />
