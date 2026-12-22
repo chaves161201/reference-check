@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { desc, eq } from "drizzle-orm";
@@ -8,6 +9,7 @@ import { applications, jobs, users } from "@/db/schema";
 import { myCompany } from "@/companies/access";
 import { moveApplication } from "@/jobs/funnel";
 import { publishJob } from "@/jobs/jobs";
+import { offerInterview, sendProposal } from "@/jobs/interview";
 
 export const metadata = { title: "Painel da empresa | Trust Work" };
 
@@ -65,6 +67,23 @@ async function Inner({ searchParams }: { searchParams: Promise<{ erro?: string }
     revalidatePath("/empresa");
   }
 
+  async function horarios(form: FormData) {
+    "use server";
+    const slots = ["h1", "h2", "h3", "h4", "h5"]
+      .map((k) => String(form.get(k) ?? ""))
+      .filter(Boolean)
+      .map((v) => new Date(v));
+    const r = await offerInterview(db(), String(form.get("id")), slots, String(form.get("msg") ?? ""));
+    revalidatePath("/empresa");
+    if (!r.ok) redirect(`/empresa?erro=${encodeURIComponent({ no_slots: "Informe pelo menos um horário.", too_many_slots: "No máximo 5 horários.", past_slot: "Os horários precisam ser no futuro.", not_found: "Candidatura não encontrada." }[r.reason])}`);
+  }
+  async function proposta(form: FormData) {
+    "use server";
+    const r = await sendProposal(db(), String(form.get("id")), String(form.get("msg") ?? ""));
+    revalidatePath("/empresa");
+    if (r === "message_required") redirect(`/empresa?erro=${encodeURIComponent("Escreva a mensagem da proposta.")}`);
+  }
+
   const f = "rounded-[10px] border border-[var(--tw-rule)] bg-white px-3 py-2";
   return (
     <main className="mx-auto max-w-5xl px-6 py-10 tracking-tight">
@@ -75,7 +94,7 @@ async function Inner({ searchParams }: { searchParams: Promise<{ erro?: string }
       {company.status === "rejected" && <p className="mt-3 rounded-xl bg-[#fef3f2] p-4 text-[#d92d20]">Não conseguimos aprovar esse cadastro. Fale com a gente.</p>}
       {erro && <p role="alert" className="mt-3 rounded-xl bg-[#fef3f2] p-4 text-[#d92d20]">{erro}</p>}
 
-      <h2 className="mt-8 text-xl font-medium">Candidatos</h2>
+      <div className="mt-8 flex items-center justify-between"><h2 className="text-xl font-medium">Candidatos</h2><Link href="/empresa/candidatos" className="text-[var(--tw-or)]">Buscar candidatos</Link></div>
       <div className="mt-3 grid gap-3 md:grid-cols-5">
         {STAGES.map(([k, label]) => (
           <section key={k} className="rounded-xl bg-[var(--tw-wash)] p-3">
@@ -93,7 +112,28 @@ async function Inner({ searchParams }: { searchParams: Promise<{ erro?: string }
                 <input name="message" placeholder="Mensagem (se recusar)" className={`${f} mt-2 w-full`} />
                 <button className="mt-2 h-9 w-full rounded-[10px] bg-[var(--tw-dk)] text-white">Mover</button>
               </form>
-            ))}
+              ))}
+              {apps.filter((a) => a.stage === k && (k === "review" || k === "interview")).map((a) => (
+                <details key={`h${a.id}`} className="mt-2 rounded-lg bg-white p-3 text-sm">
+                  <summary className="cursor-pointer">{k === "review" ? "Oferecer horários" : "Mais horários"} · {a.name}</summary>
+                  <form action={horarios} className="mt-2 space-y-2">
+                    <input type="hidden" name="id" value={a.id} />
+                    {["h1", "h2", "h3", "h4", "h5"].map((h) => <input key={h} type="datetime-local" name={h} className={`${f} w-full`} />)}
+                    <input name="msg" placeholder="Mensagem (opcional)" className={`${f} w-full`} />
+                    <button className="h-9 w-full rounded-[10px] bg-[var(--tw-or)] text-white">Enviar horários</button>
+                  </form>
+                </details>
+              ))}
+              {k === "interview" && apps.filter((a) => a.stage === k).map((a) => (
+                <details key={`p${a.id}`} className="mt-2 rounded-lg bg-white p-3 text-sm">
+                  <summary className="cursor-pointer">Enviar proposta · {a.name}</summary>
+                  <form action={proposta} className="mt-2 space-y-2">
+                    <input type="hidden" name="id" value={a.id} />
+                    <textarea name="msg" rows={3} className={`${f} w-full`} />
+                    <button className="h-9 w-full rounded-[10px] bg-[var(--tw-or)] text-white">Enviar proposta</button>
+                  </form>
+                </details>
+              ))}
           </section>
         ))}
       </div>
