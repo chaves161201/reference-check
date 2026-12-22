@@ -1,0 +1,115 @@
+import Link from "next/link";
+import type { ProfileData } from "@/profile/queries";
+
+const TABS = [
+  ["resumo", "Resumo"],
+  ["indicacoes", "Indicações"],
+  ["status", "Status"],
+] as const;
+
+const STATUS_LABEL = {
+  closed: "Fechado a propostas",
+  open: "Aberto a propostas",
+  looking: "Procurando ativamente",
+} as const;
+
+const mono = "font-mono text-[12px] uppercase tracking-[.04em] text-[var(--tw-mute)]";
+
+export function PerfilView({
+  data,
+  tab,
+  statusAction,
+}: {
+  data: ProfileData;
+  tab: string;
+  statusAction?: (formData: FormData) => Promise<void>;
+}) {
+  const t = TABS.some(([k]) => k === tab) ? tab : "resumo";
+  const initials = data.name.split(" ").map((s) => s[0]).slice(0, 2).join("").toUpperCase();
+  return (
+    <div className="min-h-screen bg-[var(--tw-wash)] text-[var(--tw-ink)] tracking-tight">
+      <header className="flex h-16 items-center gap-4 bg-white px-6 shadow-[0_1px_0_rgba(66,87,138,.15)]">
+        <Link href="/" aria-label="Trust Work" className="grid h-9 w-9 place-items-center rounded-[9px] bg-[var(--tw-or)] text-xl font-semibold text-white">T</Link>
+        <div className="flex-1" />
+        <span className="grid h-9 w-9 place-items-center rounded-full bg-[var(--tw-dk)] text-sm text-white">{initials}</span>
+      </header>
+      <main className="mx-auto max-w-3xl px-6 py-8">
+        <section className="flex items-center gap-5 rounded-xl bg-white p-6">
+          <div className="grid h-16 w-16 place-items-center rounded-full bg-[var(--tw-wash)] text-xl">{initials}</div>
+          <div className="min-w-0 flex-1">
+            <h1 className="text-2xl font-medium">{data.name}</h1>
+            <p className="text-[var(--tw-body)]">{data.headline ?? "Sincronize com o LinkedIn pra importar seu cargo"}</p>
+          </div>
+          {data.strength !== null && (
+            <div className="text-right">
+              <div className={mono}>Força</div>
+              <div className="text-3xl font-medium text-[var(--tw-or)]">{data.strength}</div>
+            </div>
+          )}
+        </section>
+        <nav className="my-4 flex gap-1" aria-label="Seções do perfil">
+          {TABS.map(([k, label]) => (
+            <Link key={k} href={`/perfil?aba=${k}`} className={`h-10 rounded-[10px] px-4 text-[15px] leading-10 ${t === k ? "bg-white font-medium" : "text-[var(--tw-body)]"}`}>
+              {label}
+            </Link>
+          ))}
+        </nav>
+
+        {t === "resumo" && (
+          <section className="rounded-xl bg-white p-6">
+            <div className={mono}>Experiência</div>
+            {data.experiences.length === 0 ? (
+              <p className="mt-3 text-[var(--tw-body)]">Nenhuma experiência importada ainda.</p>
+            ) : (
+              <ul className="mt-3 divide-y divide-[var(--tw-rule)]">
+                {data.experiences.map((e, i) => (
+                  <li key={i} className="flex justify-between gap-4 py-3">
+                    <div>
+                      <div className="font-medium">{e.title}</div>
+                      <div className="text-sm text-[var(--tw-body)]">{e.company}</div>
+                    </div>
+                    <div className="text-sm text-[var(--tw-mute)]">{e.start ?? ""} {e.start ? "a" : ""} {e.end ?? "hoje"}</div>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        )}
+
+        {t === "indicacoes" && (
+          <section className="space-y-3">
+            {data.received.length === 0 && (
+              <p className="rounded-xl bg-white p-6 text-[var(--tw-body)]">Você ainda não recebeu indicações. Peça pra quem já trabalhou com você.</p>
+            )}
+            {data.received.map((r) => (
+              <article key={r.id} className="rounded-xl bg-white p-6">
+                <div className="flex justify-between">
+                  <div className="font-medium">{r.from}</div>
+                  {r.score !== null && <span className="rounded-full bg-[#fff1ec] px-3 py-1 text-[13px] text-[#c4290a]">Score {r.score}</span>}
+                </div>
+                <div className={`${mono} mt-1`}>{r.relation}</div>
+                <p className="mt-3 font-[family-name:var(--font-serif,Georgia)] text-lg leading-snug">&ldquo;{r.body}&rdquo;</p>
+              </article>
+            ))}
+          </section>
+        )}
+
+        {t === "status" && (
+          <section className="rounded-xl bg-white p-6">
+            <div className={mono}>Seu status</div>
+            <p className="mt-2 text-lg font-medium">{STATUS_LABEL[data.status]}</p>
+            {statusAction && (
+              <form action={statusAction} className="mt-4 flex flex-wrap items-center gap-3">
+                <select name="status" defaultValue={data.status} className="h-12 rounded-[10px] border border-[var(--tw-rule)] bg-white px-3">
+                  {Object.entries(STATUS_LABEL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+                </select>
+                <button className="h-12 rounded-[10px] bg-[var(--tw-or)] px-6 text-white hover:bg-[var(--tw-or2)]">Salvar</button>
+              </form>
+            )}
+            <p className="mt-4 text-sm text-[var(--tw-mute)]">Seu empregador atual nunca vê que você está aberto.</p>
+          </section>
+        )}
+      </main>
+    </div>
+  );
+}

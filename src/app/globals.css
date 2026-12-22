@@ -11,3 +11,15 @@ body {
   background: var(--color-background);
   color: var(--color-foreground);
 }
+
+/* Identidade Trust Work (igual ao protótipo vigente) */
+:root {
+  --tw-wash: #f3f3f7;
+  --tw-ink: #15191e;
+  --tw-body: #60646c;
+  --tw-mute: #8b8d98;
+  --tw-rule: #e3e6ed;
+  --tw-or: #ff3d00;
+  --tw-or2: #ff6b18;
+  --tw-dk: #000710;
+}
