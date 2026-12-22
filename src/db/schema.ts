@@ -1,0 +1,206 @@
+import {
+  boolean,
+  integer,
+  pgEnum,
+  pgTable,
+  text,
+  timestamp,
+  uniqueIndex,
+  uuid,
+  index,
+  jsonb,
+} from "drizzle-orm/pg-core";
+
+const id = () => uuid("id").primaryKey().defaultRandom();
+const createdAt = () =>
+  timestamp("created_at", { withTimezone: true }).notNull().defaultNow();
+
+export const candidateStatus = pgEnum("candidate_status", [
+  "closed",
+  "open",
+  "looking",
+]);
+export const companyStatus = pgEnum("company_status", [
+  "pending",
+  "approved",
+  "rejected",
+]);
+export const referralStatus = pgEnum("referral_status", [
+  "pending_acceptance",
+  "accepted",
+  "declined",
+  "expired",
+  "blocked",
+]);
+export const requestStatus = pgEnum("request_status", [
+  "sent",
+  "answered",
+  "declined",
+]);
+export const blockOrigin = pgEnum("block_origin", ["auto", "manual"]);
+
+/** Usuário. Entra pelo LinkedIn (candidato) ou por e-mail profissional (empresa). */
+export const users = pgTable(
+  "users",
+  {
+    id: id(),
+    email: text("email"),
+    name: text("name").notNull(),
+    photoUrl: text("photo_url"),
+    linkedinUrl: text("linkedin_url"),
+    linkedinUrn: text("linkedin_urn"),
+    consentAt: timestamp("consent_at", { withTimezone: true }),
+    consentVersion: text("consent_version"),
+    createdAt: createdAt(),
+  },
+  (t) => [
+    uniqueIndex("users_email_uq").on(t.email),
+    uniqueIndex("users_linkedin_url_uq").on(t.linkedinUrl),
+  ],
+);
+
+/** Perfil de candidato, um por usuário. visibility guarda "empresas veem" por campo. */
+export const candidateProfiles = pgTable("candidate_profiles", {
+  userId: uuid("user_id")
+    .primaryKey()
+    .references(() => users.id, { onDelete: "cascade" }),
+  headline: text("headline"),
+  status: candidateStatus("status").notNull().default("closed"),
+  statusText: text("status_text"),
+  interestRoles: text("interest_roles").array().notNull().default([]),
+  workModels: text("work_models").array().notNull().default([]),
+  countries: text("countries").array().notNull().default([]),
+  salaryExpectation: integer("salary_expectation"),
+  visibility: jsonb("visibility").notNull().default({}),
+  syncedAt: timestamp("synced_at", { withTimezone: true }),
+});
+
+/** Experiência importada. endDate nulo = trabalho atual (base da RN-001). */
+export const experiences = pgTable(
+  "experiences",
+  {
+    id: id(),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    companyUrn: text("company_urn"),
+    companyName: text("company_name").notNull(),
+    title: text("title").notNull(),
+    startDate: text("start_date"),
+    endDate: text("end_date"),
+  },
+  (t) => [index("experiences_user_idx").on(t.userId)],
+);
+
+export const companies = pgTable(
+  "companies",
+  {
+    id: id(),
+    name: text("name").notNull(),
+    slug: text("slug").notNull(),
+    linkedinUrl: text("linkedin_url"),
+    linkedinUrn: text("linkedin_urn"),
+    website: text("website"),
+    emailDomain: text("email_domain"),
+    cnpj: text("cnpj"),
+    legalName: text("legal_name"),
+    receitaStatus: text("receita_status"),
+    status: companyStatus("status").notNull().default("pending"),
+    about: text("about"),
+    logoUrl: text("logo_url"),
+    plan: text("plan").notNull().default("free"),
+    createdAt: createdAt(),
+  },
+  (t) => [uniqueIndex("companies_slug_uq").on(t.slug)],
+);
+
+export const companyMembers = pgTable(
+  "company_members",
+  {
+    id: id(),
+    companyId: uuid("company_id")
+      .notNull()
+      .references(() => companies.id, { onDelete: "cascade" }),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    role: text("role").notNull().default("recruiter"),
+    permissions: text("permissions").array().notNull().default([]),
+    jobIds: uuid("job_ids").array().notNull().default([]),
+  },
+  (t) => [uniqueIndex("company_members_uq").on(t.companyId, t.userId)],
+);
+
+/** Indicação é sempre do perfil da pessoa, nunca de uma vaga. */
+export const referrals = pgTable(
+  "referrals",
+  {
+    id: id(),
+    referrerId: uuid("referrer_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    refereeId: uuid("referee_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    relation: text("relation").notNull(),
+    togetherMonths: integer("together_months"),
+    body: text("body").notNull(),
+    status: referralStatus("status").notNull().default("pending_acceptance"),
+    credibilityScore: integer("credibility_score"),
+    textScore: integer("text_score"),
+    score: integer("score"),
+    rubricVersion: text("rubric_version"),
+    expiresAt: timestamp("expires_at", { withTimezone: true }),
+    resends: integer("resends").notNull().default(0),
+    createdAt: createdAt(),
+  },
+  (t) => [
+    uniqueIndex("referrals_pair_uq").on(t.referrerId, t.refereeId),
+    index("referrals_referee_idx").on(t.refereeId),
+  ],
+);
+
+export const referralRequests = pgTable("referral_requests", {
+  id: id(),
+  requesterId: uuid("requester_id")
+    .notNull()
+    .references(() => users.id, { onDelete: "cascade" }),
+  targetId: uuid("target_id")
+    .notNull()
+    .references(() => users.id, { onDelete: "cascade" }),
+  message: text("message"),
+  status: requestStatus("status").notNull().default("sent"),
+  createdAt: createdAt(),
+});
+
+export const blockedCompanies = pgTable(
+  "blocked_companies",
+  {
+    id: id(),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    companyId: uuid("company_id")
+      .notNull()
+      .references(() => companies.id, { onDelete: "cascade" }),
+    origin: blockOrigin("origin").notNull().default("manual"),
+  },
+  (t) => [uniqueIndex("blocked_companies_uq").on(t.userId, t.companyId)],
+);
+
+export const notifications = pgTable(
+  "notifications",
+  {
+    id: id(),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    type: text("type").notNull(),
+    title: text("title").notNull(),
+    subtitle: text("subtitle"),
+    href: text("href"),
+    read: boolean("read").notNull().default(false),
+    createdAt: createdAt(),
+  },
+  (t) => [index("notifications_user_idx").on(t.userId)],
+);
