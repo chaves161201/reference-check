@@ -279,3 +279,46 @@ export const applicationReferrals = pgTable(
   },
   (t) => [uniqueIndex("application_referrals_uq").on(t.applicationId, t.referralId)],
 );
+
+/** Empresa oferece até 5 horários, o candidato escolhe. Nunca trava horário por ele. */
+export const interviewOffers = pgTable("interview_offers", {
+  id: id(),
+  applicationId: uuid("application_id")
+    .notNull()
+    .references(() => applications.id, { onDelete: "cascade" }),
+  slots: timestamp("slots", { withTimezone: true }).array().notNull(),
+  chosen: timestamp("chosen", { withTimezone: true }),
+  message: text("message"),
+  createdAt: createdAt(),
+});
+
+export const proposals = pgTable("proposals", {
+  id: id(),
+  applicationId: uuid("application_id")
+    .notNull()
+    .references(() => applications.id, { onDelete: "cascade" }),
+  message: text("message").notNull(),
+  status: text("status").notNull().default("sent"),
+  createdAt: createdAt(),
+});
+
+export const talentLists = pgTable("talent_lists", {
+  id: id(),
+  companyId: uuid("company_id")
+    .notNull()
+    .references(() => companies.id, { onDelete: "cascade" }),
+  name: text("name").notNull(),
+});
+
+export const talentItems = pgTable(
+  "talent_items",
+  {
+    listId: uuid("list_id")
+      .notNull()
+      .references(() => talentLists.id, { onDelete: "cascade" }),
+    candidateId: uuid("candidate_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+  },
+  (t) => [uniqueIndex("talent_items_uq").on(t.listId, t.candidateId)],
+);
