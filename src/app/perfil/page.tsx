@@ -6,6 +6,7 @@ import { auth } from "@/auth";
 import { db } from "@/db";
 import { candidateProfiles } from "@/db/schema";
 import { PerfilView } from "@/components/perfil/perfil-view";
+import { chooseSlot } from "@/jobs/interview";
 import { respondToReferral } from "@/referrals/respond";
 import { getProfileData } from "@/profile/queries";
 
@@ -36,7 +37,13 @@ async function Inner({ searchParams }: { searchParams: Promise<{ aba?: string }>
     revalidatePath("/perfil");
   }
 
-  return <PerfilView data={data} tab={aba ?? "resumo"} statusAction={saveStatus} respondAction={respond} />;
+  async function choose(form: FormData) {
+    "use server";
+    await chooseSlot(db(), userId!, String(form.get("offer")), new Date(String(form.get("slot"))));
+    revalidatePath("/perfil");
+  }
+
+  return <PerfilView data={data} tab={aba ?? "resumo"} statusAction={saveStatus} respondAction={respond} chooseAction={choose} />;
 }
 
 export default function Perfil(props: { searchParams: Promise<{ aba?: string }> }) {

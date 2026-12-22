@@ -1,9 +1,12 @@
 import Link from "next/link";
+import { Bell } from "@/components/bell";
 import type { ProfileData } from "@/profile/queries";
 
 const TABS = [
   ["resumo", "Resumo"],
   ["indicacoes", "Indicações"],
+  ["pedidos", "Pedidos"],
+  ["candidaturas", "Candidaturas"],
   ["status", "Status"],
 ] as const;
 
@@ -13,6 +16,8 @@ const STATUS_LABEL = {
   looking: "Procurando ativamente",
 } as const;
 
+const STAGE_LABEL: Record<string, string> = { new: "Recebida", review: "Em análise", interview: "Entrevista", offer: "Proposta", hired: "Contratado", rejected: "Encerrada" };
+
 const mono = "font-mono text-[12px] uppercase tracking-[.04em] text-[var(--tw-mute)]";
 
 export function PerfilView({
@@ -20,11 +25,15 @@ export function PerfilView({
   tab,
   statusAction,
   respondAction,
+  chooseAction,
+  bell = true,
 }: {
   data: ProfileData;
   tab: string;
   statusAction?: (formData: FormData) => Promise<void>;
   respondAction?: (formData: FormData) => Promise<void>;
+  chooseAction?: (formData: FormData) => Promise<void>;
+  bell?: boolean;
 }) {
   const t = TABS.some(([k]) => k === tab) ? tab : "resumo";
   const initials = data.name.split(" ").map((s) => s[0]).slice(0, 2).join("").toUpperCase();
@@ -33,6 +42,7 @@ export function PerfilView({
       <header className="flex h-16 items-center gap-4 bg-white px-6 shadow-[0_1px_0_rgba(66,87,138,.15)]">
         <Link href="/" aria-label="Trust Work" className="grid h-9 w-9 place-items-center rounded-[9px] bg-[var(--tw-or)] text-xl font-semibold text-white">T</Link>
         <div className="flex-1" />
+        {bell && <Bell />}
         <span className="grid h-9 w-9 place-items-center rounded-full bg-[var(--tw-dk)] text-sm text-white">{initials}</span>
       </header>
       <main className="mx-auto max-w-3xl px-6 py-8">
@@ -100,6 +110,54 @@ export function PerfilView({
                 )}
                 {r.status === "declined" && <p className="mt-3 text-sm text-[var(--tw-mute)]">Recusada</p>}
                 {r.status === "expired" && <p className="mt-3 text-sm text-[var(--tw-mute)]">Expirou</p>}
+              </article>
+            ))}
+          </section>
+        )}
+
+        {t === "pedidos" && (
+          <section className="space-y-3">
+            <Link href="/pedir" className="inline-block h-11 rounded-[10px] bg-[var(--tw-or)] px-5 leading-[44px] text-white">Pedir indicação</Link>
+            {data.requests.length === 0 && <p className="rounded-xl bg-white p-6 text-[var(--tw-body)]">Nenhum pedido ainda.</p>}
+            {data.requests.map((r) => (
+              <article key={r.id} className="rounded-xl bg-white p-5">
+                <div className="font-medium">{r.direction === "sent" ? `Você pediu pra ${r.other}` : `${r.other} pediu uma indicação sua`}</div>
+                {r.message && <p className="mt-1 text-sm text-[var(--tw-body)]">{r.message}</p>}
+                <div className={`${mono} mt-2`}>{r.status === "sent" ? "Aguardando resposta" : r.status}</div>
+                {r.direction === "received" && r.status === "sent" && <Link href="/indicar" className="mt-3 inline-block text-[var(--tw-or)]">Indicar agora</Link>}
+              </article>
+            ))}
+          </section>
+        )}
+
+        {t === "candidaturas" && (
+          <section className="space-y-3">
+            {data.applications.length === 0 && <p className="rounded-xl bg-white p-6 text-[var(--tw-body)]">Você ainda não se candidatou. <Link className="underline" href="/vagas">Ver vagas</Link></p>}
+            {data.applications.map((a) => (
+              <article key={a.id} className="rounded-xl bg-white p-5">
+                <div className="flex justify-between gap-3">
+                  <div>
+                    <div className="font-medium">{a.job}</div>
+                    <div className="text-sm text-[var(--tw-body)]">{a.company}</div>
+                  </div>
+                  <span className={mono}>{STAGE_LABEL[a.stage] ?? a.stage}</span>
+                </div>
+                {a.offer && !a.offer.chosen && chooseAction && (
+                  <form action={chooseAction} className="mt-4">
+                    <input type="hidden" name="offer" value={a.offer.id} />
+                    <div className="mb-2 text-sm">Escolha um horário:</div>
+                    <div className="flex flex-wrap gap-2">
+                      {a.offer.slots.map((sl) => (
+                        <button key={sl.toISOString()} name="slot" value={sl.toISOString()} className="h-10 rounded-[10px] border border-[var(--tw-rule)] px-4 text-sm hover:bg-[var(--tw-wash)]">
+                          {sl.toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short", timeZone: "America/Sao_Paulo" })}
+                        </button>
+                      ))}
+                    </div>
+                  </form>
+                )}
+                {a.offer?.chosen && (
+                  <p className="mt-3 text-sm text-[#067647]">Entrevista marcada para {a.offer.chosen.toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short", timeZone: "America/Sao_Paulo" })}.</p>
+                )}
               </article>
             ))}
           </section>

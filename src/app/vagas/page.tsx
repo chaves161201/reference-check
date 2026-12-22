@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { auth } from "@/auth";
 import { db } from "@/db";
+import { Bell } from "@/components/bell";
 import { listFeed } from "@/jobs/feed";
 
 export const metadata = { title: "Vagas | Trust Work" };
@@ -25,6 +26,7 @@ async function Inner({ searchParams }: { searchParams: Promise<{ q?: string; mod
         <form action="/vagas" className="flex-1">
           <input name="q" defaultValue={sp.q} placeholder="Buscar empresas e vagas" className="h-10 w-full max-w-md rounded-[10px] bg-[var(--tw-wash)] px-4" />
         </form>
+        <Bell />
         <Link href="/perfil" className="h-10 rounded-[10px] bg-[var(--tw-or)] px-4 leading-10 text-white">Meu perfil</Link>
       </header>
       <main className="mx-auto max-w-3xl px-6 py-8">

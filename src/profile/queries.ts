@@ -1,6 +1,6 @@
 import { desc, eq } from "drizzle-orm";
 import type { NodePgDatabase } from "drizzle-orm/node-postgres";
-import { candidateProfiles, experiences, referrals, users } from "@/db/schema";
+import { applications, candidateProfiles, companies, experiences, interviewOffers, jobs, referralRequests, referrals, users } from "@/db/schema";
 import { strength } from "@/referrals/score";
 
 type Db = NodePgDatabase<Record<string, unknown>>;
@@ -16,6 +16,11 @@ export interface ProfileData {
   experiences: { company: string; title: string; start: string | null; end: string | null }[];
   received: { id: string; from: string; relation: string; body: string; status: string; score: number | null }[];
   strength: number | null;
+  applications: {
+    id: string; job: string; company: string; stage: string;
+    offer: { id: string; slots: Date[]; chosen: Date | null } | null;
+  }[];
+  requests: { id: string; direction: "sent" | "received"; other: string; status: string; message: string | null }[];
 }
 
 export async function getProfileData(database: unknown, userId: string): Promise<ProfileData | null> {
@@ -38,6 +43,28 @@ export async function getProfileData(database: unknown, userId: string): Promise
     .where(eq(referrals.refereeId, userId))
     .orderBy(desc(referrals.createdAt));
   const accepted = recv.filter((r) => r.status === "accepted" && r.score !== null).map((r) => r.score as number);
+  const apps = await db
+    .select({ id: applications.id, stage: applications.stage, job: jobs.title, company: companies.name })
+    .from(applications)
+    .innerJoin(jobs, eq(jobs.id, applications.jobId))
+    .innerJoin(companies, eq(companies.id, jobs.companyId))
+    .where(eq(applications.candidateId, userId))
+    .orderBy(desc(applications.createdAt));
+  const appsOut: ProfileData["applications"] = [];
+  for (const a of apps) {
+    const [o] = await db.select().from(interviewOffers).where(eq(interviewOffers.applicationId, a.id)).orderBy(desc(interviewOffers.createdAt)).limit(1);
+    appsOut.push({ ...a, offer: o ? { id: o.id, slots: o.slots, chosen: o.chosen } : null });
+  }
+  const sent = await db
+    .select({ id: referralRequests.id, other: users.name, status: referralRequests.status, message: referralRequests.message })
+    .from(referralRequests)
+    .innerJoin(users, eq(users.id, referralRequests.targetId))
+    .where(eq(referralRequests.requesterId, userId));
+  const got = await db
+    .select({ id: referralRequests.id, other: users.name, status: referralRequests.status, message: referralRequests.message })
+    .from(referralRequests)
+    .innerJoin(users, eq(users.id, referralRequests.requesterId))
+    .where(eq(referralRequests.targetId, userId));
   return {
     name: u.name,
     photoUrl: u.photoUrl,
@@ -49,5 +76,10 @@ export async function getProfileData(database: unknown, userId: string): Promise
     experiences: exps.map((e) => ({ company: e.companyName, title: e.title, start: e.startDate, end: e.endDate })),
     received: recv,
     strength: strength(accepted),
+    applications: appsOut,
+    requests: [
+      ...sent.map((r) => ({ ...r, direction: "sent" as const })),
+      ...got.map((r) => ({ ...r, direction: "received" as const })),
+    ],
   };
 }
