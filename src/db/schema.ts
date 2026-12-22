@@ -204,3 +204,78 @@ export const notifications = pgTable(
   },
   (t) => [index("notifications_user_idx").on(t.userId)],
 );
+
+export const jobStatus = pgEnum("job_status", ["draft", "open", "closed"]);
+export const applicationStage = pgEnum("application_stage", [
+  "new",
+  "review",
+  "interview",
+  "offer",
+  "hired",
+  "rejected",
+]);
+
+export const jobs = pgTable(
+  "jobs",
+  {
+    id: id(),
+    companyId: uuid("company_id")
+      .notNull()
+      .references(() => companies.id, { onDelete: "cascade" }),
+    title: text("title").notNull(),
+    workModel: text("work_model").notNull().default("hybrid"),
+    seniority: text("seniority"),
+    city: text("city"),
+    country: text("country").notNull().default("BR"),
+    salaryMin: integer("salary_min"),
+    salaryMax: integer("salary_max"),
+    description: text("description").notNull().default(""),
+    exclusive: boolean("exclusive").notNull().default(false),
+    status: jobStatus("status").notNull().default("draft"),
+    createdAt: createdAt(),
+  },
+  (t) => [index("jobs_company_idx").on(t.companyId)],
+);
+
+/** Pedidos extras da empresa na candidatura (GitHub, portfólio, pergunta...). */
+export const jobExtras = pgTable("job_extras", {
+  id: id(),
+  jobId: uuid("job_id")
+    .notNull()
+    .references(() => jobs.id, { onDelete: "cascade" }),
+  kind: text("kind").notNull(),
+  label: text("label").notNull(),
+  required: boolean("required").notNull().default(false),
+});
+
+export const applications = pgTable(
+  "applications",
+  {
+    id: id(),
+    jobId: uuid("job_id")
+      .notNull()
+      .references(() => jobs.id, { onDelete: "cascade" }),
+    candidateId: uuid("candidate_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    coverText: text("cover_text"),
+    extraAnswers: jsonb("extra_answers").notNull().default({}),
+    stage: applicationStage("stage").notNull().default("new"),
+    createdAt: createdAt(),
+  },
+  (t) => [uniqueIndex("applications_uq").on(t.jobId, t.candidateId)],
+);
+
+/** De 1 a 3 indicações do perfil levadas em destaque na candidatura. */
+export const applicationReferrals = pgTable(
+  "application_referrals",
+  {
+    applicationId: uuid("application_id")
+      .notNull()
+      .references(() => applications.id, { onDelete: "cascade" }),
+    referralId: uuid("referral_id")
+      .notNull()
+      .references(() => referrals.id, { onDelete: "cascade" }),
+  },
+  (t) => [uniqueIndex("application_referrals_uq").on(t.applicationId, t.referralId)],
+);
