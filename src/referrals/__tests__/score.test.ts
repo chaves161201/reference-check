@@ -33,3 +33,12 @@ describe("score da indicação", () => {
     expect(parseScore('{"score": 250}')).toBeNull();
   });
 });
+
+import { relationFromMonths } from "../apply-score";
+describe("relação v0", () => {
+  it("cresce com o tempo juntos e tem teto", () => {
+    expect(relationFromMonths(0)).toBe(50);
+    expect(relationFromMonths(36)).toBe(95);
+    expect(relationFromMonths(100)).toBe(95);
+  });
+});

@@ -8,6 +8,7 @@ import {
   users,
 } from "@/db/schema";
 import type { CandidateProfile } from "@/lib/linkedin-types";
+import { normalizeLinkedInUrl } from "./normalize";
 
 type Db = NodePgDatabase<Record<string, unknown>>;
 export type ProfileFetcher = (linkedinUrl: string) => Promise<CandidateProfile>;
@@ -32,7 +33,10 @@ export async function syncProfile(
   const db = database as Db;
   const p = await fetchProfile(linkedinUrl);
 
-  await db.update(users).set({ linkedinUrl }).where(eq(users.id, userId));
+  await db
+    .update(users)
+    .set({ linkedinUrl: normalizeLinkedInUrl(linkedinUrl) })
+    .where(eq(users.id, userId));
   await db.delete(experiences).where(eq(experiences.userId, userId));
   if (p.experience.length) {
     await db.insert(experiences).values(

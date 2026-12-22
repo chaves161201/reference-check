@@ -96,7 +96,11 @@ describe("aceite da indicação", () => {
 
   it("aceita, avisa quem indicou e não aceita duas vezes", async () => {
     const { a, b, r } = await pair();
-    expect(await respondToReferral(db, b.id, r.id, true)).toBe("ok");
+    expect(await respondToReferral(db, b.id, r.id, true, async () => 80)).toBe("ok");
+    const [scored] = await db.select().from(schema.referrals).where(eq(schema.referrals.id, r.id));
+    expect(scored.textScore).toBe(80);
+    expect(scored.score).toBe(Math.round(scored.credibilityScore! * 0.7 + 80 * 0.3));
+    expect(scored.rubricVersion).not.toBeNull();
     const n = await db.select().from(schema.notifications);
     expect(n.some((x) => x.userId === a.id && x.type === "referral_accepted")).toBe(true);
     expect(await respondToReferral(db, b.id, r.id, false)).toBe("already_answered");

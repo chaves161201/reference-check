@@ -19,10 +19,12 @@ export function PerfilView({
   data,
   tab,
   statusAction,
+  respondAction,
 }: {
   data: ProfileData;
   tab: string;
   statusAction?: (formData: FormData) => Promise<void>;
+  respondAction?: (formData: FormData) => Promise<void>;
 }) {
   const t = TABS.some(([k]) => k === tab) ? tab : "resumo";
   const initials = data.name.split(" ").map((s) => s[0]).slice(0, 2).join("").toUpperCase();
@@ -89,6 +91,15 @@ export function PerfilView({
                 </div>
                 <div className={`${mono} mt-1`}>{r.relation}</div>
                 <p className="mt-3 font-[family-name:var(--font-serif,Georgia)] text-lg leading-snug">&ldquo;{r.body}&rdquo;</p>
+                {r.status === "pending_acceptance" && respondAction && (
+                  <form action={respondAction} className="mt-4 flex gap-3">
+                    <input type="hidden" name="id" value={r.id} />
+                    <button name="accept" value="1" className="h-11 rounded-[10px] bg-[var(--tw-or)] px-5 text-white hover:bg-[var(--tw-or2)]">Aceitar</button>
+                    <button name="accept" value="0" className="h-11 rounded-[10px] border border-[var(--tw-rule)] bg-white px-5">Recusar</button>
+                  </form>
+                )}
+                {r.status === "declined" && <p className="mt-3 text-sm text-[var(--tw-mute)]">Recusada</p>}
+                {r.status === "expired" && <p className="mt-3 text-sm text-[var(--tw-mute)]">Expirou</p>}
               </article>
             ))}
           </section>

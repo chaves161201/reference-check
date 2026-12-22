@@ -1,8 +1,14 @@
+import { Suspense } from "react";
 import { signIn } from "@/auth";
+
+function safeNext(n?: string) {
+  return n && n.startsWith("/") && !n.startsWith("//") ? n : "/perfil";
+}
 
 export const metadata = { title: "Entrar | Trust Work" };
 
-export default function Entrar() {
+async function Inner({ searchParams }: { searchParams: Promise<{ next?: string }> }) {
+  const next = safeNext((await searchParams).next);
   return (
     <main className="mx-auto flex min-h-screen max-w-sm flex-col justify-center gap-4 px-6">
       <h1 className="text-3xl font-medium tracking-tight">Entrar</h1>
@@ -13,7 +19,7 @@ export default function Entrar() {
       <form
         action={async () => {
           "use server";
-          await signIn("linkedin", { redirectTo: "/" });
+          await signIn("linkedin", { redirectTo: next });
         }}
       >
         <button
@@ -24,5 +30,13 @@ export default function Entrar() {
         </button>
       </form>
     </main>
+  );
+}
+
+export default function Entrar(props: { searchParams: Promise<{ next?: string }> }) {
+  return (
+    <Suspense fallback={null}>
+      <Inner {...props} />
+    </Suspense>
   );
 }

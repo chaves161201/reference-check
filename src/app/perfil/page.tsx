@@ -6,6 +6,7 @@ import { auth } from "@/auth";
 import { db } from "@/db";
 import { candidateProfiles } from "@/db/schema";
 import { PerfilView } from "@/components/perfil/perfil-view";
+import { respondToReferral } from "@/referrals/respond";
 import { getProfileData } from "@/profile/queries";
 
 export const metadata = { title: "Meu perfil | Trust Work" };
@@ -29,7 +30,13 @@ async function Inner({ searchParams }: { searchParams: Promise<{ aba?: string }>
     revalidatePath("/perfil");
   }
 
-  return <PerfilView data={data} tab={aba ?? "resumo"} statusAction={saveStatus} />;
+  async function respond(form: FormData) {
+    "use server";
+    await respondToReferral(db(), userId!, String(form.get("id")), form.get("accept") === "1");
+    revalidatePath("/perfil");
+  }
+
+  return <PerfilView data={data} tab={aba ?? "resumo"} statusAction={saveStatus} respondAction={respond} />;
 }
 
 export default function Perfil(props: { searchParams: Promise<{ aba?: string }> }) {

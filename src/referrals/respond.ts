@@ -1,6 +1,8 @@
 import { and, eq } from "drizzle-orm";
 import type { NodePgDatabase } from "drizzle-orm/node-postgres";
 import { notifications, referrals, users } from "@/db/schema";
+import { applyScore } from "./apply-score";
+import { gradeWithClaude, type TextGrader } from "./grade-text";
 
 type Db = NodePgDatabase<Record<string, unknown>>;
 
@@ -10,6 +12,7 @@ export async function respondToReferral(
   refereeId: string,
   referralId: string,
   accept: boolean,
+  grade: TextGrader = gradeWithClaude,
 ): Promise<"ok" | "not_found" | "expired" | "already_answered"> {
   const db = database as Db;
   const [r] = await db
@@ -27,6 +30,7 @@ export async function respondToReferral(
     .update(referrals)
     .set({ status: accept ? "accepted" : "declined" })
     .where(eq(referrals.id, r.id));
+  if (accept) await applyScore(db, r.id, grade);
   const [referee] = await db.select().from(users).where(eq(users.id, refereeId));
   await db.insert(notifications).values({
     userId: r.referrerId,
