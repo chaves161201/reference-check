@@ -1,0 +1,72 @@
+import { Suspense } from "react";
+import { redirect } from "next/navigation";
+import { auth } from "@/auth";
+import { db } from "@/db";
+import { hdwProfileToCandidateProfile } from "@/lib/discovery";
+import { fetchProfile } from "@/lib/hdw-client";
+import { validateLinkedInUrl } from "@/lib/validation";
+import { findOrCreateReferee } from "@/referrals/referee";
+import { createRequest } from "@/referrals/request";
+
+export const metadata = { title: "Pedir indicação | Trust Work" };
+
+const ERR = {
+  self: "Você não pode pedir pra si mesmo.",
+  duplicate: "Você já tem um pedido aberto pra essa pessoa.",
+  current_coworker: "Essa pessoa trabalha hoje na mesma empresa que você, então não pode te indicar. Peça pra alguém de fora.",
+  ambiguous_company: "Não conseguimos confirmar onde vocês trabalham hoje. Sincronize seu perfil e tente de novo.",
+  not_found: "Não encontramos essa pessoa.",
+} as const;
+
+async function Inner({ searchParams }: { searchParams: Promise<{ erro?: string; ok?: string }> }) {
+  const session = await auth();
+  const userId = (session?.user as { id?: string } | undefined)?.id;
+  if (!userId) redirect("/entrar?next=/pedir");
+  const { erro, ok } = await searchParams;
+
+  async function pedir(form: FormData) {
+    "use server";
+    const url = String(form.get("url") ?? "");
+    const v = validateLinkedInUrl(url);
+    if (!v.valid) redirect(`/pedir?erro=${encodeURIComponent(v.error ?? "Link inválido.")}`);
+    let target: string;
+    try {
+      const person = await findOrCreateReferee(db(), url, async (u) =>
+        hdwProfileToCandidateProfile(await fetchProfile(u)),
+      );
+      const r = await createRequest(db(), userId!, person.id, String(form.get("message") ?? ""));
+      target = r.ok ? `/pedir?ok=${encodeURIComponent(person.name)}` : `/pedir?erro=${encodeURIComponent(ERR[r.reason])}`;
+    } catch {
+      target = `/pedir?erro=${encodeURIComponent("Não conseguimos ler esse perfil agora. Tente de novo em instantes.")}`;
+    }
+    redirect(target);
+  }
+
+  return (
+    <main className="mx-auto max-w-xl px-6 py-12 tracking-tight">
+      <h1 className="text-4xl font-medium">Peça uma indicação</h1>
+      <p className="mt-2 text-[var(--tw-body)]">Escolha quem pode falar do seu trabalho. A pessoa decide se indica você, e ela tem 7 dias pra responder.</p>
+      {ok && <p role="status" className="mt-6 rounded-xl bg-[#ecfdf3] p-4 text-[#067647]">Pedido enviado pra {ok}.</p>}
+      {erro && <p role="alert" className="mt-6 rounded-xl bg-[#fef3f2] p-4 text-[#d92d20]">{erro}</p>}
+      <form action={pedir} className="mt-8 space-y-5">
+        <label className="block">
+          <span className="mb-1 block text-sm">Link do LinkedIn da pessoa</span>
+          <input name="url" required placeholder="linkedin.com/in/nome" className="w-full rounded-[10px] border border-[var(--tw-rule)] bg-white px-4 py-3" />
+        </label>
+        <label className="block">
+          <span className="mb-1 block text-sm">Mensagem (opcional)</span>
+          <textarea name="message" rows={4} defaultValue="Estou buscando minha próxima oportunidade e você viu meu trabalho de perto. Topa me indicar?" className="w-full rounded-[10px] border border-[var(--tw-rule)] bg-white px-4 py-3" />
+        </label>
+        <button type="submit" className="h-12 rounded-[10px] bg-[var(--tw-or)] px-6 text-white hover:bg-[var(--tw-or2)]">Enviar pedido</button>
+      </form>
+    </main>
+  );
+}
+
+export default function Pedir(props: { searchParams: Promise<{ erro?: string; ok?: string }> }) {
+  return (
+    <Suspense fallback={null}>
+      <Inner {...props} />
+    </Suspense>
+  );
+}

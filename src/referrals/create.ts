@@ -42,6 +42,20 @@ async function currentCompanies(db: Db, userId: string): Promise<Current> {
   };
 }
 
+/** RN-001: null se pode seguir, senão o motivo do bloqueio. */
+export async function coworkerBlock(
+  db: Db,
+  referrerId: string,
+  refereeId: string,
+): Promise<"current_coworker" | "ambiguous_company" | null> {
+  const a = await currentCompanies(db, referrerId);
+  const b = await currentCompanies(db, refereeId);
+  if (!a.known || !b.known) return "ambiguous_company";
+  for (const urn of a.urns) if (b.urns.has(urn)) return "current_coworker";
+  for (const n of a.names) if (b.names.has(n)) return "current_coworker";
+  return null;
+}
+
 /**
  * Cria uma indicação do perfil. RN-001: quem indica não pode trabalhar hoje
  * na mesma empresa do indicado. Vínculo atual confirmado bloqueia, e vínculo
@@ -68,11 +82,8 @@ export async function createReferral(
     .where(and(eq(referrals.referrerId, referrerId), eq(referrals.refereeId, refereeId)));
   if (dup) return { ok: false, reason: "duplicate" };
 
-  const a = await currentCompanies(db, referrerId);
-  const b = await currentCompanies(db, refereeId);
-  if (!a.known || !b.known) return { ok: false, reason: "ambiguous_company" };
-  for (const urn of a.urns) if (b.urns.has(urn)) return { ok: false, reason: "current_coworker" };
-  for (const n of a.names) if (b.names.has(n)) return { ok: false, reason: "current_coworker" };
+  const block = await coworkerBlock(db, referrerId, refereeId);
+  if (block) return { ok: false, reason: block };
 
   const expiresAt = new Date(Date.now() + EXPIRES_DAYS * 86_400_000);
   const [r] = await db
