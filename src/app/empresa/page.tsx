@@ -10,6 +10,8 @@ import { myCompany } from "@/companies/access";
 import { moveApplication } from "@/jobs/funnel";
 import { publishJob } from "@/jobs/jobs";
 import { offerInterview, sendProposal } from "@/jobs/interview";
+import { parseExtras } from "@/jobs/extras";
+import { jobExtras } from "@/db/schema";
 
 export const metadata = { title: "Painel da empresa | Trust Work" };
 
@@ -37,14 +39,19 @@ async function Inner({ searchParams }: { searchParams: Promise<{ erro?: string }
     "use server";
     const title = String(form.get("title") ?? "").trim();
     if (!title) return;
-    await db().insert(jobs).values({
+    const [created] = await db().insert(jobs).values({
       companyId: company.id,
+      salaryMin: Number(form.get("salMin")) || null,
+      salaryMax: Number(form.get("salMax")) || null,
+      city: String(form.get("city") ?? "").trim() || null,
       title,
       role: String(form.get("role") ?? "").trim() || null,
       description: String(form.get("description") ?? ""),
       workModel: String(form.get("workModel") ?? "hybrid"),
       exclusive: form.get("exclusive") === "on",
-    });
+    }).returning({ id: jobs.id });
+    const extras = parseExtras(String(form.get("extras") ?? ""));
+    if (extras.length) await db().insert(jobExtras).values(extras.map((e) => ({ ...e, jobId: created.id })));
     revalidatePath("/empresa");
   }
   async function publicar(form: FormData) {
@@ -154,6 +161,12 @@ async function Inner({ searchParams }: { searchParams: Promise<{ erro?: string }
         <input name="title" required placeholder="Título da vaga" className={f} />
         <input name="role" placeholder="Cargo (ex.: Backend Sênior), usado pra quem segue cargos" className={f} />
         <textarea name="description" rows={3} placeholder="Descrição" className={f} />
+        <div className="grid grid-cols-3 gap-3">
+          <input name="city" placeholder="Cidade" className={f} />
+          <input name="salMin" type="number" min={0} placeholder="Salário mín. (R$)" className={f} />
+          <input name="salMax" type="number" min={0} placeholder="Salário máx. (R$)" className={f} />
+        </div>
+        <textarea name="extras" rows={3} placeholder={"Pedidos extras na candidatura, um por linha. * = obrigatório\nEx.: *GitHub\nPortfólio\nPor que você quer essa vaga?"} className={f} />
         <div className="flex flex-wrap items-center gap-3">
           <select name="workModel" className={f}><option value="remote">Remoto</option><option value="hybrid">Híbrido</option><option value="onsite">Presencial</option></select>
           <label className="text-sm"><input type="checkbox" name="exclusive" /> Vaga exclusiva</label>

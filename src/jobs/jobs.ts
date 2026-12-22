@@ -2,6 +2,7 @@ import { and, count, eq } from "drizzle-orm";
 import type { NodePgDatabase } from "drizzle-orm/node-postgres";
 import {
   applicationReferrals,
+  jobExtras,
   applications,
   blockedCompanies,
   companies,
@@ -45,7 +46,7 @@ export type ApplyResult =
   | { ok: true; applicationId: string }
   | {
       ok: false;
-      reason: "job_closed" | "blocked_company" | "no_referral" | "too_many_referrals" | "invalid_referral" | "already_applied";
+      reason: "job_closed" | "missing_extra" | "blocked_company" | "no_referral" | "too_many_referrals" | "invalid_referral" | "already_applied";
     };
 
 /**
@@ -58,6 +59,7 @@ export async function applyToJob(
   jobId: string,
   referralIds: string[],
   coverText?: string,
+  extraAnswers: Record<string, string> = {},
 ): Promise<ApplyResult> {
   const db = database as Db;
   const [j] = await db.select().from(jobs).where(eq(jobs.id, jobId));
@@ -87,9 +89,13 @@ export async function applyToJob(
   const mineIds = new Set(mine.map((m) => m.id));
   if (!picked.every((id) => mineIds.has(id))) return { ok: false, reason: "invalid_referral" };
 
+  const extras = await db.select().from(jobExtras).where(eq(jobExtras.jobId, jobId));
+  if (extras.some((e) => e.required && !extraAnswers[e.id]?.trim())) return { ok: false, reason: "missing_extra" };
+  const clean = Object.fromEntries(extras.filter((e) => extraAnswers[e.id]?.trim()).map((e) => [e.id, extraAnswers[e.id].trim()]));
+
   const [a] = await db
     .insert(applications)
-    .values({ jobId, candidateId, coverText: coverText?.trim() || null })
+    .values({ jobId, candidateId, coverText: coverText?.trim() || null, extraAnswers: clean })
     .returning({ id: applications.id });
   await db
     .insert(applicationReferrals)

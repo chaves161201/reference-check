@@ -4,11 +4,12 @@ import Link from "next/link";
 import { and, eq } from "drizzle-orm";
 import { auth } from "@/auth";
 import { db } from "@/db";
-import { companies, jobs, referrals } from "@/db/schema";
+import { companies, jobExtras, jobs, referrals } from "@/db/schema";
 import { applyToJob } from "@/jobs/jobs";
 
 const ERR = {
   job_closed: "Essa vaga não está mais aberta.",
+  missing_extra: "Preencha os campos obrigatórios que a empresa pediu.",
   blocked_company: "Você bloqueou essa empresa.",
   no_referral: "Pra se candidatar você precisa de pelo menos uma indicação aceita.",
   too_many_referrals: "Escolha no máximo 3 indicações.",
@@ -28,6 +29,7 @@ async function Inner({ params, searchParams }: { params: Promise<{ id: string }>
   if (!row) notFound();
   const session = await auth();
   const userId = (session?.user as { id?: string } | undefined)?.id;
+  const extras = await db().select().from(jobExtras).where(eq(jobExtras.jobId, id));
   const mine = userId
     ? await db().select().from(referrals).where(and(eq(referrals.refereeId, userId), eq(referrals.status, "accepted")))
     : [];
@@ -35,7 +37,9 @@ async function Inner({ params, searchParams }: { params: Promise<{ id: string }>
   async function candidatar(form: FormData) {
     "use server";
     if (!userId) redirect(`/entrar?next=/vagas/${id}`);
-    const r = await applyToJob(db(), userId, id, form.getAll("ref").map(String), String(form.get("texto") ?? ""));
+    const answers: Record<string, string> = {};
+    for (const [k, v] of form.entries()) if (k.startsWith("extra_")) answers[k.slice(6)] = String(v);
+    const r = await applyToJob(db(), userId, id, form.getAll("ref").map(String), String(form.get("texto") ?? ""), answers);
     redirect(r.ok ? `/vagas/${id}?ok=1` : `/vagas/${id}?erro=${encodeURIComponent(ERR[r.reason])}`);
   }
 
@@ -44,7 +48,10 @@ async function Inner({ params, searchParams }: { params: Promise<{ id: string }>
     <main className="mx-auto max-w-2xl px-6 py-10 tracking-tight">
       <Link href="/vagas" className="text-sm text-[var(--tw-body)]">← Vagas</Link>
       <h1 className="mt-3 text-4xl font-medium">{job.title}</h1>
-      <p className="text-[var(--tw-body)]">{company.name} · {job.city ?? job.country}</p>
+      <p className="text-[var(--tw-body)]">
+        <Link className="underline" href={`/empresas/${company.slug}`}>{company.name}</Link> · {job.city ?? job.country}
+        {job.salaryMin ? ` · R$ ${job.salaryMin.toLocaleString("pt-BR")}${job.salaryMax ? ` a ${job.salaryMax.toLocaleString("pt-BR")}` : "+"}` : ""}
+      </p>
       <p className="mt-6 whitespace-pre-line">{job.description}</p>
       {ok && <p role="status" className="mt-6 rounded-xl bg-[#ecfdf3] p-4 text-[#067647]">Candidatura enviada.</p>}
       {erro && <p role="alert" className="mt-6 rounded-xl bg-[#fef3f2] p-4 text-[#d92d20]">{erro}</p>}
@@ -67,6 +74,12 @@ async function Inner({ params, searchParams }: { params: Promise<{ id: string }>
                 ))}
               </fieldset>
             )}
+            {extras.map((e) => (
+              <label key={e.id} className="block">
+                <span className="mb-1 block text-sm">{e.label}{e.required ? " *" : " (opcional)"}</span>
+                <input name={`extra_${e.id}`} required={e.required} className="w-full rounded-[10px] border border-[var(--tw-rule)] bg-white px-4 py-3" />
+              </label>
+            ))}
             <label className="block">
               <span className="mb-1 block text-sm">Texto (opcional)</span>
               <textarea name="texto" rows={4} className="w-full rounded-[10px] border border-[var(--tw-rule)] bg-white px-4 py-3" />

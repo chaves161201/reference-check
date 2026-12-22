@@ -70,4 +70,16 @@ describe("vagas e candidatura", () => {
     const b = await candidate("B", 1);
     expect(await applyToJob(db, a.u.id, j.id, b.ids)).toEqual({ ok: false, reason: "invalid_referral" });
   });
+
+  it("pedido extra obrigatório precisa de resposta", async () => {
+    const c = await company("approved", "a5");
+    const j = await job(c.id);
+    const [ex] = await db.insert(schema.jobExtras).values({ jobId: j.id, kind: "github", label: "GitHub", required: true }).returning();
+    const { u, ids } = await candidate("Ext", 1);
+    expect(await applyToJob(db, u.id, j.id, ids)).toEqual({ ok: false, reason: "missing_extra" });
+    const r = await applyToJob(db, u.id, j.id, ids, "oi", { [ex.id]: "github.com/x" });
+    expect(r.ok).toBe(true);
+    const [a] = await db.select().from(schema.applications).where((await import("drizzle-orm")).eq(schema.applications.candidateId, u.id));
+    expect(a.extraAnswers).toEqual({ [ex.id]: "github.com/x" });
+  });
 });
