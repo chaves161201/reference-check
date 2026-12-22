@@ -40,6 +40,7 @@ async function Inner({ searchParams }: { searchParams: Promise<{ erro?: string }
     await db().insert(jobs).values({
       companyId: company.id,
       title,
+      role: String(form.get("role") ?? "").trim() || null,
       description: String(form.get("description") ?? ""),
       workModel: String(form.get("workModel") ?? "hybrid"),
       exclusive: form.get("exclusive") === "on",
@@ -151,6 +152,7 @@ async function Inner({ searchParams }: { searchParams: Promise<{ erro?: string }
       </ul>
       <form action={novaVaga} className="mt-4 grid gap-3 rounded-xl bg-[var(--tw-wash)] p-4">
         <input name="title" required placeholder="Título da vaga" className={f} />
+        <input name="role" placeholder="Cargo (ex.: Backend Sênior), usado pra quem segue cargos" className={f} />
         <textarea name="description" rows={3} placeholder="Descrição" className={f} />
         <div className="flex flex-wrap items-center gap-3">
           <select name="workModel" className={f}><option value="remote">Remoto</option><option value="hybrid">Híbrido</option><option value="onsite">Presencial</option></select>

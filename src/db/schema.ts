@@ -223,6 +223,7 @@ export const jobs = pgTable(
       .notNull()
       .references(() => companies.id, { onDelete: "cascade" }),
     title: text("title").notNull(),
+    role: text("role"),
     workModel: text("work_model").notNull().default("hybrid"),
     seniority: text("seniority"),
     city: text("city"),
@@ -321,4 +322,24 @@ export const talentItems = pgTable(
       .references(() => users.id, { onDelete: "cascade" }),
   },
   (t) => [uniqueIndex("talent_items_uq").on(t.listId, t.candidateId)],
+);
+
+export const savedJobs = pgTable(
+  "saved_jobs",
+  {
+    userId: uuid("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+    jobId: uuid("job_id").notNull().references(() => jobs.id, { onDelete: "cascade" }),
+  },
+  (t) => [uniqueIndex("saved_jobs_uq").on(t.userId, t.jobId)],
+);
+
+/** Seguir empresa (kind=company, ref=id da empresa) ou cargo (kind=role, ref=nome do cargo). */
+export const follows = pgTable(
+  "follows",
+  {
+    userId: uuid("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+    kind: text("kind").notNull(),
+    ref: text("ref").notNull(),
+  },
+  (t) => [uniqueIndex("follows_uq").on(t.userId, t.kind, t.ref)],
 );

@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { signIn } from "@/auth";
 
 function safeNext(n?: string) {
-  return n && n.startsWith("/") && !n.startsWith("//") ? n : "/perfil";
+  return n && n.startsWith("/") && !n.startsWith("//") ? n : "/vagas";
 }
 
 export const metadata = { title: "Entrar | Trust Work" };
