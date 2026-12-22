@@ -639,6 +639,25 @@
      "obs": "Produção noturna 2026-12-22 (sessão 00:23). Descartada: o .md (oportunidades-disfarçadas/historias/72-holiday-inn.md) tem só uns 200 palavras de fatos (férias perto de Memphis, hotéis caros com cobrança extra por criança e café da manhã, dinheiro acabou, Charles Wilson investidor imobiliário concluiu que havia brecha, construiu hotel com o oposto do que faltou, 1952, hoje mais de 3 mil hotéis) e a Parte 1 (isca, contexto, obstáculo, virada, o que ele fez, resultado) já esgota TODOS esses fatos. Não sobra nome de outra pessoa, número adicional, citação nem desfecho novo para a Parte 2. A origem do nome 'Holiday Inn' (referência ao filme de 1942) não está no .md e não pode ser inventada. Seguiu para a próxima história."
     }
    }
+  },
+  {
+   "id": "129",
+   "empresa": "Walt Disney / Mickey Mouse",
+   "formatos": {
+    "anonima": {
+     "etapa": "final",
+     "capa_pista": "Perdeu tudo. / Criou um império.",
+     "parte2": "final",
+     "tiktok": "final",
+     "obs": "Produção noturna 2026-12-22 (sessão 00:23). Entregue em entregas/2026-12-22_Disney_Anonima/ (Parte 1 Instagram, 58,5 s) e entregas/2026-12-22_Disney_TikTok/ (Parte 1 TikTok 62 s + Parte 2 TikTok 62 s). Antes de chegar aqui, a história 72 (Holiday Inn) foi descartada por falta de material para a Parte 2 (ver producao.json). Modelo novo do Instagram (12/12/2026): hook direto na aposta, categoria escondida (nunca animação/desenho animado/estúdio/animador/cinema), sem as 3 opções no Instagram; TikTok Parte 1 mantém as 3 opções. Nome do criador, nome do coelho (Oswald) e as cidades (Nova York, Kansas City) reservados para a Parte 2. Dado DADOS ATUAIS pesquisado: receita da Disney no ano fiscal 2025, 94,425 bilhões de dólares (fontes Macrotrends e Fortune, consultadas em 22/12/2026), usado na Parte 1 sem revelar a empresa. Voz desacelerada (fator 0,949) para resolver o card da Parte 1 do TikTok sem gastar geração extra; Parte 2 ganhou 2 frases a mais (estúdio de animação, animadores contratados para substituí-lo) por estar curta na 1ª geração. Crédito ElevenLabs: 40.925 -> 42.503 caracteres usados (1.578 gastos).",
+     "opcoes": [
+      "Warner Bros.",
+      "Universal Pictures",
+      "Disney"
+     ],
+     "correta": "C"
+    }
+   }
   }
  ]
 }
