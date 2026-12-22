@@ -7,6 +7,11 @@ import { db } from "@/db";
 import { candidateProfiles } from "@/db/schema";
 import { PerfilView } from "@/components/perfil/perfil-view";
 import { chooseSlot } from "@/jobs/interview";
+import { hdwProfileToCandidateProfile } from "@/lib/discovery";
+import { fetchProfile } from "@/lib/hdw-client";
+import { validateLinkedInUrl } from "@/lib/validation";
+import { syncProfile } from "@/profile/sync";
+import { blockCompanyByName, getPreferences, savePreferences, unblockCompany } from "@/profile/preferences";
 import { respondToReferral } from "@/referrals/respond";
 import { getProfileData } from "@/profile/queries";
 
@@ -43,7 +48,37 @@ async function Inner({ searchParams }: { searchParams: Promise<{ aba?: string }>
     revalidatePath("/perfil");
   }
 
-  return <PerfilView data={data} tab={aba ?? "resumo"} statusAction={saveStatus} respondAction={respond} chooseAction={choose} />;
+  async function savePrefs(form: FormData) {
+    "use server";
+    await savePreferences(db(), userId!, {
+      workModels: form.getAll("modelo").map(String),
+      countries: form.getAll("pais").map(String),
+      interestRoles: String(form.get("cargos") ?? "").split(","),
+      salaryExpectation: Number(form.get("salario")) || null,
+    });
+    revalidatePath("/perfil");
+  }
+  async function block(form: FormData) {
+    "use server";
+    if (form.get("op") === "unblock") await unblockCompany(db(), userId!, String(form.get("id")));
+    else if (String(form.get("name") ?? "").trim()) await blockCompanyByName(db(), userId!, String(form.get("name")));
+    revalidatePath("/perfil");
+  }
+  async function sync(form: FormData) {
+    "use server";
+    const typed = String(form.get("url") ?? "").trim();
+    const url = typed ? (typed.startsWith("http") ? typed : `https://${typed}`) : data!.linkedinUrl ? `https://${data!.linkedinUrl}` : "";
+    if (!validateLinkedInUrl(url).valid) return;
+    try {
+      await syncProfile(db(), userId!, url, async (u) => hdwProfileToCandidateProfile(await fetchProfile(u)));
+    } catch {
+      // HDW fora do ar: mantém os dados atuais
+    }
+    revalidatePath("/perfil");
+  }
+  const prefs = await getPreferences(db(), userId);
+
+  return <PerfilView data={data} tab={aba ?? "resumo"} statusAction={saveStatus} respondAction={respond} chooseAction={choose} prefs={prefs} prefsAction={savePrefs} blockAction={block} syncAction={sync} />;
 }
 
 export default function Perfil(props: { searchParams: Promise<{ aba?: string }> }) {

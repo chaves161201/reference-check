@@ -8,6 +8,7 @@ const TABS = [
   ["pedidos", "Pedidos"],
   ["candidaturas", "Candidaturas"],
   ["status", "Status"],
+  ["preferencias", "Preferências"],
 ] as const;
 
 const STATUS_LABEL = {
@@ -27,6 +28,10 @@ export function PerfilView({
   respondAction,
   chooseAction,
   bell = true,
+  prefs,
+  prefsAction,
+  blockAction,
+  syncAction,
 }: {
   data: ProfileData;
   tab: string;
@@ -34,6 +39,10 @@ export function PerfilView({
   respondAction?: (formData: FormData) => Promise<void>;
   chooseAction?: (formData: FormData) => Promise<void>;
   bell?: boolean;
+  prefs?: { workModels: string[]; countries: string[]; interestRoles: string[]; salaryExpectation: number | null; blocked: { id: string; name: string; origin: string }[] };
+  prefsAction?: (formData: FormData) => Promise<void>;
+  blockAction?: (formData: FormData) => Promise<void>;
+  syncAction?: (formData: FormData) => Promise<void>;
 }) {
   const t = TABS.some(([k]) => k === tab) ? tab : "resumo";
   const initials = data.name.split(" ").map((s) => s[0]).slice(0, 2).join("").toUpperCase();
@@ -52,6 +61,13 @@ export function PerfilView({
             <h1 className="text-2xl font-medium">{data.name}</h1>
             <p className="text-[var(--tw-body)]">{data.headline ?? "Sincronize com o LinkedIn pra importar seu cargo"}</p>
           </div>
+          {syncAction && (
+            <form action={syncAction} className="flex flex-col items-end gap-1">
+              {!data.linkedinUrl && <input name="url" required placeholder="linkedin.com/in/seu-perfil" className="h-10 w-56 rounded-[10px] border border-[var(--tw-rule)] px-3 text-sm" />}
+              <button className="h-10 rounded-[10px] border border-[var(--tw-rule)] bg-white px-4 text-sm hover:bg-[var(--tw-wash)]">Sincronizar com o LinkedIn</button>
+              <small className="text-[var(--tw-mute)]">{data.syncedAt ? `Última vez: ${data.syncedAt.toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short", timeZone: "America/Sao_Paulo" })}` : "Ainda não sincronizado"}</small>
+            </form>
+          )}
           {data.strength !== null && (
             <div className="text-right">
               <div className={mono}>Força</div>
@@ -160,6 +176,39 @@ export function PerfilView({
                 )}
               </article>
             ))}
+          </section>
+        )}
+
+        {t === "preferencias" && prefs && prefsAction && (
+          <section className="space-y-6 rounded-xl bg-white p-6">
+            <p className="rounded-lg bg-[var(--tw-wash)] p-3 text-sm text-[var(--tw-body)]"><b className="font-medium">Empresas veem</b> seus cargos, modelo, países e pretensão. <b className="font-medium">Só você vê</b> as empresas que bloqueou.</p>
+            <form action={prefsAction} className="space-y-5">
+              <fieldset><legend className={mono}>Modelo de trabalho</legend>
+                {[["remote", "Remoto"], ["hybrid", "Híbrido"], ["onsite", "Presencial"]].map(([k, l]) => <label key={k} className="mr-4 text-sm"><input type="checkbox" name="modelo" value={k} defaultChecked={prefs.workModels.includes(k)} /> {l}</label>)}
+              </fieldset>
+              <fieldset><legend className={mono}>Países</legend>
+                {[["BR", "Brasil"], ["PT", "Portugal"], ["MX", "México"]].map(([k, l]) => <label key={k} className="mr-4 text-sm"><input type="checkbox" name="pais" value={k} defaultChecked={prefs.countries.includes(k)} /> {l}</label>)}
+              </fieldset>
+              <label className="block"><span className={mono}>Cargos de interesse (separados por vírgula)</span>
+                <input name="cargos" defaultValue={prefs.interestRoles.join(", ")} className="mt-1 h-11 w-full rounded-[10px] border border-[var(--tw-rule)] px-3" /></label>
+              <label className="block"><span className={mono}>Pretensão salarial (R$ por mês)</span>
+                <input name="salario" type="number" min={0} defaultValue={prefs.salaryExpectation ?? ""} className="mt-1 h-11 w-full rounded-[10px] border border-[var(--tw-rule)] px-3" /></label>
+              <button className="h-11 rounded-[10px] bg-[var(--tw-or)] px-6 text-white hover:bg-[var(--tw-or2)]">Salvar preferências</button>
+            </form>
+            <div>
+              <div className={mono}>Empresas bloqueadas</div>
+              {prefs.blocked.length === 0 && <p className="mt-2 text-sm text-[var(--tw-body)]">Nenhuma.</p>}
+              {prefs.blocked.map((b) => (
+                <form key={b.id} action={blockAction} className="mt-2 flex items-center justify-between text-sm">
+                  <span>{b.name} <span className="text-[var(--tw-mute)]">{b.origin === "auto" ? "· empregador atual, automático" : ""}</span></span>
+                  {b.origin !== "auto" && <><input type="hidden" name="id" value={b.id} /><button name="op" value="unblock" className="text-[var(--tw-or)]">Desbloquear</button></>}
+                </form>
+              ))}
+              <form action={blockAction} className="mt-3 flex gap-2">
+                <input name="name" placeholder="Nome da empresa" className="h-10 flex-1 rounded-[10px] border border-[var(--tw-rule)] px-3 text-sm" />
+                <button name="op" value="block" className="h-10 rounded-[10px] bg-[var(--tw-dk)] px-4 text-sm text-white">Bloquear</button>
+              </form>
+            </div>
           </section>
         )}
 
