@@ -658,6 +658,17 @@
      "correta": "C"
     }
    }
+  },
+  {
+   "id": "48",
+   "empresa": "Luiza Helena Rodrigues / Magazine Luiza",
+   "formatos": {
+    "escada": {
+     "etapa": "final",
+     "capa_pista": "Empresa de quase / 40 bilhões",
+     "obs": "Produção noturna 2026-12-22 (sessão 02:11). Entregue em entregas/2026-12-22_MagazineLuiza_Escada/ (Instagram, 81,5 s). Nenhuma história foi descartada antes desta. Dado de hoje pesquisado: receita líquida da Magazine Luiza (Magalu) de R$ 38,7 bilhões em 2025 (WebSearch agregando mercadoeconsumo.com.br, infomoney.com.br, moneytimes.com.br; WebFetch direto bloqueado nesta sessão para esses hosts, ver REVISAO.md). Nome \"Magazine Luiza\"/\"Magalu\"/\"Luiza Helena Rodrigues\" escondido até a última cena. Crédito ElevenLabs: 112.028 -> 112.598 caracteres restantes (1.295 gastos)."
+    }
+   }
   }
  ]
 }
