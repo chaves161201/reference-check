@@ -1,0 +1,905 @@
+{
+  "duracao": 55.17,
+  "palavras": [
+    {
+      "palavra": "Parte",
+      "inicio": 0,
+      "fim": 0.453
+    },
+    {
+      "palavra": "2.",
+      "inicio": 0.534,
+      "fim": 0.975
+    },
+    {
+      "palavra": "Lembra",
+      "inicio": 1.138,
+      "fim": 1.451
+    },
+    {
+      "palavra": "do",
+      "inicio": 1.474,
+      "fim": 1.544
+    },
+    {
+      "palavra": "criador",
+      "inicio": 1.579,
+      "fim": 1.939
+    },
+    {
+      "palavra": "que",
+      "inicio": 1.962,
+      "fim": 2.032
+    },
+    {
+      "palavra": "perdeu",
+      "inicio": 2.067,
+      "fim": 2.299
+    },
+    {
+      "palavra": "o",
+      "inicio": 2.322,
+      "fim": 2.345
+    },
+    {
+      "palavra": "coelho",
+      "inicio": 2.392,
+      "fim": 2.682
+    },
+    {
+      "palavra": "de",
+      "inicio": 2.705,
+      "fim": 2.752
+    },
+    {
+      "palavra": "sucesso",
+      "inicio": 2.775,
+      "fim": 3.297
+    },
+    {
+      "palavra": "e",
+      "inicio": 3.32,
+      "fim": 3.355
+    },
+    {
+      "palavra": "jurou",
+      "inicio": 3.39,
+      "fim": 3.611
+    },
+    {
+      "palavra": "criar",
+      "inicio": 3.646,
+      "fim": 3.855
+    },
+    {
+      "palavra": "algo",
+      "inicio": 3.889,
+      "fim": 4.087
+    },
+    {
+      "palavra": "maior",
+      "inicio": 4.122,
+      "fim": 4.354
+    },
+    {
+      "palavra": "numa",
+      "inicio": 4.389,
+      "fim": 4.516
+    },
+    {
+      "palavra": "viagem",
+      "inicio": 4.551,
+      "fim": 4.888
+    },
+    {
+      "palavra": "de",
+      "inicio": 4.911,
+      "fim": 4.957
+    },
+    {
+      "palavra": "trem?",
+      "inicio": 5.027,
+      "fim": 5.352
+    },
+    {
+      "palavra": "Era",
+      "inicio": 5.387,
+      "fim": 5.573
+    },
+    {
+      "palavra": "Walt",
+      "inicio": 5.619,
+      "fim": 5.805
+    },
+    {
+      "palavra": "Disney",
+      "inicio": 5.828,
+      "fim": 6.13
+    },
+    {
+      "palavra": "mesmo.",
+      "inicio": 6.165,
+      "fim": 6.687
+    },
+    {
+      "palavra": "E",
+      "inicio": 6.711,
+      "fim": 6.803
+    },
+    {
+      "palavra": "o",
+      "inicio": 6.85,
+      "fim": 6.873
+    },
+    {
+      "palavra": "personagem",
+      "inicio": 6.92,
+      "fim": 7.535
+    },
+    {
+      "palavra": "que",
+      "inicio": 7.581,
+      "fim": 7.651
+    },
+    {
+      "palavra": "ele",
+      "inicio": 7.674,
+      "fim": 7.767
+    },
+    {
+      "palavra": "desenhou",
+      "inicio": 7.814,
+      "fim": 8.243
+    },
+    {
+      "palavra": "cheio",
+      "inicio": 8.313,
+      "fim": 8.638
+    },
+    {
+      "palavra": "de",
+      "inicio": 8.673,
+      "fim": 8.742
+    },
+    {
+      "palavra": "raiva",
+      "inicio": 8.789,
+      "fim": 9.091
+    },
+    {
+      "palavra": "virou",
+      "inicio": 9.137,
+      "fim": 9.392
+    },
+    {
+      "palavra": "o",
+      "inicio": 9.416,
+      "fim": 9.439
+    },
+    {
+      "palavra": "Mickey",
+      "inicio": 9.509,
+      "fim": 9.799
+    },
+    {
+      "palavra": "Mouse.",
+      "inicio": 9.845,
+      "fim": 10.286
+    },
+    {
+      "palavra": "Seu",
+      "inicio": 10.414,
+      "fim": 10.577
+    },
+    {
+      "palavra": "nome",
+      "inicio": 10.623,
+      "fim": 10.809
+    },
+    {
+      "palavra": "completo",
+      "inicio": 10.844,
+      "fim": 11.285
+    },
+    {
+      "palavra": "era",
+      "inicio": 11.308,
+      "fim": 11.424
+    },
+    {
+      "palavra": "Walter",
+      "inicio": 11.471,
+      "fim": 11.772
+    },
+    {
+      "palavra": "Elias",
+      "inicio": 11.795,
+      "fim": 12.028
+    },
+    {
+      "palavra": "Disney,",
+      "inicio": 12.097,
+      "fim": 12.562
+    },
+    {
+      "palavra": "e",
+      "inicio": 12.585,
+      "fim": 12.666
+    },
+    {
+      "palavra": "o",
+      "inicio": 12.701,
+      "fim": 12.724
+    },
+    {
+      "palavra": "coelho",
+      "inicio": 12.759,
+      "fim": 13.049
+    },
+    {
+      "palavra": "perdido",
+      "inicio": 13.084,
+      "fim": 13.49
+    },
+    {
+      "palavra": "se",
+      "inicio": 13.537,
+      "fim": 13.595
+    },
+    {
+      "palavra": "chamava",
+      "inicio": 13.63,
+      "fim": 14.187
+    },
+    {
+      "palavra": "Oswald.",
+      "inicio": 14.35,
+      "fim": 15.093
+    },
+    {
+      "palavra": "Na",
+      "inicio": 15.162,
+      "fim": 15.278
+    },
+    {
+      "palavra": "garagem,",
+      "inicio": 15.325,
+      "fim": 15.754
+    },
+    {
+      "palavra": "ele",
+      "inicio": 15.778,
+      "fim": 15.859
+    },
+    {
+      "palavra": "tocava",
+      "inicio": 15.894,
+      "fim": 16.196
+    },
+    {
+      "palavra": "um",
+      "inicio": 16.219,
+      "fim": 16.265
+    },
+    {
+      "palavra": "pequeno",
+      "inicio": 16.312,
+      "fim": 16.614
+    },
+    {
+      "palavra": "estúdio",
+      "inicio": 16.637,
+      "fim": 17.043
+    },
+    {
+      "palavra": "de",
+      "inicio": 17.09,
+      "fim": 17.136
+    },
+    {
+      "palavra": "animação",
+      "inicio": 17.159,
+      "fim": 17.693
+    },
+    {
+      "palavra": "e",
+      "inicio": 17.717,
+      "fim": 17.74
+    },
+    {
+      "palavra": "sonhava",
+      "inicio": 17.775,
+      "fim": 18.239
+    },
+    {
+      "palavra": "alto.",
+      "inicio": 18.262,
+      "fim": 18.622
+    },
+    {
+      "palavra": "A",
+      "inicio": 18.692,
+      "fim": 18.773
+    },
+    {
+      "palavra": "distribuidora",
+      "inicio": 18.843,
+      "fim": 19.458
+    },
+    {
+      "palavra": "ficava",
+      "inicio": 19.493,
+      "fim": 19.737
+    },
+    {
+      "palavra": "em",
+      "inicio": 19.76,
+      "fim": 19.806
+    },
+    {
+      "palavra": "Nova",
+      "inicio": 19.83,
+      "fim": 20.05
+    },
+    {
+      "palavra": "York,",
+      "inicio": 20.12,
+      "fim": 20.445
+    },
+    {
+      "palavra": "dona",
+      "inicio": 20.48,
+      "fim": 20.7
+    },
+    {
+      "palavra": "agora",
+      "inicio": 20.724,
+      "fim": 20.979
+    },
+    {
+      "palavra": "de",
+      "inicio": 21.014,
+      "fim": 21.083
+    },
+    {
+      "palavra": "tudo",
+      "inicio": 21.176,
+      "fim": 21.455
+    },
+    {
+      "palavra": "o",
+      "inicio": 21.478,
+      "fim": 21.501
+    },
+    {
+      "palavra": "que",
+      "inicio": 21.536,
+      "fim": 21.606
+    },
+    {
+      "palavra": "ele",
+      "inicio": 21.629,
+      "fim": 21.734
+    },
+    {
+      "palavra": "tinha",
+      "inicio": 21.757,
+      "fim": 22.012
+    },
+    {
+      "palavra": "criado.",
+      "inicio": 22.035,
+      "fim": 22.662
+    },
+    {
+      "palavra": "Ela",
+      "inicio": 22.732,
+      "fim": 22.906
+    },
+    {
+      "palavra": "chegou",
+      "inicio": 22.941,
+      "fim": 23.162
+    },
+    {
+      "palavra": "a",
+      "inicio": 23.185,
+      "fim": 23.208
+    },
+    {
+      "palavra": "contratar",
+      "inicio": 23.243,
+      "fim": 23.661
+    },
+    {
+      "palavra": "os",
+      "inicio": 23.684,
+      "fim": 23.777
+    },
+    {
+      "palavra": "próprios",
+      "inicio": 23.847,
+      "fim": 24.137
+    },
+    {
+      "palavra": "animadores",
+      "inicio": 24.207,
+      "fim": 24.741
+    },
+    {
+      "palavra": "dele",
+      "inicio": 24.787,
+      "fim": 25.031
+    },
+    {
+      "palavra": "para",
+      "inicio": 25.101,
+      "fim": 25.217
+    },
+    {
+      "palavra": "substituí-lo",
+      "inicio": 25.251,
+      "fim": 25.902
+    },
+    {
+      "palavra": "no",
+      "inicio": 25.948,
+      "fim": 26.018
+    },
+    {
+      "palavra": "projeto.",
+      "inicio": 26.053,
+      "fim": 26.749
+    },
+    {
+      "palavra": "O",
+      "inicio": 26.947,
+      "fim": 27.039
+    },
+    {
+      "palavra": "quarto",
+      "inicio": 27.109,
+      "fim": 27.411
+    },
+    {
+      "palavra": "cheio",
+      "inicio": 27.446,
+      "fim": 27.678
+    },
+    {
+      "palavra": "de",
+      "inicio": 27.724,
+      "fim": 27.817
+    },
+    {
+      "palavra": "ratos",
+      "inicio": 27.864,
+      "fim": 28.189
+    },
+    {
+      "palavra": "onde",
+      "inicio": 28.27,
+      "fim": 28.398
+    },
+    {
+      "palavra": "ele",
+      "inicio": 28.421,
+      "fim": 28.514
+    },
+    {
+      "palavra": "tinha",
+      "inicio": 28.549,
+      "fim": 28.734
+    },
+    {
+      "palavra": "dormido",
+      "inicio": 28.758,
+      "fim": 29.222
+    },
+    {
+      "palavra": "ficava",
+      "inicio": 29.292,
+      "fim": 29.605
+    },
+    {
+      "palavra": "em",
+      "inicio": 29.628,
+      "fim": 29.675
+    },
+    {
+      "palavra": "Kansas",
+      "inicio": 29.745,
+      "fim": 30.081
+    },
+    {
+      "palavra": "City,",
+      "inicio": 30.116,
+      "fim": 30.546
+    },
+    {
+      "palavra": "anos",
+      "inicio": 30.58,
+      "fim": 30.917
+    },
+    {
+      "palavra": "antes.",
+      "inicio": 30.998,
+      "fim": 31.44
+    },
+    {
+      "palavra": "O",
+      "inicio": 31.567,
+      "fim": 31.637
+    },
+    {
+      "palavra": "novo",
+      "inicio": 31.707,
+      "fim": 31.916
+    },
+    {
+      "palavra": "personagem",
+      "inicio": 31.939,
+      "fim": 32.543
+    },
+    {
+      "palavra": "estreou",
+      "inicio": 32.566,
+      "fim": 32.891
+    },
+    {
+      "palavra": "em",
+      "inicio": 32.937,
+      "fim": 32.995
+    },
+    {
+      "palavra": "1928,",
+      "inicio": 33.077,
+      "fim": 34.249
+    },
+    {
+      "palavra": "no",
+      "inicio": 34.33,
+      "fim": 34.435
+    },
+    {
+      "palavra": "mesmo",
+      "inicio": 34.481,
+      "fim": 34.806
+    },
+    {
+      "palavra": "ano",
+      "inicio": 34.83,
+      "fim": 34.923
+    },
+    {
+      "palavra": "da",
+      "inicio": 34.957,
+      "fim": 35.039
+    },
+    {
+      "palavra": "traição",
+      "inicio": 35.074,
+      "fim": 35.573
+    },
+    {
+      "palavra": "que",
+      "inicio": 35.608,
+      "fim": 35.677
+    },
+    {
+      "palavra": "o",
+      "inicio": 35.7,
+      "fim": 35.724
+    },
+    {
+      "palavra": "motivou.",
+      "inicio": 35.747,
+      "fim": 36.362
+    },
+    {
+      "palavra": "Não",
+      "inicio": 36.409,
+      "fim": 36.594
+    },
+    {
+      "palavra": "por",
+      "inicio": 36.629,
+      "fim": 36.769
+    },
+    {
+      "palavra": "acaso,",
+      "inicio": 36.838,
+      "fim": 37.221
+    },
+    {
+      "palavra": "o",
+      "inicio": 37.256,
+      "fim": 37.279
+    },
+    {
+      "palavra": "ratinho",
+      "inicio": 37.314,
+      "fim": 37.662
+    },
+    {
+      "palavra": "sempre",
+      "inicio": 37.697,
+      "fim": 37.976
+    },
+    {
+      "palavra": "foi",
+      "inicio": 38.022,
+      "fim": 38.208
+    },
+    {
+      "palavra": "íntegro",
+      "inicio": 38.301,
+      "fim": 38.823
+    },
+    {
+      "palavra": "e",
+      "inicio": 38.846,
+      "fim": 38.87
+    },
+    {
+      "palavra": "divertido.",
+      "inicio": 38.904,
+      "fim": 39.694
+    },
+    {
+      "palavra": "Foi",
+      "inicio": 39.729,
+      "fim": 39.938
+    },
+    {
+      "palavra": "pensado,",
+      "inicio": 39.973,
+      "fim": 40.658
+    },
+    {
+      "palavra": "traço",
+      "inicio": 40.681,
+      "fim": 41.064
+    },
+    {
+      "palavra": "por",
+      "inicio": 41.099,
+      "fim": 41.273
+    },
+    {
+      "palavra": "traço,",
+      "inicio": 41.308,
+      "fim": 41.726
+    },
+    {
+      "palavra": "para",
+      "inicio": 41.749,
+      "fim": 41.911
+    },
+    {
+      "palavra": "combater",
+      "inicio": 41.958,
+      "fim": 42.341
+    },
+    {
+      "palavra": "a",
+      "inicio": 42.364,
+      "fim": 42.387
+    },
+    {
+      "palavra": "fama",
+      "inicio": 42.48,
+      "fim": 42.747
+    },
+    {
+      "palavra": "de",
+      "inicio": 42.782,
+      "fim": 42.829
+    },
+    {
+      "palavra": "que",
+      "inicio": 42.875,
+      "fim": 42.968
+    },
+    {
+      "palavra": "ratos",
+      "inicio": 43.038,
+      "fim": 43.363
+    },
+    {
+      "palavra": "eram",
+      "inicio": 43.432,
+      "fim": 43.583
+    },
+    {
+      "palavra": "perigosos.",
+      "inicio": 43.63,
+      "fim": 44.303
+    },
+    {
+      "palavra": "O",
+      "inicio": 44.326,
+      "fim": 44.373
+    },
+    {
+      "palavra": "personagem",
+      "inicio": 44.466,
+      "fim": 45.069
+    },
+    {
+      "palavra": "virou",
+      "inicio": 45.116,
+      "fim": 45.313
+    },
+    {
+      "palavra": "a",
+      "inicio": 45.36,
+      "fim": 45.406
+    },
+    {
+      "palavra": "base",
+      "inicio": 45.476,
+      "fim": 45.766
+    },
+    {
+      "palavra": "de",
+      "inicio": 45.812,
+      "fim": 45.87
+    },
+    {
+      "palavra": "um",
+      "inicio": 45.905,
+      "fim": 45.952
+    },
+    {
+      "palavra": "império",
+      "inicio": 45.975,
+      "fim": 46.416
+    },
+    {
+      "palavra": "que",
+      "inicio": 46.463,
+      "fim": 46.544
+    },
+    {
+      "palavra": "hoje",
+      "inicio": 46.567,
+      "fim": 46.73
+    },
+    {
+      "palavra": "leva",
+      "inicio": 46.764,
+      "fim": 46.95
+    },
+    {
+      "palavra": "o",
+      "inicio": 46.973,
+      "fim": 46.997
+    },
+    {
+      "palavra": "nome",
+      "inicio": 47.043,
+      "fim": 47.24
+    },
+    {
+      "palavra": "dele,",
+      "inicio": 47.31,
+      "fim": 47.728
+    },
+    {
+      "palavra": "a",
+      "inicio": 47.821,
+      "fim": 47.914
+    },
+    {
+      "palavra": "Disney.",
+      "inicio": 48.018,
+      "fim": 48.599
+    },
+    {
+      "palavra": "No",
+      "inicio": 48.692,
+      "fim": 48.854
+    },
+    {
+      "palavra": "fim,",
+      "inicio": 48.935,
+      "fim": 49.295
+    },
+    {
+      "palavra": "a",
+      "inicio": 49.377,
+      "fim": 49.423
+    },
+    {
+      "palavra": "traição",
+      "inicio": 49.493,
+      "fim": 49.853
+    },
+    {
+      "palavra": "que",
+      "inicio": 49.887,
+      "fim": 49.957
+    },
+    {
+      "palavra": "doeu",
+      "inicio": 50.004,
+      "fim": 50.201
+    },
+    {
+      "palavra": "tanto",
+      "inicio": 50.329,
+      "fim": 50.642
+    },
+    {
+      "palavra": "foi",
+      "inicio": 50.712,
+      "fim": 50.863
+    },
+    {
+      "palavra": "o",
+      "inicio": 50.886,
+      "fim": 50.932
+    },
+    {
+      "palavra": "empurrão",
+      "inicio": 50.967,
+      "fim": 51.385
+    },
+    {
+      "palavra": "que",
+      "inicio": 51.42,
+      "fim": 51.49
+    },
+    {
+      "palavra": "faltava.",
+      "inicio": 51.536,
+      "fim": 52.233
+    },
+    {
+      "palavra": "Salva",
+      "inicio": 52.337,
+      "fim": 52.732
+    },
+    {
+      "palavra": "e",
+      "inicio": 52.755,
+      "fim": 52.778
+    },
+    {
+      "palavra": "comenta:",
+      "inicio": 52.825,
+      "fim": 53.301
+    },
+    {
+      "palavra": "qual",
+      "inicio": 53.336,
+      "fim": 53.487
+    },
+    {
+      "palavra": "empresa",
+      "inicio": 53.51,
+      "fim": 53.893
+    },
+    {
+      "palavra": "você",
+      "inicio": 53.928,
+      "fim": 54.067
+    },
+    {
+      "palavra": "quer",
+      "inicio": 54.137,
+      "fim": 54.241
+    },
+    {
+      "palavra": "ver",
+      "inicio": 54.288,
+      "fim": 54.439
+    },
+    {
+      "palavra": "aqui?",
+      "inicio": 54.508,
+      "fim": 55.17
+    }
+  ]
+}
