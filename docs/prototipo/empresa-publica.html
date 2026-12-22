@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Trust Work: página da empresa</title>
+<meta name="claude:search" content="Página pública de uma empresa no Trust Work, como o candidato vê: sobre, vagas abertas e seguir. Também é a página que o funcionário abre pelo link da empresa, com login.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Mono&display=swap" rel="stylesheet">
+<style>:root{--wash:#f3f3f7;--ink:#15191e;--body:#60646c;--mute:#8b8d98;--rule:#e3e6ed;--or:#ff3d00;--or2:#ff6b18;--dk:#000710}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}body{margin:0;background:var(--wash);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;letter-spacing:-.02em}
+a{color:inherit}button{font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer;border:0;background:none}a:focus-visible,button:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+.mono{font-family:"Space Mono",monospace;text-transform:uppercase;letter-spacing:.04em;font-size:12px;color:var(--mute)}
+#pvb{background:var(--dk);color:#fff;padding:10px 24px;font-size:14px;display:flex;gap:12px;align-items:center}#pvb a{color:#fff}
+.top{height:60px;background:#fff;box-shadow:rgba(66,87,138,.15) 0 1px 0;display:flex;align-items:center;gap:16px;padding:0 24px}.lgo{width:34px;height:34px;border-radius:9px;background:var(--or);color:#fcfcfd;display:grid;place-items:center;font-weight:600;font-size:20px;text-decoration:none}.sp{flex:1}
+.b1,.b2{height:44px;padding:0 20px;border-radius:10px;display:inline-flex;align-items:center;text-decoration:none;font-size:15px}.b1{background:var(--or);color:#fcfcfd}.b1:hover{background:var(--or2)}.b2{background:#fff;border:1px solid var(--rule)}
+.w{max-width:860px;margin:24px auto;padding:0 16px}.card{background:#fff;border-radius:12px;padding:28px;margin-bottom:16px}
+.hd{display:flex;gap:20px;align-items:center;flex-wrap:wrap}.lg{width:76px;height:76px;border-radius:16px;color:#fff;display:grid;place-items:center;font-weight:600;font-size:26px;flex:none}h1{font-size:34px;font-weight:500;line-height:1.1;margin:0}.sm{color:var(--body);font-size:14px}h2{font-size:22px;font-weight:500;margin:0 0 14px}
+.job{display:flex;gap:16px;align-items:center;padding:16px 0;border-top:1px solid var(--rule)}.job:first-of-type{border-top:0}.job>div:first-child{flex:1}.job a.t{font-weight:500;text-decoration:none;font-size:17px}.tag{display:inline-block;font-size:12px;padding:3px 10px;border-radius:999px;background:var(--wash);margin:6px 6px 0 0}.exc{font-size:12px;background:#000710;color:#fff;border-radius:999px;padding:3px 10px;margin-left:8px}
+.gate{position:relative}.gate .bl{filter:blur(6px);pointer-events:none;user-select:none}.gate .gb{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:16px}.gate .gb div{background:#fff;border-radius:12px;padding:24px;max-width:420px;box-shadow:0 8px 30px rgba(0,7,16,.12)}
+.ban{background:#fff1ec;color:#b42a00;border-radius:12px;padding:14px 18px;font-size:14px;margin-bottom:16px}.pend{background:#fffaeb;color:#93370d}
+</style><style id="tw-noanim">*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}</style></head><body>
+<div id="pvb" hidden><a href="empresa.html#perfil" id="bk">← Voltar ao painel da empresa</a><span style="color:#b9bdc6">Você está vendo a página como o candidato vê.</span></div>
+<header class="top"><a class="lgo" href="index.html" aria-label="Feed">T</a><div class="sp"></div><a class="b2" href="login.html" id="lgb" hidden>Entrar</a></header>
+<div class="w" id="app"></div>
+<script src="jobs.js"></script>
+<script>
+const q=new URLSearchParams(location.search),from=q.get('from')==='empresa',func=q.get('func')==='1',logged=q.get('in')==='1';
+const key=q.get('c')||'nu';let c=TWC[key];const custom=!c;
+if(custom)c={n:key,c:q.get('k')||'#3c64f4',s:q.get('s')||key.slice(0,2).toLowerCase(),size:'1 a 50',cat:'Tecnologia',city:'São Paulo',about:'Descrição importada da página da empresa no LinkedIn.'};
+const jobs=custom?[]:Object.entries(TWJ).filter(([i,j])=>j.co===key);
+document.title='Trust Work: '+c.n;
+if(from)document.getElementById('pvb').hidden=false;
+if(!from&&func&&!logged)document.getElementById('lgb').hidden=false;
+const here='empresa-publica.html?c='+encodeURIComponent(key)+'&func=1&in=1';
+const locked=func&&!logged&&!from;
+const jl=jobs.length?jobs.map(([id,j])=>`<div class="job"><div><a class="t" href="vaga.html#${id}">${j.title}</a>${j.exc?'<span class="exc">Vaga exclusiva</span>':''}<div class="sm">${j.city||c.city} · ${j.mod}</div><div>${j.stack.map(x=>`<span class="tag">${x}</span>`).join('')}</div></div>${func?`<a class="b1" href="indicar.html?v=${id}">Indicar alguém</a>`:`<a class="b1" href="vaga.html#${id}">Ver vaga</a>`}</div>`).join(''):'<p class="sm" style="margin:0">Nenhuma vaga publicada ainda.</p>';
+let h='';
+if(q.get('st')==='pendente'&&from)h+='<div class="ban pend"><b style="font-weight:500">Cadastro em análise.</b> A página só fica visível pros candidatos depois da aprovação.</div>';
+if(func&&logged)h+=`<div class="ban"><b style="font-weight:500">Você chegou pela equipe da ${c.n}.</b> Indique ex-colegas que merecem uma vaga aqui. A indicação vai pro perfil da pessoa e vale pra qualquer vaga. Quem trabalha hoje na mesma empresa que o indicado não pode indicar.</div>`;
+h+=`<div class="card"><div class="hd"><div class="lg" style="background:${c.c}${key==='ze'?';color:#111':''}">${c.s}</div><div style="flex:1"><h1>${c.n}</h1><div class="sm">${c.cat} · ${c.size} pessoas · ${c.city}</div></div>${func?'':'<button class="b1" id="fl">Seguir</button>'}</div><p style="margin:20px 0 0;color:#30343a">${c.about}</p></div>`;
+h+=`<div class="card"><h2>${jobs.length} ${jobs.length===1?'vaga aberta':'vagas abertas'}</h2>`+(locked?`<div class="gate"><div class="bl">${jl||'<p>—</p>'}</div><div class="gb"><div><b style="font-weight:500;font-size:18px;display:block;margin-bottom:6px">Entre pra ver as vagas da ${c.n}</b><p class="sm" style="margin:0 0 16px">Entre com o LinkedIn pra ver as vagas como funcionário e indicar pessoas que você conhece.</p><a class="b1" href="login.html?next=${encodeURIComponent(here)}">Entrar com LinkedIn</a></div></div></div>`:jl)+'</div>';
+document.getElementById('app').innerHTML=h;
+const fl=document.getElementById('fl');if(fl)fl.onclick=()=>{fl.textContent=fl.textContent==='Seguir'?'Seguindo':'Seguir'};
+</script></body></html>

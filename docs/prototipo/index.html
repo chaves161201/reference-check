@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trust Work: feed</title>
+<meta name="claude:search" content="Protótipo clicável do feed do Trust Work, app de indicações para vagas tech. Cards de vagas, novidades de empresas e status das indicações do próprio usuário, com abas por cargo, empresa, país e vagas salvas e um funil para combinar filtros. Visual branco e cinza frio com ações em laranja, no estilo de fintech como a Brex.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Mono&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--wash:#f3f3f7;--ink:#15191e;--body:#60646c;--mute:#8b8d98;--rule:#e3e6ed;--or:#ff3d00;--or2:#ff6b18;--night:#000710}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--wash);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;letter-spacing:-.02em;overflow-x:clip}
+button{font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+.mono{font-family:"Space Mono",monospace;text-transform:uppercase;letter-spacing:.04em;font-size:12px}
+.top{height:60px;background:#fff;box-shadow:rgba(66,87,138,.15) 0 1px 0;display:flex;align-items:center;gap:28px;padding:0 24px;position:sticky;top:0;z-index:5}
+.lgo{width:34px;height:34px;border-radius:9px;background:var(--or);color:#fcfcfd;display:grid;place-items:center;font-weight:600;font-size:20px;letter-spacing:-.04em;position:relative}
+.nav{display:flex;gap:22px;font-weight:600;font-size:14px;color:var(--body)}.nav b{color:var(--ink)}
+.top .sp{flex:1}
+.srch{position:relative;flex:0 1 460px;display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;background:var(--wash);border-radius:10px;color:var(--body)}
+.srch:focus-within{background:#fff;box-shadow:0 0 0 2px var(--or)}
+.srch input{flex:1;border:0;background:none;font:inherit;font-size:16px;letter-spacing:-.02em;color:var(--ink);outline:0;height:100%}
+.res{display:none;position:absolute;top:46px;left:0;right:0;background:#fff;border-radius:12px;box-shadow:0 12px 40px rgba(21,25,30,.14);padding:8px;max-height:420px;overflow:auto}
+.res.open{display:block}.res h5{margin:8px 8px 4px;color:var(--mute)}
+.res .ri{display:flex;align-items:center;gap:10px;padding:8px;border-radius:8px;width:100%;text-align:left}.ri:hover{background:var(--wash)}
+.ri small{display:block;color:var(--body);font-size:13px}
+.res .none{padding:12px 8px;color:var(--body);font-size:14px}
+.modal{position:fixed;inset:0;background:rgba(0,7,16,.5);display:none;place-items:center;padding:16px;z-index:20}.modal.open{display:grid}
+.mbox[hidden]{display:none}.mbox{background:#fff;border-radius:12px;padding:28px;width:100%;max-width:520px}
+.mbox h2{font-size:28px;font-weight:500;letter-spacing:-.02em;line-height:1.1;margin:0 0 6px}
+.mbox label{display:block;font-size:14px;font-weight:500;margin:18px 0 6px}
+.mbox input,.mbox textarea{width:100%;border:1px solid var(--rule);border-radius:10px;padding:12px;font:inherit;font-size:16px;letter-spacing:-.02em}
+.mbox textarea{min-height:110px;resize:vertical}
+.mbox input:focus,.mbox textarea:focus{outline:2px solid var(--or);outline-offset:1px}
+.hint{font-size:13px;color:var(--body);margin-top:6px}.hint.err{color:#d92d20}.hint.ok{color:#067647}
+.mact{display:flex;gap:8px;justify-content:flex-end;margin-top:22px}
+.pb{height:36px;padding:0 14px;border-radius:10px;background:var(--or);color:#fcfcfd;font-size:14px;transition:background .5s}
+.pb:hover{background:var(--or2)}
+.me{width:34px;height:34px;border-radius:50%;border:0;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:600}
+.wrap{max-width:1296px;margin:0 auto;padding:40px 24px 80px;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:32px}
+h1{font-size:48px;font-weight:500;line-height:1;letter-spacing:-.03em;margin:0 0 8px}
+.lead{color:var(--body);font-size:20px;line-height:1.2;margin:0 0 28px}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tabs{display:flex;gap:4px;background:#fff;border:1px solid var(--rule);border-radius:12px;padding:4px;overflow-x:auto}
+.tabs button{flex:none;height:38px;padding:0 14px;border-radius:8px;font-weight:500;font-size:14px;color:var(--body);white-space:nowrap}
+.tabs button.on{background:var(--ink);color:#fcfcfd}
+.fun{height:48px;padding:0 16px;border-radius:10px;border:1px solid var(--rule);background:#fff;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500}
+.fun.on{border-color:var(--ink)}
+.fun em[hidden]{display:none}
+.fun em{font-style:normal;background:var(--or);color:#fff;border-radius:999px;font-size:12px;min-width:20px;height:20px;display:grid;place-items:center;padding:0 6px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}
+.chip{height:34px;padding:0 14px;border-radius:100px;border:1px solid var(--ink);background:#fcfcfd;transition:.2s}
+.chip.on{background:var(--ink);color:#fcfcfd}
+.act{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.act .chip{display:flex;align-items:center;gap:8px;background:#fff}
+.act .chip b{font-weight:400;opacity:.6}
+.clear{color:var(--or);font-size:14px;height:34px}
+.panel{display:none;background:#fff;border:1px solid var(--rule);border-radius:12px;padding:24px;margin-top:12px;box-shadow:rgba(0,0,0,.04) 0 1px 1px}
+.panel.open{display:block}
+.pg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+@media(max-width:900px){.pg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pg h4{margin:0 0 10px;color:var(--body)}
+.opt{display:flex;align-items:center;gap:10px;padding:7px 0;font-size:15px;cursor:pointer}
+.opt input{width:18px;height:18px;accent-color:var(--or)}
+.pf{display:flex;justify-content:space-between;align-items:center;margin-top:20px;padding-top:16px;border-top:1px solid var(--rule);font-size:14px;color:var(--body)}
+.feed{margin-top:28px;display:flex;flex-direction:column;gap:16px}
+.card{background:#fff;border-radius:12px;padding:28px;transition:box-shadow .5s}
+.card:hover{box-shadow:0 8px 30px rgba(21,25,30,.08)}
+.hd{display:flex;align-items:center;gap:12px}
+.lg{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;font-weight:600;color:#fff;flex:none;font-size:14px}
+.hd .k{margin-left:auto;color:var(--mute)}
+.nm{font-weight:500}.sm{font-size:14px;color:var(--body)}
+.tl{display:block;color:inherit;text-decoration:none}.tl:hover{text-decoration:underline}
+.exc{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:500;padding:3px 9px;border-radius:999px;background:var(--ink);color:#fcfcfd;margin:-2px 0 8px}.exc::before{content:'★';color:var(--or)}
+.t{font-size:28px;font-weight:500;line-height:1.05;letter-spacing:-.02em;margin:20px 0 8px}
+.d{color:var(--body);margin:0}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}
+.tag{font-size:13px;padding:5px 10px;border-radius:8px;background:var(--wash);color:var(--ink)}
+.tag.or{color:var(--or);background:#fff1eb}
+.btns{display:flex;gap:8px;margin-top:22px;flex-wrap:wrap;align-items:center}
+.b1{height:48px;padding:0 20px;border-radius:10px;background:var(--or);color:#fcfcfd;font-size:14px;transition:background .5s}.b1:hover{background:var(--or2)}
+.b2{height:48px;padding:0 20px;border-radius:10px;border:1px solid var(--rule);font-size:14px}
+.sv{margin-left:auto;width:48px;height:48px;border-radius:10px;border:1px solid var(--rule);display:grid;place-items:center}
+.sv.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.lnk{color:var(--or);font-size:15px;padding:0}
+.proof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:22px;padding-top:22px;border-top:1px solid var(--rule)}
+.proof span{display:block;font-size:14px;color:var(--body)}.proof b{display:block;color:var(--or);font-size:40px;font-weight:500;letter-spacing:-.03em;line-height:1.1}
+.mine{background:var(--night);color:#fcfcfd}
+.mine .sm,.mine .hd .k{color:#b9bbc6}
+.mine.dele{background:#fff1eb;color:var(--ink);box-shadow:inset 0 0 0 1px #ffd9cc}.mine.dele .sm,.mine.dele .hd .k{color:#9a3412}.mine.dele .steps div{color:var(--body)}.mine.dele .steps i{background:#f5cfc2}.mine.dele .steps .ok{color:var(--ink)}.mine.dele .q{color:#30343a}
+.q{font-family:"DM Serif Display",Georgia,serif;font-size:26px;line-height:1.2;letter-spacing:0;margin:20px 0 0}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:22px}
+.steps div{font-size:12px;color:#b9bbc6}.steps i{display:block;height:4px;border-radius:4px;background:#2a2f38;margin-bottom:8px}
+.steps .ok i{background:var(--or)}.steps .ok{color:#fcfcfd}
+aside .box{background:#fff;border-radius:12px;padding:8px 20px;margin-bottom:16px}
+aside h3{margin:0;padding:16px 0 8px}
+.add{display:flex;gap:8px;padding:4px 0 12px}.add input{flex:1;height:40px;border:1px solid var(--rule);border-radius:8px;padding:0 12px;font:inherit;font-size:16px;letter-spacing:-.02em}.add input:focus{outline:2px solid var(--or);outline-offset:1px}.add .fb{height:40px;margin:0;background:var(--or);color:#fff;border-color:var(--or)}
+.cnt{font-size:13px;color:var(--mute);padding:4px 0 12px}
+.fr{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--rule)}
+.fb{margin-left:auto;height:32px;padding:0 12px;border-radius:8px;font-size:13px;border:1px solid var(--ink)}
+.fb.ing{border-color:var(--rule);color:var(--body)}
+.empty{background:#fff;border-radius:12px;padding:48px;text-align:center;color:var(--body)}
+.note{font-size:13px;color:var(--mute);margin-top:20px}
+@media(max-width:1000px){.wrap{grid-template-columns:minmax(0,1fr)}.nav{display:none}}
+@media(max-width:600px){.top{gap:10px;padding:0 12px}.top .pb{display:none}.wrap{padding:24px 16px 60px}h1{font-size:36px}.lead{font-size:17px}.card{padding:20px}.t{font-size:23px}.pg{grid-template-columns:minmax(0,1fr)}.proof{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.proof b{font-size:30px}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.q{font-size:21px}.bar{flex-wrap:nowrap}.tabs{flex:1}.fun{padding:0 12px;flex:none}.fun span{display:none}.hd{flex-wrap:wrap}.hd .k{margin-left:0;width:100%;order:-1;margin-bottom:4px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+a.pb,a.me{text-decoration:none}a.pb{display:inline-flex;align-items:center}a.me{color:#fff}
+a.b1,a.lnk{display:inline-flex;align-items:center;text-decoration:none}
+</style><style id="tw-noanim">*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}</style></head><body>
+<header class="top"><a class="lgo" href="index.html" aria-label="Voltar para o feed" style="text-decoration:none">T</a><div class="srch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><input id="q" placeholder="Pesquisar empresas e vagas" aria-label="Pesquisar empresas e vagas" autocomplete="off"><div class="res" id="res"></div></div><div class="sp"></div><a class="pb" href="perfil.html">Meu perfil</a><a class="me" href="perfil.html" aria-label="Meu perfil">AC</a></header>
+<div class="wrap">
+<main>
+<h1>Seu feed.</h1>
+<p class="lead">Vagas das empresas e cargos que você segue, e o andamento das suas indicações.</p>
+<div class="bar">
+<div class="tabs" id="tabs"><button class="on" data-t="tudo">Tudo</button><button data-t="salvas">Vagas salvas</button><button data-t="ind">Indicações</button></div>
+<button class="fun" id="fun" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg><span>Filtros</span><em id="cnt" hidden>0</em></button>
+</div>
+<div class="chips" id="sub"></div>
+<div class="panel" id="panel"><div class="pg" id="pg"></div><div class="pf"><span id="pc"></span><button class="clear" id="clr">Limpar filtros</button></div></div>
+<div class="act" id="act"></div>
+<div class="feed" id="feed"></div>
+<p class="note">Protótipo com dados fictícios. Clique no título de uma vaga pra abrir a página dela. Enter na busca abre a busca completa. Use o funil pra filtrar por empresa, cargo, país e modelo de trabalho. Teste também, seguir e salvar.</p>
+</main>
+<aside><div class="box"><h3 class="mono">Empresas que você segue</h3><div id="fe"></div></div><div class="box"><h3 class="mono">Cargos que você segue</h3><form class="add" id="addf"><input id="addi" list="sug" placeholder="Adicionar cargo" aria-label="Adicionar cargo para seguir" autocomplete="off"><button class="fb" type="submit">Seguir</button></form><datalist id="sug"></datalist><div id="fc"></div></div></aside>
+</div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><form class="mbox" id="mf"><p class="mono" id="mv" style="color:var(--mute);margin:0 0 8px"></p><h2 id="mt">Indicar alguém</h2><p class="sm" style="margin:0">Cole o link do LinkedIn de quem você quer indicar.</p><label for="li">Link do LinkedIn</label><input id="li" placeholder="linkedin.com/in/nome-da-pessoa" autocomplete="off"><p class="hint" id="lh">Só perfis pessoais (linkedin.com/in/...).</p><label for="tx">Por que você indica essa pessoa?</label><textarea id="tx" placeholder="Conte um projeto que vocês fizeram juntos e o resultado."></textarea><p class="hint">Quanto mais específico, maior o score da indicação.</p><div class="mact"><button type="button" class="b2" id="mc">Cancelar</button><button type="submit" class="b1">Enviar indicação</button></div></form><div class="mbox" id="ms" hidden><h2>Indicação enviada.</h2><p class="sm">Antes de seguir, checamos se vocês não trabalham juntos hoje (colega atual não pode indicar). Você acompanha o status na aba Indicações.</p><div class="mact"><button type="button" class="b1" data-close="1">Fechar</button></div></div></div>
+<script>
+{
+const C={nu:['Nubank','#820ad1','nu'],if:['iFood','#ea1d2c','if'],qa:['QuintoAndar','#3c64f4','qa'],st:['Stone','#00a868','st'],wl:['Wellhub','#e8473d','wh'],re:['Revolut','#191c1f','re']};
+const ROLES=['Backend Sênior','Product Designer','Data Engineer','Engineering Manager'],PAIS=['Brasil','Portugal','México'],MOD=['Remoto','Híbrido','Presencial'];
+const SUG=['Frontend Sênior','Fullstack Pleno','Mobile iOS','Mobile Android','DevOps / SRE','QA Engineer','Data Scientist','Data Analyst','ML Engineer','Product Manager','UX Researcher','Tech Lead','Staff Engineer','Head de Engenharia','Security Engineer','Backend Pleno','Product Designer Sênior'];
+const fol={e:new Set(['nu','if','st']),c:new Set(['Backend Sênior','Product Designer'])};
+const saved=new Set(['v2']);
+const F={e:new Set(),c:new Set(),p:new Set(),m:new Set()};
+const items=[
+{id:'v1',slug:'b0',exc:1,mod:'Híbrido',k:'vaga',co:'nu',role:'Backend Sênior',pais:'Brasil',when:'Há 2 h',title:'Backend Sênior, Plataforma de Crédito',desc:'Go, Kafka e AWS. Time de 8 pessoas em São Paulo, híbrido.',tags:['R$ 22 a 28 mil','São Paulo']},
+{id:'m1',mod:'Híbrido',k:'fez',co:'if',role:'Product Designer',pais:'Brasil',when:'Há 5 h',cand:'Carolina Mendes',step:2,quote:'Trabalhei 3 anos com a Carol. Ela redesenhou o checkout e a conversão subiu.'},
+{id:'e1',mod:'Remoto',k:'emp',co:'st',role:'Data Engineer',pais:'Brasil',when:'Ontem',title:'Stone abriu 14 vagas de dados.',desc:'Maior contratação do time de dados no ano. Todas aceitam indicação.',proof:[['Vagas abertas','14'],['Resposta média','48 h']]},
+{id:'v2',slug:'v2',exc:1,mod:'Híbrido',k:'vaga',co:'re',role:'Engineering Manager',pais:'Portugal',when:'Ontem',title:'Engineering Manager, Payments',desc:'Escritório em Lisboa, 3 dias por semana. Visto patrocinado.',tags:['€ 85 a 105 mil','Lisboa']},
+{id:'m2',mod:'Presencial',k:'dele',co:'nu',role:'Backend Sênior',pais:'Brasil',when:'2 dias',by:'Lucas Prado',step:1,quote:'Liderou a migração de pagamentos sem um incidente grave. Trabalhamos 2 anos juntos.'},
+{id:'m3',mod:'Remoto',k:'fez',co:'st',role:'Data Engineer',pais:'Brasil',when:'1 semana',cand:'Bruno Teixeira',step:0,quote:'O Bruno montou nosso pipeline de dados do zero e documentou tudo pro time.'},
+{id:'v3',slug:'v3',mod:'Remoto',k:'vaga',co:'qa',role:'Product Designer',pais:'Brasil',when:'3 dias',title:'Product Designer Pleno, Aluguel',desc:'Figma, pesquisa com usuário e design system.',tags:['R$ 14 a 18 mil','Brasil']},
+{id:'v4',slug:'v4',mod:'Presencial',k:'vaga',co:'wl',role:'Data Engineer',pais:'México',when:'4 dias',title:'Data Engineer, Partnerships',desc:'Spark, dbt e BigQuery. Time LatAm.',tags:['US$ 5 a 7 mil','Cidade do México']},
+{id:'v5',slug:'b1',mod:'Remoto',k:'vaga',co:'if',role:'Backend Sênior',pais:'Brasil',when:'5 dias',title:'Backend Sênior, Logística',desc:'Kotlin e microsserviços. Time de entregas em todo o país.',tags:['R$ 20 a 26 mil','Brasil']}];
+const STEPS=['Enviada','Empresa viu','Entrevista','Contratação'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let tab='tudo',sub=null;
+const $=id=>document.getElementById(id);
+const lg=(k,s)=>`<div class="lg" style="background:${C[k][1]}${s?';width:34px;height:34px;font-size:12px;border-radius:8px':''}">${C[k][2]}</div>`;
+const lbl={vaga:'Vaga nova',emp:'Empresa',fez:'Sua indicação',dele:'Você foi indicado'};
+const svb=id=>`<button class="sv${saved.has(id)?' on':''}" data-s="${id}" aria-label="Salvar vaga"><svg width="18" height="18" viewBox="0 0 24 24" fill="${saved.has(id)?'currentColor':'none'}" stroke="currentColor" stroke-width="1.8"><path d="M6 4h12v17l-6-4-6 4z"/></svg></button>`;
+const steps=n=>`<div class="steps">${STEPS.map((s,i)=>`<div class="${i<=n?'ok':''}"><i></i>${s}</div>`).join('')}</div>`;
+function card(it){
+const h=`<div class="hd">${lg(it.co)}<div><div class="nm">${C[it.co][0]}</div><div class="sm">${it.k==='emp'?'Contratando · '+esc(it.pais):esc(it.role)+' · '+esc(it.pais)+' · '+esc(it.mod)}</div></div><span class="k mono">${lbl[it.k]} · ${it.when}</span></div>`;
+if(it.k==='vaga')return `<div class="card">${h}<a class="t tl" href="vaga.html#${it.slug}">${esc(it.title)}</a>${it.exc?'<span class="exc">Vaga exclusiva</span>':''}<p class="d">${esc(it.desc)}</p><div class="tags">${it.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div><div class="btns"><a class="b1" href="vaga.html#${it.slug}">Candidatar-se</a><button class="b2" data-v="${it.slug}" data-ind="${esc(C[it.co][0]+' · '+it.title)}">Indicar alguém</button>${svb(it.id)}</div></div>`;
+if(it.k==='emp')return `<div class="card">${h}<div class="t">${esc(it.title)}</div><p class="d">${esc(it.desc)}</p><div class="proof">${it.proof.map(p=>`<div><span>${p[0]}</span><b>${p[1]}</b></div>`).join('')}</div><div class="btns"><a class="lnk" href="busca.html#${encodeURIComponent(C[it.co][0])}">Ver as vagas da ${esc(C[it.co][0])} →</a></div></div>`;
+if(it.k==='fez')return `<div class="card mine">${h}<div class="t">Você indicou ${esc(it.cand)} para ${esc(it.role)}.</div><p class="q">"${esc(it.quote)}"</p>${steps(it.step)}</div>`;
+return `<div class="card mine dele">${h}<div class="t">${esc(it.by)} indicou você para ${esc(it.role)}.</div><p class="q">"${esc(it.quote)}"</p>${steps(it.step)}<div class="btns"><a class="b1" href="perfil.html#indicacoes">Ver indicação</a></div></div>`;}
+const nF=()=>F.e.size+F.c.size+F.p.size+F.m.size;
+function subs(){
+let o=[];if(tab==='cargo')o=ROLES;if(tab==='empresa')o=Object.keys(C).map(k=>C[k][0]);if(tab==='pais')o=PAIS;if(tab==='modelo')o=MOD;if(tab==='ind')o=['Que eu fiz','Que fizeram de mim'];
+if(sub&&!o.includes(sub))sub=null;
+$('sub').innerHTML=o.map(x=>`<button class="chip mono${sub===x?' on':''}" data-p="${esc(x)}">${esc(x)}</button>`).join('');}
+function list(){
+return items.filter(it=>{
+if(nF()){if(F.e.size&&!F.e.has(it.co))return false;if(F.c.size&&!F.c.has(it.role))return false;if(F.p.size&&!F.p.has(it.pais))return false;if(F.m.size&&!F.m.has(it.mod))return false;}
+if(tab==='tudo')return nF()||it.k==='fez'||it.k==='dele'||fol.e.has(it.co)||fol.c.has(it.role);
+if(tab==='ind')return (it.k==='fez'||it.k==='dele')&&(!sub||(sub==='Que eu fiz')===(it.k==='fez'));
+if(it.k==='fez'||it.k==='dele')return false;
+if(tab==='modelo')return sub?it.mod===sub:true;
+if(tab==='cargo')return sub?it.role===sub:fol.c.has(it.role);
+if(tab==='empresa')return sub?C[it.co][0]===sub:fol.e.has(it.co);
+if(tab==='pais')return sub?it.pais===sub:true;
+if(tab==='salvas')return saved.has(it.id);});}
+function panel(){
+const g=[['Empresa','e',Object.keys(C),k=>C[k][0]],['Cargo','c',ROLES,x=>x],['País','p',PAIS,x=>x],['Modelo de trabalho','m',MOD,x=>x]];
+$('pg').innerHTML=g.map(([t,key,arr,nm])=>`<div><h4 class="mono">${t}</h4>${arr.map(v=>`<label class="opt"><input type="checkbox" data-g="${key}" value="${esc(v)}"${F[key].has(v)?' checked':''}>${esc(nm(v))}</label>`).join('')}</div>`).join('');}
+function render(){
+subs();
+const l=list();
+$('feed').innerHTML=l.length?l.map(card).join(''):`<div class="empty">${tab==='ind'?'Nenhuma indicação por aqui ainda.':tab==='salvas'?'Nenhuma vaga salva ainda.':'Nada com esses filtros. Tente tirar um deles.'}</div>`;
+const n=nF();$('cnt').hidden=!n;$('cnt').textContent=n;$('fun').classList.toggle('on',n>0);
+const a=[];F.e.forEach(v=>a.push(['e',v,C[v][0]]));F.c.forEach(v=>a.push(['c',v,v]));F.p.forEach(v=>a.push(['p',v,v]));F.m.forEach(v=>a.push(['m',v,v]));
+$('act').innerHTML=a.map(([g,v,n])=>`<button class="chip" data-x="${g}" data-v="${esc(v)}">${esc(n)} <b>✕</b></button>`).join('')+(a.length?'<button class="clear" id="clr2">Limpar</button>':'');
+$('pc').textContent=l.length+(l.length===1?' resultado':' resultados');
+$('fe').innerHTML=Object.keys(C).map(k=>`<div class="fr">${lg(k,1)}<div class="nm" style="font-size:15px">${C[k][0]}</div><button class="fb${fol.e.has(k)?' ing':''}" data-fo="e" data-v="${k}">${fol.e.has(k)?'Seguindo':'Seguir'}</button></div>`).join('');
+$('sug').innerHTML=SUG.filter(x=>!ROLES.includes(x)).map(x=>`<option value="${esc(x)}">`).join('');
+$('fc').innerHTML=ROLES.slice().sort((a,b)=>fol.c.has(b)-fol.c.has(a)).map(r=>`<div class="fr"><div class="nm" style="font-size:15px">${esc(r)}</div><button class="fb${fol.c.has(r)?' ing':''}" data-fo="c" data-v="${esc(r)}">${fol.c.has(r)?'Seguindo':'Seguir'}</button></div>`).join('');}
+const LI=/^(https?:\/\/)?([a-z]{2,3}\.)?linkedin\.com\/in\/[A-Za-z0-9\-_%]{3,100}\/?(\?.*)?$/i;
+$('li').addEventListener('input',()=>{const v=$('li').value.trim(),h=$('lh');if(!v){h.className='hint';h.textContent='Só perfis pessoais (linkedin.com/in/...).';}else if(LI.test(v)){h.className='hint ok';h.textContent='Perfil válido. Vamos puxar nome, cargo e empresa atual.';}else{h.className='hint err';h.textContent='Esse link não parece um perfil do LinkedIn.';}});
+$('mf').addEventListener('submit',e=>{e.preventDefault();if(!LI.test($('li').value.trim())){$('li').focus();return;}$('mf').hidden=true;$('ms').hidden=false;});
+$('q').addEventListener('input',()=>{const v=$('q').value.trim().toLowerCase(),R=$('res');if(!v){R.classList.remove('open');return;}
+const cos=Object.keys(C).filter(k=>C[k][0].toLowerCase().includes(v));
+const vs=items.filter(i=>i.k==='vaga'&&(i.title+' '+i.role+' '+C[i.co][0]).toLowerCase().includes(v));
+R.innerHTML=`<a class="ri" href="busca.html#${encodeURIComponent(v.replace(/\s+/g,'-'))}" style="text-decoration:none;color:inherit"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><span>Ver todos os resultados com filtros<small>Abre a busca completa</small></span></a>`+(cos.length?'<h5 class="mono">Empresas</h5>'+cos.map(k=>`<button class="ri" data-co="${k}">${lg(k,1)}<span>${C[k][0]}<small>${(n=>n+(n===1?' vaga aberta':' vagas abertas'))(items.filter(i=>i.co===k&&i.k==='vaga').length)}</small></span></button>`).join(''):'')+(vs.length?'<h5 class="mono">Vagas</h5>'+vs.map(i=>`<button class="ri" data-vg="${i.slug}">${lg(i.co,1)}<span>${esc(i.title)}<small>${C[i.co][0]} · ${esc(i.pais)} · ${esc(i.mod)}</small></span></button>`).join(''):'')||'<div class="none">Nada encontrado.</div>';R.classList.add('open');});
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter'&&$('q').value.trim())location.href='busca.html#'+encodeURIComponent($('q').value.trim().replace(/\s+/g,'-'))});
+document.getElementById('addf').addEventListener('submit',e=>{e.preventDefault();const v=$('addi').value.trim();if(!v)return;if(!ROLES.includes(v))ROLES.push(v);fol.c.add(v);$('addi').value='';render();});
+document.addEventListener('change',e=>{const i=e.target;if(!i.dataset.g)return;i.checked?F[i.dataset.g].add(i.value):F[i.dataset.g].delete(i.value);render();});
+document.addEventListener('click',e=>{
+if(!e.target.closest('.srch'))$('res').classList.remove('open');
+const vg=e.target.closest('[data-vg]');if(vg){location.href='vaga.html#'+vg.dataset.vg;return;}
+const b=e.target.closest('button');if(!b)return;
+if(b.dataset.co){F.e.clear();F.c.clear();F.p.clear();F.m.clear();F.e.add(b.dataset.co);tab='tudo';document.querySelectorAll('#tabs button').forEach((x,i)=>x.classList.toggle('on',i===0));$('res').classList.remove('open');$('q').value='';render();return;}
+if(b.dataset.ind){location.href='indicar.html?v='+(b.dataset.v||'b0');return;}
+if(b.id==='mc'||b.dataset.close){$('modal').classList.remove('open');$('mf').reset();$('mf').hidden=false;$('ms').hidden=true;$('li').dispatchEvent(new Event('input'));return;}
+if(b.id==='fun'){const o=$('panel').classList.toggle('open');b.setAttribute('aria-expanded',o);if(o)panel();}
+else if(b.id==='clr'||b.id==='clr2'){F.e.clear();F.c.clear();F.p.clear();F.m.clear();panel();render();}
+else if(b.dataset.t){tab=b.dataset.t;sub=null;document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));render();}
+else if(b.dataset.p){sub=sub===b.dataset.p?null:b.dataset.p;render();}
+else if(b.dataset.x){F[b.dataset.x].delete(b.dataset.v);panel();render();}
+else if(b.dataset.fo){const s=fol[b.dataset.fo];s.has(b.dataset.v)?s.delete(b.dataset.v):s.add(b.dataset.v);render();}
+else if(b.dataset.s){saved.has(b.dataset.s)?saved.delete(b.dataset.s):saved.add(b.dataset.s);render();}});
+render();
+}
+</script>
+<script src="bell.js"></script>
+</body></html>

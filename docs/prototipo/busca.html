@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trust Work: busca</title>
+<meta name="claude:search" content="Protótipo clicável da página de busca do Trust Work, com resultados de vagas e empresas e uma barra lateral de filtros amplos: tamanho da empresa, cidade, modelo de trabalho, categoria, senioridade, salário, stack, e mais. Visual branco e cinza frio com ações em laranja, no estilo de fintech.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--wash:#f3f3f7;--ink:#15191e;--body:#60646c;--mute:#8b8d98;--rule:#e3e6ed;--or:#ff3d00;--or2:#ff6b18}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--wash);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;letter-spacing:-.02em;overflow-x:clip}
+button{font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+.mono{font-family:"Space Mono",monospace;text-transform:uppercase;letter-spacing:.04em;font-size:12px}
+.top{height:60px;background:#fff;box-shadow:rgba(66,87,138,.15) 0 1px 0;display:flex;align-items:center;gap:20px;padding:0 24px;position:sticky;top:0;z-index:5}
+.lgo{width:34px;height:34px;border-radius:9px;background:var(--or);color:#fcfcfd;display:grid;place-items:center;font-weight:600;font-size:20px;flex:none}
+.srch{flex:0 1 460px;display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;background:#fff;border-radius:10px;box-shadow:0 0 0 2px var(--or);color:var(--body)}
+.srch input{flex:1;border:0;background:none;font:inherit;font-size:16px;letter-spacing:-.02em;color:var(--ink);outline:0;height:100%}
+.sp{flex:1}
+.pb{height:36px;padding:0 14px;border-radius:10px;background:var(--or);color:#fcfcfd;font-size:14px}
+.me{width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:600}
+.wrap{max-width:1296px;margin:0 auto;padding:32px 24px 80px;display:grid;grid-template-columns:300px minmax(0,1fr);gap:32px}
+h1{font-size:40px;font-weight:500;line-height:1;letter-spacing:-.03em;margin:0 0 6px}
+.lead{color:var(--body);margin:0 0 20px}
+.side{background:#fff;border-radius:12px;padding:8px 20px 20px;align-self:start;position:sticky;top:80px;max-height:calc(100vh - 100px);overflow:auto}
+.side .hd{display:flex;justify-content:space-between;align-items:center;padding:12px 0}
+.side .hd b{font-weight:500;font-size:18px}
+.clear{color:var(--or);font-size:14px}
+details{border-top:1px solid var(--rule);padding:12px 0}
+summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:6px;font-weight:500}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--mute);font-size:20px;line-height:1;margin-left:auto}
+details[open] summary::after{content:"–"}
+summary em{font-style:normal;background:var(--or);color:#fff;border-radius:999px;font-size:11px;padding:1px 7px}
+.new{font-size:10px;color:var(--or)}
+.opt{display:flex;align-items:center;gap:10px;padding:6px 0;font-size:15px;cursor:pointer}
+.opt input{width:18px;height:18px;accent-color:var(--or);flex:none}
+.opt span{margin-left:auto;color:var(--mute);font-size:13px}
+.box{margin-top:10px}
+.cityin{width:100%;height:40px;border:1px solid var(--rule);border-radius:8px;padding:0 12px;font:inherit;font-size:16px;margin:6px 0}
+.rng{width:100%;accent-color:var(--or)}
+.rv{font-size:14px;color:var(--body)}
+.tabs{display:inline-flex;gap:4px;background:#fff;border:1px solid var(--rule);border-radius:12px;padding:4px}
+.tabs button{height:38px;padding:0 14px;border-radius:8px;font-weight:500;font-size:14px;color:var(--body)}
+.tabs button.on{background:var(--ink);color:#fcfcfd}
+.bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.sort{height:44px;border:1px solid var(--rule);border-radius:10px;padding:0 12px;font:inherit;font-size:15px;background:#fff}
+.act{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}
+.chip{height:32px;padding:0 12px;border-radius:100px;border:1px solid var(--ink);background:#fff;font-size:14px;display:flex;align-items:center;gap:6px}
+.chip b{font-weight:400;opacity:.6}
+.count{color:var(--body);font-size:14px;margin:16px 0 10px}
+.list{display:flex;flex-direction:column;gap:12px}
+.card{background:#fff;border-radius:12px;padding:22px 24px;display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:16px;align-items:start}
+.lg{width:48px;height:48px;border-radius:10px;display:grid;place-items:center;font-weight:600;color:#fff;font-size:14px}
+.t{font-size:20px;font-weight:500;line-height:1.2;margin:0}
+.tl{color:inherit;text-decoration:none}.tl:hover{text-decoration:underline}
+.exc{display:inline-flex;align-items:center;gap:5px;margin-left:10px;vertical-align:3px;font-size:12px;font-weight:500;padding:3px 9px;border-radius:999px;background:var(--ink);color:#fcfcfd}.exc::before{content:'★';color:var(--or)}
+a.b1,a.b2{display:inline-flex;align-items:center;text-decoration:none;color:inherit}a.b1{color:#fcfcfd}
+.sm{font-size:14px;color:var(--body)}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.tag{font-size:13px;padding:4px 9px;border-radius:8px;background:var(--wash)}
+.tag.or{color:var(--or);background:#fff1eb}
+.side2{display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.b1{height:42px;padding:0 16px;border-radius:10px;background:var(--or);color:#fcfcfd;font-size:14px;white-space:nowrap}
+.b2{height:42px;padding:0 16px;border-radius:10px;border:1px solid var(--rule);font-size:14px;white-space:nowrap;background:#fff}
+.when{font-size:12px;color:var(--mute)}
+.empty{background:#fff;border-radius:12px;padding:48px;text-align:center;color:var(--body)}
+.fbtn{display:none}
+.note{font-size:13px;color:var(--mute);margin-top:20px}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}.side{display:none;position:fixed;inset:60px 0 0;max-height:none;border-radius:0;z-index:4}.side.open{display:block}.fbtn{display:flex;height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--rule);background:#fff;align-items:center;gap:6px}}
+@media(max-width:600px){.top{gap:10px;padding:0 12px}.pb{display:none}.wrap{padding:20px 16px 60px}h1{font-size:30px}.card{grid-template-columns:40px minmax(0,1fr);padding:18px}.lg{width:40px;height:40px}.side2{grid-column:1/-1;flex-direction:row;align-items:center}.side2 .when{margin-left:auto}}
+a.pb,a.me{text-decoration:none}a.pb{display:inline-flex;align-items:center}a.me{color:#fff}
+</style><style id="tw-noanim">*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}</style></head><body>
+<header class="top"><a class="lgo" href="index.html" aria-label="Voltar para o feed" style="text-decoration:none">T</a><label class="srch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><input id="q" value="" aria-label="Pesquisar empresas e vagas" autocomplete="off"></label><div class="sp"></div><a class="pb" href="perfil.html">Meu perfil</a><a class="me" href="perfil.html" aria-label="Meu perfil">AC</a></header>
+<div class="wrap">
+<aside class="side" id="side">
+<div class="hd"><b>Filtros</b><button class="clear" id="clr">Limpar tudo</button></div>
+<div id="groups"></div>
+</aside>
+<main>
+<h1 id="h">Resultados para "backend"</h1>
+<p class="lead">Vagas e empresas de tecnologia que aceitam indicação.</p>
+<div class="bar"><div class="tabs" id="tabs"><button class="on" data-t="vagas">Vagas</button><button data-t="emp">Empresas</button></div>
+<div style="display:flex;gap:8px"><button class="fbtn" id="fb">Filtros</button><select class="sort" id="sort" aria-label="Ordenar"><option value="rec">Mais recentes</option><option value="sal">Maior salário</option></select></div></div>
+<div class="act" id="act"></div>
+<p class="count" id="count"></p>
+<div class="list" id="list"></div>
+<p class="note">Protótipo com dados fictícios. Filtros marcados com "novo" são sugestões além das que você pediu. Clique no título de uma vaga pra abrir a página dela.</p>
+</main>
+</div>
+<script>
+{
+const C={
+nu:{n:'Nubank',c:'#820ad1',s:'nu',size:'5.000+',cat:'Fintech',city:'São Paulo',resp:24},
+if:{n:'iFood',c:'#ea1d2c',s:'if',size:'5.000+',cat:'Marketplace',city:'Osasco',resp:48},
+qa:{n:'QuintoAndar',c:'#3c64f4',s:'qa',size:'1.001 a 5.000',cat:'Proptech',city:'São Paulo',resp:36},
+st:{n:'Stone',c:'#00a868',s:'st',size:'5.000+',cat:'Fintech',city:'Rio de Janeiro',resp:48},
+cw:{n:'CloudWalk',c:'#1a1a2e',s:'cw',size:'1.001 a 5.000',cat:'Fintech',city:'São Paulo',resp:72},
+ve:{n:'Vtex',c:'#f71963',s:'vt',size:'1.001 a 5.000',cat:'SaaS B2B',city:'Rio de Janeiro',resp:48},
+ra:{n:'RD Station',c:'#19c1ce',s:'rd',size:'1.001 a 5.000',cat:'SaaS B2B',city:'Florianópolis',resp:24},
+ma:{n:'Magalu',c:'#0086ff',s:'mg',size:'5.000+',cat:'E-commerce',city:'São Paulo',resp:96},
+al:{n:'Alice',c:'#be0380',s:'al',size:'201 a 1.000',cat:'Healthtech',city:'São Paulo',resp:24},
+tr:{n:'Tractian',c:'#2b5cff',s:'tc',size:'201 a 1.000',cat:'Indústria / IoT',city:'São Paulo',resp:24},
+ca:{n:'Cora',c:'#fe3e6d',s:'co',size:'201 a 1.000',cat:'Fintech',city:'Belo Horizonte',resp:48},
+dk:{n:'Dock',c:'#111',s:'dk',size:'1.001 a 5.000',cat:'Fintech',city:'São Paulo',resp:72},
+ze:{n:'Zé Delivery',c:'#ffc700',s:'zé',size:'201 a 1.000',cat:'Marketplace',city:'São Paulo',resp:48},
+la:{n:'Lacrei',c:'#018762',s:'lc',size:'1 a 50',cat:'Healthtech',city:'Recife',resp:24},
+re:{n:'Revolut',c:'#191c1f',s:'re',size:'5.000+',cat:'Fintech',city:'Lisboa',resp:72}};
+const V=[
+['nu','Backend Sênior, Plataforma de Crédito','Sênior','Híbrido',25,4000,['Go','Kafka','AWS'],0,2,true],
+['if','Backend Sênior, Logística','Sênior','Remoto',23,3000,['Kotlin','AWS'],0,5,false],
+['cw','Backend Pleno, Pagamentos','Pleno','Presencial',16,2000,['Elixir','Postgres'],0,1,false],
+['ve','Backend Sênior, Checkout','Sênior','Remoto',21,0,['Node.js','TypeScript'],1,3,true],
+['ra','Backend Pleno, Automação','Pleno','Híbrido',14,1500,['Ruby','Rails'],0,7,false],
+['ma','Backend Especialista, Busca','Especialista','Híbrido',30,5000,['Java','Elasticsearch'],0,4,false],
+['al','Backend Sênior, Plataforma de Saúde','Sênior','Remoto',24,3500,['Python','Django'],1,2,true],
+['tr','Backend Pleno, IoT','Pleno','Presencial',15,2500,['Go','TimescaleDB'],0,6,false],
+['ca','Backend Júnior, Conta PJ','Júnior','Híbrido',8,1000,['Kotlin','Spring'],0,9,false],
+['dk','Tech Lead Backend, Cartões','Tech Lead','Remoto',32,6000,['Java','AWS'],1,3,true],
+['ze','Backend Pleno, Pedidos','Pleno','Remoto',15,2000,['Node.js','MongoDB'],0,10,false],
+['la','Backend Pleno, Agenda','Pleno','Remoto',11,0,['Python','FastAPI'],0,12,false],
+['re','Backend Engineer, Payments','Sênior','Híbrido',40,9000,['Java','Kotlin'],1,1,true],
+['st','Backend Sênior, Antifraude','Sênior','Híbrido',24,3000,['Python','Go'],0,8,false]
+].map(([co,title,sen,mod,sal,bon,stack,eng,days,fol],i)=>({id:i,slug:'b'+i,exc:[0,6,9,12].includes(i),co,title,sen,mod,sal,bon,stack,eng,days,fol,city:C[co].city,size:C[co].size,cat:C[co].cat,resp:C[co].resp}));
+const uniq=a=>[...new Set(a)];
+const G=[
+{k:'size',t:'Tamanho da empresa',o:['1 a 50','51 a 200','201 a 1.000','1.001 a 5.000','5.000+']},
+{k:'city',t:'Cidade',o:uniq(V.map(v=>v.city)).sort(),search:1},
+{k:'mod',t:'Modelo de trabalho',o:['Remoto','Híbrido','Presencial']},
+{k:'cat',t:'Categoria da empresa',o:uniq(V.map(v=>v.cat)).sort()},
+{k:'sen',t:'Senioridade',o:['Júnior','Pleno','Sênior','Especialista','Tech Lead'],n:1},
+{k:'sal',t:'Salário mínimo',range:[0,40,5],n:1},
+{k:'stack',t:'Stack',o:uniq(V.flatMap(v=>v.stack)).sort(),n:1,search:1},
+
+{k:'days',t:'Publicada',o:['Últimas 24 h','Última semana','Último mês'],n:1},
+{k:'eng',t:'Idioma',o:['Inglês exigido','Sem exigência de inglês'],n:1},
+{k:'fol',t:'Relação',o:['Empresas que eu sigo'],n:1},
+{k:'exc',t:'Exclusividade',o:['Só vagas exclusivas'],n:1}];
+const F={};G.forEach(g=>F[g.k]=g.range?0:new Set());
+const FOLC=new Set(['nu','if']);let tab='vagas',q=(location.hash.slice(1)?decodeURIComponent(location.hash.slice(1)).replace(/-/g,' '):'backend'),citySearch='',stackSearch='';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pass=(v,skip)=>{for(const g of G){if(g.k===skip)continue;const f=F[g.k];
+if(g.range){if(f&&v.sal<f)return false;continue}
+if(!f.size)continue;
+if(g.k==='stack'){if(!v.stack.some(s=>f.has(s)))return false;continue}
+
+if(g.k==='days'){const m=Math.max(...[...f].map(x=>x==='Últimas 24 h'?1:x==='Última semana'?7:30));if(v.days>m)return false;continue}
+if(g.k==='eng'){if(f.size===1&&(f.has('Inglês exigido')?!v.eng:v.eng))return false;continue}
+if(g.k==='fol'){if(!v.fol)return false;continue}
+if(g.k==='exc'){if(!v.exc)return false;continue}
+if(!f.has(v[g.k]))return false;}
+return (v.title+' '+C[v.co].n+' '+v.stack.join(' ')).toLowerCase().includes(q.toLowerCase());};
+const cnt=(g,o)=>V.filter(v=>{if(!pass(v,g.k))return false;
+if(g.k==='stack')return v.stack.includes(o);
+if(g.k==='resp')return v.resp<=(o==='Até 24 h'?24:48);if(g.k==='days')return v.days<=(o==='Últimas 24 h'?1:o==='Última semana'?7:30);
+if(g.k==='eng')return o==='Inglês exigido'?v.eng:!v.eng;if(g.k==='exc')return v.exc;if(g.k==='fol')return v.fol;return v[g.k]===o}).length;
+function groups(){
+const st=$('side').scrollTop;
+const open=new Set([...document.querySelectorAll('#groups details[open]')].map(d=>d.dataset.k));
+const first=!document.querySelector('#groups details');
+$('groups').innerHTML=G.map(g=>{const n=g.range?(F[g.k]?1:0):F[g.k].size;const isOpen=first?['size','city','mod','cat'].includes(g.k):open.has(g.k);
+let body='';
+if(g.range)body=`<div class="box"><input type="range" class="rng" min="${g.range[0]}" max="${g.range[1]}" step="${g.range[2]}" value="${F[g.k]}" data-r="${g.k}" aria-label="Salário mínimo"><div class="rv">${F[g.k]?'A partir de R$ '+F[g.k]+' mil':'Qualquer salário'}</div></div>`;
+else{const term=g.k==='city'?citySearch:g.k==='stack'?stackSearch:'';const opts=g.o.filter(o=>o.toLowerCase().includes(term.toLowerCase()));
+body=(g.search?`<input class="cityin" data-sq="${g.k}" placeholder="Buscar ${g.k==='city'?'cidade':'tecnologia'}" value="${esc(term)}">`:'')+opts.map(o=>`<label class="opt"><input type="checkbox" data-g="${g.k}" value="${esc(o)}"${F[g.k].has(o)?' checked':''}>${esc(o)}<span>${cnt(g,o)}</span></label>`).join('');}
+return `<details data-k="${g.k}"${isOpen?' open':''}><summary>${g.t}${n?`<em>${n}</em>`:''}${g.n?'<span class="new mono">novo</span>':''}</summary><div class="box">${body}</div></details>`}).join('');$('side').scrollTop=st;}
+function NF(t){if(q)return `<div class="empty"><b style="display:block;font-weight:500;color:var(--ink);font-size:18px;margin-bottom:6px">${esc(q)} ainda não usa a nossa plataforma</b>Não achamos ${t==='vaga'?'vagas':'essa empresa'} pra "${esc(q)}". Quer ver ela aqui? Sugira pra empresa e a gente avisa você quando ela entrar.<div style="margin-top:16px"><button class="b1" data-sug="${esc(q)}" style="height:44px;padding:0 20px">Sugerir para a empresa</button></div></div>`;return t==='vaga'?'<div class="empty">Nenhuma vaga com esses filtros. Tente tirar um deles.</div>':'<div class="empty">Nenhuma empresa com esses filtros.</div>'}
+function render(keepFocus){
+let l=V.filter(v=>pass(v));
+const s=$('sort').value;
+l.sort((a,b)=>s==='rec'?a.days-b.days:s==='sal'?b.sal-a.sal:a.days-b.days);
+$('h').textContent=q?`Resultados para "${q}"`:'Explorar';
+const a=[];G.forEach(g=>{if(g.range){if(F[g.k])a.push([g.k,F[g.k],'R$ '+F[g.k]+' mil+'])}else F[g.k].forEach(v=>a.push([g.k,v,v]))});
+$('act').innerHTML=a.map(([k,v,n])=>`<button class="chip" data-x="${k}" data-v="${esc(v)}">${esc(n)} <b>✕</b></button>`).join('');
+if(tab==='vagas'){
+$('count').textContent=l.length+(l.length===1?' vaga':' vagas');
+$('list').innerHTML=l.length?l.map(v=>{const c=C[v.co];return `<div class="card"><div class="lg" style="background:${c.c};${v.co==='ze'?'color:#111':''}">${c.s}</div><div><a class="t tl" href="vaga.html#${v.slug}">${esc(v.title)}</a>${v.exc?'<span class="exc">Vaga exclusiva</span>':''}<div class="sm">${c.n} · ${v.city} · ${v.mod} · ${v.size} pessoas · ${v.cat}</div><div class="tags"><span class="tag">${v.sen}</span><span class="tag">R$ ${v.sal} mil</span>${v.stack.map(x=>`<span class="tag">${x}</span>`).join('')}${v.eng?'<span class="tag">Inglês</span>':''}</div></div><div class="side2"><button class="b1">Candidatar-se</button><a class="b2" href="indicar.html?v=${v.slug}">Indicar alguém</a><span class="when">Há ${v.days} ${v.days===1?'dia':'dias'}</span></div></div>`}).join(''):NF('vaga');
+}else{
+const cos=[...new Set(l.map(v=>v.co))];
+$('count').textContent=cos.length+(cos.length===1?' empresa':' empresas');
+$('list').innerHTML=cos.length?cos.map(k=>{const c=C[k],n=l.filter(v=>v.co===k).length;return `<div class="card"><div class="lg" style="background:${c.c};${k==='ze'?'color:#111':''}">${c.s}</div><div><p class="t">${c.n}</p><div class="sm">${c.cat} · ${c.size} pessoas · ${c.city}</div><div class="tags"><span class="tag">${n} ${n===1?'vaga':'vagas'} com esses filtros</span></div></div><div class="side2"><button class="b1" data-fc="${k}">${FOLC.has(k)?'Seguindo':'Seguir'}</button><button class="b2" data-vc="${k}">Ver vagas</button></div></div>`}).join(''):NF('empresa');}
+groups();
+if(keepFocus){const el=document.querySelector(`[data-sq="${keepFocus}"]`);if(el){el.focus();el.setSelectionRange(el.value.length,el.value.length)}}}
+document.addEventListener('change',e=>{const i=e.target;if(i.dataset.g){i.checked?F[i.dataset.g].add(i.value):F[i.dataset.g].delete(i.value);render()}else if(i.id==='sort')render();else if(i.dataset.r){F[i.dataset.r]=+i.value;render()}});
+document.addEventListener('input',e=>{const i=e.target;if(i.id==='q'){q=i.value.trim();render()}else if(i.dataset.sq){if(i.dataset.sq==='city')citySearch=i.value;else stackSearch=i.value;render(i.dataset.sq)}else if(i.dataset.r){i.nextElementSibling.textContent=+i.value?'A partir de R$ '+i.value+' mil':'Qualquer salário'}});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+if(b.dataset.sug){b.closest('.empty').innerHTML='<b style="display:block;font-weight:500;color:var(--ink);font-size:18px;margin-bottom:6px">Sugestão enviada</b>Mandamos um convite pra '+b.dataset.sug+' entrar no Trust Work. Você recebe um aviso quando ela entrar.';return}
+if(b.dataset.fc){const k=b.dataset.fc;FOLC.has(k)?FOLC.delete(k):FOLC.add(k);render();return}
+if(b.dataset.vc){q=C[b.dataset.vc].n;tab='vagas';document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x.dataset.t==='vagas'));const qi=document.getElementById('q');if(qi)qi.value=q;render();return}
+if(b.dataset.t){tab=b.dataset.t;document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));render()}
+else if(b.dataset.x){const g=G.find(g=>g.k===b.dataset.x);if(g.range)F[g.k]=0;else F[g.k].delete(b.dataset.v);render()}
+else if(b.id==='clr'){G.forEach(g=>F[g.k]=g.range?0:new Set());render()}
+else if(b.id==='fb'){$('side').classList.toggle('open')}});
+$('q').value=q;render();
+}
+</script>
+<script src="bell.js"></script>
+</body></html>

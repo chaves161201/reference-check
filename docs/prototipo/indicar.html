@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trust Work: indicar alguém</title>
+<meta name="claude:search" content="Protótipo clicável do fluxo de indicação do Trust Work: colar o link do LinkedIn, confirmar como vocês trabalharam juntos, escrever o porquê da indicação, revisar e acompanhar o aceite do indicado. Inclui um seletor de cenários com erros e bloqueios e um mapa de todos os caminhos. Visual branco com ações em laranja.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Mono&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--wash:#f3f3f7;--ink:#15191e;--body:#60646c;--mute:#8b8d98;--rule:#e3e6ed;--or:#ff3d00;--or2:#ff6b18;--night:#000710;--red:#d92d20;--redw:#fef3f2;--grn:#067647;--grnw:#ecfdf3;--yel:#b54708;--yelw:#fffaeb}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--wash);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;letter-spacing:-.02em;overflow-x:clip}
+button{font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+.mono{font-family:"Space Mono",monospace;text-transform:uppercase;letter-spacing:.04em;font-size:12px}
+.top{height:60px;background:#fff;box-shadow:rgba(66,87,138,.15) 0 1px 0;display:flex;align-items:center;gap:16px;padding:0 24px}
+.lgo{width:34px;height:34px;border-radius:9px;background:var(--or);color:#fcfcfd;display:grid;place-items:center;font-weight:600;font-size:20px}
+.back{font-size:14px;color:var(--body)}
+.sp{flex:1}
+.dev{background:var(--night);color:#fcfcfd;padding:14px 24px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.dev span{color:#b9bbc6;margin-right:4px}
+.dev button{height:34px;padding:0 12px;border-radius:8px;border:1px solid #2a2f38;font-size:13px;color:#fcfcfd}
+.dev button.on{background:var(--or);border-color:var(--or)}
+.wrap{max-width:1296px;margin:0 auto;padding:32px 24px 80px;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:32px;align-items:start}
+.vaga{display:flex;gap:12px;align-items:center;margin-bottom:20px}
+.lg{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;font-weight:600;color:#fff;flex:none;font-size:14px}
+.sm{font-size:14px;color:var(--body)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:24px}
+.steps div{font-size:13px;color:var(--mute)}.steps i{display:block;height:4px;border-radius:4px;background:#dcdde3;margin-bottom:8px}
+.steps .ok{color:var(--ink)}.steps .ok i{background:var(--or)}
+.panel{background:#fff;border-radius:12px;padding:32px}
+h1{font-size:36px;font-weight:500;line-height:1.05;letter-spacing:-.03em;margin:0 0 8px}
+.lead{color:var(--body);margin:0 0 24px;max-width:600px}
+label.l{display:block;font-size:14px;font-weight:500;margin:0 0 6px}
+.in{width:100%;height:52px;border:1px solid var(--rule);border-radius:10px;padding:0 14px;font:inherit;font-size:16px;letter-spacing:-.02em}
+textarea.in{height:auto;min-height:150px;padding:14px;resize:vertical;line-height:1.5}
+.in:focus{outline:2px solid var(--or);outline-offset:1px}
+.hint{font-size:13px;color:var(--body);margin:8px 0 0}
+.row{display:flex;gap:12px;align-items:center}
+.btns{display:flex;gap:8px;margin-top:28px;flex-wrap:wrap}
+.b1{height:48px;padding:0 20px;border-radius:10px;background:var(--or);color:#fcfcfd;font-size:15px}
+.b1:disabled{background:#f5c3b3;cursor:not-allowed}
+.b2{height:48px;padding:0 20px;border-radius:10px;border:1px solid var(--rule);font-size:15px;background:#fff}
+.prof{display:flex;gap:14px;align-items:center;border:1px solid var(--rule);border-radius:12px;padding:16px;margin-top:16px}
+.av{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-weight:600;color:#fff;flex:none;background:#3b7dd8}
+.prof b{display:block;font-weight:500;font-size:18px}
+.msg{border-radius:12px;padding:16px 18px;margin-top:16px;font-size:15px}
+.msg b{display:block;margin-bottom:4px}
+.msg.err{background:var(--redw);color:#7a271a}.msg.warn{background:var(--yelw);color:#7a2e0e}.msg.ok{background:var(--grnw);color:#054f31}
+.msg .mono{display:block;margin-bottom:6px;opacity:.8}
+.load{display:flex;gap:10px;align-items:center;color:var(--body);margin-top:16px}
+.spin{width:18px;height:18px;border:2px solid var(--rule);border-top-color:var(--or);border-radius:50%;animation:s 1s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+.exp{border:1px solid var(--rule);border-radius:12px;padding:16px;display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.exp .lg{width:36px;height:36px;font-size:12px}
+.exp em{margin-left:auto;font-style:normal;font-size:13px;color:var(--grn);background:var(--grnw);padding:4px 10px;border-radius:999px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.opt{border:1px solid var(--rule);border-radius:10px;padding:14px;text-align:left;min-height:48px}
+.opt.on{border-color:var(--or);box-shadow:0 0 0 1px var(--or);background:#fff8f5}
+.opt small{display:block;color:var(--body);font-size:13px}
+.meter{margin-top:14px}
+.bar{height:6px;border-radius:6px;background:var(--wash);overflow:hidden}.bar i{display:block;height:100%;background:var(--or);transition:width .3s}
+.tips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.tip{font-size:13px;padding:5px 10px;border-radius:999px;background:var(--wash);color:var(--body)}
+.tip.done{background:var(--grnw);color:var(--grn)}
+.sum{display:grid;gap:0;margin-top:8px}
+.sum div{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid var(--rule);font-size:15px}
+.sum div span:first-child{color:var(--body)}
+.q{font-family:"DM Serif Display",Georgia,serif;font-size:22px;line-height:1.25;letter-spacing:0;margin:16px 0 0;padding:18px;background:var(--wash);border-radius:12px}
+.check{display:flex;gap:10px;align-items:flex-start;margin-top:18px;font-size:15px;cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--or);margin-top:2px;flex:none}
+.score{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px;padding-top:20px;border-top:1px solid var(--rule)}
+.score span{display:block;font-size:13px;color:var(--body)}.score b{display:block;color:var(--or);font-size:36px;font-weight:500;letter-spacing:-.03em;line-height:1.1}
+.tl{margin-top:20px}
+.tl div{display:flex;gap:14px;padding-bottom:18px;position:relative}
+.tl div::before{content:"";position:absolute;left:9px;top:22px;bottom:0;width:2px;background:var(--rule)}
+.tl div:last-child::before{display:none}
+.tl i{width:20px;height:20px;border-radius:50%;border:2px solid var(--rule);background:#fff;flex:none;margin-top:2px}
+.tl .ok i{background:var(--or);border-color:var(--or)}.tl .now i{border-color:var(--or)}
+.tl b{display:block;font-weight:500}.tl small{color:var(--body);font-size:14px}
+aside .box{background:#fff;border-radius:12px;padding:24px}
+aside h2{font-size:22px;font-weight:500;margin:0 0 4px;letter-spacing:-.02em}
+.map{margin-top:16px}
+.node{padding:12px 0 12px 16px;border-left:2px solid var(--or);position:relative}
+.node b{display:block;font-size:15px;font-weight:500}
+.node .br{margin-top:8px;display:flex;flex-direction:column;gap:6px}
+.br button{text-align:left;font-size:13px;padding:7px 10px;border-radius:8px;background:var(--wash);color:var(--ink);display:flex;gap:8px;align-items:center}
+.br button::before{content:"";width:8px;height:8px;border-radius:50%;flex:none;background:var(--c,#8b8d98)}
+.br button.on{outline:2px solid var(--or)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px;font-size:12px;color:var(--body)}
+.legend span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:var(--c)}
+.note{font-size:13px;color:var(--mute);margin-top:20px}
+@media(max-width:1000px){.wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.wrap{padding:20px 16px 60px}.panel{padding:20px}h1{font-size:28px}.opts{grid-template-columns:minmax(0,1fr)}.score{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.dev{padding:12px 16px}.steps div{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}.bar i{transition:none}}
+a.pb,a.me{text-decoration:none}a.pb{display:inline-flex;align-items:center}a.me{color:#fff}
+</style><style id="tw-noanim">*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}</style></head><body>
+<header class="top"><a class="lgo" href="index.html" aria-label="Voltar para o feed" style="text-decoration:none">T</a><a class="back" href="vaga.html#b0" style="text-decoration:none">← Voltar para a vaga</a><div class="sp"></div><a class="me" href="perfil.html" aria-label="Meu perfil">AC</a></header>
+<div class="dev"><span class="mono">Cenário</span><div id="scen" style="display:flex;gap:8px;flex-wrap:wrap"></div></div>
+<div class="wrap">
+<main>
+<div class="vaga"><div class="lg" style="background:#15191e">T</div><div><div style="font-weight:500">Indicação no perfil da pessoa</div><div class="sm">Vale pra qualquer vaga que ela se candidatar. Não está ligada a uma vaga específica.</div></div></div>
+<div class="steps" id="steps"></div>
+<div class="panel" id="panel"></div>
+<p class="note">Protótipo com dados fictícios. Use a faixa escura no topo ou o mapa ao lado pra ver cada caminho.</p>
+</main>
+<aside><div class="box"><h2>Mapa de caminhos</h2><p class="sm" style="margin:0">Clique em um caminho pra ver a tela.</p><div class="map" id="map"></div>
+<div class="legend"><span style="--c:#067647">Segue</span><span style="--c:#b54708">Segue com aviso</span><span style="--c:#d92d20">Bloqueia</span></div></div></aside>
+</div>
+<script>
+{
+const S={
+feliz:{l:'Caminho feliz',c:'#067647',step:'quem'},
+invalido:{l:'Link inválido',c:'#d92d20',step:'quem'},
+privado:{l:'Perfil não lido',c:'#b54708',step:'quem'},
+proprio:{l:'Seu próprio perfil',c:'#d92d20',step:'quem'},
+rn001:{l:'Trabalham juntos hoje',c:'#d92d20',step:'quem'},
+ambiguo:{l:'Vínculo atual incerto',c:'#d92d20',step:'quem'},
+duplicada:{l:'Já foi indicado',c:'#b54708',step:'quem'},
+semcomum:{l:'Sem empresa em comum',c:'#b54708',step:'rel'},
+curto:{l:'Menos de 3 meses juntos',c:'#b54708',step:'rel'},
+recusa:{l:'Indicado recusa',c:'#d92d20',step:'fim'},
+expira:{l:'Indicado não responde',c:'#b54708',step:'fim'}};
+const MAP=[
+['1. Quem você quer indicar','Cola o link do LinkedIn. Puxamos nome, cargo e empresa atual.',['feliz','invalido','privado','proprio','rn001','ambiguo','duplicada']],
+['2. Como vocês trabalharam','Detectamos empresas em comum e o tempo juntos.',['semcomum','curto']],
+['3. Por que você indica','Texto guiado. Vale 30% do score.',[]],
+['4. Revisar e enviar','Resumo, score estimado e confirmação.',[]],
+['5. Aceite do indicado','A pessoa confirma interesse antes de ir pra empresa.',['recusa','expira']]];
+const STEPS=[['quem','Quem'],['rel','Relação'],['texto','Por que indica'],['rev','Revisar']];
+let sc='feliz',st='quem',link='',rel='',txt='',chk=false,loading=false,looked=false;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LI=/^(https?:\/\/)?([a-z]{2,3}\.)?linkedin\.com\/in\/[A-Za-z0-9\-_%]{3,100}\/?(\?.*)?$/i;
+const PRESET={feliz:'linkedin.com/in/carolina-mendes',invalido:'linkedin.com/company/nubank',privado:'linkedin.com/in/perfil-fechado',proprio:'linkedin.com/in/arthur-voce',rn001:'linkedin.com/in/rafael-alves',ambiguo:'linkedin.com/in/julia-santos',duplicada:'linkedin.com/in/lucas-prado',semcomum:'linkedin.com/in/carolina-mendes',curto:'linkedin.com/in/carolina-mendes',recusa:'linkedin.com/in/carolina-mendes',expira:'linkedin.com/in/carolina-mendes'};
+const prof=(n,i,c,sub)=>`<div class="prof"><div class="av" style="background:${c}">${i}</div><div><b>${n}</b><span class="sm">${sub}</span></div></div>`;
+const btns=(next,ok=true,label='Continuar')=>`<div class="btns">${st!=='quem'?'<button class="b2" data-go="prev">Voltar</button>':''}<button class="b1" data-go="${next}"${ok?'':' disabled'}>${label}</button></div>`;
+function quem(){
+let res='';
+if(loading)res='<div class="load"><div class="spin"></div>Lendo o perfil no LinkedIn…</div>';
+else if(looked){
+const r={
+invalido:`<div class="msg err"><b>Esse link não é de um perfil pessoal.</b>Use o link que começa com linkedin.com/in/. Links de empresa, vaga ou post não funcionam.</div>`,
+privado:prof('Perfil não identificado','?','#8b8d98','linkedin.com/in/perfil-fechado')+`<div class="msg warn"><b>Não conseguimos ler esse perfil.</b>Ele pode estar privado. Você pode seguir, e a gente pede pra pessoa entrar com o LinkedIn quando ela aceitar a indicação. Até lá, a checagem de vínculo fica pendente.</div>`+btns('rel',true,'Seguir mesmo assim'),
+proprio:prof('Arthur (você)','AC','#15191e','Seu perfil')+`<div class="msg err"><b>Você não pode indicar a si mesmo.</b>Pra se candidatar, peça indicação a alguém que trabalhou com você.</div>`,
+rn001:prof('Rafael Alves','RA','#2fa37a','Engenheiro Backend · Stone, desde 2022')+`<div class="msg err"><span class="mono">Regra de credibilidade</span><b>Vocês trabalham juntos hoje na Stone.</b>Indicação de colega atual não é aceita no Trust Work, mesmo com bom histórico. Quando um de vocês sair da empresa, a indicação fica liberada.</div>`,
+ambiguo:prof('Júlia Santos','JS','#8a5cf6','Product Engineer · empresa atual não informada')+`<div class="msg err"><span class="mono">Regra de credibilidade</span><b>Não deu pra confirmar se vocês trabalham juntos hoje.</b>O perfil não mostra a empresa atual com clareza. Por segurança, a indicação fica bloqueada até a Júlia atualizar o LinkedIn.</div>`,
+duplicada:prof('Lucas Prado','LP','#3b7dd8','Staff Engineer · iFood')+`<div class="msg warn"><b>Você já indicou o Lucas em 3 de novembro.</b>Vale uma indicação sua por pessoa. Você pode editar o texto, e ele aceita de novo antes de aparecer no perfil.</div>`+btns('rel',true,'Editar indicação')};
+res=r[sc]||(prof('Carolina Mendes','CM','#3b7dd8','Product Engineer · Wellhub, desde 2024')+`<div class="msg ok"><b>Tudo certo pra seguir.</b>Vocês não trabalham juntos hoje.</div>`+btns('rel'));}
+return `<h1>Quem você quer indicar?</h1><p class="lead">Cole o link do perfil do LinkedIn. A gente puxa nome, cargo e empresa atual e checa as regras antes de seguir.</p>
+<label class="l" for="li">Link do LinkedIn</label><div class="row"><input class="in" id="li" value="${esc(link)}" placeholder="linkedin.com/in/nome-da-pessoa" autocomplete="off"><button class="b1" id="look" style="flex:none">Buscar</button></div>
+<p class="hint">Dica: no app do LinkedIn, abra o perfil, toque em "…" e depois em "Compartilhar perfil".</p>${res}`;}
+function relac(){
+const exp=sc==='semcomum'?'':`<div class="exp"><div class="lg" style="background:#ea1d2c">if</div><div><b style="font-weight:500">iFood</b><div class="sm">${sc==='curto'?'Vocês dois: fev a abr de 2023':'Vocês dois: mar de 2021 a jun de 2024'}</div></div><em>${sc==='curto'?'2 meses juntos':'3 anos juntos'}</em></div>`;
+const warn=sc==='semcomum'?`<div class="msg warn" style="margin:0 0 16px"><b>Não achamos empresa em comum nos perfis de vocês.</b>Você pode seguir e contar onde trabalharam juntos. A indicação vai como "vínculo não confirmado" e o peso da relação cai pra 70% no score.</div><label class="l" for="ond">Onde vocês trabalharam juntos?</label><input class="in" id="ond" placeholder="Empresa ou projeto e período"><div style="height:16px"></div>`:sc==='curto'?`<div class="msg warn" style="margin:0 0 16px"><b>Vocês trabalharam juntos menos de 3 meses.</b>Dá pra seguir, mas esse tempo pesa pouco no score. Se trabalharam juntos em outro lugar, adicione abaixo.</div>`:'';
+const O=[['gestor','Fui gestor(a) dela','Peso mais alto'],['liderado','Ela foi minha gestora',''],['par','Par no mesmo time',''],['area','Outra área, mesmo projeto',''],['cliente','Cliente ou fornecedor','Peso mais baixo']];
+return `<h1>Como vocês trabalharam juntos?</h1><p class="lead">Encontramos essa empresa em comum nos dois perfis.</p>${exp}${warn}
+<label class="l">Qual era a relação de vocês?</label><div class="opts">${O.map(o=>`<button class="opt${rel===o[0]?' on':''}" data-rel="${o[0]}">${o[1]}${o[2]?`<small>${o[2]}</small>`:''}</button>`).join('')}</div>${btns('texto',!!rel)}`;}
+const TIPS=[['projeto',/projeto|migra|lançou|lançamento|constru|redesenh|liderou|criou/i,'Cite um projeto'],['resultado',/\d|%|reduziu|aumentou|subiu|caiu|economi/i,'Mostre um resultado'],['jeito',/pessoa|time|comunica|ajuda|mentor|dono|autonom|confiável|entrega/i,'Diga como ela trabalha']];
+const tq=()=>{const n=txt.trim().length,done=TIPS.filter(t=>t[1].test(txt)).length;return Math.min(100,Math.round(Math.min(n,400)/400*55+done/3*45))};
+function texto(){
+const n=txt.trim().length,pct=tq();
+return `<h1>Por que você indica a Carolina?</h1><p class="lead">Conte o que você viu ela fazendo. Texto específico pesa mais que elogio genérico.</p>
+<label class="l" for="tx">Sua indicação</label><textarea class="in" id="tx" placeholder="Ex: Trabalhamos 3 anos no iFood. Ela redesenhou o checkout e a conversão subiu 12%. É a pessoa que o time procura quando algo trava.">${esc(txt)}</textarea>
+<div class="meter"><div class="row" style="justify-content:space-between"><span class="sm">Qualidade do texto (30% do score)</span><b id="pc">${pct}</b></div><div class="bar"><i id="pb" style="width:${pct}%"></i></div></div>
+<div class="tips" id="tips">${TIPS.map(t=>`<span class="tip${t[1].test(txt)?' done':''}">${t[1].test(txt)?'✓ ':''}${t[2]}</span>`).join('')}</div>
+<p class="hint" id="nc">${n<140?`Mínimo de 140 caracteres. Faltam ${140-n}.`:`${n} caracteres.`}</p>${btns('rev',n>=140)}`;}
+function rev(){
+const rl={gestor:'Você foi gestor(a)',liderado:'Ela foi sua gestora',par:'Par no mesmo time',area:'Outra área',cliente:'Cliente ou fornecedor'}[rel]||'Par no mesmo time';
+return `<h1>Revise antes de enviar.</h1><p class="lead">A Carolina recebe um convite pra aceitar. Só depois a indicação aparece no perfil dela.</p>
+<div class="sum"><div><span>Indicada</span><span>Carolina Mendes</span></div><div><span>Aparece</span><span>No perfil dela, pra qualquer vaga</span></div><div><span>Relação</span><span>${rl}${sc==='semcomum'?' · não confirmada':''}</span></div><div><span>Tempo juntos</span><span>${sc==='semcomum'?'Declarado por você':sc==='curto'?'2 meses no iFood':'3 anos no iFood'}</span></div></div>
+<p class="q">"${esc(txt.trim()||'Trabalhamos 3 anos no iFood. Ela redesenhou o checkout e a conversão subiu 12%.')}"</p>
+<div class="score"><div><span>Sua credibilidade (70%)</span><b>${sc==='semcomum'?'71':sc==='curto'?'74':'92'}</b></div><div><span>Texto (30%)</span><b>${tq()}</b></div><div><span>Score estimado</span><b>${Math.round((sc==='semcomum'?71:sc==='curto'?74:92)*.7+tq()*.3)}</b></div></div>
+<label class="check"><input type="checkbox" id="chk"${chk?' checked':''}>Confirmo que trabalhei com a Carolina e que as informações são verdadeiras.</label>
+<label class="check"><input type="checkbox" checked disabled>Avise a Carolina por e-mail e WhatsApp pra ela aceitar.</label>
+${btns('fim',chk,'Enviar indicação')}`;}
+function fim(){
+const T=sc==='recusa'?[['ok','Indicação enviada','Hoje, 20:31'],['ok','Carolina viu o convite','Hoje, 21:02'],['x','Carolina recusou','"Não estou buscando mudança agora." Você não perde pontos por isso.']]:
+sc==='expira'?[['ok','Indicação enviada','8 de dez'],['now','Convite expirou','A Carolina não respondeu em 7 dias.']]:
+[['ok','Indicação enviada','Agora'],['now','Aguardando a Carolina aceitar','Ela tem 7 dias. A gente lembra ela em 2 dias.'],['','Indicação aparece no perfil dela','Depois do aceite. Ela escolhe quais indicações deixa em destaque ao se candidatar.']];
+const head=sc==='recusa'?['A Carolina recusou a indicação.','Ela não quer seguir com essa indicação agora. Nada aparece no perfil dela.']:sc==='expira'?['O convite expirou.','A Carolina não respondeu. Você pode reenviar uma vez.']:['Indicação enviada.','Agora é com a Carolina. Assim que ela aceitar, a indicação aparece no perfil dela.'];
+const act=sc==='recusa'?'<button class="b1" data-go="home">Indicar outra pessoa</button>':sc==='expira'?'<button class="b1" data-go="home">Reenviar convite</button><button class="b2" data-go="home">Encerrar</button>':'<button class="b1" data-go="home">Ver em Indicações</button><button class="b2" data-go="home">Copiar link do convite</button>';
+return `<h1>${head[0]}</h1><p class="lead">${head[1]}</p><div class="tl">${T.map(t=>`<div class="${t[0]==='ok'?'ok':t[0]==='now'?'now':''}"><i${t[0]==='x'?' style="background:var(--red);border-color:var(--red)"':''}></i><span><b>${t[1]}</b><small>${t[2]}</small></span></div>`).join('')}</div><div class="btns">${act}</div>`;}
+const V={quem,rel:relac,texto,rev,fim};
+function render(focus){
+const idx=STEPS.findIndex(s=>s[0]===st);
+$('steps').innerHTML=STEPS.map((s,i)=>`<div class="${st==='fim'||i<=idx?'ok':''}"><i></i>${s[1]}</div>`).join('');
+$('panel').innerHTML=V[st]();
+$('scen').innerHTML=Object.entries(S).map(([k,v])=>`<button class="${k===sc?'on':''}" data-sc="${k}">${v.l}</button>`).join('');
+$('map').innerHTML=MAP.map(m=>`<div class="node"><b>${m[0]}</b><span class="sm">${m[1]}</span>${m[2].length?`<div class="br">${m[2].map(k=>`<button style="--c:${S[k].c}" class="${k===sc?'on':''}" data-sc="${k}">${S[k].l}</button>`).join('')}</div>`:''}</div>`).join('');
+if(focus){const el=$(focus);if(el){el.focus();const v=el.value;el.value='';el.value=v}}}
+function setScen(k){sc=k;link=PRESET[k];rel='';txt='';chk=false;loading=false;looked=false;
+const s=S[k].step;
+if(s==='quem'){st='quem';look()}
+else if(s==='rel'){st='rel';render()}
+else{rel='par';txt='Trabalhamos 3 anos no iFood. A Carolina liderou o redesenho do checkout e a conversão subiu 12%. É a pessoa que o time procura quando algo trava, e ajuda todo mundo a entregar.';chk=true;st='fim';render()}}
+function look(){link=($('li')||{}).value??link;
+if(!LI.test(link.trim())&&sc!=='invalido'){looked=true;const tmp=sc;sc='invalido';render();sc=tmp;return}
+loading=true;looked=false;render();setTimeout(()=>{loading=false;looked=true;render()},700)}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
+if(b.dataset.sc){setScen(b.dataset.sc);window.scrollTo({top:0})}
+else if(b.id==='look')look();
+else if(b.dataset.rel){rel=b.dataset.rel;render()}
+else if(b.dataset.go){const g=b.dataset.go;
+if(g==='prev'){st={rel:'quem',texto:'rel',rev:'texto'}[st]||'quem'}
+else if(g==='home'){setScen('feliz');return}
+else st=g;render();window.scrollTo({top:0})}
+});
+document.addEventListener('input',e=>{const i=e.target;
+if(i.id==='li'){link=i.value;looked=false}
+if(i.id==='tx'){txt=i.value;render('tx')}});
+document.addEventListener('change',e=>{if(e.target.id==='chk'){chk=e.target.checked;render()}});
+document.addEventListener('keydown',e=>{if(e.target.id==='li'&&e.key==='Enter')look()});
+setScen('feliz');
+}
+</script>
+<script>
+(function(){
+const q=new URLSearchParams(location.search);const v=q.get('v');
+const back=document.querySelector('a.back');
+if(v){back.href='vaga.html#'+v;back.textContent='← Voltar para a vaga'}else{back.href='index.html';back.textContent='← Voltar para o feed'}
+if(location.hash==='#pedir'){
+document.querySelector('.dev').style.display='none';document.querySelector('aside').style.display='none';
+document.querySelector('.wrap').style.gridTemplateColumns='minmax(0,1fr)';
+const m=document.querySelector('main');
+m.querySelector('.vaga').style.display='none';m.querySelector('#steps').style.display='none';m.querySelector('.note').style.display='none';
+const pn=m.querySelector('#panel');
+pn.innerHTML=`<div id="pd"><h1>Peça uma indicação.</h1><p class="lead">Escolha quem pode falar bem do seu trabalho. A pessoa recebe seu pedido e decide se indica você. A indicação fica no seu perfil e vale pra qualquer vaga.</p>
+<label class="sm" for="pl" style="display:block;margin:16px 0 6px">LinkedIn de quem você quer pedir</label><input id="pl" placeholder="linkedin.com/in/nome" style="width:100%;height:46px;border:1px solid #e3e6ed;border-radius:10px;padding:0 14px;font:inherit">
+<label class="sm" for="pm" style="display:block;margin:16px 0 6px">Mensagem (opcional)</label><textarea id="pm" style="width:100%;height:96px;border:1px solid #e3e6ed;border-radius:10px;padding:12px;font:inherit">Oi! Estou buscando minha próxima oportunidade. Você toparia me indicar? Pode escrever o que viu do meu trabalho.</textarea>
+<p class="sm" id="pe" style="color:#c4290a;margin:8px 0 0"></p>
+<p class="sm" style="margin:12px 0 0">Quem trabalha hoje na mesma empresa que você não pode indicar. Se o vínculo atual da pessoa for incerto, a gente também bloqueia.</p>
+<div class="btns"><button class="b1" id="ps" type="button">Enviar pedido</button></div></div>`;
+pn.addEventListener('click',e=>{const b=e.target.closest('#ps');if(!b)return;
+const val=pn.querySelector('#pl').value.trim();
+if(!/^(https?:\/\/)?([a-z]{2,3}\.)?linkedin\.com\/in\/[A-Za-z0-9\-_%]{3,100}\/?(\?.*)?$/i.test(val)){pn.querySelector('#pe').textContent='Cole o link do perfil da pessoa: linkedin.com/in/nome';return}
+pn.innerHTML=`<h1>Pedido enviado.</h1><p class="lead">A pessoa tem 7 dias pra responder. Você vê a resposta em Pedidos, no seu perfil.</p><div class="btns"><a class="b1 pb" href="perfil.html#pedidos">Ver meus pedidos</a><a class="b2 pb" href="${v?'vaga.html#'+v:'index.html'}" style="margin-left:8px">${v?'Voltar para a vaga':'Voltar para o feed'}</a></div>`});
+}
+})();
+</script>
+<script src="bell.js"></script>
+</body></html>

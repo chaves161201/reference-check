@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trust Work: publicar vaga</title>
+<meta name="claude:search" content="Protótipo da tela de empresa para publicar uma vaga no Trust Work, com campos da vaga, itens extras que o candidato precisa enviar, como GitHub, portfólio e perguntas.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--wash:#f3f3f7;--ink:#15191e;--body:#60646c;--mute:#8b8d98;--rule:#e3e6ed;--or:#ff3d00;--or2:#ff6b18;--night:#000710;--grn:#067647;--grnw:#ecfdf3}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--wash);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;letter-spacing:-.02em}
+button{font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+.mono{font-family:"Space Mono",monospace;text-transform:uppercase;letter-spacing:.04em;font-size:12px;color:var(--mute)}
+.top{height:60px;background:#fff;box-shadow:rgba(66,87,138,.15) 0 1px 0;display:flex;align-items:center;gap:16px;padding:0 24px;position:sticky;top:0;z-index:5}
+.lgo{width:34px;height:34px;border-radius:9px;background:var(--or);color:#fcfcfd;display:grid;place-items:center;font-weight:600;font-size:20px;text-decoration:none}
+.top .t{font-size:14px;color:var(--body)}.sp{flex:1}
+.wrap{max-width:1120px;margin:0 auto;padding:16px 24px 80px;display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:16px;align-items:start}
+.card{background:#fff;border-radius:12px;padding:28px;margin-bottom:16px}
+h1{font-size:30px;font-weight:500;letter-spacing:-.02em;margin:24px 0 4px;grid-column:1/-1}.lead{margin:0 0 8px;color:var(--body);grid-column:1/-1}
+h2{font-size:20px;font-weight:500;margin:0 0 4px}.sub{margin:0 0 16px;color:var(--body);font-size:14px}
+label.l{display:block;font-size:14px;font-weight:500;margin:14px 0 6px}
+input.f,select.f,textarea.f{width:100%;height:44px;border:1px solid var(--rule);border-radius:10px;padding:0 14px;font:inherit;font-size:15px;background:#fff}textarea.f{height:88px;padding:12px;resize:vertical}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ln{display:flex;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--rule)}.ln:first-of-type{border-top:0}
+.ln>div{flex:1}.ln b{font-weight:500;display:block}.ln small{color:var(--body);font-size:13px}
+.fixed{font-size:12px;padding:3px 10px;border-radius:999px;background:var(--wash);color:var(--body)}
+.sel{height:36px;border:1px solid var(--rule);border-radius:8px;padding:0 10px;font:inherit;font-size:14px;background:#fff}
+.tg{width:44px;height:26px;border-radius:999px;background:var(--rule);position:relative;flex:none}.tg::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .2s}.tg.on{background:var(--ink)}.tg.on::after{left:21px}
+.b1{height:48px;padding:0 24px;border-radius:10px;background:var(--or);color:#fcfcfd;font-size:15px;display:inline-flex;align-items:center;justify-content:center;width:100%}.b1:hover{background:var(--or2)}
+.pv{position:sticky;top:76px}.pv .mb{background:#fff;border-radius:12px;padding:24px;border:1px solid var(--rule)}
+.pv h3{margin:6px 0 12px;font-size:20px;font-weight:500}.pv .x{margin-top:12px}.pv .x span{display:block;font-size:13px;font-weight:500}
+.pv .x i{display:block;height:40px;border:1px solid var(--rule);border-radius:10px;margin-top:4px;color:var(--mute);font-style:normal;padding:8px 12px;font-size:14px}
+.pv .x i.t{height:64px}.pv .x em{font-style:normal;color:var(--body);font-weight:400}
+.cu-h{padding:16px 0 8px;border-top:1px solid var(--rule)}.cu-h b{font-weight:500;display:block}.cu-h small{color:var(--body);font-size:13px}.cu-i{border:1px solid var(--rule);border-radius:12px;padding:14px;margin-bottom:8px}.cu-r{display:flex;gap:8px;align-items:center}.cu-r input{flex:1;height:42px}.cu-m{display:flex;gap:8px;margin-top:8px;align-items:center;justify-content:space-between;font-size:13px;color:var(--body)}.cu-a{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}.b2x{height:38px;padding:0 14px;border-radius:10px;border:1px dashed var(--ink);background:#fff;font-size:14px}.rmv{width:36px;height:36px;border-radius:8px;border:1px solid var(--rule);font-size:18px;color:var(--body);background:#fff}
+.txr{margin-bottom:14px}.txr select.f{margin-bottom:8px}.txr textarea.f{height:76px}.txr textarea[readonly]{background:var(--wash);color:var(--body)}.chk{display:flex;gap:8px;align-items:center;font-size:14px;margin:8px 0}.chk input{accent-color:#000710;width:auto;height:auto}.sv .f{margin-top:6px}
+.ok{background:var(--grnw);color:var(--grn);border-radius:12px;padding:16px;text-align:center;font-weight:500}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}.pv{position:static}.g2{grid-template-columns:1fr}.top{padding:0 12px}}
+</style><style id="tw-noanim">*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}</style></head><body>
+<header class="top"><a class="lgo" href="index.html" aria-label="Feed">T</a><span class="t">Painel da empresa · Nubank</span><div class="sp"></div><a href="empresa.html" class="t" style="text-decoration:none">← Voltar ao painel</a></header>
+<div class="wrap">
+<h1>Publicar vaga</h1><p class="lead">Preencha a vaga e escolha o que o candidato precisa enviar. Ao lado você vê o formulário como ele aparece pra quem se candidata.</p>
+<div><section class="card"><h2>Sobre a vaga</h2><p class="sub">O que aparece na página da vaga.</p>
+<label class="l" for="ti">Título</label><input class="f" id="ti" value="Backend Sênior, Plataforma de Crédito">
+<div class="g2"><div><label class="l">Modelo</label><select class="f"><option>Híbrido</option><option>Remoto</option><option>Presencial</option></select></div><div><label class="l">Senioridade</label><select class="f"><option>Sênior</option><option>Pleno</option><option>Júnior</option></select></div></div>
+<div class="g2"><div><label class="l">Faixa salarial (mil por mês)</label><input class="f" value="22 a 28"></div><div><label class="l">Cidade</label><input class="f" value="São Paulo"></div></div>
+<label class="l">Descrição</label><textarea class="f" placeholder="O que a pessoa vai fazer"></textarea>
+<div class="ln" style="margin-top:12px"><div><b>Vaga exclusiva do Trust Work</b><small>Só recebe candidatos por aqui, não vai pro LinkedIn nem pro site</small></div><button class="tg on" data-tg aria-label="Vaga exclusiva"></button></div>
+</section>
+<section class="card"><h2>Textos da vaga</h2><p class="sub">Escolha entre os textos salvos da empresa ou escreva só pra esta vaga. <a href="empresa.html">Gerenciar textos salvos</a> (em Configurações).</p><div id="txsec"></div>
+<p class="sub" style="margin:12px 0 0">Começar de uma vaga anterior: <select class="sel" id="dup"><option>Em branco</option><option>Backend Sênior, Logística</option><option>Engineering Manager, Pagamentos</option></select></p></section>
+<section class="card"><h2>O que o candidato precisa enviar</h2><p class="sub">Quanto menos itens, mais candidaturas. Peça só o que você de fato olha.</p>
+<div class="ln"><div><b>LinkedIn</b><small>Sempre enviado. É dele que vêm experiência e indicações</small></div><span class="fixed">Sempre</span></div>
+<div class="ln"><div><b>Pelo menos 1 indicação</b><small>Regra do Trust Work: só se candidata quem tem indicação. Você só recebe candidatos já indicados</small></div><span class="fixed">Sempre</span></div>
+<div class="ln"><div><b>Texto: por que quer a vaga</b><small>Campo livre, até 500 caracteres</small></div><select class="sel" data-k="note"><option value="1">Opcional</option><option value="2">Obrigatório</option><option value="0">Não pedir</option></select></div>
+<div class="ln"><div><b>GitHub</b><small>Link do perfil ou de um repositório</small></div><select class="sel" data-k="gh"><option value="0">Não pedir</option><option value="1">Opcional</option><option value="2" selected>Obrigatório</option></select></div>
+<div class="ln"><div><b>Portfólio ou site</b><small>Bom pra design e produto</small></div><select class="sel" data-k="pf"><option value="0" selected>Não pedir</option><option value="1">Opcional</option><option value="2">Obrigatório</option></select></div>
+<div class="ln"><div><b>Currículo em PDF</b><small>Só se você precisar além do LinkedIn</small></div><select class="sel" data-k="cv"><option value="0" selected>Não pedir</option><option value="1">Opcional</option><option value="2">Obrigatório</option></select></div>
+<div class="cu-h"><b>Pedidos e perguntas seus</b><small>Peça o que for útil pra essa vaga: perguntas abertas, links, arquivos. Pode ter quantos quiser, mas lembre que cada um custa candidaturas.</small></div><div id="cu"></div>
+<div class="cu-a"><button class="b2x" data-add="q">+ Adicionar pergunta</button><button class="b2x" data-add="l">+ Pedir um link</button><button class="b2x" data-add="a">+ Pedir um arquivo</button></div>
+</section>
+<div id="okb"></div><div style="display:flex;gap:8px"><button class="b1" id="pub" style="flex:1">Publicar vaga</button><button class="b1" id="drf" style="width:auto;background:#fff;color:var(--ink);border:1px solid var(--rule)">Salvar rascunho</button></div></div>
+<aside class="pv"><div class="mb"><span class="mono">Como o candidato vê</span><h3 id="pt">Candidatar-se pra Backend Sênior, Plataforma de Crédito</h3><div id="pf"></div></div></aside>
+</div>
+<script>
+const $=s=>document.querySelector(s);const V={note:1,gh:2,pf:0,cv:0,q:2};
+function draw(){const t=$('#ti').value||'a vaga';$('#pt').textContent='Candidatar-se pra '+t;
+const it=[['LinkedIn','linkedin.com/in/…',2,0],['Por que você quer essa vaga?','Conta em poucas linhas',V.note,1],['Link do GitHub','github.com/seu-usuario',V.gh,0],['Link do portfólio','seusite.com/portfolio',V.pf,0],['Currículo em PDF','Anexar arquivo',V.cv,0]];C.forEach(c=>it.push([c.l||'Sem título',c.t==='q'?'Resposta':c.t==='l'?'https://…':'Anexar arquivo',c.r?2:1,c.t==='q'?1:0]));
+$('#pf').innerHTML=it.filter(x=>x[2]>0).map(x=>`<div class="x"><span>${x[0]} <em>${x[2]===2&&x[0]!=='LinkedIn'?'obrigatório':x[0]==='LinkedIn'?'enviado automaticamente':'opcional'}</em></span><i class="${x[3]?'t':''}">${x[1]}</i></div>`).join('')}
+document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.k;if(k){V[k]=+e.target.value;draw()}});
+let C=[{t:'q',l:'Conta de um sistema que você ajudou a escalar',r:1}];
+function cu(){$('#cu').innerHTML=C.map((c,i)=>`<div class="cu-i"><div class="cu-r"><input class="f" data-cl="${i}" value="${c.l.replace(/"/g,'&quot;')}" placeholder="${c.t==='q'?'Escreva a pergunta':c.t==='l'?'O que você quer ver (ex.: Link do Behance)':'Qual arquivo (ex.: Certificado)'}" aria-label="Texto do pedido"><button class="rmv" data-rm="${i}" aria-label="Remover">×</button></div><div class="cu-m"><span>${c.t==='q'?'Pergunta aberta':c.t==='l'?'Link':'Arquivo'}</span><select class="sel" data-cr="${i}"><option value="1"${c.r?' selected':''}>Obrigatório</option><option value="0"${c.r?'':' selected'}>Opcional</option></select></div></div>`).join('')||'<p class="sub" style="margin:0 0 8px">Nada extra. O candidato só envia o que está acima.</p>'}
+document.addEventListener('input',e=>{if(e.target.id==='ti')draw();if(e.target.dataset&&e.target.dataset.cl!=null){C[+e.target.dataset.cl].l=e.target.value;draw()}});
+document.addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.cr!=null){C[+e.target.dataset.cr].r=+e.target.value;draw()}});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-add]');if(a){C.push({t:a.dataset.add,l:'',r:0});cu();draw();const n=document.querySelectorAll('[data-cl]');n[n.length-1].focus()}const r=e.target.closest('[data-rm]');if(r){C.splice(+r.dataset.rm,1);cu();draw()}});
+cu();
+document.addEventListener('click',e=>{const t=e.target.closest('[data-tg]');if(t)t.classList.toggle('on');if(e.target.id==='drf'){$('#okb').innerHTML='<div class="ok" style="margin-bottom:12px">Rascunho salvo. Ele aparece na aba Vagas do painel.</div>'}if(e.target.closest('[data-sv]'))e.target.closest('[data-sv]').classList.toggle('on');if(e.target.id==='pub'){$('#okb').innerHTML='<div class="ok" style="margin-bottom:12px">Vaga publicada. O formulário do candidato já usa esses itens.</div>'}});
+
+const TXT={sobre:'Sobre a empresa',ben:'Benefícios',proc:'Processo seletivo',conf:'Confirmação de candidatura',conv:'Convite de entrevista',rec:'Recusa'};
+const TXD={sobre:[{n:'Padrão',b:'Banco digital com mais de 100 milhões de clientes na América Latina.'}],ben:[{n:'Benefícios padrão',b:'Plano de saúde e odontológico sem coparticipação, vale refeição e alimentação flexível, auxílio home office e equipamento, stock options, licença parental estendida.'},{n:'Benefícios com Gympass 1',b:'Benefícios padrão mais Gympass plano Basic.'},{n:'Benefícios com Gympass 2',b:'Benefícios padrão mais Gympass plano Premium, com dependentes.'}],proc:[{n:'Processo de engenharia',b:'1. Conversa com RH, 30 min. 2. Técnica, case ou pair, 90 min. 3. Com o time, 45 min. 4. Proposta em até 5 dias úteis.'}],conf:[{n:'Confirmação padrão',b:'Recebemos sua candidatura. Respondemos em até 14 dias, e você acompanha cada etapa pelo Trust Work.'}],conv:[{n:'Convite padrão',b:'Queremos conversar com você. Escolha o melhor horário no link.'}],rec:[{n:'Recusa padrão',b:'Obrigado por ter participado. Seguimos com outro perfil agora e guardamos seu contato pra próximas vagas.'}]};
+let TX;try{TX=JSON.parse(localStorage.getItem('tw_tx'))}catch(e){}if(!TX)TX=TXD;
+function tx(k){const o=TX[k]||[];return `<div class="txr"><label class="l" for="ts_${k}" style="margin-top:0">${TXT[k]}</label><select class="f" id="ts_${k}" data-tx="${k}">${o.map((x,i)=>`<option value="${i}">${x.n}</option>`).join('')}<option value="new">Escrever só pra esta vaga</option></select><textarea class="f" id="tt_${k}" readonly>${o[0]?o[0].b:''}</textarea><div class="sv" id="tv_${k}" hidden><label class="chk"><input type="checkbox" data-sv2="${k}"> Salvar como novo texto salvo</label><input class="f" id="tn_${k}" placeholder="Nome do texto" hidden></div></div>`}
+$('#txsec').innerHTML='<span class="mono">Texto da vaga</span>'+['sobre','ben','proc'].map(tx).join('')+'<span class="mono" style="display:block;margin-top:20px">Mensagens ao candidato</span>'+['conf','conv','rec'].map(tx).join('');
+document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.tx;if(k){const t=$('#tt_'+k),v=e.target.value;if(v==='new'){t.readOnly=false;t.value='';t.placeholder='Escreva o texto só pra esta vaga';$('#tv_'+k).hidden=false;t.focus()}else{t.readOnly=true;t.value=TX[k][+v].b;$('#tv_'+k).hidden=true}}
+const s2=e.target.dataset&&e.target.dataset.sv2;if(s2)$('#tn_'+s2).hidden=!e.target.checked});
+draw();
+</script></body></html>

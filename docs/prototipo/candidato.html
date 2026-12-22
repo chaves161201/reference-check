@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trust Work: perfil do candidato</title>
+<meta name="claude:search" content="Perfil de um candidato visto pela empresa no Trust Work: status, experiência, indicações em destaque com score, preferências visíveis e ações pra convidar pra uma vaga.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Mono&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+:root{--wash:#f3f3f7;--ink:#15191e;--body:#60646c;--mute:#8b8d98;--rule:#e3e6ed;--or:#ff3d00;--or2:#ff6b18;--night:#000710;--grn:#067647;--grnw:#ecfdf3}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--wash);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;letter-spacing:-.02em}
+a{color:inherit}button,select{font:inherit;letter-spacing:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+.mono{font-family:"Space Mono",monospace;text-transform:uppercase;letter-spacing:.04em;font-size:12px;color:var(--mute)}
+.top{height:60px;background:#fff;box-shadow:rgba(66,87,138,.15) 0 1px 0;display:flex;align-items:center;gap:16px;padding:0 24px;position:sticky;top:0;z-index:5}
+.lgo{width:34px;height:34px;border-radius:9px;background:var(--or);color:#fcfcfd;display:grid;place-items:center;font-weight:600;font-size:20px;text-decoration:none}.top .t{font-size:14px;color:var(--body);text-decoration:none}.sp{flex:1}
+.me{width:34px;height:34px;border-radius:9px;background:#7c3aed;color:#fff;display:grid;place-items:center;font-size:12px;font-weight:600}
+.w{max-width:1100px;margin:0 auto;padding:16px 24px 80px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
+.crumb{grid-column:1/-1;font-size:14px;color:var(--body)}.crumb a{text-decoration:none}
+.card{background:#fff;border-radius:12px;padding:28px;margin-bottom:16px}
+.hd{display:flex;gap:20px;align-items:center;flex-wrap:wrap}.av{width:84px;height:84px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:600;font-size:26px;flex:none}
+h1{font-size:30px;font-weight:500;line-height:1.1;margin:0}.hd p{margin:4px 0 0;color:var(--body)}
+.pill{display:inline-block;font-size:12px;font-weight:500;padding:3px 10px;border-radius:999px;background:var(--wash);white-space:nowrap}.pill.g{background:var(--grnw);color:var(--grn)}.pill.b{background:#eef4ff;color:#2851a3}.pill.o{background:#fff1eb;color:#b42a00}
+.pr{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+h2{font-size:20px;font-weight:500;margin:0 0 12px}
+.big{display:flex;gap:16px;align-items:center;background:var(--night);color:#fff;border-radius:12px;padding:20px 24px;margin-bottom:16px}.big b{font-size:52px;font-weight:500;color:var(--or);letter-spacing:-.04em;line-height:1}.big span{color:#b9bbc6;font-size:14px}
+.exp{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--rule)}.exp:first-of-type{border-top:0}.exp .l{width:40px;height:40px;border-radius:8px;background:var(--wash);display:grid;place-items:center;font-size:12px;font-weight:600;flex:none}.exp small{display:block;color:var(--body);font-size:13px}.exp b{font-weight:500}
+.hh{background:var(--wash);border-radius:10px;padding:14px;margin-top:8px}.hh q{display:block;font-family:'DM Serif Display',serif;font-size:18px;margin-top:4px;quotes:none}
+.fl{display:grid;grid-template-columns:150px 1fr;gap:8px;padding:10px 0;border-top:1px solid var(--rule);font-size:15px}.fl:first-of-type{border-top:0}.fl span{color:var(--body)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chip{font-size:13px;padding:4px 10px;border-radius:8px;background:var(--wash)}
+.b1{height:46px;padding:0 18px;border-radius:10px;background:var(--or);color:#fcfcfd;font-size:15px;display:flex;align-items:center;justify-content:center;width:100%}.b1:hover{background:var(--or2)}
+.b2{height:46px;padding:0 18px;border-radius:10px;border:1px solid var(--rule);background:#fff;font-size:15px;display:flex;align-items:center;justify-content:center;width:100%;margin-top:8px}
+select{width:100%;height:44px;border:1px solid var(--rule);border-radius:10px;padding:0 12px;background:#fff;margin:8px 0}
+.note{font-size:13px;color:var(--body);background:var(--wash);border-radius:10px;padding:12px;margin-top:12px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:92vw;text-align:center}.toast.on{opacity:1}
+@media(max-width:900px){.w{grid-template-columns:minmax(0,1fr);padding:12px}.top{padding:0 12px}.fl{grid-template-columns:1fr;gap:2px}}
+</style><style id="tw-noanim">*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}</style></head><body>
+<header class="top"><a class="lgo" href="empresa.html" aria-label="Painel">T</a><a class="t" href="empresa.html">← Painel da empresa</a><div class="sp"></div><span class="me">AR</span></header>
+<div class="w" id="app"></div><div class="toast" id="ts" role="status"></div>
+<script src="pool.js"></script>
+<script>
+const id=location.hash.slice(1)||'p0',x=PEOPLE[id];const $=s=>document.querySelector(s);
+if(!x){document.getElementById('app').innerHTML='<div class="card" style="grid-column:1/-1">Candidato não encontrado. <a href="empresa.html">Voltar</a></div>'}else{
+const ini=x.n.split(' ').map(w=>w[0]).join('').slice(0,2);
+const kan=id[0]==='k';const isF=r=>/Nubank/.test(r[1]);
+document.title='Trust Work: '+x.n;
+document.getElementById('app').innerHTML=`<div class="crumb"><a href="empresa.html">${kan?'Candidatos':'Buscar candidatos'}</a> / ${x.n}</div>
+<main>
+<section class="card"><div class="hd"><div class="av">${ini}</div><div style="flex:1"><h1>${x.n}</h1><p>${x.r} · ${x.city}, ${x.p}</p><div class="pr"><span class="pill ${x.st[0]==='P'?'g':''}">${x.st}</span>${x.seg?'<span class="pill o">Segue a Nubank</span>':''}${x.rec?`<span class="pill b">Recomendada pela ${x.rec}</span>`:''}${x.eng?'<span class="pill">Inglês avançado</span>':''}${x.rf.some(isF)?'<span class="pill b">Indicado por funcionário da Nubank</span>':''}</div></div></div></section>
+<div class="big"><b>${x.sc}</b><span><b style="font-size:16px;color:#fff;letter-spacing:-.02em;display:block;font-weight:500">Força das indicações</b>Média ponderada das melhores indicações recebidas, com as mais recentes pesando mais.</span></div>
+<section class="card"><h2>Indicações em destaque</h2>${x.rf.map(r=>`<div class="hh"><b style="font-weight:500">${r[0]}</b> ${isF(r)?'<span class="pill b">Trabalha na Nubank</span> ':''}· ${r[1]} · score ${r[2]}<q>${r[3]}</q></div>`).join('')}<p class="note" style="margin-top:12px">Só aparecem as indicações que ${x.n.split(' ')[0]} escolheu deixar em destaque.</p></section>
+<section class="card"><h2>Experiência</h2>${x.exp.map(e=>`<div class="exp"><div class="l">${e[1].slice(0,2).toUpperCase()}</div><div><b>${e[0]}</b><small>${e[1]} · ${e[2]}</small></div></div>`).join('')}<p class="note" style="margin-top:12px">Importada do LinkedIn. ${x.yrs} anos de experiência.</p></section>
+<section class="card"><h2>O que ${x.n.split(' ')[0]} quer</h2><div class="fl"><span>Cargos de interesse</span><div class="chips"><span class="chip">${x.r.split(' · ')[0]}</span></div></div><div class="fl"><span>Tecnologias</span><div class="chips">${x.stack.map(s=>`<span class="chip">${s}</span>`).join('')}</div></div><div class="fl"><span>Modelo de trabalho</span><div>${x.m}</div></div><div class="fl"><span>País</span><div>${x.p}</div></div><div class="fl"><span>Pretensão salarial</span><div>R$ ${x.sal} mil por mês</div></div></section></main>
+<aside><section class="card"><h2>Ações</h2><span class="mono">Convidar pra vaga</span><select id="vj"><option>Backend Sênior, Plataforma de Crédito</option><option>Engineering Manager, Pagamentos</option></select>
+${kan?'<div class="note" style="margin:0 0 8px">Já está no funil dessa vaga.</div>':'<button class="b1" id="cv">Convidar pra vaga</button>'}<select id="ls" aria-label="Lista"><option>Backend Sênior · talentos</option><option>Engineering Manager · talentos</option><option>Design · talentos</option></select><button class="b2" id="sv">Salvar em uma lista</button><a class="note" id="svl" href="empresa.html#salvos" style="display:none;text-decoration:underline">Ver todos os salvos</a><div class="note">Você nunca vê: empresas bloqueadas por ${x.n.split(' ')[0]}, a credibilidade como indicador e outras candidaturas da pessoa.</div></section></aside>`;
+const T=t=>{const e=$('#ts');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),3000)};
+if($('#cv'))$('#cv').onclick=()=>T(x.n.split(' ')[0]+' recebeu o convite no sino e por e-mail.');
+const SVK='tw_sv';const get=()=>{try{const v=JSON.parse(localStorage.getItem(SVK));if(Array.isArray(v))return v}catch(e){}return[{id:'p2',l:'Engineering Manager · talentos'},{id:'p6',l:'Design · talentos'}]};
+const set=v=>{try{localStorage.setItem(SVK,JSON.stringify(v))}catch(e){}};
+function sync(){const m=get().find(y=>y.id===id);$('#sv').textContent=m?'Salvo em '+m.l+' · Remover':'Salvar em uma lista';$('#svl').style.display=m?'block':'none';if(m)$('#ls').value=m.l}
+$('#sv').onclick=()=>{const m=get().find(y=>y.id===id);if(m){set(get().filter(y=>y.id!==id));T('Removido dos salvos.')}else{const l=$('#ls').value;set(get().concat([{id,l}]));T('Salvo em "'+l+'". Só sua equipe vê. Ele fica em Candidatos > Talentos salvos.')}sync()};sync();}
+</script></body></html>

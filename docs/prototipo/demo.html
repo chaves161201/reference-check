@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Trust Work: contas demo</title>
+<meta name="claude:search" content="Contas demo do Trust Work: uma de candidato e uma de empresa, com roteiro sugerido de demonstração e botão de resetar.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Mono&display=swap" rel="stylesheet">
+<style>:root{--ink:#15191e;--body:#60646c;--rule:#e3e6ed;--or:#ff3d00}*{box-sizing:border-box;min-width:0}body{margin:0;background:#f3f3f7;color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;letter-spacing:-.02em}
+.top{height:60px;background:#fff;box-shadow:rgba(66,87,138,.15) 0 1px 0;display:flex;align-items:center;gap:16px;padding:0 24px}.lgo{width:34px;height:34px;border-radius:9px;background:var(--or);color:#fcfcfd;display:grid;place-items:center;font-weight:600;font-size:20px;text-decoration:none}
+.w{max-width:960px;margin:32px auto;padding:0 16px}h1{font-size:32px;font-weight:500;line-height:1.1;margin:0 0 6px}.sub{color:var(--body);margin:0 0 24px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:760px){.g{grid-template-columns:1fr}}
+.card{background:#fff;border-radius:12px;padding:24px}.mono{font-family:"Space Mono",monospace;text-transform:uppercase;font-size:12px;letter-spacing:.04em;color:#8b8d98}
+h2{font-size:22px;font-weight:500;margin:6px 0 12px}.kv{display:grid;grid-template-columns:110px 1fr;gap:6px 12px;font-size:14px;margin:0 0 16px}.kv span{color:var(--body)}
+.b1,.b2{height:44px;padding:0 20px;border-radius:10px;display:inline-flex;align-items:center;text-decoration:none;font-size:15px;border:0;cursor:pointer;font:inherit}.b1{background:var(--or);color:#fcfcfd}.b1:hover{background:#ff6b18}.b2{background:#fff;border:1px solid var(--rule);color:var(--ink)}
+ol{margin:0;padding-left:20px;font-size:15px}li{margin:8px 0}li a{color:var(--ink)}.rs{margin-top:16px;display:flex;gap:12px;align-items:center;font-size:14px;color:var(--body)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--or);outline-offset:2px}</style><style id="tw-noanim">*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}</style></head><body>
+<header class="top"><a class="lgo" href="index.html" aria-label="Feed">T</a><span style="color:var(--body);font-size:14px">Contas demo</span></header>
+<div class="w"><span class="mono">Pra apresentar</span><h1>Contas demo</h1><p class="sub">Duas contas já preenchidas. Tudo é fictício e nada sai do navegador.</p>
+<div class="g">
+<section class="card"><span class="mono">Candidato</span><h2>Arthur Chaves</h2><div class="kv"><span>LinkedIn</span><b style="font-weight:500">linkedin.com/in/arthur-chaves</b><span>Cargo</span><b style="font-weight:500">Engenheiro de Software Sênior</b><span>Status</span><b style="font-weight:500">Procurando ativamente</b><span>Perfil</span><b style="font-weight:500">Indicações recebidas e feitas</b></div><a class="b1" href="index.html">Entrar como candidato</a> <a class="b2" href="login.html">Ver tela de login</a></section>
+<section class="card"><span class="mono">Empresa</span><h2>Nubank</h2><div class="kv"><span>E-mail</span><b style="font-weight:500">ana.ribeiro@nubank.com.br</b><span>Papel</span><b style="font-weight:500">Admin · Head de Engenharia</b><span>Vagas</span><b style="font-weight:500">2 abertas, 1 pausada, 1 encerrada</b><span>Candidatos</span><b style="font-weight:500">No funil, todos com indicação</b></div><a class="b1" href="empresa.html">Entrar como empresa</a> <a class="b2" href="onboarding-empresa.html">Cadastrar empresa nova</a></section></div>
+<section class="card" style="margin-top:16px"><span class="mono">Roteiro sugerido</span><h2>Demo de 8 minutos</h2><ol>
+<li><a href="landing.html">Landing page</a> e depois <a href="login.html">login com LinkedIn</a>: cole o link, confira o perfil e autorize.</li>
+<li><a href="index.html">Feed</a>: filtros, "Você foi indicado" e "Sua indicação".</li>
+<li><a href="busca.html">Busca de empresas</a> e <a href="vaga.html#b0">página da vaga</a>.</li>
+<li>Candidatura em 3 passos. Teste sem indicação pra ver o bloqueio.</li>
+<li><a href="indicar.html?v=b0">Indicar alguém</a>: caminho feliz e os cenários de bloqueio (RN-001).</li>
+<li><a href="perfil.html">Perfil</a>: scores, pedidos, candidaturas e preferências.</li>
+<li><a href="empresa.html">Painel da empresa</a>: arraste um candidato no funil, abra a gaveta, mande entrevista.</li>
+<li><a href="empresa.html#busca">Buscar candidatos</a> e <a href="nova-vaga.html">publicar vaga</a> com pedidos extras.</li>
+<li><a href="onboarding-empresa.html">Cadastro de empresa nova</a>: LinkedIn, e-mail profissional, CNPJ e revisão.</li></ol>
+<div class="rs"><button class="b2" id="rs">Resetar demo</button><span id="rm">Apaga textos salvos e mudanças feitas no navegador.</span></div></section></div>
+<script>document.getElementById('rs').addEventListener('click',()=>{try{localStorage.clear()}catch(e){}document.getElementById('rm').textContent='Demo resetada.'})</script></body></html>

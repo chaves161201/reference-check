@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Trust Work: entrar</title>
+<meta name="claude:search" content="Tela de entrada do Trust Work: candidato entra com o link do LinkedIn e autoriza a leitura do perfil; empresa entra com e-mail profissional.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box;min-width:0}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f3f3f7;font:16px/1.5 Inter,system-ui,sans-serif;letter-spacing:-.02em;color:#15191e;padding:16px}
+.c{background:#fff;border-radius:12px;padding:40px;max-width:440px;width:100%}.c.ce{text-align:center}
+.l{width:48px;height:48px;border-radius:12px;background:#ff3d00;color:#fff;display:grid;place-items:center;font-weight:600;font-size:28px;margin:0 auto 24px}
+h1{font-size:28px;font-weight:500;margin:0 0 8px;line-height:1.15}p{margin:0 0 20px;color:#60646c}
+button,input{font:inherit;letter-spacing:inherit;color:inherit}
+.b{display:flex;justify-content:center;align-items:center;height:48px;border-radius:10px;background:#ff3d00;color:#fff;text-decoration:none;margin-bottom:10px;border:0;width:100%;cursor:pointer;font-size:15px}
+.b2{background:#fff;color:#15191e;border:1px solid #e3e6ed}.b:hover{background:#ff6b18}.b2:hover{background:#f3f3f7}
+input{width:100%;height:46px;border:1px solid #e3e6ed;border-radius:10px;padding:0 14px;font-size:15px}input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #ff3d00;outline-offset:2px}
+label{display:block;font-size:14px;font-weight:500;margin:0 0 6px;text-align:left}.err{color:#c4290a;font-size:13px;text-align:left;min-height:20px;margin:6px 0 10px}
+small{color:#8b8d98;display:block;margin-top:16px;font-size:13px}.lk{background:none;border:0;color:#60646c;font-size:14px;cursor:pointer;margin-top:6px;text-decoration:underline}
+.pr{display:flex;gap:14px;align-items:center;background:#f3f3f7;border-radius:12px;padding:14px;text-align:left;margin-bottom:16px}.av{width:48px;height:48px;border-radius:50%;background:#15191e;color:#fff;display:grid;place-items:center;font-weight:500;flex:none}
+ul{text-align:left;color:#30343a;font-size:14px;padding-left:18px;margin:0 0 20px}li{margin:4px 0}
+.demo{border-top:1px solid #e3e6ed;margin-top:20px;padding-top:16px;font-size:14px;color:#60646c}.demo a{color:#15191e}
+</style><style id="tw-noanim">*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}</style></head><body><div class="c ce" id="c"></div>
+<script>
+const $=s=>document.querySelector(s),c=$('#c');
+const LI=/^(https?:\/\/)?([a-z]{2,3}\.)?linkedin\.com\/in\/([A-Za-z0-9\-_%]{3,100})\/?(\?.*)?$/i;
+const FREE=['gmail.com','hotmail.com','outlook.com','yahoo.com','yahoo.com.br','icloud.com','live.com','proton.me','protonmail.com','bol.com.br','uol.com.br','terra.com.br'];
+let nome='',slug='';
+const logo='<div class="l">T</div>';
+function home(){c.className='c ce';c.innerHTML=logo+`<h1>Você saiu da sua conta</h1><p>Entre de novo pra ver suas vagas e indicações.</p><button class="b" data-a="cand">Entrar com LinkedIn</button><button class="b b2" data-a="emp">Sou empresa</button><a href="onboarding-empresa.html" style="display:block;font-size:14px;color:#60646c;margin-top:4px">Cadastrar minha empresa</a><small>Usamos o LinkedIn só pra confirmar quem você é e onde trabalha.</small><div class="demo">Vai fazer uma demonstração? <a href="demo.html">Abrir contas demo</a></div>`}
+function cand(err){c.className='c';c.innerHTML=logo+`<h1 style="text-align:center">Entrar com LinkedIn</h1><p style="text-align:center">Cole o link do seu perfil. A gente lê nome, cargo, experiência e empresa atual.</p><label for="li">Link do seu perfil</label><input id="li" placeholder="linkedin.com/in/seu-nome" autocomplete="off"><div class="err" id="er">${err||''}</div><button class="b" data-a="ver">Continuar</button><button class="lk" data-a="home" style="display:block;margin:0 auto">Voltar</button>`;$('#li').focus()}
+function cons(){c.className='c';c.innerHTML=logo+`<h1 style="text-align:center">Esse é você?</h1><div class="pr"><div class="av">${nome.split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase()}</div><div><b style="font-weight:500">${nome}</b><div style="font-size:14px;color:#60646c">linkedin.com/in/${slug}</div></div></div><p style="margin-bottom:8px">O Trust Work vai ler do seu LinkedIn:</p><ul><li>Nome, foto e cargo</li><li>Experiência e empresa atual (usamos pra aplicar a regra de que quem trabalha junto não indica)</li></ul><button class="b" data-a="ok">Autorizar e entrar</button><button class="lk" data-a="cand" style="display:block;margin:0 auto">Não sou eu</button><small style="text-align:center">Não publicamos nada no seu LinkedIn. Você revoga o acesso quando quiser em Configurações.</small>`}
+function emp(err){c.className='c';c.innerHTML=logo+`<h1 style="text-align:center">Entrar como empresa</h1><p style="text-align:center">Use o e-mail profissional que você cadastrou.</p><label for="em">E-mail profissional</label><input id="em" type="email" placeholder="voce@suaempresa.com.br" autocomplete="off"><div class="err" id="er">${err||''}</div><button class="b" data-a="eok">Entrar</button><button class="lk" data-a="home" style="display:block;margin:0 auto">Voltar</button><small style="text-align:center">Ainda não tem conta? <a href="onboarding-empresa.html">Cadastrar minha empresa</a></small>`;$('#em').focus()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+if(a==='home')home();if(a==='cand')cand();if(a==='emp')emp();
+if(a==='ver'){const m=$('#li').value.trim().match(LI);if(!m){cand('Cole o link do perfil: linkedin.com/in/seu-nome');return}slug=m[3].toLowerCase();nome=slug==='arthur-chaves'?'Arthur Chaves':slug.split(/[-_]/).filter(w=>!/^\d+$/.test(w)).map(w=>w[0].toUpperCase()+w.slice(1)).join(' ');cons()}
+if(a==='ok'){const n=new URLSearchParams(location.search).get('next')||'';location.href=(n&&!/^(\/|[a-z]+:)/i.test(n))?n:'index.html'}
+if(a==='eok'){const v=$('#em').value.trim().toLowerCase();if(!/^\S+@\S+\.\S+$/.test(v)){emp('Digite um e-mail válido.');return}
+if(FREE.includes(v.split('@')[1])){emp('Use o e-mail da empresa. Gmail, Outlook e similares não entram aqui.');return}
+if(v==='ana.ribeiro@nubank.com.br')location.href='empresa.html';else emp('Não achamos esse e-mail em nenhuma empresa. No protótipo, use ana.ribeiro@nubank.com.br ou cadastre uma empresa nova.')}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'){const b=document.querySelector('.b[data-a]');if(b&&e.target.tagName==='INPUT')b.click()}});
+home();
+</script></body></html>

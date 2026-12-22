@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trust Work: vaga</title>
+<meta name="claude:search" content="Página de vaga do Trust Work, app de indicações para vagas tech. Mostra título, empresa, salário, modelo de trabalho, selo de vaga exclusiva, descrição, requisitos, stack, benefícios, etapas do processo, vagas parecidas, com botões de candidatar-se, indicar e salvar. Visual branco com ações em laranja.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--wash:#f3f3f7;--ink:#15191e;--body:#60646c;--mute:#8b8d98;--rule:#e3e6ed;--or:#ff3d00;--or2:#ff6b18;--night:#000710;--grn:#067647;--grnw:#ecfdf3}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--wash);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;letter-spacing:-.02em;overflow-x:clip}
+a{color:inherit}button{font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,a:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+.mono{font-family:"Space Mono",monospace;text-transform:uppercase;letter-spacing:.04em;font-size:12px}
+.top{height:60px;background:#fff;box-shadow:rgba(66,87,138,.15) 0 1px 0;display:flex;align-items:center;gap:16px;padding:0 24px;position:sticky;top:0;z-index:5}
+.lgo{width:34px;height:34px;border-radius:9px;background:var(--or);color:#fcfcfd;display:grid;place-items:center;font-weight:600;font-size:20px;text-decoration:none;flex:none}
+.srch{flex:0 1 460px;display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;background:var(--wash);border-radius:10px;color:var(--body)}
+.srch input{flex:1;border:0;background:none;font:inherit;font-size:16px;letter-spacing:-.02em;color:var(--ink);outline:0;height:100%}
+.srch:focus-within{background:#fff;box-shadow:0 0 0 2px var(--or)}
+.sp{flex:1}.pb{height:36px;padding:0 14px;border-radius:10px;background:var(--or);color:#fcfcfd;font-size:14px}
+.me{width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:600}
+.crumb{max-width:1296px;margin:0 auto;padding:20px 24px 0;font-size:14px;color:var(--body)}.crumb a{text-decoration:none}.crumb a:hover{text-decoration:underline}
+.hero{max-width:1296px;margin:0 auto;padding:16px 24px 0}
+.hb{background:#fff;border-radius:12px;padding:32px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+.co{display:flex;gap:12px;align-items:center;margin-bottom:18px}
+.lg{width:52px;height:52px;border-radius:12px;display:grid;place-items:center;font-weight:600;color:#fff;font-size:16px;flex:none}
+h1{font-size:44px;font-weight:500;line-height:1.02;letter-spacing:-.03em;margin:0 0 12px}
+.meta{color:var(--body);font-size:17px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}
+.tag{font-size:13px;padding:5px 10px;border-radius:8px;background:var(--wash)}
+.tag.or{color:var(--or);background:#fff1eb}
+.exc{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:500;padding:5px 11px;border-radius:999px;background:var(--ink);color:#fcfcfd}.exc::before{content:'★';color:var(--or)}
+.acts{display:flex;gap:8px;align-items:center}
+.b1{height:52px;padding:0 24px;border-radius:10px;background:var(--or);color:#fcfcfd;font-size:15px;text-decoration:none;display:inline-flex;align-items:center;transition:background .5s;white-space:nowrap}.b1:hover{background:var(--or2)}
+.b1.done{background:var(--grnw);color:var(--grn)}
+.b2{height:52px;padding:0 20px;border-radius:10px;border:1px solid var(--rule);font-size:15px;background:#fff;text-decoration:none;display:inline-flex;align-items:center;white-space:nowrap}
+.sv{width:52px;height:52px;border-radius:10px;border:1px solid var(--rule);display:grid;place-items:center;background:#fff;flex:none}.sv.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.wrap{max-width:1296px;margin:0 auto;padding:16px 24px 80px;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:16px;align-items:start}
+.sec{background:#fff;border-radius:12px;padding:32px;margin-bottom:16px}
+h2{font-size:24px;font-weight:500;letter-spacing:-.02em;line-height:1.2;margin:0 0 14px}
+.sec p{margin:0 0 12px;color:#30343a}
+ul.l{margin:0;padding:0;list-style:none}ul.l li{padding:10px 0 10px 28px;border-top:1px solid var(--rule);position:relative}ul.l li:first-child{border-top:0}
+ul.l li::before{content:"";position:absolute;left:4px;top:19px;width:8px;height:8px;border-radius:2px;background:var(--or)}
+ul.l.soft li::before{background:var(--rule)}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.facts span{display:block;font-size:13px;color:var(--body)}.facts b{display:block;font-weight:500;font-size:18px}
+.proc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.proc div{padding:16px;border-radius:10px;background:var(--wash)}
+.proc i{font-style:normal;color:var(--or);font-weight:500;font-size:28px;letter-spacing:-.03em;line-height:1;display:block;margin-bottom:8px}
+.proc b{display:block;font-weight:500}.proc small{color:var(--body);font-size:13px}
+aside .box{background:#fff;border-radius:12px;padding:24px;margin-bottom:16px}
+.ind{background:var(--night);color:#fcfcfd}
+.ind .big{font-size:48px;font-weight:500;letter-spacing:-.03em;line-height:1;color:var(--or);margin:8px 0}
+.ind p{color:#b9bbc6;font-size:14px;margin:0 0 16px}
+.ind ul{margin:0 0 20px;padding:0;list-style:none;font-size:14px;color:#dcdde3}.ind li{padding:6px 0 6px 22px;position:relative}.ind li::before{content:"✓";position:absolute;left:0;color:var(--or)}
+.ind li.no::before{content:"✕";color:#8b8d98}
+.ind .b1{width:100%;justify-content:center}
+.cbox .row{display:flex;gap:12px;align-items:center}
+.cbox dl{margin:16px 0 0;display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:14px}.cbox dt{color:var(--body)}.cbox dd{margin:0;text-align:right}
+.fb{height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--ink);font-size:14px;margin-top:16px;width:100%}.fb.ing{border-color:var(--rule);color:var(--body)}
+.sim a{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--rule);text-decoration:none}.sim a:first-of-type{border-top:0}
+.sim .lg{width:36px;height:36px;font-size:12px;border-radius:8px}.sim b{display:block;font-weight:500;font-size:15px;line-height:1.3}.sim small{color:var(--body);font-size:13px}
+.pv-b{}#pvb{position:sticky;top:60px;z-index:4;background:#15191e;color:#fff;font-size:14px;padding:10px 24px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}#pvb a{color:#fff;font-weight:500}#pvb span{color:#b9bbc6}
+.gt{grid-column:1/-1;margin-top:4px;padding:12px 16px;background:#f3f3f7;border-radius:10px;font-size:14px;color:#30343a}
+.excbox{display:flex;gap:12px;align-items:flex-start;background:#fff8f5;border:1px solid #ffd9cc;border-radius:12px;padding:16px;margin-bottom:16px;font-size:14px}
+.excbox b{display:block}
+.modal{position:fixed;inset:0;background:rgba(0,7,16,.5);display:none;place-items:center;padding:16px;z-index:20}.modal.open{display:grid}
+.mbox{background:#fff;border-radius:12px;padding:28px;width:100%;max-width:480px}
+.mbox h3{font-size:26px;font-weight:500;letter-spacing:-.02em;margin:0 0 8px;line-height:1.1}
+.prof{display:flex;gap:12px;align-items:center;border:1px solid var(--rule);border-radius:12px;padding:14px;margin:16px 0}
+.av{width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:600;font-size:14px}
+.mact{display:flex;gap:8px;justify-content:flex-end;margin-top:20px}
+.mact .b1,.mact .b2{height:46px}
+.mbox.wide{max-width:520px;padding:32px}
+.stp{display:flex;gap:6px;margin-bottom:24px}.stp i{height:3px;flex:1;border-radius:2px;background:var(--rule)}.stp i.on{background:var(--ink)}
+.mbox .k{color:var(--mute);margin-bottom:8px;display:block}
+.mbox textarea{width:100%;border:1px solid var(--rule);border-radius:10px;padding:14px;font:inherit;font-size:15px;box-sizing:border-box;min-height:120px;resize:none;margin-top:20px}.mbox textarea:focus{outline:2px solid var(--ink);border-color:var(--ink)}
+.cnt{font-size:12px;color:var(--body);text-align:right;margin-top:4px}
+.lkn{font-size:13px;color:var(--body);margin:0}
+.rf{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--rule);border-radius:12px;padding:14px;margin-top:8px;cursor:pointer}.rf.on{border-color:var(--ink)}
+.rf input{margin-top:4px;accent-color:#000710}.rf q{display:block;font-family:'DM Serif Display',serif;font-size:16px;margin-top:6px;quotes:none}.rf small{color:var(--body);display:block}
+.pp{display:flex;align-items:center;gap:12px;border:1px solid var(--rule);border-radius:12px;padding:12px 14px;margin-top:8px}.pp>div:nth-child(2){flex:1}.pp small{color:var(--body);display:block}
+.pp button{height:36px;padding:0 14px;border-radius:8px;border:1px solid var(--ink);background:#fff;font-size:14px;font-weight:500}.pp button.on{background:var(--grnw);border-color:var(--grnw);color:var(--grn)}
+.pp .av{width:36px;height:36px;font-size:12px}
+.xl{display:block;font-size:14px;font-weight:500;margin:12px 0 6px}.xl small{font-weight:400;color:var(--body)}.xi{width:100%;height:44px;border:1px solid var(--rule);border-radius:10px;padding:0 14px;font:inherit;font-size:15px}.xi:focus,.xt:focus{outline:2px solid var(--ink)}.mbox textarea.xt{min-height:72px;margin-top:0}.err{color:#c4290a;font-size:13px;margin-top:8px}
+.avs2{background:#ecfdf3;color:#067647;border-radius:10px;padding:12px;font-size:14px;margin-top:14px}.mbox .lk{display:inline-block;margin-top:14px;font-size:14px;color:var(--ink)}
+.sticky{display:none}
+.nf{max-width:640px;margin:80px auto;text-align:center;background:#fff;border-radius:12px;padding:48px}
+@media(max-width:1000px){.wrap{grid-template-columns:minmax(0,1fr)}.hb{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.top{gap:10px;padding:0 12px}.top .pb{display:none}.hero,.wrap,.crumb{padding-left:12px;padding-right:12px}.hb,.sec{padding:20px}h1{font-size:30px}.facts,.proc{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.hb .acts{display:none}
+.sticky{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;padding:12px;background:#fff;box-shadow:0 -1px 0 var(--rule);z-index:6}.sticky .b1,.sticky .b2{flex:1;justify-content:center;height:48px}body{padding-bottom:76px}}
+a.pb,a.me{text-decoration:none}a.pb{display:inline-flex;align-items:center}a.me{color:#fff}
+</style><style id="tw-noanim">*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}</style></head><body>
+<header class="top"><a class="lgo" href="index.html" aria-label="Voltar para o feed">T</a><label class="srch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><input id="q" placeholder="Pesquisar empresas e vagas" aria-label="Pesquisar empresas e vagas" autocomplete="off"></label><div class="sp"></div><a class="pb" href="perfil.html">Meu perfil</a><a class="me" href="perfil.html" aria-label="Meu perfil">AC</a></header>
+<div id="pvb" hidden></div>
+<div id="app"></div>
+<p style="text-align:center;font-size:13px;color:var(--mute);margin:0 0 40px">Tem uma vaga? <a href="nova-vaga.html">Publicar vaga como empresa</a> · <a href="vaga.html?sem#b0">Ver como é pra quem ainda não tem indicação</a></p>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="mbox" id="mbox"></div></div>
+<script>
+{
+const C={
+nu:{n:'Nubank',c:'#820ad1',s:'nu',size:'5.000+',cat:'Fintech',city:'São Paulo',resp:24,about:'Banco digital com mais de 100 milhões de clientes na América Latina.'},
+if:{n:'iFood',c:'#ea1d2c',s:'if',size:'5.000+',cat:'Marketplace',city:'Osasco',resp:48,about:'Maior plataforma de delivery da América Latina.'},
+qa:{n:'QuintoAndar',c:'#3c64f4',s:'qa',size:'1.001 a 5.000',cat:'Proptech',city:'São Paulo',resp:36,about:'Plataforma de aluguel e compra de imóveis.'},
+st:{n:'Stone',c:'#00a868',s:'st',size:'5.000+',cat:'Fintech',city:'Rio de Janeiro',resp:48,about:'Soluções de pagamento e banco para empreendedores.'},
+cw:{n:'CloudWalk',c:'#1a1a2e',s:'cw',size:'1.001 a 5.000',cat:'Fintech',city:'São Paulo',resp:72,about:'Infraestrutura de pagamentos com foco em IA.'},
+ve:{n:'Vtex',c:'#f71963',s:'vt',size:'1.001 a 5.000',cat:'SaaS B2B',city:'Rio de Janeiro',resp:48,about:'Plataforma de comércio digital para grandes marcas.'},
+ra:{n:'RD Station',c:'#19c1ce',s:'rd',size:'1.001 a 5.000',cat:'SaaS B2B',city:'Florianópolis',resp:24,about:'Software de marketing e vendas para PMEs.'},
+ma:{n:'Magalu',c:'#0086ff',s:'mg',size:'5.000+',cat:'E-commerce',city:'São Paulo',resp:96,about:'Varejo e marketplace com operação digital.'},
+al:{n:'Alice',c:'#be0380',s:'al',size:'201 a 1.000',cat:'Healthtech',city:'São Paulo',resp:24,about:'Plano de saúde com atenção primária digital.'},
+tr:{n:'Tractian',c:'#2b5cff',s:'tc',size:'201 a 1.000',cat:'Indústria / IoT',city:'São Paulo',resp:24,about:'Sensores e software de manutenção industrial.'},
+ca:{n:'Cora',c:'#fe3e6d',s:'co',size:'201 a 1.000',cat:'Fintech',city:'Belo Horizonte',resp:48,about:'Conta digital para pequenas empresas.'},
+dk:{n:'Dock',c:'#111',s:'dk',size:'1.001 a 5.000',cat:'Fintech',city:'São Paulo',resp:72,about:'Infraestrutura de cartões e banking as a service.'},
+ze:{n:'Zé Delivery',c:'#ffc700',s:'zé',size:'201 a 1.000',cat:'Marketplace',city:'São Paulo',resp:48,about:'Delivery de bebidas geladas.'},
+la:{n:'Lacrei',c:'#018762',s:'lc',size:'1 a 50',cat:'Healthtech',city:'Recife',resp:24,about:'Saúde inclusiva para a comunidade LGBTQIAPN+.'},
+re:{n:'Revolut',c:'#191c1f',s:'re',size:'5.000+',cat:'Fintech',city:'Lisboa',resp:72,about:'App financeiro global com mais de 40 milhões de clientes.'},
+wl:{n:'Wellhub',c:'#e8473d',s:'wh',size:'1.001 a 5.000',cat:'Healthtech',city:'Cidade do México',resp:48,about:'Benefício corporativo de bem-estar.'}};
+const B=[
+['nu','Backend Sênior, Plataforma de Crédito','Sênior','Híbrido',25,4000,['Go','Kafka','AWS'],0,2,1],
+['if','Backend Sênior, Logística','Sênior','Remoto',23,3000,['Kotlin','AWS'],0,5,0],
+['cw','Backend Pleno, Pagamentos','Pleno','Presencial',16,2000,['Elixir','Postgres'],0,1,0],
+['ve','Backend Sênior, Checkout','Sênior','Remoto',21,0,['Node.js','TypeScript'],1,3,0],
+['ra','Backend Pleno, Automação','Pleno','Híbrido',14,1500,['Ruby','Rails'],0,7,0],
+['ma','Backend Especialista, Busca','Especialista','Híbrido',30,5000,['Java','Elasticsearch'],0,4,0],
+['al','Backend Sênior, Plataforma de Saúde','Sênior','Remoto',24,3500,['Python','Django'],1,2,1],
+['tr','Backend Pleno, IoT','Pleno','Presencial',15,2500,['Go','TimescaleDB'],0,6,0],
+['ca','Backend Júnior, Conta PJ','Júnior','Híbrido',8,1000,['Kotlin','Spring'],0,9,0],
+['dk','Tech Lead Backend, Cartões','Tech Lead','Remoto',32,6000,['Java','AWS'],1,3,1],
+['ze','Backend Pleno, Pedidos','Pleno','Remoto',15,2000,['Node.js','MongoDB'],0,10,0],
+['la','Backend Pleno, Agenda','Pleno','Remoto',11,0,['Python','FastAPI'],0,12,0],
+['re','Backend Engineer, Payments','Sênior','Híbrido',40,9000,['Java','Kotlin'],1,1,1],
+['st','Backend Sênior, Antifraude','Sênior','Híbrido',24,3000,['Python','Go'],0,8,0]];
+const J={};B.forEach((b,i)=>J['b'+i]={co:b[0],title:b[1],sen:b[2],mod:b[3],sal:b[4],bon:b[5],stack:b[6],eng:b[7],days:b[8],exc:b[9],cur:'R$'});
+J.v2={co:'re',title:'Engineering Manager, Payments',sen:'Gestão',mod:'Híbrido',sal:95,bon:2000,stack:['Java','Kotlin','AWS'],eng:1,days:1,exc:1,cur:'€',city:'Lisboa',salTxt:'€ 85 a 105 mil por ano'};
+J.v3={co:'qa',title:'Product Designer Pleno, Aluguel',sen:'Pleno',mod:'Remoto',sal:16,bon:0,stack:['Figma','Pesquisa','Design system'],eng:0,days:3,exc:0,cur:'R$'};
+J.v4={co:'wl',title:'Data Engineer, Partnerships',sen:'Pleno',mod:'Presencial',sal:6,bon:0,stack:['Spark','dbt','BigQuery'],eng:1,days:4,exc:0,cur:'US$',salTxt:'US$ 5 a 7 mil por mês'};
+const area=t=>/Design/.test(t)?'design':/Data/.test(t)?'dados':/Manager|Lead/.test(t)?'lideranca':'backend';
+const EXTRA=(j,id)=>{const a=area(j.title);const x=[];if(a==='backend')x.push({k:'gh',l:'Link do GitHub',p:'github.com/seu-usuario',r:1});if(a==='design')x.push({k:'pf',l:'Link do portfólio',p:'seusite.com/portfolio',r:1});if(a==='dados')x.push({k:'gh',l:'Link do GitHub',p:'github.com/seu-usuario',r:0});if(id==='b0')x.push({k:'q',l:'Conta de um sistema que você ajudou a escalar',p:'Em poucas linhas',r:1,t:1});return x};
+const RESP={backend:['Desenhar e manter serviços que rodam em produção com alto volume','Participar das decisões de arquitetura junto com o time','Revisar código e ajudar a subir o nível técnico do time','Cuidar de observabilidade, alertas e incidentes do seu domínio'],dados:['Construir e manter pipelines de dados confiáveis','Modelar dados pra analytics e produto','Garantir qualidade e custo dos dados','Trabalhar perto de produto e negócio'],design:['Conduzir pesquisa com usuários e transformar em solução','Desenhar fluxos do começo ao fim, do rascunho ao handoff','Evoluir o design system junto com engenharia','Medir o impacto do que vai pra produção'],lideranca:['Liderar um time de 6 a 10 pessoas engenheiras','Definir prioridades técnicas junto com produto','Contratar e desenvolver pessoas','Garantir entregas com qualidade e previsibilidade']};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let saved=false,applied=false,fol=false;
+function page(){
+const id=location.hash.slice(1)||'b0',j=J[id];
+if(!j)return `<div class="nf"><h2>Vaga não encontrada.</h2><p>Ela pode ter sido encerrada.</p><a class="b1" href="index.html">Voltar para o feed</a></div>`;
+const c=C[j.co],city=j.city||c.city,a=area(j.title);
+const yrs={Júnior:'1 ano',Pleno:'3 anos',Sênior:'5 anos',Especialista:'7 anos','Tech Lead':'6 anos',Gestão:'3 anos liderando times'}[j.sen]||'3 anos';
+const sal=j.salTxt||`${j.cur} ${j.sal-3} a ${j.sal+3} mil por mês`;
+
+const sim=Object.entries(J).filter(([k,v])=>k!==id&&(area(v.title)===a)).sort((x,y)=>(y[1].sen===j.sen)-(x[1].sen===j.sen)).slice(0,4);
+document.title='Trust Work: '+j.title;
+const actions=`<button class="b1${applied?' done':''}" data-a="apply">${applied?'✓ Candidatura enviada':'Candidatar-se'}</button><a class="b2" href="indicar.html?v=${id}">Indicar alguém</a><button class="sv${saved?' on':''}" data-a="save" aria-label="Salvar vaga"><svg width="18" height="18" viewBox="0 0 24 24" fill="${saved?'currentColor':'none'}" stroke="currentColor" stroke-width="1.8"><path d="M6 4h12v17l-6-4-6 4z"/></svg></button>`;
+return `<div class="crumb"><a href="index.html">Feed</a> / <a href="busca.html#${encodeURIComponent(c.n)}">${c.n}</a> / ${esc(j.title)}</div>
+<section class="hero"><div class="hb"><div>
+<div class="co"><div class="lg" style="background:${c.c};${j.co==='ze'?'color:#111':''}">${c.s}</div><div><b style="font-weight:500">${c.n}</b><div style="font-size:14px;color:var(--body)">${c.cat} · ${c.size} pessoas</div></div></div>
+<h1>${esc(j.title)}</h1>
+<div class="meta">${city} · ${j.mod} · ${j.sen} · ${sal}</div>
+<div class="tags">${j.exc?'<span class="exc">Vaga exclusiva</span>':''}${j.stack.map(s=>`<span class="tag">${esc(s)}</span>`).join('')}${j.eng?'<span class="tag">Inglês avançado</span>':''}<span class="tag">Publicada há ${j.days} ${j.days===1?'dia':'dias'}</span></div>
+</div><div class="acts">${actions}</div><div class="gt">Pra se candidatar ${FROM?'a pessoa precisa':'você precisa'} de pelo menos 1 indicação. ${FROM?'':REC.length?`Você tem ${REC.length}.`:'Você ainda não tem. Peça pra quem já trabalhou com você.'}</div></div></section>
+<div class="wrap"><main>
+${j.exc?`<div class="excbox"><span style="color:var(--or);font-size:20px;line-height:1">★</span><div><b>Vaga exclusiva do Trust Work</b>A ${c.n} só recebe candidatos pra essa vaga pelo Trust Work. Ela não está no LinkedIn nem no site da empresa.</div></div>`:''}
+<div class="sec"><div class="facts"><div><span>Salário</span><b>${sal.replace(' por mês','').replace(' por ano','')}</b></div><div><span>Modelo</span><b>${j.mod}</b></div><div><span>Local</span><b>${city}</b></div><div><span>Senioridade</span><b>${j.sen}</b></div></div></div>
+<div class="sec"><h2>Sobre a vaga</h2><p>O time de ${j.title.split(', ')[1]||'produto'} da ${c.n} está crescendo e procura uma pessoa ${j.sen.toLowerCase()} pra assumir partes importantes do produto. Você vai trabalhar num time pequeno, com autonomia e contato direto com produto e negócio.</p><p>${j.mod==='Remoto'?'O trabalho é 100% remoto no Brasil, com encontros presenciais duas vezes por ano.':j.mod==='Híbrido'?`O modelo é híbrido, com 2 a 3 dias por semana no escritório em ${city}.`:`O trabalho é presencial no escritório em ${city}.`}</p></div>
+<div class="sec"><h2>O que você vai fazer</h2><ul class="l">${RESP[a].map(r=>`<li>${r}</li>`).join('')}</ul></div>
+<div class="sec"><h2>O que a gente procura</h2><ul class="l"><li>Pelo menos ${yrs} de experiência na função</li><li>Experiência sólida com ${j.stack.slice(0,2).join(' e ')}</li><li>Facilidade pra explicar decisões técnicas pra quem não é da área</li>${j.eng?'<li>Inglês avançado pra conversar com times de fora do Brasil</li>':''}</ul>
+<h2 style="margin-top:24px">Diferenciais</h2><ul class="l soft"><li>Já ter trabalhado em ${c.cat.toLowerCase()} ou em produto com escala parecida</li><li>Experiência com ${j.stack[2]||'observabilidade e testes automatizados'}</li></ul></div>
+<div class="sec"><h2>Benefícios</h2><ul class="l soft"><li>Plano de saúde e odontológico sem coparticipação</li><li>Vale refeição e alimentação flexível</li><li>Auxílio home office e equipamento</li><li>Stock options</li><li>Licença parental estendida</li></ul></div>
+<div class="sec"><h2>Como é o processo</h2><div class="proc"><div><i>1</i><b>Conversa com RH</b><small>30 min</small></div><div><i>2</i><b>Técnica</b><small>Case ou pair, 90 min</small></div><div><i>3</i><b>Com o time</b><small>45 min</small></div><div><i>4</i><b>Proposta</b><small>Em até 5 dias úteis</small></div></div><p style="margin:16px 0 0;color:var(--body);font-size:14px">A ${c.n} responde candidaturas e indicações em média em ${c.resp} h.</p>${EXTRA(j,id).length?`<p style="margin:8px 0 0;color:var(--body);font-size:14px">Pra se candidatar, a ${c.n} pede: ${EXTRA(j,id).map(x=>x.l.toLowerCase()+(x.r?'':' (opcional)')).join(', ')}.</p>`:''}</div>
+</main><aside>
+<div class="box ind"><span class="mono" style="color:#b9bbc6">Indicação</span><div style="font-size:22px;font-weight:500;margin:8px 0">Conhece alguém pra essa área?</div><p>A indicação vai pro perfil da pessoa e vale pra qualquer vaga.</p><ul><li>Você trabalhou com a pessoa</li><li>Vocês não podem trabalhar juntos hoje</li></ul><a class="b1" href="indicar.html?v=${id}">Indicar alguém</a></div>
+<div class="box cbox"><div class="row"><div class="lg" style="background:${c.c};width:44px;height:44px;font-size:14px;${j.co==='ze'?'color:#111':''}">${c.s}</div><div><b style="font-weight:500">${c.n}</b><div style="font-size:14px;color:var(--body)">${c.cat}</div></div></div><p style="margin:14px 0 0;font-size:14px;color:#30343a">${c.about}</p><dl><dt>Tamanho</dt><dd>${c.size} pessoas</dd><dt>Sede</dt><dd>${c.city}</dd><dt>Vagas abertas</dt><dd>${Object.values(J).filter(v=>v.co===j.co).length}</dd></dl><button class="fb${fol?' ing':''}" data-a="fol">${fol?'Seguindo':'Seguir '+c.n}</button></div>
+<div class="box sim"><h2 style="font-size:18px">Vagas parecidas</h2>${sim.map(([k,v])=>`<a href="#${k}"><div class="lg" style="background:${C[v.co].c};${v.co==='ze'?'color:#111':''}">${C[v.co].s}</div><span><b>${esc(v.title)}</b><small>${C[v.co].n} · ${v.mod}${v.exc?' · Exclusiva':''}</small></span></a>`).join('')}</div>
+</aside></div>
+<div class="sticky">${actions.replace(/<button class="sv[\s\S]*<\/button>$/,'')}</div>`;}
+function render(){document.getElementById('app').innerHTML=page()}
+const SEM=/sem/.test(location.search);const REC0=[{n:'Marina Costa',r:'Tech Lead na Stone',rel:'Trabalhou com você por 3 anos',q:'Entregou o projeto mais difícil do time sem perder a calma.'},{n:'Rafael Lima',r:'Eng. Sênior na Nubank',rel:'Foi seu par técnico',q:'Explica decisão técnica pra qualquer pessoa.'},{n:'Júlia Prado',r:'Gerente de Produto na Creditas',rel:'Foi sua gestora',q:'Cobra qualidade e ajuda o time a chegar lá.'}];
+const REC=SEM?[]:REC0;const ASK=[{n:'Bruno Alves',r:'Eng. de Software na iFood',i:'BA'},{n:'Carla Nunes',r:'Designer na QuintoAndar',i:'CN'},{n:'Diego Rocha',r:'Eng. de Dados na Wellhub',i:'DR'}];
+let F={step:0,note:'',hi:new Set([0,1]),ask:new Set(),done:false,ex:{},err:''};
+function mhtml(){const id=location.hash.slice(1)||'b0',j=J[id],c=C[j.co];
+const dots=`<div class="stp">${[0,1,2].map(k=>`<i class="${k<=F.step?'on':''}"></i>`).join('')}</div>`;
+if(F.done)return `<h3 id="mt">Candidatura enviada</h3><p style="color:var(--body);margin:8px 0 0">A ${c.n} recebeu seu LinkedIn${F.note.trim()?', seu texto':''} e ${F.hi.size} ${F.hi.size===1?'indicação em destaque':'indicações em destaque'}.${F.ask.size?` Também pedimos indicação pra ${F.ask.size} ${F.ask.size===1?'pessoa':'pessoas'}. Quando aceitarem, aparece na sua candidatura.`:''}</p><div class="mact"><button class="b1" data-a="close">Fechar</button></div>`;
+if(!REC.length){return `<h3 id="mt">Você precisa de uma indicação pra se candidatar</h3><p style="margin:8px 0 16px;color:var(--body)">No Trust Work só se candidata quem tem pelo menos uma indicação. Isso vale pra todas as vagas e é o que faz a ${c.n} confiar no seu perfil. Peça pra alguém que já trabalhou com você.</p>${ASK.map((x,k)=>`<div class="pp"><div class="av">${x.i}</div><div><b style="font-weight:500">${x.n}</b><small>${x.r}</small></div><button type="button" data-a="ask" data-k="${k}" class="${F.ask.has(k)?'on':''}">${F.ask.has(k)?'✓ Pedido':'Pedir'}</button></div>`).join('')}<a class="lk" href="indicar.html?v=${id}#pedir">Pedir a outra pessoa com o link do LinkedIn</a>${F.ask.size?`<div class="avs2">Pedido enviado. Assim que alguém aceitar, o botão Candidatar-se libera e avisamos você.</div>`:''}<div class="mact"><button class="b2" data-a="close">Fechar</button></div>`}
+let body='';
+if(F.step===0)body=`<span class="mono k">Passo 1 de 3</span><h3 id="mt">Seu envio pra ${c.n}</h3><div class="prof"><div class="av">AC</div><div><b style="font-weight:500">Arthur Chaves</b><div style="font-size:14px;color:var(--body)">linkedin.com/in/arthurchaves</div></div></div><p class="lkn">Vamos enviar o link do seu LinkedIn. Seu e-mail e telefone não vão.</p><textarea id="fn" maxlength="500" placeholder="Por que você quer essa vaga? (opcional)" aria-label="Por que você quer essa vaga? (opcional)">${esc(F.note)}</textarea><div class="cnt"><span id="fc">${F.note.length}</span>/500</div>${EXTRA(j,id).length?`<span class="mono k" style="margin-top:16px">${c.n} também pede</span>`+EXTRA(j,id).map(x=>`<label class="xl" for="x_${x.k}">${x.l} <small>${x.r?'obrigatório':'opcional'}</small></label>${x.t?`<textarea class="xt" id="x_${x.k}" data-x="${x.k}" placeholder="${x.p}">${esc(F.ex[x.k]||'')}</textarea>`:`<input class="xi" id="x_${x.k}" data-x="${x.k}" placeholder="${x.p}" value="${esc(F.ex[x.k]||'')}">`}`).join('')+(F.err?`<div class="err">${F.err}</div>`:''):''}`;
+else if(F.step===1)body=`<span class="mono k">Passo 2 de 3</span><h3 id="mt">Quais indicações destacar?</h3><p style="margin:0;font-size:14px;color:var(--body)">Escolha de 1 a 3 das indicações que fizeram de você. É obrigatório levar pelo menos uma. As outras ficam só no seu perfil.</p>${REC.map((x,k)=>`<label class="rf${F.hi.has(k)?' on':''}"><input type="checkbox" data-a="hi" data-k="${k}"${F.hi.has(k)?' checked':''}><span><b style="font-weight:500">${x.n}</b><small>${x.r} · ${x.rel}</small><q>${x.q}</q></span></label>`).join('')}${F.err2?`<div class="err">${F.err2}</div>`:''}`;
+else body=`<span class="mono k">Passo 3 de 3 · opcional</span><h3 id="mt">Quer mais uma indicação?</h3><p style="margin:0;font-size:14px;color:var(--body)">Peça pra quem já trabalhou com você te indicar. A indicação fica no seu perfil e vale pra todas as vagas. Quem trabalha hoje na mesma empresa que você não pode indicar.</p>${ASK.map((x,k)=>`<div class="pp"><div class="av">${x.i}</div><div><b style="font-weight:500">${x.n}</b><small>${x.r}</small></div><button type="button" data-a="ask" data-k="${k}" class="${F.ask.has(k)?'on':''}">${F.ask.has(k)?'✓ Pedido':'Pedir'}</button></div>`).join('')}<a class="lk" href="indicar.html?v=${id}#pedir">Pedir a outra pessoa com o link do LinkedIn</a>`;
+return dots+body+`<div class="mact">${F.step?'<button class="b2" data-a="back">Voltar</button>':'<button class="b2" data-a="close">Cancelar</button>'}${F.step<2?'<button class="b1" data-a="next">Continuar</button>':'<button class="b1" data-a="send">Enviar candidatura</button>'}</div>`}
+function modal(){F={step:0,note:'',hi:new Set([0,1]),ask:new Set(),done:false,ex:{},err:''};drawM();document.getElementById('modal').classList.add('open')}
+function drawM(){const m=document.getElementById('mbox');m.className='mbox wide';m.innerHTML=mhtml()}
+document.addEventListener('input',e=>{if(e.target.dataset&&e.target.dataset.x){F.ex[e.target.dataset.x]=e.target.value;if(F.err){F.err='';const er=document.querySelector('.mbox .err');if(er)er.remove()}return}if(e.target.id==='fn'){F.note=e.target.value;document.getElementById('fc').textContent=F.note.length}});
+document.addEventListener('change',e=>{const b=e.target;if(b.dataset&&b.dataset.a==='hi'){const k=+b.dataset.k;if(b.checked){if(F.hi.size>=3){b.checked=false;return}F.hi.add(k)}else F.hi.delete(k);drawM()}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+if(a==='apply'&&!applied)modal();
+else if(a==='close')document.getElementById('modal').classList.remove('open');
+else if(a==='next'){const id=location.hash.slice(1)||'b0';if(F.step===1&&F.hi.size<1){F.err2='Escolha pelo menos uma indicação pra se candidatar.';drawM();return}F.err2='';if(F.step===0){const miss=EXTRA(J[id],id).filter(x=>x.r&&!(F.ex[x.k]||'').trim());if(miss.length){F.err='Preencha: '+miss.map(x=>x.l.toLowerCase()).join(', ');drawM();return}F.err=''}F.step++;drawM()}
+else if(a==='back'){F.step--;drawM()}
+else if(a==='ask'){const q=+b.dataset.k;F.ask.has(q)?F.ask.delete(q):F.ask.add(q);drawM()}
+else if(a==='send'){applied=true;F.done=true;drawM();render()}
+else if(a==='save'){saved=!saved;render()}
+else if(a==='fol'){fol=!fol;render()}});
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')e.target.classList.remove('open')});
+document.getElementById('q').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.value.trim())location.href='busca.html#'+encodeURIComponent(e.target.value.trim().replace(/\s+/g,'-'))});
+const FROM=/from=empresa/.test(location.search);if(FROM){document.querySelectorAll('.gt').forEach(g=>g.textContent='Pra se candidatar, a pessoa precisa de pelo menos 1 indicação.');const bn=document.getElementById('pvb');bn.hidden=false;bn.innerHTML='<a href="empresa.html#perfil">← Voltar ao painel da empresa</a><span>Você está vendo a página como o candidato vê</span>';document.querySelectorAll('.lgo').forEach(a=>a.href='empresa.html')}
+window.addEventListener('hashchange',()=>{saved=false;applied=false;fol=false;render();window.scrollTo({top:0})});
+render();
+}
+</script>
+<script src="bell.js"></script>
+</body></html>

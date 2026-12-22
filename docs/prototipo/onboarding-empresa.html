@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trust Work: cadastrar empresa</title>
+<meta name="claude:search" content="Cadastro de empresa no Trust Work: importa dados da página no LinkedIn, aceita só e-mail profissional do mesmo domínio, confirma por código, valida o CNPJ e passa por revisão de segurança.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--wash:#f3f3f7;--ink:#15191e;--body:#60646c;--mute:#8b8d98;--rule:#e3e6ed;--or:#ff3d00;--or2:#ff6b18;--grn:#067647;--grnw:#ecfdf3}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--wash);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;letter-spacing:-.02em}
+button,input,select,textarea{font:inherit;letter-spacing:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+.mono{font-family:"Space Mono",monospace;text-transform:uppercase;letter-spacing:.04em;font-size:12px;color:var(--mute)}
+.top{height:60px;background:#fff;box-shadow:rgba(66,87,138,.15) 0 1px 0;display:flex;align-items:center;gap:16px;padding:0 24px}.lgo{width:34px;height:34px;border-radius:9px;background:var(--or);color:#fcfcfd;display:grid;place-items:center;font-weight:600;font-size:20px;text-decoration:none}.top span{color:var(--body);font-size:14px}
+.w{max-width:560px;margin:32px auto;padding:0 16px}.card{background:#fff;border-radius:12px;padding:32px}
+.stp{display:flex;gap:6px;margin-bottom:24px}.stp i{height:3px;flex:1;border-radius:2px;background:var(--rule)}.stp i.on{background:var(--ink)}
+h1{font-size:28px;font-weight:500;line-height:1.15;margin:8px 0 6px}.sub{color:var(--body);font-size:15px;margin:0 0 20px}
+label{display:block;font-size:14px;font-weight:500;margin:14px 0 6px}
+input,select,textarea{width:100%;height:46px;border:1px solid var(--rule);border-radius:10px;padding:0 14px;font-size:15px;background:#fff}textarea{height:96px;padding:12px}
+.b1{height:48px;padding:0 24px;border-radius:10px;background:var(--or);color:#fcfcfd;font-size:15px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}.b1:hover{background:var(--or2)}
+.b2{height:48px;padding:0 20px;border-radius:10px;border:1px solid var(--rule);background:#fff;font-size:15px;display:inline-flex;align-items:center;text-decoration:none}
+.ac{display:flex;gap:8px;justify-content:flex-end;margin-top:24px}
+.pvw{display:flex;gap:14px;align-items:center;background:var(--wash);border-radius:12px;padding:16px;margin-top:16px}.lg{width:52px;height:52px;border-radius:12px;background:#820ad1;color:#fff;display:grid;place-items:center;font-weight:600}
+.ok{background:var(--grnw);color:var(--grn);border-radius:10px;padding:12px;font-size:14px;margin-top:12px}
+.err{color:#c4290a;font-size:13px;margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--rule);font-size:14px;background:#fff}.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.vf{list-style:none;margin:12px 0 0;padding:0}.vf li{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--rule);font-size:14px}.vf li:first-child{border-top:0}.vf i{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--grnw);color:var(--grn);font-style:normal;font-size:12px}.vf li.p i{background:#fffaeb;color:#93370d}.vf small{display:block;color:var(--body);font-size:13px}
+.warn{background:#fffaeb;color:#93370d;border-radius:10px;padding:12px;font-size:14px;margin-top:12px}
+</style><style id="tw-noanim">*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}</style></head><body>
+<header class="top"><a class="lgo" href="login.html" aria-label="Voltar">T</a><span>Cadastrar empresa</span></header>
+<div class="w"><div class="card" id="c"></div></div>
+<script src="jobs.js"></script>
+<script>
+const $=s=>document.querySelector(s);let st=0;const D={li:'',em:'',imp:false,n:'',site:'',cnpj:'',cat:'Fintech',sz:'5.000+ pessoas',sede:'São Paulo',sobre:'',sg:'',col:'#3c64f4',rz:'',sit:''};
+const KN={};Object.values(TWC).forEach(c=>KN[c.n.toLowerCase().replace(/[^a-z0-9]/g,'')]=c);
+const SITES={nubank:'nubank.com.br',ifood:'ifood.com.br',quintoandar:'quintoandar.com.br',stone:'stone.com.br',cloudwalk:'cloudwalk.io',vtex:'vtex.com',rdstation:'rdstation.com',magalu:'magazineluiza.com.br',alice:'alice.com.br',tractian:'tractian.com',dock:'dock.tech',zedelivery:'ze.delivery',lacrei:'lacreisaude.com.br',revolut:'revolut.com',wellhub:'wellhub.com'};
+const CNPJS={'18236120000158':'NU PAGAMENTOS S.A.'};
+function cnpjOk(c){c=c.replace(/\D/g,'');if(c.length!==14||/^(\d)\1+$/.test(c))return false;const d=(b,n)=>{let s=0,p=n-7;for(let i=0;i<n;i++){s+=+b[i]*p--;if(p<2)p=9}const r=s%11;return r<2?0:11-r};return d(c,12)===+c[12]&&d(c+'',13)===+c[13]}
+function lookup(c){const k=c.replace(/\D/g,'');if(k==='11222333000181')return{rz:'EMPRESA EXEMPLO LTDA',sit:'Baixada'};if(CNPJS[k])return{rz:CNPJS[k],sit:'Ativa'};return{rz:D.n.toUpperCase()+' TECNOLOGIA LTDA',sit:'Ativa'}}
+const FREE=['gmail.com','hotmail.com','outlook.com','yahoo.com','yahoo.com.br','icloud.com','live.com','proton.me','protonmail.com','bol.com.br','uol.com.br','terra.com.br'];
+const dom=e=>(e.split('@')[1]||'').toLowerCase();
+function dots(){return `<div class="stp">${[0,1,2,3].map(k=>`<i class="${k<=st?'on':''}"></i>`).join('')}</div>`}
+function draw(){let h=dots();
+if(st===0)h+=`<span class="mono">Passo 1 de 4</span><h1>Cadastre sua empresa</h1><p class="sub">Cole o link da página da empresa no LinkedIn e use seu e-mail profissional. A gente importa os dados e confirma que você é da empresa.</p><label for="li">Página da empresa no LinkedIn</label><input id="li" placeholder="linkedin.com/company/nome" value="${D.li}"><label for="em">Seu e-mail profissional</label><input id="em" type="email" placeholder="voce@suaempresa.com.br" value="${D.em}"><p class="sub" style="font-size:13px;margin:6px 0 0">Só aceitamos e-mail da empresa. Gmail, Outlook, Hotmail e similares não passam. O domínio precisa ser o mesmo do site da empresa.</p>${D.imp?`<div class="pvw"><div class="lg" style="background:${D.col}">${D.sg}</div><div><b style="font-weight:500">${D.n}</b><div style="font-size:14px;color:var(--body)">${D.cat} · ${D.sz} · ${D.sede}</div></div></div><div class="ok">Importado do LinkedIn.</div>`:''}<div class="err" id="er"></div><div class="ac">${D.imp?'<button class="b1" data-n>Continuar</button>':'<button class="b1" data-imp>Importar do LinkedIn</button>'}</div>`;
+if(st===1)h+=`<span class="mono">Passo 2 de 4</span><h1>Confira os dados</h1><p class="sub">Só o básico. Tudo isso aparece no perfil da empresa e dá pra editar depois.</p><div class="g2"><div><label>Nome</label><input id="d1" value="${D.n}"></div><div><label>Site</label><input id="d2" value="${D.site}"></div><div><label>CNPJ</label><input id="d3" placeholder="00.000.000/0000-00" value="${D.cnpj}"></div><div><label>Categoria</label><select><option>Fintech</option><option>Marketplace</option><option>Proptech</option></select></div><div><label>Tamanho</label><select><option>5.000+ pessoas</option><option>1.001 a 5.000 pessoas</option><option>201 a 1.000 pessoas</option></select></div><div><label>Sede</label><input value="${D.sede}"></div></div><label>Sobre a empresa</label><textarea>${D.sobre}</textarea><p class="sub" style="font-size:13px;margin:10px 0 0">Conferimos o CNPJ na Receita Federal: precisa estar ativo e combinar com o nome da empresa. <span style="color:var(--mute)">No protótipo a consulta é simulada. Teste com 18.236.120/0001-58 (Nubank), um CNPJ inválido, ou 11.222.333/0001-81 (simula baixado).</span></p><div class="err" id="er"></div><div class="ac"><button class="b2" data-b>Voltar</button><button class="b1" data-cn>Continuar</button></div>`;
+if(st===2)h+=`<span class="mono">Passo 3 de 4</span><h1>Confirme seu e-mail</h1><p class="sub">Enviamos um código de 6 dígitos pra ${D.em}. Ele vale por 10 minutos.</p><label for="cd">Código</label><input id="cd" inputmode="numeric" maxlength="6" placeholder="000000" style="text-align:center;font-size:22px;letter-spacing:.3em"><div class="err" id="er"></div><p class="sub" style="font-size:13px;margin-top:10px">Não chegou? <a href="#" data-re onclick="return false">Reenviar código</a></p><div class="ac"><button class="b2" data-b>Voltar</button><button class="b1" data-vc>Verificar</button></div>`;
+if(st===3)h+=`<span class="mono">Passo 4 de 4</span><h1>Quase lá: conferindo a empresa</h1><p class="sub">Pra ninguém se passar por outra empresa, nosso time revisa o cadastro em até 1 dia útil. Você recebe um e-mail quando liberar.</p><ul class="vf"><li><i>✓</i><div>E-mail profissional confirmado<small>${D.em}</small></div></li><li><i>✓</i><div>Domínio bate com o site<small>${dom(D.em)}</small></div></li><li><i>✓</i><div>Você trabalha na empresa<small>Conferido pelo seu perfil do LinkedIn</small></div></li><li><i>✓</i><div>CNPJ ativo na Receita Federal<small>${D.rz} · ${D.cnpj} · ${D.sit}</small></div></li><li class="p"><i>…</i><div>Revisão manual do time<small>Até 1 dia útil. Conferimos se o nome da Receita bate com a página do LinkedIn.</small></div></li></ul><div class="warn">Enquanto isso você já pode entrar no painel e montar o perfil da empresa. Só não dá pra publicar vaga antes da aprovação.</div><p class="sub" style="font-size:13px;margin-top:12px">Convidar o time de recrutamento e salvar textos padrão ficam pra depois, em Equipe e Configurações.</p><div class="ac"><a class="b1" href="empresa.html?st=pendente&c=${encodeURIComponent(D.n)}&s=${encodeURIComponent(D.sg)}&k=${encodeURIComponent(D.col)}&site=${encodeURIComponent(D.site)}&e=${encodeURIComponent(D.em)}">Ir pro painel</a></div>`;
+$('#c').innerHTML=h}
+document.addEventListener('click',e=>{const t=e.target;
+if(t.closest('[data-imp]')){const li=$('#li').value.trim(),em=$('#em').value.trim();D.li=li;D.em=em;const m=li.match(/linkedin\.com\/company\/([\w\-%]+)/i);
+if(!m){$('#er').textContent='Cole o link da página da empresa: linkedin.com/company/nome';return}
+if(!/^\S+@\S+\.\S+$/.test(em)){$('#er').textContent='Digite um e-mail válido.';return}
+if(FREE.includes(dom(em))){$('#er').textContent='Use seu e-mail profissional. E-mails como Gmail, Outlook e Hotmail não são aceitos.';return}
+const slug=m[1].toLowerCase();const site=SITES[slug.replace(/[^a-z0-9]/g,'')]||slug.replace(/[^a-z0-9]/g,'')+'.com.br';
+if(!dom(em).endsWith(site)){$('#er').textContent='O e-mail precisa ser do domínio da empresa ('+site+'). O seu é '+dom(em)+'.';return}
+t.textContent='Importando…';setTimeout(()=>{const key=slug.replace(/[^a-z0-9]/g,'');const k=KN[key];const nm=k?k.n:slug.split(/[-_]/).map(w=>w[0].toUpperCase()+w.slice(1)).join(' ');let h=0;for(const ch of slug)h=(h*31+ch.charCodeAt(0))%360;
+Object.assign(D,k?{imp:true,n:k.n,sg:k.s,col:k.c,cat:k.cat,sz:k.size+' pessoas',sede:k.city,sobre:k.about,site:SITES[key]||site}:{imp:true,n:nm,sg:nm.slice(0,2).toLowerCase(),col:'hsl('+h+',55%,42%)',cat:'Tecnologia',sz:'51 a 200 pessoas',sede:'São Paulo',sobre:'Descrição importada da página da empresa no LinkedIn. Você pode editar depois.',site});draw()},900)}
+if(t.closest('[data-n]')){st++;draw()}if(t.closest('[data-b]')){st--;draw()}
+if(t.closest('[data-cn]')){const c=$('#d3').value.replace(/\D/g,'');D.n=$('#d1').value;D.site=$('#d2').value;if(c.length!==14){$('#er').textContent='O CNPJ tem 14 números.';return}
+if(!cnpjOk(c)){$('#er').textContent='Esse CNPJ não é válido. Confira os números.';return}
+const r=lookup(c);if(r.sit!=='Ativa'){$('#er').textContent='A Receita Federal mostra esse CNPJ como '+r.sit.toLowerCase()+'. A gente só aceita empresas com CNPJ ativo.';return}
+const nn=D.n.toLowerCase().replace(/[^a-z0-9]/g,'');const rz=r.rz.toLowerCase().replace(/[^a-z0-9]/g,'');
+if((CNPJS[c]===undefined)===(D.n==='Nubank')&&(CNPJS[c]!==undefined||D.n==='Nubank')){$('#er').textContent='Esse CNPJ está em nome de '+r.rz+', que não bate com '+D.n+'. Confira o número.';return}
+Object.assign(D,{cnpj:$('#d3').value,rz:r.rz,sit:r.sit});st++;draw()}
+if(t.closest('[data-vc]')){if(!/^\d{6}$/.test($('#cd').value)){$('#er').textContent='Digite os 6 números do código.';return}st++;draw()}
+if(t.closest('[data-re]')){t.textContent='Código reenviado'}});
+draw();
+</script></body></html>
