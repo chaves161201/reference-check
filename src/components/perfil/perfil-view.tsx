@@ -104,25 +104,6 @@ export function PerfilView({
             </div>
           )}
         </section>
-        {statusAction && (
-          <section className="mt-3 flex flex-wrap items-center gap-3 rounded-xl bg-white px-4 py-3">
-            <span className={mono}>Status</span>
-            <span className={`rounded-full px-3 py-1 text-sm ${data.status === "closed" ? "bg-[var(--tw-wash)] text-[var(--tw-body)]" : "bg-[#ecfdf3] text-[#067647]"}`}>
-              {data.status === "closed" ? "Oculto nas buscas" : STATUS_LABEL[data.status]}
-            </span>
-            <form action={statusAction} className="ml-auto flex gap-2">
-              {data.status === "closed" ? (
-                <>
-                  <button name="status" value="open" className="h-8 rounded-lg bg-[var(--tw-or)] px-3 text-sm text-white hover:bg-[var(--tw-or2)]">Aparecer nas buscas</button>
-                  <button name="status" value="looking" className="h-8 rounded-lg border border-[var(--tw-rule)] px-3 text-sm">Procurando ativamente</button>
-                </>
-              ) : (
-                <button name="status" value="closed" className="h-8 rounded-lg border border-[var(--tw-rule)] px-3 text-sm">Parar de aparecer</button>
-              )}
-            </form>
-            <p className="basis-full text-xs text-[var(--tw-mute)]">Seu empregador atual nunca vê você, mesmo com a busca ligada.</p>
-          </section>
-        )}
         <nav className="my-4 flex gap-1" aria-label="Seções do perfil">
           {TABS.map(([k, label]) => (
             <Link key={k} href={`/perfil?aba=${k}`} className={`h-10 rounded-[10px] px-4 text-[15px] leading-10 ${t === k ? "bg-white font-medium" : "text-[var(--tw-body)]"}`}>
