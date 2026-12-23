@@ -669,6 +669,25 @@
      "obs": "Produção noturna 2026-12-22 (sessão 02:11). Entregue em entregas/2026-12-22_MagazineLuiza_Escada/ (Instagram, 81,5 s). Nenhuma história foi descartada antes desta. Dado de hoje pesquisado: receita líquida da Magazine Luiza (Magalu) de R$ 38,7 bilhões em 2025 (WebSearch agregando mercadoeconsumo.com.br, infomoney.com.br, moneytimes.com.br; WebFetch direto bloqueado nesta sessão para esses hosts, ver REVISAO.md). Nome \"Magazine Luiza\"/\"Magalu\"/\"Luiza Helena Rodrigues\" escondido até a última cena. Crédito ElevenLabs: 112.028 -> 112.598 caracteres restantes (1.295 gastos)."
     }
    }
+  },
+  {
+   "id": "142",
+   "empresa": "Sadia / Transbrasil / Família Fontana",
+   "formatos": {
+    "anonima": {
+     "etapa": "final",
+     "capa_pista": "Resolveu um problema. / Virou dono do céu.",
+     "parte2": "final",
+     "tiktok": "final",
+     "opcoes": [
+      "Perdigão",
+      "Sadia",
+      "Seara"
+     ],
+     "correta": "B",
+     "obs": "Produção noturna 2026-12-23 (sessão 00:23). Entregue em entregas/2026-12-23_Sadia_Anonima/ (Parte 1 Instagram, 56,9 s) e entregas/2026-12-23_Sadia_TikTok/ (Parte 1 TikTok 62 s + Parte 2 TikTok 62 s). Modelo novo do Instagram (12/12/2026): hook direto na aposta (Uma fábrica criou a própria companhia aérea), categoria do produto (carne/frios) nunca citada na Parte 1, sem as 3 opções no Instagram; TikTok Parte 1 mantém as 3 opções. Nomes Sadia, Transbrasil, Omar Fontana e Panair reservados para a Parte 2, que também revela a categoria (carne). Sem dado atual pesquisado: a Transbrasil não existe mais, então todo número ficou no passado, com o ano (sem aplicação da regra DADOS ATUAIS). Voz da Parte 1 precisou de 2ª geração (1ª ficou em 46,1 s, abaixo do mínimo); Parte 2 saiu certa na 1ª geração (55,7 s). Crédito ElevenLabs: 43.073 -> 44.212 caracteres usados (1.139 gastos nesta história; restam 111.459 de 155.671)."
+    }
+   }
   }
  ]
 }
