@@ -66,6 +66,7 @@ export const candidateProfiles = pgTable("candidate_profiles", {
     .references(() => users.id, { onDelete: "cascade" }),
   headline: text("headline"),
   headlineEdited: boolean("headline_edited").notNull().default(false),
+  links: jsonb("links").$type<{ kind: string; url: string }[]>().notNull().default([]),
   status: candidateStatus("status").notNull().default("closed"),
   statusText: text("status_text"),
   interestRoles: text("interest_roles").array().notNull().default([]),

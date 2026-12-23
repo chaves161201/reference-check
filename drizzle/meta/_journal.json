@@ -43,6 +43,13 @@
       "when": 1797992551067,
       "tag": "0005_modern_cerise",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1797992977608,
+      "tag": "0006_common_gabe_jones",
+      "breakpoints": true
     }
   ]
 }

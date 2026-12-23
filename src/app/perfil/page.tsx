@@ -1,3 +1,4 @@
+import { cleanLinks } from "@/profile/links";
 import { hdwEnabled, manualProfile, readCompany } from "@/profile/manual";
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
@@ -36,13 +37,10 @@ async function Inner({ searchParams }: { searchParams: Promise<{ aba?: string }>
       .where(and(eq(experiences.id, String(form.get("id"))), eq(experiences.userId, userId!)));
     revalidatePath("/perfil");
   }
-  async function editHeadline(form: FormData) {
+  async function saveLinks(form: FormData) {
     "use server";
-    const text = String(form.get("headline") ?? "").trim().slice(0, 160);
-    await db()
-      .update(candidateProfiles)
-      .set(text ? { headline: text, headlineEdited: true } : { headline: null, headlineEdited: false })
-      .where(eq(candidateProfiles.userId, userId!));
+    const links = cleanLinks(form.getAll("kind").map(String), form.getAll("url").map(String));
+    await db().update(candidateProfiles).set({ links }).where(eq(candidateProfiles.userId, userId!));
     revalidatePath("/perfil");
   }
 
@@ -113,7 +111,7 @@ async function Inner({ searchParams }: { searchParams: Promise<{ aba?: string }>
   }
   const prefs = await getPreferences(db(), userId);
 
-  return <PerfilView data={data} tab={aba ?? "resumo"} respondAction={respond} chooseAction={choose} prefs={prefs} prefsAction={savePrefs} blockAction={block} photoAction={photo} roleAction={editRole} headlineAction={editHeadline} syncAction={hdwEnabled() ? sync : undefined} manualAction={hdwEnabled() ? undefined : declare} />;
+  return <PerfilView data={data} tab={aba ?? "resumo"} respondAction={respond} chooseAction={choose} prefs={prefs} prefsAction={savePrefs} blockAction={block} photoAction={photo} roleAction={editRole} linksAction={saveLinks} syncAction={hdwEnabled() ? sync : undefined} manualAction={hdwEnabled() ? undefined : declare} />;
 }
 
 export default function Perfil(props: { searchParams: Promise<{ aba?: string }> }) {

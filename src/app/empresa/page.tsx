@@ -2,10 +2,11 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
-import { desc, eq } from "drizzle-orm";
+import { desc, eq, inArray } from "drizzle-orm";
 import { auth } from "@/auth";
 import { db } from "@/db";
-import { applications, jobs, users } from "@/db/schema";
+import { applications, candidateProfiles, jobs, users } from "@/db/schema";
+import { kindLabel } from "@/profile/links";
 import { myCompany } from "@/companies/access";
 import { moveApplication } from "@/jobs/funnel";
 import { publishJob } from "@/jobs/jobs";
@@ -30,12 +31,16 @@ async function Inner({ searchParams }: { searchParams: Promise<{ erro?: string }
 
   const myJobs = await db().select().from(jobs).where(eq(jobs.companyId, company.id)).orderBy(desc(jobs.createdAt));
   const apps = await db()
-    .select({ id: applications.id, stage: applications.stage, jobTitle: jobs.title, name: users.name })
+    .select({ id: applications.id, stage: applications.stage, jobTitle: jobs.title, name: users.name, candidateId: applications.candidateId })
     .from(applications)
     .innerJoin(jobs, eq(jobs.id, applications.jobId))
     .innerJoin(users, eq(users.id, applications.candidateId))
     .where(eq(jobs.companyId, company.id));
 
+  const linkRows = apps.length
+    ? await db().select({ id: candidateProfiles.userId, links: candidateProfiles.links }).from(candidateProfiles).where(inArray(candidateProfiles.userId, [...new Set(apps.map((a) => a.candidateId))]))
+    : [];
+  const linksOf = new Map(linkRows.map((r) => [r.id, r.links]));
   const empRef = await employeeReferredApplications(db(), company.id);
 
   async function novaVaga(form: FormData) {
@@ -117,6 +122,13 @@ async function Inner({ searchParams }: { searchParams: Promise<{ erro?: string }
                 <div className="font-medium">{a.name}</div>
                 {empRef.has(a.id) && <span className="mb-1 inline-block rounded-full bg-[#fff1ec] px-2 py-0.5 text-xs text-[#c4290a]">Indicado por funcionário</span>}
                 <div className="text-[var(--tw-body)]">{a.jobTitle}</div>
+                {(linksOf.get(a.candidateId) ?? []).length > 0 && (
+                  <div className="mt-1 flex flex-wrap gap-1">
+                    {(linksOf.get(a.candidateId) ?? []).map((l) => (
+                      <a key={l.url} href={l.url} target="_blank" rel="noopener noreferrer nofollow" className="rounded-full border border-[var(--tw-rule)] px-2 py-0.5 text-xs">{kindLabel(l.kind)}</a>
+                    ))}
+                  </div>
+                )}
                 <select name="stage" defaultValue={k} className={`${f} mt-2 w-full`}>
                   {STAGES.map(([s, l]) => <option key={s} value={s}>{l}</option>)}
                   <option value="rejected">Recusar</option>

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Bell } from "@/components/bell";
 import { PhotoMenu } from "./photo-menu";
+import { LINK_KINDS, MAX_LINKS, kindLabel } from "@/profile/links";
 import { groupExperiences } from "@/profile/group-experiences";
 import type { ProfileData } from "@/profile/queries";
 
@@ -36,7 +37,7 @@ export function PerfilView({
   manualAction,
   photoAction,
   roleAction,
-  headlineAction,
+  linksAction,
 }: {
   data: ProfileData;
   tab: string;
@@ -50,7 +51,7 @@ export function PerfilView({
   manualAction?: (formData: FormData) => Promise<void>;
   photoAction?: (formData: FormData) => Promise<void>;
   roleAction?: (formData: FormData) => Promise<void>;
-  headlineAction?: (formData: FormData) => Promise<void>;
+  linksAction?: (formData: FormData) => Promise<void>;
 }) {
   const t = TABS.some(([k]) => k === tab) ? tab : "resumo";
   const initials = data.name.split(" ").map((s) => s[0]).slice(0, 2).join("").toUpperCase();
@@ -67,16 +68,6 @@ export function PerfilView({
           {photoAction ? <PhotoMenu url={data.photoUrl} initials={initials} size={72} action={photoAction} /> : <Avatar url={data.photoUrl} initials={initials} size={72} />}
           <div className="min-w-0 flex-1">
             <h1 className="text-2xl font-medium">{data.name}</h1>
-            <p className="truncate text-[var(--tw-body)]" title={data.headline ?? ""}>{data.headline ?? "Sincronize com o LinkedIn pra importar seu cargo"}</p>
-            {headlineAction && (
-              <details className="mt-1 text-sm">
-                <summary className="cursor-pointer text-[var(--tw-or)]">Editar título</summary>
-                <form action={headlineAction} className="mt-2 flex gap-2">
-                  <input name="headline" defaultValue={data.headline ?? ""} maxLength={160} placeholder="Ex.: Especialista de novos negócios" className="h-10 min-w-0 flex-1 rounded-[10px] border border-[var(--tw-rule)] px-3" />
-                  <button className="h-10 rounded-[10px] bg-[var(--tw-or)] px-4 text-white">Salvar</button>
-                </form>
-              </details>
-            )}
             {(() => {
               const cur = data.experiences.find((e) => e.end === null);
               return (
@@ -116,6 +107,42 @@ export function PerfilView({
             </Link>
           ))}
         </nav>
+
+        {t === "resumo" && (
+          <section className="mb-4 rounded-xl bg-white p-6">
+            <div className={mono}>Links úteis</div>
+            {data.links.length === 0 ? (
+              <p className="mt-3 text-[var(--tw-body)]">Adicione seu portfólio, GitHub ou outros links. As empresas veem na sua candidatura.</p>
+            ) : (
+              <ul className="mt-3 flex flex-wrap gap-2">
+                {data.links.map((l) => (
+                  <li key={l.url}>
+                    <a href={l.url} target="_blank" rel="noopener noreferrer nofollow" className="inline-block rounded-full border border-[var(--tw-rule)] px-3 py-1 text-sm hover:bg-[var(--tw-wash)]">
+                      {kindLabel(l.kind)}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+            {linksAction && (
+              <details className="mt-3 text-sm">
+                <summary className="cursor-pointer text-[var(--tw-or)]">{data.links.length ? "Editar links" : "Adicionar links"}</summary>
+                <form action={linksAction} className="mt-3 space-y-2">
+                  {Array.from({ length: MAX_LINKS }, (_, i) => data.links[i] ?? { kind: i === 0 ? "portfolio" : i === 1 ? "github" : "other", url: "" }).map((l, i) => (
+                    <div key={i} className="flex gap-2">
+                      <select name="kind" defaultValue={l.kind} className="h-10 rounded-[10px] border border-[var(--tw-rule)] bg-white px-2">
+                        {LINK_KINDS.map(([k, label]) => <option key={k} value={k}>{label}</option>)}
+                      </select>
+                      <input name="url" defaultValue={l.url} placeholder="github.com/seu-usuario" className="h-10 min-w-0 flex-1 rounded-[10px] border border-[var(--tw-rule)] px-3" />
+                    </div>
+                  ))}
+                  <button className="h-10 rounded-[10px] bg-[var(--tw-or)] px-5 text-white">Salvar links</button>
+                  <p className="text-xs text-[var(--tw-mute)]">Até {MAX_LINKS} links. Linhas em branco são ignoradas.</p>
+                </form>
+              </details>
+            )}
+          </section>
+        )}
 
         {t === "resumo" && (
           <section className="rounded-xl bg-white p-6">
