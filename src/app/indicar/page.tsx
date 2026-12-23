@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { IndicarFields } from "@/components/indicar-fields";
 import { BackLink } from "@/components/back-link";
 import { chooseFetcher, hdwEnabled, readCompany } from "@/profile/manual";
 import { hdwErrorMessage } from "@/lib/hdw-error";
@@ -16,7 +17,6 @@ import { eq } from "drizzle-orm";
 export const metadata = { title: "Indicar alguém | Trust Work" };
 
 const field = "w-full rounded-[10px] border border-[var(--tw-rule)] bg-white px-4 py-3";
-const btn = "h-12 rounded-[10px] bg-[var(--tw-or)] px-6 text-white hover:bg-[var(--tw-or2)]";
 
 async function Inner({ searchParams }: { searchParams: Promise<{ erro?: string; ok?: string }> }) {
   const session = await auth();
@@ -35,7 +35,7 @@ async function Inner({ searchParams }: { searchParams: Promise<{ erro?: string; 
     try {
       const referee = await findOrCreateReferee(db(), url, chooseFetcher({ name: String(form.get("personName") ?? ""), company: readCompany(form) }));
       const r = await createReferral(db(), userId!, referee.id, {
-        relation: String(form.get("relation") ?? "").trim() || "Trabalhamos juntos",
+        relation: [String(form.get("relationLabel") ?? "").trim() || "Trabalhamos juntos", String(form.get("company") ?? "").trim().slice(0, 80)].filter(Boolean).join(" · "),
         togetherMonths: Number(form.get("months")) || undefined,
         body: String(form.get("body") ?? ""),
       });
@@ -93,19 +93,7 @@ async function Inner({ searchParams }: { searchParams: Promise<{ erro?: string; 
           <span className="mb-1 block text-sm">E-mail da pessoa, pra avisar (opcional)</span>
           <input name="email" type="email" placeholder="nome@email.com" className={field} />
         </label>
-        <label className="block">
-          <span className="mb-1 block text-sm">Como vocês trabalharam juntos?</span>
-          <input name="relation" placeholder="Ex.: fui gestor dela por 2 anos" className={field} />
-        </label>
-        <label className="block">
-          <span className="mb-1 block text-sm">Tempo juntos (meses)</span>
-          <input name="months" type="number" min={1} className={field} />
-        </label>
-        <label className="block">
-          <span className="mb-1 block text-sm">Por que você indica? (mínimo 140 caracteres)</span>
-          <textarea name="body" required minLength={140} rows={6} className={field} placeholder="Conte o que você viu a pessoa fazendo. Texto específico pesa mais que elogio genérico." />
-        </label>
-        <button type="submit" className={btn}>Enviar indicação</button>
+        <IndicarFields />
       </form>
     </main>
   );

@@ -1,0 +1,130 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+
+export const RELATIONS = [
+  "Fui gestor(a) dele(a)",
+  "Ele(a) foi meu gestor(a)",
+  "Colegas no mesmo time",
+  "Colegas de outra área, no mesmo projeto",
+  "Mentoria",
+  "Sócios ou cofundadores",
+  "Cliente ou fornecedor",
+  "Outra relação",
+] as const;
+
+const TIPS: [RegExp, string][] = [
+  [/projeto|migra|lançou|lançamento|constru|redesenh|liderou|criou/i, "Cite um projeto"],
+  [/\d|%|reduziu|aumentou|subiu|caiu|economi/i, "Mostre um resultado"],
+  [/pessoa|time|comunica|ajuda|mentor|dono|autonom|confiável|entrega/i, "Diga como a pessoa trabalha"],
+];
+
+type Hit = { name: string; slug: string; logo: string | null; industry: string | null };
+const MIN = 140;
+const field = "w-full rounded-[10px] border border-[var(--tw-rule)] bg-white px-4 py-3";
+
+/** Perguntas da indicação: onde, quanto tempo, relação e o texto com medidor de qualidade. */
+export function IndicarFields() {
+  const [company, setCompany] = useState("");
+  const [hits, setHits] = useState<Hit[]>([]);
+  const [open, setOpen] = useState(false);
+  const [num, setNum] = useState("");
+  const [unit, setUnit] = useState<"meses" | "anos">("anos");
+  const [rel, setRel] = useState("");
+  const [text, setText] = useState("");
+  const picked = useRef("");
+
+  useEffect(() => {
+    if (company.trim().length < 3 || company === picked.current) {
+      setHits([]);
+      return;
+    }
+    const t = setTimeout(async () => {
+      try {
+        const r = await fetch(`/api/empresas/buscar?q=${encodeURIComponent(company.trim())}`);
+        const j = (await r.json()) as { hits?: Hit[] };
+        setHits(j.hits ?? []);
+      } catch {
+        setHits([]);
+      }
+    }, 700);
+    return () => clearTimeout(t);
+  }, [company]);
+
+  const months = Math.round((Number(num.replace(",", ".")) || 0) * (unit === "anos" ? 12 : 1));
+  const n = text.trim().length;
+  const done = TIPS.filter(([re]) => re.test(text)).length;
+  const quality = Math.min(100, Math.round((Math.min(n, 400) / 400) * 55 + (done / TIPS.length) * 45));
+  const ready = company.trim() && months > 0 && rel && n >= MIN;
+
+  return (
+    <>
+      <div className="relative">
+        <label className="mb-1 block text-sm" htmlFor="company">Onde trabalharam juntos?</label>
+        <input id="company" name="company" value={company} autoComplete="off" required placeholder="Digite o nome da empresa" className={field}
+          onChange={(e) => { setCompany(e.target.value); setOpen(true); }} onFocus={() => setOpen(true)} onBlur={() => setTimeout(() => setOpen(false), 150)} />
+        {open && hits.length > 0 && (
+          <ul className="absolute left-0 right-0 z-20 mt-1 overflow-hidden rounded-xl border border-[var(--tw-rule)] bg-white p-1 shadow-lg">
+            {hits.map((h) => (
+              <li key={h.slug}>
+                <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => { picked.current = h.name; setCompany(h.name); setHits([]); setOpen(false); }}
+                  className="grid w-full grid-cols-[32px_1fr] items-center gap-3 rounded-lg px-3 py-2 text-left hover:bg-[var(--tw-wash)]">
+                  {h.logo ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={h.logo} alt="" referrerPolicy="no-referrer" width={32} height={32} className="h-8 w-8 rounded-md object-cover" />
+                  ) : <span className="h-8 w-8 rounded-md bg-[var(--tw-wash)]" />}
+                  <span className="text-sm">{h.name}{h.industry && <small className="block text-[var(--tw-mute)]">{h.industry}</small>}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+
+      <div>
+        <span className="mb-1 block text-sm">Quanto tempo trabalharam juntos?</span>
+        <div className="flex gap-2">
+          <input type="number" min={1} step="any" inputMode="decimal" required value={num} onChange={(e) => setNum(e.target.value)} placeholder="Ex.: 2" aria-label="Tempo" className={`${field} w-28`} />
+          <div className="flex rounded-[10px] border border-[var(--tw-rule)] bg-white p-1" role="group" aria-label="Unidade">
+            {(["meses", "anos"] as const).map((u) => (
+              <button key={u} type="button" aria-pressed={unit === u} onClick={() => setUnit(u)} className={`h-10 rounded-lg px-4 text-sm ${unit === u ? "bg-[var(--tw-dk)] text-white" : "text-[var(--tw-body)]"}`}>{u === "meses" ? "Meses" : "Anos"}</button>
+            ))}
+          </div>
+        </div>
+        <input type="hidden" name="months" value={months || ""} />
+      </div>
+
+      <fieldset>
+        <legend className="mb-2 block text-sm">Qual era a sua relação com a pessoa?</legend>
+        <div className="grid gap-2 sm:grid-cols-2">
+          {RELATIONS.map((r) => (
+            <label key={r} className="cursor-pointer">
+              <input type="radio" name="relationLabel" value={r} checked={rel === r} onChange={() => setRel(r)} required className="peer sr-only" />
+              <span className="block rounded-[10px] border border-[var(--tw-rule)] bg-white px-4 py-3 text-sm peer-checked:border-[var(--tw-dk)] peer-checked:bg-[var(--tw-dk)] peer-checked:text-white">{r}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      <div>
+        <label className="mb-1 block text-sm" htmlFor="body">Por que você indica?</label>
+        <textarea id="body" name="body" required rows={6} value={text} onChange={(e) => setText(e.target.value)} className={field}
+          placeholder="Ex.: Trabalhamos 3 anos juntos. Ela redesenhou o checkout e a conversão subiu 12%. É a pessoa que o time procura quando algo trava." />
+        <div className="mt-3">
+          <div className="flex items-center justify-between text-sm"><span className="text-[var(--tw-body)]">Qualidade do texto (30% do score)</span><b className="font-medium">{quality}</b></div>
+          <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-[var(--tw-wash)]"><i className="block h-full bg-[var(--tw-or)]" style={{ width: `${quality}%` }} /></div>
+        </div>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {TIPS.map(([re, label]) => {
+            const ok = re.test(text);
+            return <span key={label} className={`rounded-full px-3 py-1 text-[13px] ${ok ? "bg-[#ecfdf3] text-[#067647]" : "bg-[var(--tw-wash)] text-[var(--tw-body)]"}`}>{ok ? "✓ " : ""}{label}</span>;
+          })}
+        </div>
+        {n < MIN && n > 0 && <p className="mt-2 text-sm text-[#b54708]">Seu texto está curto. Conte um pouco mais do que você viu a pessoa fazendo (faltam {MIN - n} caracteres).</p>}
+        {n >= MIN && <p className="mt-2 text-sm text-[var(--tw-mute)]">{n} caracteres.</p>}
+      </div>
+
+      <button type="submit" disabled={!ready} className="h-12 rounded-[10px] bg-[var(--tw-or)] px-6 text-white hover:bg-[var(--tw-or2)] disabled:cursor-not-allowed disabled:opacity-40">Enviar indicação</button>
+    </>
+  );
+}

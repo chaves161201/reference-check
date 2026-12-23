@@ -36,8 +36,7 @@ async function Inner({ searchParams }: { searchParams: Promise<SP> }) {
   const sp = await searchParams;
   const q = (sp.q ?? "").trim();
   const tab = sp.t === "emp" ? "emp" : "vagas";
-  const order = sp.o === "sal" ? "sal" : "rec";
-  const models = arr(sp.modelo);
+    const models = arr(sp.modelo);
   const roles = [...new Set(arr(sp.cargo).map((c) => c.trim()).filter(Boolean).map((c) => canonicalRole(c) ?? c))];
   const exclusive = sp.exc === "1";
   const onlyFollowed = sp.seg === "1";
@@ -69,7 +68,6 @@ async function Inner({ searchParams }: { searchParams: Promise<SP> }) {
     let jobs = rawJobs;
     if (roles.length) jobs = jobs.filter((j) => roles.some((r) => roleMatches(j.role ?? j.title, r)));
     if (onlyFollowed || onlyRoles) jobs = jobs.filter((j) => (onlyFollowed && following.has(j.companyId)) || (onlyRoles && fol.roles.some((r) => roleMatches(j.role ?? j.title, r))));
-    if (order === "sal") jobs = [...jobs].sort((a, b) => (b.salaryMax ?? b.salaryMin ?? 0) - (a.salaryMax ?? a.salaryMin ?? 0));
     const filtersOn = models.length + roles.length + (exclusive ? 1 : 0) + (onlyFollowed ? 1 : 0) + (onlyRoles ? 1 : 0);
 
     // empresas: as que batem com o nome, mais as das vagas que passaram nos filtros
@@ -122,13 +120,12 @@ async function Inner({ searchParams }: { searchParams: Promise<SP> }) {
     if (onlyFollowed) u.set("seg", "1");
     if (onlyRoles) u.set("segc", "1");
     if (tab === "emp") u.set("t", "emp");
-    if (order === "sal") u.set("o", "sal");
     for (const [k, v] of Object.entries(extra)) v === undefined ? u.delete(k) : u.set(k, v);
     if (!("li" in extra)) u.delete("li");
     return `/busca?${u}`;
   };
   const back = params({});
-  const hidden: Record<string, string> = { ...(q ? { q } : {}), ...(tab === "emp" ? { t: "emp" } : {}), ...(order === "sal" ? { o: "sal" } : {}) };
+  const hidden: Record<string, string> = { ...(q ? { q } : {}), ...(tab === "emp" ? { t: "emp" } : {}) };
   const chips: [string, string][] = [
     ...models.map((m) => [MODEL_LABEL[m] ?? m, `/busca?${(() => { const u = new URLSearchParams(params({}).split("?")[1]); u.delete("modelo"); models.filter((x) => x !== m).forEach((x) => u.append("modelo", x)); return u; })()}`] as [string, string]),
     ...roles.map((r) => [r, `/busca?${(() => { const u = new URLSearchParams(params({}).split("?")[1]); u.delete("cargo"); roles.filter((x) => x !== r).forEach((x) => u.append("cargo", x)); return u; })()}`] as [string, string]),
@@ -155,13 +152,6 @@ async function Inner({ searchParams }: { searchParams: Promise<SP> }) {
                 <Link key={k} href={params({ t: k === "emp" ? "emp" : undefined, li: k === "emp" && q ? "1" : undefined })} className={`h-9 rounded-lg px-4 text-sm leading-9 ${tab === k ? "bg-[var(--tw-ink)] text-white" : "text-[var(--tw-body)]"}`}>{l}</Link>
               ))}
             </div>
-            {tab === "vagas" && (
-              <div className="inline-flex gap-1 rounded-xl border border-[var(--tw-rule)] bg-white p-1 text-sm">
-                {([["rec", "Mais recentes"], ["sal", "Maior salário"]] as const).map(([k, l]) => (
-                  <Link key={k} href={params({ o: k === "sal" ? "sal" : undefined })} className={`h-9 rounded-lg px-4 leading-9 ${order === k ? "bg-[var(--tw-wash)] text-[var(--tw-ink)]" : "text-[var(--tw-body)]"}`}>{l}</Link>
-                ))}
-              </div>
-            )}
           </div>
 
           {chips.length > 0 && (
