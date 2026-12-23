@@ -2,6 +2,7 @@ import { and, desc, eq, inArray, or } from "drizzle-orm";
 import type { NodePgDatabase } from "drizzle-orm/node-postgres";
 import { companies, follows, jobs, referrals, savedJobs, users } from "@/db/schema";
 import { listFeed, type FeedFilters } from "./feed";
+import { normRole, roleMatches } from "./roles";
 
 type Db = NodePgDatabase<Record<string, unknown>>;
 
@@ -16,7 +17,7 @@ export async function toggleSaved(database: unknown, userId: string, jobId: stri
   return true;
 }
 
-export async function toggleFollow(database: unknown, userId: string, kind: "company" | "role", ref: string) {
+export async function toggleFollow(database: unknown, userId: string, kind: "company" | "company_ext" | "role", ref: string) {
   const db = database as Db;
   const r = ref.trim();
   if (!r) return false;
@@ -37,7 +38,14 @@ export async function myFollows(database: unknown, userId: string) {
   const cos = companyIds.length
     ? await db.select({ id: companies.id, name: companies.name }).from(companies).where(inArray(companies.id, companyIds))
     : [];
-  return { companies: cos, roles: rows.filter((r) => r.kind === "role").map((r) => r.ref) };
+  // empresas seguidas pelo nome, que ainda não estavam na plataforma: se entraram, viram empresa de verdade
+  const ext = rows.filter((r) => r.kind === "company_ext").map((r) => r.ref);
+  const approved = ext.length ? await db.select({ id: companies.id, name: companies.name }).from(companies).where(eq(companies.status, "approved")) : [];
+  const byName = new Map(approved.map((c) => [normRole(c.name), c]));
+  const joined = ext.map((n) => byName.get(normRole(n))).filter((c): c is { id: string; name: string } => !!c);
+  const waiting = ext.filter((n) => !byName.has(normRole(n)));
+  const all = [...cos, ...joined.filter((j) => !cos.some((c) => c.id === j.id))];
+  return { companies: all, waiting, roles: rows.filter((r) => r.kind === "role").map((r) => r.ref) };
 }
 
 export type FeedTab = "tudo" | "salvas" | "ind";
@@ -89,7 +97,7 @@ export async function feedFor(database: unknown, userId: string, tab: FeedTab, f
     .from(jobs)
     .where(inArray(jobs.id, base.map((b) => b.id).length ? base.map((b) => b.id) : ["00000000-0000-0000-0000-000000000000"]));
   const meta = new Map(all.map((a) => [a.id, a]));
-  if (f.roles?.length) list = list.filter((j) => f.roles!.includes(meta.get(j.id)?.role ?? ""));
+  if (f.roles?.length) list = list.filter((j) => f.roles!.some((r) => roleMatches(meta.get(j.id)?.role, r)));
   if (tab === "salvas") {
     const s = await db.select({ jobId: savedJobs.jobId }).from(savedJobs).where(eq(savedJobs.userId, userId));
     const set = new Set(s.map((x) => x.jobId));
@@ -98,8 +106,7 @@ export async function feedFor(database: unknown, userId: string, tab: FeedTab, f
     const fl = await myFollows(db, userId);
     if (fl.companies.length || fl.roles.length) {
       const cs = new Set(fl.companies.map((c) => c.id));
-      const rs = new Set(fl.roles);
-      list = list.filter((j) => cs.has(meta.get(j.id)?.companyId ?? "") || rs.has(meta.get(j.id)?.role ?? ""));
+      list = list.filter((j) => cs.has(meta.get(j.id)?.companyId ?? "") || fl.roles.some((r) => roleMatches(meta.get(j.id)?.role, r)));
     }
   }
   const saved = await db.select({ jobId: savedJobs.jobId }).from(savedJobs).where(eq(savedJobs.userId, userId));

@@ -1,4 +1,6 @@
 import { Suspense } from "react";
+import { RoleOptions } from "@/components/role-options";
+import { canonicalRole } from "@/jobs/roles";
 import { BackLink } from "@/components/back-link";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -54,7 +56,7 @@ async function Inner({ searchParams }: { searchParams: Promise<{ erro?: string }
       salaryMax: Number(form.get("salMax")) || null,
       city: String(form.get("city") ?? "").trim() || null,
       title,
-      role: String(form.get("role") ?? "").trim() || null,
+      role: canonicalRole(String(form.get("role") ?? "")) ?? (String(form.get("role") ?? "").trim() || null),
       description: String(form.get("description") ?? ""),
       workModel: String(form.get("workModel") ?? "hybrid"),
       exclusive: form.get("exclusive") === "on",
@@ -178,7 +180,8 @@ async function Inner({ searchParams }: { searchParams: Promise<{ erro?: string }
       </ul>
       <form action={novaVaga} className="mt-4 grid gap-3 rounded-xl bg-[var(--tw-wash)] p-4">
         <input name="title" required placeholder="Título da vaga" className={f} />
-        <input name="role" placeholder="Cargo (ex.: Backend Sênior), usado pra quem segue cargos" className={f} />
+        <input name="role" list="cargos" autoComplete="off" placeholder="Cargo (escolha da lista), usado pra quem segue cargos" className={f} />
+        <RoleOptions />
         <textarea name="description" rows={3} placeholder="Descrição" className={f} />
         <div className="grid grid-cols-3 gap-3">
           <input name="city" placeholder="Cidade" className={f} />
