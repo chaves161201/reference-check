@@ -62,7 +62,7 @@ async function Inner({ searchParams }: { searchParams: Promise<{ erro?: string; 
     <main className="mx-auto max-w-xl px-6 py-12 tracking-tight">
       <BackLink href="/vagas">Voltar</BackLink>
       <h1 className="text-4xl font-medium">Peça uma indicação</h1>
-      <p className="mt-2 text-[var(--tw-body)]">Escolha quem pode falar do seu trabalho. A pessoa decide se indica você, quando e se quiser.</p>
+      {!ok && <p className="mt-2 text-[var(--tw-body)]">Escolha quem pode falar do seu trabalho. A pessoa decide se indica você, quando e se quiser.</p>}
       {ok && (
         <div role="status" className="mt-6 space-y-4 rounded-xl bg-[#ecfdf3] p-4 text-[#067647]">
           <p>Pedido registrado pra {ok}. Ele aparece no perfil da pessoa quando ela entrar. Pra ela ver hoje, avise:</p>
@@ -82,10 +82,12 @@ async function Inner({ searchParams }: { searchParams: Promise<{ erro?: string; 
           {email === "sent" && <p>E-mail enviado.</p>}
           {email === "skipped" && <p className="text-[#b54708]">O envio de e-mail ainda não está ligado. Use o WhatsApp por enquanto.</p>}
           {email === "failed" && <p className="text-[#d92d20]">Não conseguimos enviar o e-mail. Tente o WhatsApp.</p>}
+          <a href="/pedir" className="block text-sm text-[#15191e] underline">Pedir a outra pessoa</a>
           {email === "invalido" && <p className="text-[#d92d20]">Esse e-mail parece errado.</p>}
         </div>
       )}
       {erro && <p role="alert" className="mt-6 rounded-xl bg-[#fef3f2] p-4 text-[#d92d20]">{erro}</p>}
+      {!ok && (
       <form action={pedir} className="mt-8 space-y-5">
         <label className="block">
           <span className="mb-1 block text-sm">Link do LinkedIn da pessoa</span>
@@ -105,6 +107,7 @@ async function Inner({ searchParams }: { searchParams: Promise<{ erro?: string; 
         </label>
         <button type="submit" className="h-12 rounded-[10px] bg-[var(--tw-or)] px-6 text-white hover:bg-[var(--tw-or2)]">Enviar pedido</button>
       </form>
+      )}
     </main>
   );
 }

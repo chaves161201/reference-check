@@ -8,7 +8,7 @@ import { groupExperiences } from "@/profile/group-experiences";
 import type { ProfileData } from "@/profile/queries";
 
 const TABS = [
-  ["resumo", "Resumo"],
+  ["resumo", "Experiência"],
   ["indicacoes", "Indicações"],
   ["pedidos", "Pedidos"],
   ["candidaturas", "Candidaturas"],

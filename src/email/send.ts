@@ -42,9 +42,13 @@ export function referralInviteEmail(referrerName: string, refereeName: string, u
 const APP = () => process.env.APP_URL ?? "https://trustworkoficial.vercel.app";
 
 /** Texto curto do WhatsApp pra quem foi procurado (pedido de indicação). */
-export function requestWhatsappText(requesterName: string, targetName: string) {
+export function requestWhatsappText(_requesterName: string, targetName: string) {
   const first = targetName.split(" ")[0];
-  return `Oi, ${first}! Comecei a usar o Trust Work pra construir minha reputação profissional. É um lugar onde ex-colegas fazem indicações e as empresas contratam a partir delas. Pedi uma indicação sua: você entra com o LinkedIn, escreve algumas linhas sobre como foi trabalhar comigo e pronto, leva uns 2 minutos. Você decide se quer. ${APP()}/entrar?next=/indicar`;
+  return `Oi, ${first}! Comecei a usar o Trust Work pra construir minha reputação profissional. É um lugar onde ex-colegas fazem indicações e as empresas contratam a partir delas.
+
+Pedi uma indicação sua: você entra com o LinkedIn e faz a indicação dentro do sistema, leva uns 2 minutos. Você topa?
+
+Segue o link: ${APP()}/entrar?next=/indicar`;
 }
 
 /** Texto curto do WhatsApp pra quem acabou de ser indicado. */

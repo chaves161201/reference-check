@@ -66,7 +66,7 @@ export function RoleEditor({ company, roles, action }: { company: string; roles:
               <textarea name="description" aria-label="Texto da experiência" defaultValue={role.description ?? ""} rows={5} maxLength={2000} placeholder="Texto da experiência" className={`${input} py-2`} />
               <button className="h-10 w-full rounded-[10px] bg-[var(--tw-or)] text-white">Salvar</button>
               {roles.length > 1 && (
-                <button type="button" onClick={() => setPick(null)} className="w-full text-sm text-[var(--tw-body)]">← Escolher outra experiência</button>
+                <button type="button" onClick={() => setPick(null)} className="w-full text-sm text-[var(--tw-body)]">Escolher outra experiência</button>
               )}
             </form>
           )}

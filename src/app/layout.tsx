@@ -13,9 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Reference Check",
+  title: "Trust Work",
   description:
-    "Descubra e verifique referências profissionais a partir de perfis do LinkedIn.",
+    "Vagas tech com indicação de quem já trabalhou com você. Ex-colegas indicam, empresas contratam.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
