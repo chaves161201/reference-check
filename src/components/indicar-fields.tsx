@@ -32,6 +32,8 @@ export function IndicarFields() {
   const [rel, setRel] = useState("");
   const [text, setText] = useState("");
   const picked = useRef("");
+  const [ai, setAi] = useState<{ text: string; score: number; projeto: boolean; resultado: boolean; jeito: boolean; dica: string } | null>(null);
+  const [busy, setBusy] = useState(false);
   const [relOpen, setRelOpen] = useState(false);
   const relBox = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -58,10 +60,27 @@ export function IndicarFields() {
     return () => clearTimeout(t);
   }, [company]);
 
+  // análise por IA depois que a pessoa para de digitar; sem chave ou em falha, fica o sensor simples
+  useEffect(() => {
+    const t = text.trim();
+    if (t.length < 40 || ai?.text === t) return;
+    setBusy(true);
+    const id = setTimeout(async () => {
+      try {
+        const r = await fetch("/api/indicacao/analisar", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text: t }) });
+        const j = (await r.json()) as { analysis?: { score: number; projeto: boolean; resultado: boolean; jeito: boolean; dica: string } | null };
+        if (j.analysis) setAi({ text: t, ...j.analysis });
+      } catch {}
+      setBusy(false);
+    }, 1600);
+    return () => { clearTimeout(id); setBusy(false); };
+  }, [text, ai]);
+
   const months = Math.round((Number(num.replace(",", ".")) || 0) * (unit === "anos" ? 12 : 1));
   const n = text.trim().length;
   const done = TIPS.filter(([re]) => re.test(text)).length;
-  const quality = Math.min(100, Math.round((Math.min(n, 400) / 400) * 55 + (done / TIPS.length) * 45));
+  const fresh = ai && ai.text === text.trim() ? ai : null;
+  const quality = fresh ? fresh.score : Math.min(100, Math.round((Math.min(n, 400) / 400) * 55 + (done / TIPS.length) * 45));
   const ready = company.trim() && months > 0 && rel && n >= MIN;
 
   return (
@@ -124,15 +143,16 @@ export function IndicarFields() {
         <textarea id="body" name="body" required rows={6} value={text} onChange={(e) => setText(e.target.value)} className={field}
           placeholder="Ex.: Trabalhamos 3 anos juntos. Ela redesenhou o checkout e a conversão subiu 12%. É a pessoa que o time procura quando algo trava." />
         <div className="mt-3">
-          <div className="flex items-center justify-between text-sm"><span className="text-[var(--tw-body)]">Qualidade do texto (30% do score)</span><b className="font-medium">{quality}</b></div>
+          <div className="flex items-center justify-between text-sm"><span className="text-[var(--tw-body)]">Qualidade do texto (30% do score){busy ? " · analisando…" : fresh ? " · análise por IA" : ""}</span><b className="font-medium">{quality}</b></div>
           <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-[var(--tw-wash)]"><i className="block h-full bg-[var(--tw-or)]" style={{ width: `${quality}%` }} /></div>
         </div>
         <div className="mt-3 flex flex-wrap gap-2">
-          {TIPS.map(([re, label]) => {
-            const ok = re.test(text);
+          {TIPS.map(([re, label], i) => {
+            const ok = fresh ? [fresh.projeto, fresh.resultado, fresh.jeito][i] : re.test(text);
             return <span key={label} className={`rounded-full px-3 py-1 text-[13px] ${ok ? "bg-[#ecfdf3] text-[#067647]" : "bg-[var(--tw-wash)] text-[var(--tw-body)]"}`}>{ok ? "✓ " : ""}{label}</span>;
           })}
         </div>
+        {fresh?.dica && <p className="mt-3 rounded-lg bg-[var(--tw-wash)] p-3 text-sm text-[var(--tw-body)]">Dica: {fresh.dica}</p>}
         {n < MIN && n > 0 && <p className="mt-2 text-sm text-[#b54708]">Seu texto está curto. Conte um pouco mais do que você viu a pessoa fazendo (faltam {MIN - n} caracteres).</p>}
         {n >= MIN && <p className="mt-2 text-sm text-[var(--tw-mute)]">{n} caracteres.</p>}
       </div>
