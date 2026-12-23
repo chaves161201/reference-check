@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Bell } from "@/components/bell";
+import { PhotoMenu } from "./photo-menu";
 import type { ProfileData } from "@/profile/queries";
 
 const TABS = [
@@ -66,19 +67,7 @@ export function PerfilView({
       </header>
       <main className="mx-auto max-w-3xl px-6 py-8">
         <section className="flex items-center gap-5 rounded-xl bg-white p-6">
-          <div className="flex flex-col items-center gap-1">
-            <Avatar url={data.photoUrl} initials={initials} size={72} />
-            {photoAction && (
-              <form action={photoAction} className="flex w-44 flex-col items-center gap-1 text-center">
-                <input type="file" name="file" accept="image/jpeg,image/png,image/webp" aria-label="Escolher nova foto" className="w-full text-[11px]" />
-                <div className="flex gap-2 text-xs">
-                  <button className="text-[var(--tw-or)] underline">Salvar foto</button>
-                  {data.photoUrl && <button name="op" value="remove" className="text-[var(--tw-mute)] underline">Remover</button>}
-                </div>
-                <small className="text-[var(--tw-mute)]">JPG, PNG ou WebP até 300 KB</small>
-              </form>
-            )}
-          </div>
+          {photoAction ? <PhotoMenu url={data.photoUrl} initials={initials} size={72} action={photoAction} /> : <Avatar url={data.photoUrl} initials={initials} size={72} />}
           <div className="min-w-0 flex-1">
             <h1 className="text-2xl font-medium">{data.name}</h1>
             <p className="text-[var(--tw-body)]">{data.headline ?? "Sincronize com o LinkedIn pra importar seu cargo"}</p>
@@ -115,21 +104,24 @@ export function PerfilView({
           )}
         </section>
         {statusAction && (
-          <section className={`mt-4 flex flex-wrap items-center gap-4 rounded-xl p-5 ${data.status === "closed" ? "bg-white" : "bg-[#ecfdf3]"}`}>
-            <div className="min-w-0 flex-1">
-              <div className={mono}>Aparecer nas buscas das empresas</div>
-              <p className="mt-1 text-lg font-medium">{data.status === "closed" ? "Você está oculto" : `Você aparece como: ${STATUS_LABEL[data.status]}`}</p>
-              <p className="text-sm text-[var(--tw-body)]">Seu empregador atual nunca vê você, mesmo com a busca ligada. Você pode mudar quando quiser.</p>
-            </div>
-            <form action={statusAction} className="flex gap-2">
+          <section className="mt-3 flex flex-wrap items-center gap-3 rounded-xl bg-white px-4 py-3">
+            <span className={mono}>Status</span>
+            <span className={`rounded-full px-3 py-1 text-sm ${data.status === "closed" ? "bg-[var(--tw-wash)] text-[var(--tw-body)]" : "bg-[#ecfdf3] text-[#067647]"}`}>
+              {data.status === "closed" ? "Oculto nas buscas" : STATUS_LABEL[data.status]}
+            </span>
+            <form action={statusAction} className="ml-auto flex gap-2">
               {data.status === "closed" ? (
                 <>
-                  <button name="status" value="open" className="h-11 rounded-[10px] bg-[var(--tw-or)] px-5 text-white hover:bg-[var(--tw-or2)]">Aparecer nas buscas</button>
-                  <button name="status" value="looking" className="h-11 rounded-[10px] border border-[var(--tw-rule)] bg-white px-4 text-sm">Procurando ativamente</button>
+                  <button name="status" value="open" className="h-8 rounded-lg bg-[var(--tw-or)] px-3 text-sm text-white hover:bg-[var(--tw-or2)]">Aparecer nas buscas</button>
+                  <button name="status" value="looking" className="h-8 rounded-lg border border-[var(--tw-rule)] px-3 text-sm">Procurando ativamente</button>
                 </>
               ) : (
-                <button name="status" value="closed" className="h-11 rounded-[10px] border border-[var(--tw-rule)] bg-white px-5">Parar de aparecer</button>
+                <button name="status" value="closed" className="h-8 rounded-lg border border-[var(--tw-rule)] px-3 text-sm">Parar de aparecer</button>
               )}
+            </form>
+            <p className="basis-full text-xs text-[var(--tw-mute)]">Seu empregador atual nunca vê você, mesmo com a busca ligada.</p>
+          </section>
+        )}
             </form>
           </section>
         )}
