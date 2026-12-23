@@ -177,3 +177,8 @@ export async function searchByCompany(
 export async function fetchExperienceRaw(urn: string): Promise<unknown> {
   return hdwPost<unknown>("/linkedin/user/experience", { urn, count: 20 });
 }
+
+/** Diagnóstico: testa se o endpoint aceita um parâmetro de idioma. */
+export async function fetchProfileWithParam(linkedinUrl: string, extra: Record<string, unknown>): Promise<unknown> {
+  return hdwPost<unknown>("/linkedin/user", { user: linkedinUrl, with_experience: true, ...extra });
+}

@@ -4,7 +4,7 @@ import { eq } from "drizzle-orm";
 import { auth } from "@/auth";
 import { db } from "@/db";
 import { users } from "@/db/schema";
-import { fetchExperienceRaw, fetchProfile } from "@/lib/hdw-client";
+import { fetchExperienceRaw, fetchProfile, fetchProfileWithParam } from "@/lib/hdw-client";
 
 export const metadata = { title: "Diagnóstico HDW | Trust Work" };
 
@@ -41,6 +41,14 @@ async function Inner({ searchParams }: { searchParams: Promise<{ rodar?: string 
         out += "\n\n--- /linkedin/user/experience ---\n" + JSON.stringify(list.slice(0, 10).map((e) => ({ position: e?.position, interval: e?.interval, location: e?.location })), null, 2);
       } catch (e) {
         out += "\n\n--- /linkedin/user/experience --- erro: " + (e instanceof Error ? e.message.slice(0, 300) : String(e));
+      }
+      for (const extra of [{ locale: "pt_BR" }, { language: "pt" }, { lang: "pt_BR" }]) {
+        try {
+          const r = (await fetchProfileWithParam(`https://${me.linkedinUrl}`, extra)) as { experience?: { position?: string }[]; headlines?: { locale?: string }[] };
+          out += `\n\n--- teste ${JSON.stringify(extra)} ---\n` + JSON.stringify({ headlines: r.headlines?.map((h) => h.locale), cargos: (r.experience ?? []).slice(0, 5).map((x) => x.position) }, null, 2);
+        } catch (e) {
+          out += `\n\n--- teste ${JSON.stringify(extra)} --- erro: ` + (e instanceof Error ? e.message.slice(0, 200) : String(e));
+        }
       }
     } catch (e) {
       out = "Erro: " + (e instanceof Error ? e.message : String(e));
