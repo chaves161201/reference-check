@@ -51,21 +51,34 @@ export function IndicarFields() {
     return () => document.removeEventListener("mousedown", f);
   }, [relOpen]);
 
+  const [searching, setSearching] = useState(false);
   useEffect(() => {
-    if (company.trim().length < 3 || company === picked.current) {
+    const q = company.trim();
+    if (q.length < 2 || company === picked.current) {
       setHits([]);
+      setSearching(false);
       return;
     }
+    const ctrl = new AbortController();
+    const get = async (fonte: string) => {
+      const r = await fetch(`/api/empresas/buscar?q=${encodeURIComponent(q)}&fonte=${fonte}`, { signal: ctrl.signal });
+      return ((await r.json()) as { hits?: Hit[] }).hits ?? [];
+    };
+    // 1) empresas que já usam o Trust Work, na hora; 2) páginas do LinkedIn logo depois que a pessoa pausa
+    get("local").then((l) => setHits(l)).catch(() => {});
+    if (q.length < 3) return () => ctrl.abort();
+    setSearching(true);
     const t = setTimeout(async () => {
       try {
-        const r = await fetch(`/api/empresas/buscar?q=${encodeURIComponent(company.trim())}`);
-        const j = (await r.json()) as { hits?: Hit[] };
-        setHits(j.hits ?? []);
-      } catch {
-        setHits([]);
-      }
-    }, 700);
-    return () => clearTimeout(t);
+        const li = await get("linkedin");
+        setHits((cur) => {
+          const have = new Set(cur.map((c) => c.name.toLowerCase()));
+          return [...cur.filter((c) => !c.industry), ...li.filter((c) => !have.has(c.name.toLowerCase()))].slice(0, 8);
+        });
+      } catch {}
+      setSearching(false);
+    }, 300);
+    return () => { clearTimeout(t); ctrl.abort(); };
   }, [company]);
 
   // análise por IA depois que a pessoa para de digitar; sem chave ou em falha, fica o sensor simples
@@ -99,6 +112,7 @@ export function IndicarFields() {
         <label className="mb-1 block text-sm" htmlFor="company">Onde trabalharam juntos?</label>
         <input id="company" name="company" value={company} autoComplete="off" required placeholder="Digite o nome da empresa" className={field}
           onChange={(e) => { setCompany(e.target.value); setOpen(true); }} onFocus={() => setOpen(true)} onBlur={() => setTimeout(() => setOpen(false), 150)} />
+        {open && searching && hits.length === 0 && <p className="absolute left-0 right-0 z-20 mt-1 rounded-xl border border-[var(--tw-rule)] bg-white p-3 text-sm text-[var(--tw-mute)] shadow-lg">Buscando no LinkedIn…</p>}
         {open && hits.length > 0 && (
           <ul className="absolute left-0 right-0 z-20 mt-1 overflow-hidden rounded-xl border border-[var(--tw-rule)] bg-white p-1 shadow-lg">
             {hits.map((h) => (
@@ -153,7 +167,7 @@ export function IndicarFields() {
         <textarea id="body" name="body" required rows={6} value={text} onChange={(e) => setText(e.target.value)} className={field}
           placeholder="Ex.: Trabalhamos 3 anos juntos. Ela redesenhou o checkout e a conversão subiu 12%. É a pessoa que o time procura quando algo trava." />
         <div className="mt-3">
-          <div className="flex items-center justify-between text-sm"><span className="text-[var(--tw-body)]">Qualidade do texto (30% do score){busy ? " · analisando…" : fresh ? " · análise por IA" : ""}</span><b className="font-medium" style={{ color: n > 0 ? band.text : undefined }}>{n > 0 ? `${band.label} · ${quality}` : quality}</b></div>
+          <div className="flex items-center justify-between text-sm"><span className="text-[var(--tw-body)]">Qualidade do texto (30% do score){busy ? " · analisando…" : fresh ? " · indicação analisada" : ""}</span><b className="font-medium" style={{ color: n > 0 ? band.text : undefined }}>{n > 0 ? `${band.label} · ${quality}` : quality}</b></div>
           <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-[var(--tw-wash)]"><i className="block h-full" style={{ width: `${quality}%`, background: band.bar }} /></div>
         </div>
         <div className="mt-3 flex flex-wrap gap-2">
