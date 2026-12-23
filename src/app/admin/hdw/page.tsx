@@ -36,7 +36,7 @@ async function Inner({ searchParams }: { searchParams: Promise<{ rodar?: string 
       );
       try {
         const urn = (p.urn as { type?: string; value?: string } | null)?.value ?? "";
-        const raw = await fetchExperienceRaw(urn);
+        const raw = await fetchExperienceRaw(urn.includes(":") ? urn : `fsd_profile:${urn}`);
         const list = (Array.isArray(raw) ? raw : (raw as { items?: unknown[] })?.items ?? [raw]) as Record<string, unknown>[];
         out += "\n\n--- /linkedin/user/experience ---\n" + JSON.stringify(list.slice(0, 10).map((e) => ({ position: e?.position, interval: e?.interval, location: e?.location })), null, 2);
       } catch (e) {
@@ -44,7 +44,8 @@ async function Inner({ searchParams }: { searchParams: Promise<{ rodar?: string 
       }
       for (const extra of [{ locale: "pt_BR" }, { language: "pt" }, { lang: "pt_BR" }]) {
         try {
-          const r = (await fetchProfileWithParam(`https://${me.linkedinUrl}`, extra)) as { experience?: { position?: string }[]; headlines?: { locale?: string }[] };
+          const raw0 = (await fetchProfileWithParam(`https://${me.linkedinUrl}`, extra)) as unknown;
+          const r = (Array.isArray(raw0) ? raw0[0] : raw0) as { experience?: { position?: string }[]; headlines?: { locale?: string }[] };
           out += `\n\n--- teste ${JSON.stringify(extra)} ---\n` + JSON.stringify({ headlines: r.headlines?.map((h) => h.locale), cargos: (r.experience ?? []).slice(0, 5).map((x) => x.position) }, null, 2);
         } catch (e) {
           out += `\n\n--- teste ${JSON.stringify(extra)} --- erro: ` + (e instanceof Error ? e.message.slice(0, 200) : String(e));
