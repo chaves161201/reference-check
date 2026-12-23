@@ -7,6 +7,7 @@ import { auth } from "@/auth";
 import { db } from "@/db";
 import { companies, follows, jobs } from "@/db/schema";
 import { toggleFollow } from "@/jobs/feed-user";
+import { BackLink } from "@/components/back-link";
 import { CompanyLogo } from "@/components/company-logo";
 import { FeedHeader } from "@/components/feed-header";
 
@@ -35,6 +36,7 @@ async function Inner({ params, searchParams }: { params: Promise<{ slug: string 
     <>
       <FeedHeader />
       <main className="mx-auto w-full max-w-[860px] px-4 py-6 tracking-tight">
+        <BackLink href="/vagas">Voltar</BackLink>
         {func === "1" && (
           <div className="mb-4 rounded-xl bg-[#fff1ec] px-5 py-3.5 text-sm text-[#b42a00]">
             <b className="font-medium">Você chegou pela equipe da {co.name}.</b> Indique ex-colegas que merecem uma vaga aqui. A indicação vai pro perfil da pessoa e vale pra qualquer vaga, mas não vale pras vagas da empresa onde vocês trabalham hoje.

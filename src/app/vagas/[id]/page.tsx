@@ -6,6 +6,8 @@ import { and, eq, ne, sql } from "drizzle-orm";
 import { auth } from "@/auth";
 import { db } from "@/db";
 import { companies, follows, jobExtras, jobs, referrals, savedJobs } from "@/db/schema";
+import { BackLink } from "@/components/back-link";
+import { JobDescription } from "@/components/job-description";
 import { CompanyLogo } from "@/components/company-logo";
 import { FeedHeader } from "@/components/feed-header";
 import { toggleFollow, toggleSaved } from "@/jobs/feed-user";
@@ -85,10 +87,10 @@ async function Inner({ params, searchParams }: { params: Promise<{ id: string }>
   return (
     <>
       <FeedHeader />
-      <div className="mx-auto w-full max-w-[1296px] px-6 pt-5 text-sm text-[var(--tw-body)] tracking-tight">
-        <Link href="/vagas" className="hover:underline">Feed</Link> / <Link href={`/empresas/${company.slug}`} className="hover:underline">{company.name}</Link> / {job.title}
+      <div className="mx-auto w-full max-w-[1296px] px-6 pt-5 tracking-tight">
+        <BackLink href="/vagas">Voltar</BackLink>
       </div>
-      <section className="mx-auto w-full max-w-[1296px] px-6 pt-4 tracking-tight">
+      <section className="mx-auto w-full max-w-[1296px] px-6 pt-0 tracking-tight">
         <div className="grid gap-6 rounded-xl bg-white p-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
           <div>
             <div className="mb-5 flex items-center gap-3">
@@ -116,7 +118,17 @@ async function Inner({ params, searchParams }: { params: Promise<{ id: string }>
               </button>
             </form>
           </div>
-          <p className="rounded-[10px] bg-[var(--tw-wash)] px-4 py-3 text-sm text-[#30343a] lg:col-span-2">Pra se candidatar você precisa de pelo menos 1 indicação. {gate}</p>
+          {userId && mine.length === 0 ? (
+            <div className="flex flex-wrap items-center gap-4 rounded-xl border border-[#ffd9cc] bg-[#fff8f5] p-5 lg:col-span-2">
+              <div className="min-w-0 flex-1">
+                <b className="block text-lg font-medium">Pra se candidatar você precisa de 1 indicação</b>
+                <span className="text-sm text-[#60646c]">{blockedRefs.size > 0 ? "As suas são de quem trabalha hoje nessa empresa e não valem pra vagas dela. Peça a alguém de outro lugar." : "Peça pra alguém que já trabalhou com você. Leva 2 minutos e vale pra todas as vagas."}</span>
+              </div>
+              <Link href="/pedir" className="inline-flex h-[52px] items-center rounded-[10px] bg-[var(--tw-or)] px-6 text-[15px] font-medium text-white hover:bg-[var(--tw-or2)]">Pedir indicação agora</Link>
+            </div>
+          ) : (
+            <p className="rounded-[10px] bg-[var(--tw-wash)] px-4 py-3 text-sm text-[#30343a] lg:col-span-2">Pra se candidatar você precisa de pelo menos 1 indicação. {gate}</p>
+          )}
         </div>
       </section>
 
@@ -137,19 +149,19 @@ async function Inner({ params, searchParams }: { params: Promise<{ id: string }>
               ))}
             </div>
           </div>
-          <div className={card}>
-            <h2 className="mb-3.5 text-2xl font-medium">Sobre a vaga</h2>
-            <p className="whitespace-pre-line text-[#30343a]">{job.description || "A empresa ainda não detalhou a vaga."}</p>
-          </div>
+          <JobDescription text={job.description} fallback="A empresa ainda não detalhou a vaga." />
           <div id="candidatar" className={`${card} scroll-mt-20`}>
             <h2 className="mb-3.5 text-2xl font-medium">Candidatar-se</h2>
             {userId && mine.length === 0 ? (
-              <p className="text-[var(--tw-body)]">
-                {blockedRefs.size > 0
-                  ? `Suas indicações são de pessoas que trabalham hoje na ${company.name}, e elas não valem pra vagas da própria empresa. `
-                  : "Você ainda não tem indicações aceitas. "}
-                <Link className="underline" href="/pedir">Peça uma indicação</Link> pra quem já trabalhou com você em outro lugar.
-              </p>
+              <div className="rounded-xl bg-[var(--tw-dk)] p-6 text-white">
+                <p className="text-[#dcdde3]">
+                  {blockedRefs.size > 0
+                    ? `Suas indicações são de pessoas que trabalham hoje na ${company.name}, e elas não valem pra vagas da própria empresa.`
+                    : "Você ainda não tem indicações aceitas."}{" "}
+                  Peça pra quem já trabalhou com você em outro lugar. Quando a pessoa aceitar, o botão de candidatura libera.
+                </p>
+                <Link href="/pedir" className="mt-4 inline-flex h-12 items-center rounded-[10px] bg-[var(--tw-or)] px-6 font-medium text-white hover:bg-[var(--tw-or2)]">Pedir indicação agora</Link>
+              </div>
             ) : (
               <form action={candidatar} className="space-y-4">
                 {mine.length > 0 && (

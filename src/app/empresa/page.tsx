@@ -181,7 +181,7 @@ async function Inner({ searchParams }: { searchParams: Promise<{ erro?: string }
       <form action={novaVaga} className="mt-4 grid gap-3 rounded-xl bg-[var(--tw-wash)] p-4">
         <input name="title" required placeholder="Título da vaga" className={f} />
         <RoleCombobox name="role" placeholder="Cargo (digite e escolha), usado pra quem segue cargos" className={f} />
-        <textarea name="description" rows={3} placeholder="Descrição" className={f} />
+        <textarea name="description" rows={10} placeholder={"Descreva a vaga em seções. Exemplo:\n## Sobre a vaga\nTexto livre.\n## O que você vai fazer\n- Item\n## O que buscamos\n- Item\n## Diferenciais\n- Item\n## Benefícios\n- Item\n## Como é o processo\n- Conversa com RH | 30 min"} className={f} />
         <div className="grid grid-cols-3 gap-3">
           <input name="city" placeholder="Cidade" className={f} />
           <input name="salMin" type="number" min={0} placeholder="Salário mín. (R$)" className={f} />
