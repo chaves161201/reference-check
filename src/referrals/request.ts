@@ -1,7 +1,6 @@
 import { and, eq } from "drizzle-orm";
 import type { NodePgDatabase } from "drizzle-orm/node-postgres";
 import { notifications, referralRequests, users } from "@/db/schema";
-import { coworkerBlock } from "./create";
 
 type Db = NodePgDatabase<Record<string, unknown>>;
 
@@ -32,8 +31,6 @@ export async function createRequest(
       ),
     );
   if (dup) return { ok: false, reason: "duplicate" };
-  const block = await coworkerBlock(db, targetId, requesterId);
-  if (block) return { ok: false, reason: block };
   const [r] = await db
     .insert(referralRequests)
     .values({ requesterId, targetId, message: message?.trim() || null })

@@ -27,9 +27,9 @@ describe("pedir indicação", () => {
     expect(await createRequest(db, a.id, b.id)).toEqual({ ok: false, reason: "duplicate" });
   });
 
-  it("não pede pra quem trabalha hoje na mesma empresa", async () => {
+  it("pode pedir pra colega atual da mesma empresa", async () => {
     const a = await mk("C", "company:9", null);
     const b = await mk("D", "company:9", null);
-    expect(await createRequest(db, a.id, b.id)).toEqual({ ok: false, reason: "current_coworker" });
+    expect(await createRequest(db, a.id, b.id)).toMatchObject({ ok: true });
   });
 });

@@ -2,16 +2,14 @@
 
 ## Regras de Negocio Inegociaveis
 
-### Exclusao de funcionarios da empresa atual (RN-001)
+### Colega atual nao vale na empresa onde os dois trabalham (RN-001, revisada em 23/12)
 
-Uma pessoa que ainda trabalha na mesma empresa do candidato NUNCA pode ser apresentada como referencia. Esta regra e eliminatoria e nao admite excecoes.
+Decisao do Arthur: colegas atuais PODEM indicar e pedir indicacao. A regra eliminatoria agora vale na candidatura: uma indicacao nao conta para vagas da empresa onde o indicador trabalha hoje junto com o candidato.
 
-- O filtro `excludeCurrentCoworkers()` em `src/lib/filters.ts` DEVE ser aplicado em TODOS os caminhos de descoberta de referencias, ANTES de qualquer scoring ou ranking.
-- Vinculo atual confirmado -> excluido.
-- Vinculo ambiguo (nao e possivel confirmar se saiu) -> excluido.
-- Ex-funcionario com saida confirmada -> elegivel.
-
-Ver `docs/business-rules.md` para detalhes completos e cenarios.
+- `ineligibleForCompany()` em `src/referrals/eligibility.ts` e aplicado em `applyToJob` e na pagina da vaga.
+- Indicador que trabalha hoje na empresa da vaga e candidato que tambem trabalha la (ou sem experiencias conhecidas) -> indicacao nao vale para aquela vaga.
+- Ex-funcionario com saida confirmada -> vale. Indicacao vale normalmente para vagas de outras empresas.
+- `excludeCurrentCoworkers()` em `src/lib/filters.ts` pertence ao motor antigo (`/motor`) e segue como estava.
 
 ## Integracao com API (HDW/Anysite)
 

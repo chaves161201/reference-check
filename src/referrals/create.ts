@@ -56,8 +56,8 @@ export async function coworkerBlock(
 }
 
 /**
- * Cria uma indicação do perfil. RN-001: quem indica não pode trabalhar hoje
- * na mesma empresa do indicado. Vínculo atual confirmado bloqueia, e vínculo
+ * Cria uma indicação do perfil. Colegas atuais podem indicar (decisão de 23/12): a regra
+ * RN-001 agora vale na candidatura, veja `referrals/eligibility.ts`. Antes: vínculo
  * incerto (perfil sem experiências importadas) também bloqueia.
  */
 export async function createReferral(
@@ -80,9 +80,6 @@ export async function createReferral(
     .from(referrals)
     .where(and(eq(referrals.referrerId, referrerId), eq(referrals.refereeId, refereeId)));
   if (dup) return { ok: false, reason: "duplicate" };
-
-  const block = await coworkerBlock(db, referrerId, refereeId);
-  if (block) return { ok: false, reason: block };
 
   const [r] = await db
     .insert(referrals)

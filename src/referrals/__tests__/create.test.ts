@@ -40,30 +40,16 @@ describe("indicação com RN-001", () => {
     expect(n.some((x) => x.userId === b.id)).toBe(true);
   });
 
-  it("quem trabalha hoje na mesma empresa é bloqueado", async () => {
+  it("colegas atuais podem indicar (a regra vale na candidatura)", async () => {
     const a = await person("C", [["company:9", "Stone", null]]);
     const b = await person("D", [["company:9", "Stone", null]]);
-    expect(await createReferral(db, a.id, b.id, input)).toEqual({
-      ok: false,
-      reason: "current_coworker",
-    });
+    expect(await createReferral(db, a.id, b.id, input)).toMatchObject({ ok: true });
   });
 
-  it("mesma empresa pelo nome, sem URN, também bloqueia", async () => {
-    const a = await person("E", [["", "Stone ", null]]);
-    const b = await person("F", [["", "stone", null]]);
-    expect(await createReferral(db, a.id, b.id, input)).toMatchObject({
-      reason: "current_coworker",
-    });
-  });
-
-  it("vínculo incerto (perfil sem experiências) bloqueia", async () => {
+  it("perfil sem experiências também pode indicar", async () => {
     const a = await person("G", []);
     const b = await person("H", [["company:1", "Nubank", null]]);
-    expect(await createReferral(db, a.id, b.id, input)).toEqual({
-      ok: false,
-      reason: "ambiguous_company",
-    });
+    expect(await createReferral(db, a.id, b.id, input)).toMatchObject({ ok: true });
   });
 
   it("texto curto, auto-indicação e duplicada", async () => {

@@ -6,6 +6,7 @@ import { auth } from "@/auth";
 import { db } from "@/db";
 import { companies, jobExtras, jobs, referrals } from "@/db/schema";
 import { applyToJob } from "@/jobs/jobs";
+import { ineligibleForCompany } from "@/referrals/eligibility";
 
 const ERR = {
   job_closed: "Essa vaga não está mais aberta.",
@@ -30,9 +31,12 @@ async function Inner({ params, searchParams }: { params: Promise<{ id: string }>
   const session = await auth();
   const userId = (session?.user as { id?: string } | undefined)?.id;
   const extras = await db().select().from(jobExtras).where(eq(jobExtras.jobId, id));
-  const mine = userId
+  const accepted = userId
     ? await db().select().from(referrals).where(and(eq(referrals.refereeId, userId), eq(referrals.status, "accepted")))
     : [];
+  // colega atual que trabalha na empresa da vaga não vale pra essa vaga (RN-001)
+  const blockedRefs = userId ? await ineligibleForCompany(db(), row.company.id, userId, accepted) : new Set<string>();
+  const mine = accepted.filter((r) => !blockedRefs.has(r.id));
 
   async function candidatar(form: FormData) {
     "use server";
@@ -59,13 +63,17 @@ async function Inner({ params, searchParams }: { params: Promise<{ id: string }>
         <h2 className="text-xl font-medium">Candidatar-se</h2>
         {userId && mine.length === 0 ? (
           <p className="mt-2 text-[var(--tw-body)]">
-            Você ainda não tem indicações aceitas. <Link className="underline" href="/pedir">Peça uma indicação</Link> pra quem já trabalhou com você.
+            {blockedRefs.size > 0
+              ? `Suas indicações são de pessoas que trabalham hoje na ${company.name}, e elas não valem pra vagas da própria empresa. `
+              : "Você ainda não tem indicações aceitas. "}
+            <Link className="underline" href="/pedir">Peça uma indicação</Link> pra quem já trabalhou com você em outro lugar.
           </p>
         ) : (
           <form action={candidatar} className="mt-4 space-y-4">
             {mine.length > 0 && (
               <fieldset>
                 <legend className="mb-2 text-sm">Escolha de 1 a 3 indicações em destaque</legend>
+                {blockedRefs.size > 0 && <p className="mb-2 text-xs text-[var(--tw-mute)]">{blockedRefs.size} indicação(ões) de quem trabalha hoje na {company.name} não aparece(m) aqui.</p>}
                 {mine.map((r) => (
                   <label key={r.id} className="mb-2 flex gap-3 rounded-xl bg-white p-4">
                     <input type="checkbox" name="ref" value={r.id} />

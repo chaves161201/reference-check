@@ -1,3 +1,4 @@
+import { ineligibleForCompany } from "@/referrals/eligibility";
 import { and, count, eq } from "drizzle-orm";
 import type { NodePgDatabase } from "drizzle-orm/node-postgres";
 import {
@@ -77,10 +78,12 @@ export async function applyToJob(
     .where(and(eq(applications.jobId, jobId), eq(applications.candidateId, candidateId)));
   if (dup) return { ok: false, reason: "already_applied" };
 
-  const mine = await db
-    .select({ id: referrals.id })
+  let mine = await db
+    .select({ id: referrals.id, referrerId: referrals.referrerId })
     .from(referrals)
     .where(and(eq(referrals.refereeId, candidateId), eq(referrals.status, "accepted")));
+  const blockedRefs = await ineligibleForCompany(db, j.companyId, candidateId, mine);
+  mine = mine.filter((m) => !blockedRefs.has(m.id));
   if (mine.length === 0) return { ok: false, reason: "no_referral" };
 
   const picked = [...new Set(referralIds)];
