@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Bell } from "@/components/bell";
+import { LinksForm } from "./links-form";
 import { PhotoMenu } from "./photo-menu";
 import { LINK_KINDS, MAX_LINKS, kindLabel } from "@/profile/links";
 import { groupExperiences } from "@/profile/group-experiences";
@@ -10,6 +11,7 @@ const TABS = [
   ["indicacoes", "Indicações"],
   ["pedidos", "Pedidos"],
   ["candidaturas", "Candidaturas"],
+  ["links", "Links úteis"],
   ["preferencias", "Preferências"],
 ] as const;
 
@@ -108,12 +110,11 @@ export function PerfilView({
           ))}
         </nav>
 
-        {t === "resumo" && (
-          <section className="mb-4 rounded-xl bg-white p-6">
+        {t === "links" && (
+          <section className="rounded-xl bg-white p-6">
             <div className={mono}>Links úteis</div>
-            {data.links.length === 0 ? (
-              <p className="mt-3 text-[var(--tw-body)]">Adicione seu portfólio, GitHub ou outros links. As empresas veem na sua candidatura.</p>
-            ) : (
+            <p className="mt-2 text-[var(--tw-body)]">Portfólio, GitHub e outros links. As empresas veem na sua candidatura.</p>
+            {data.links.length > 0 && (
               <ul className="mt-3 flex flex-wrap gap-2">
                 {data.links.map((l) => (
                   <li key={l.url}>
@@ -124,23 +125,7 @@ export function PerfilView({
                 ))}
               </ul>
             )}
-            {linksAction && (
-              <details className="mt-3 text-sm">
-                <summary className="cursor-pointer text-[var(--tw-or)]">{data.links.length ? "Editar links" : "Adicionar links"}</summary>
-                <form action={linksAction} className="mt-3 space-y-2">
-                  {Array.from({ length: MAX_LINKS }, (_, i) => data.links[i] ?? { kind: i === 0 ? "portfolio" : i === 1 ? "github" : "other", url: "" }).map((l, i) => (
-                    <div key={i} className="flex gap-2">
-                      <select name="kind" defaultValue={l.kind} className="h-10 rounded-[10px] border border-[var(--tw-rule)] bg-white px-2">
-                        {LINK_KINDS.map(([k, label]) => <option key={k} value={k}>{label}</option>)}
-                      </select>
-                      <input name="url" defaultValue={l.url} placeholder="github.com/seu-usuario" className="h-10 min-w-0 flex-1 rounded-[10px] border border-[var(--tw-rule)] px-3" />
-                    </div>
-                  ))}
-                  <button className="h-10 rounded-[10px] bg-[var(--tw-or)] px-5 text-white">Salvar links</button>
-                  <p className="text-xs text-[var(--tw-mute)]">Até {MAX_LINKS} links. Linhas em branco são ignoradas.</p>
-                </form>
-              </details>
-            )}
+            {linksAction && <LinksForm initial={data.links} kinds={LINK_KINDS} max={MAX_LINKS} action={linksAction} />}
           </section>
         )}
 

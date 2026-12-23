@@ -22,6 +22,13 @@ export interface ProfileData {
   requests: { id: string; direction: "sent" | "received"; other: string; status: string; message: string | null }[];
 }
 
+/** Atual primeiro, depois por início mais recente (não depende da ordem física no banco). */
+export function byRecent(a: { startDate: string | null; endDate: string | null }, b: { startDate: string | null; endDate: string | null }) {
+  const cur = (x: { endDate: string | null }) => (x.endDate === null ? 1 : 0);
+  if (cur(a) !== cur(b)) return cur(b) - cur(a);
+  return (b.startDate ?? "").localeCompare(a.startDate ?? "");
+}
+
 export async function getProfileData(database: unknown, userId: string): Promise<ProfileData | null> {
   const db = database as Db;
   const [u] = await db.select().from(users).where(eq(users.id, userId));
@@ -71,7 +78,7 @@ export async function getProfileData(database: unknown, userId: string): Promise
     headline: p?.headline ?? null,
     links: p?.links ?? [],
     syncedAt: p?.syncedAt ?? null,
-    experiences: exps.map((e) => ({ id: e.id, edited: e.edited, company: e.companyName, urn: e.companyUrn, title: e.title, start: e.startDate, end: e.endDate, location: e.location, description: e.description })),
+    experiences: [...exps].sort(byRecent).map((e) => ({ id: e.id, edited: e.edited, company: e.companyName, urn: e.companyUrn, title: e.title, start: e.startDate, end: e.endDate, location: e.location, description: e.description })),
     received: recv,
     strength: strength(accepted),
     applications: appsOut,

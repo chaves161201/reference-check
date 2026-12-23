@@ -40,3 +40,16 @@ describe("experiências estilo LinkedIn", () => {
     expect(g).toHaveLength(1);
   });
 });
+
+import { byRecent } from "../queries";
+
+describe("ordem das experiências", () => {
+  it("atual primeiro e depois por início mais recente, mesmo com linhas fora de ordem", () => {
+    const rows = [
+      { startDate: "2022-05", endDate: "2023-07", n: "Push" },
+      { startDate: "2026-06", endDate: null, n: "Atual" },
+      { startDate: "2024-01", endDate: "2024-09", n: "SDR" },
+    ];
+    expect([...rows].sort(byRecent).map((r) => r.n)).toEqual(["Atual", "SDR", "Push"]);
+  });
+});
