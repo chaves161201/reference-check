@@ -102,7 +102,7 @@ async function Inner({ searchParams }: { searchParams: Promise<{ erro?: string; 
         </label>
         {!hdwEnabled() && (
           <div className="space-y-3 rounded-xl bg-white p-4">
-            <p className="text-sm text-[var(--tw-body)]">Ainda não lemos o LinkedIn automaticamente. Preencha pra gente checar se vocês não trabalham na mesma empresa hoje.</p>
+            <p className="text-sm text-[var(--tw-body)]">Ainda não lemos o LinkedIn automaticamente. Diga onde a pessoa trabalha hoje pra ligarmos a indicação ao perfil dela.</p>
             <input name="personName" placeholder="Nome da pessoa" className="w-full rounded-[10px] border border-[var(--tw-rule)] bg-white px-4 py-3" />
             <input name="company" placeholder="Onde ela trabalha hoje" className="w-full rounded-[10px] border border-[var(--tw-rule)] bg-white px-4 py-3" />
             <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="noCompany" /> Ela não trabalha em nenhuma empresa hoje</label>

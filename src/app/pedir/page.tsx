@@ -17,8 +17,8 @@ export const metadata = { title: "Pedir indicação | Trust Work" };
 const ERR = {
   self: "Você não pode pedir pra si mesmo.",
   duplicate: "Você já tem um pedido aberto pra essa pessoa.",
-  current_coworker: "Essa pessoa trabalha hoje na mesma empresa que você, então não pode te indicar. Peça pra alguém de fora.",
-  ambiguous_company: "Não conseguimos confirmar onde vocês trabalham hoje. Informe onde você trabalha hoje no seu perfil e tente de novo.",
+  current_coworker: "Essa pessoa trabalha hoje na mesma empresa que você. A indicação dela não vale pra vagas dessa empresa, só pras demais.",
+  ambiguous_company: "Não conseguimos confirmar onde vocês trabalham hoje.",
   not_found: "Não encontramos essa pessoa.",
 } as const;
 
@@ -95,7 +95,7 @@ async function Inner({ searchParams }: { searchParams: Promise<{ erro?: string; 
         </label>
         {!hdwEnabled() && (
           <div className="space-y-3 rounded-xl bg-white p-4">
-            <p className="text-sm text-[var(--tw-body)]">Ainda não lemos o LinkedIn automaticamente. Preencha pra gente checar se vocês não trabalham na mesma empresa hoje.</p>
+            <p className="text-sm text-[var(--tw-body)]">Ainda não lemos o LinkedIn automaticamente. Diga onde a pessoa trabalha hoje pra ligarmos a indicação ao perfil dela.</p>
             <input name="personName" placeholder="Nome da pessoa" className="w-full rounded-[10px] border border-[var(--tw-rule)] bg-white px-4 py-3" />
             <input name="company" placeholder="Onde ela trabalha hoje" className="w-full rounded-[10px] border border-[var(--tw-rule)] bg-white px-4 py-3" />
             <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="noCompany" /> Ela não trabalha em nenhuma empresa hoje</label>

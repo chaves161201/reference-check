@@ -7,8 +7,8 @@ export const REFERRAL_ERRORS: Record<Reason, string> = {
   text_too_short: "Conte um pouco mais. O texto precisa ter pelo menos 140 caracteres.",
   duplicate: "Você já indicou essa pessoa. Dá pra editar a indicação no seu perfil.",
   current_coworker:
-    "Vocês trabalham hoje na mesma empresa. Pra proteger a confiança, quem trabalha junto não indica. Quando um dos dois sair, dá pra indicar.",
+    "Vocês trabalham hoje na mesma empresa. A indicação não vale pra vagas dessa empresa, só pras demais.",
   ambiguous_company:
-    "Não conseguimos confirmar onde um de vocês trabalha hoje. Confira se você informou onde trabalha hoje no seu perfil, e se a pessoa foi informada no formulário.",
+    "Não conseguimos confirmar onde um de vocês trabalha hoje.",
   not_found: "Não encontramos essa pessoa.",
 };

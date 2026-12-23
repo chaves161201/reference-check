@@ -80,7 +80,7 @@ export function PerfilView({
               <input name="company" placeholder="Onde você trabalha hoje" className="h-10 rounded-[10px] border border-[var(--tw-rule)] px-3 text-sm" />
               <label className="flex items-center gap-2 text-xs"><input type="checkbox" name="noCompany" /> Não trabalho em nenhuma empresa hoje</label>
               <button className="h-10 rounded-[10px] border border-[var(--tw-rule)] bg-white px-4 text-sm hover:bg-[var(--tw-wash)]">Salvar onde trabalho</button>
-              <small className="text-[var(--tw-mute)]">Usamos isso pra impedir indicação entre colegas da mesma empresa.</small>
+              <small className="text-[var(--tw-mute)]">Usamos isso pra saber quais indicações valem em cada vaga.</small>
             </form>
           )}
           {syncAction && (
