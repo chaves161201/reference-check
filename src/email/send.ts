@@ -33,18 +33,36 @@ export function referralInviteEmail(referrerName: string, refereeName: string, u
     html: `<div style="font-family:Inter,Arial,sans-serif;max-width:520px;margin:auto;color:#15191e">
 <h2 style="font-weight:500">${esc(referrerName)} te indicou</h2>
 <p>Oi, ${esc(refereeName)}. ${esc(referrerName)} escreveu uma indicação pro seu perfil no Trust Work. Só depois de você aceitar ela aparece no seu perfil.</p>
+<p><b>O que é o Trust Work:</b> uma plataforma onde ex-colegas indicam o trabalho uns dos outros, e as empresas só recebem candidatos indicados. Aceitar leva 1 minuto.</p>
 <p><a href="${esc(url)}" style="background:#ff3d00;color:#fff;padding:12px 20px;border-radius:10px;text-decoration:none">Ver indicação</a></p>
 <p style="color:#8b8d98;font-size:13px">Você recebeu esse e-mail porque alguém indicou você. Se não quiser, é só ignorar.</p></div>`,
   };
 }
 
+const APP = () => process.env.APP_URL ?? "https://trustworkoficial.vercel.app";
+
+/** Texto curto do WhatsApp pra quem foi procurado (pedido de indicação). */
+export function requestWhatsappText(requesterName: string, targetName: string) {
+  const first = targetName.split(" ")[0];
+  return `Oi, ${first}! Aqui é ${requesterName}. Estou usando o Trust Work, onde ex-colegas indicam o trabalho uns dos outros e isso abre vagas de verdade. Pedi uma indicação sua. Leva 2 minutos: entra com o LinkedIn e escreve algumas linhas sobre como foi trabalhar comigo. Você decide se quer. ${APP()}/entrar?next=/indicar`;
+}
+
+/** Texto curto do WhatsApp pra quem acabou de ser indicado. */
+export function referralWhatsappText(referrerName: string, refereeName: string) {
+  const first = refereeName.split(" ")[0];
+  return `Oi, ${first}! Aqui é ${referrerName}. Escrevi uma indicação sua no Trust Work, onde ex-colegas indicam o trabalho uns dos outros pra abrir vagas. Ela só aparece no seu perfil se você aceitar, leva 1 minuto: ${APP()}/entrar?next=/perfil`;
+}
+
 export function requestEmail(requesterName: string, targetName: string, url: string) {
+  const first = esc(targetName.split(" ")[0]);
   return {
-    subject: `${requesterName} pediu uma indicação sua no Trust Work`,
+    subject: `${requesterName} pediu uma indicação sua (leva 2 min)`,
     html: `<div style="font-family:Inter,Arial,sans-serif;max-width:520px;margin:auto;color:#15191e">
 <h2 style="font-weight:500">${esc(requesterName)} quer uma indicação sua</h2>
-<p>Oi, ${esc(targetName)}. ${esc(requesterName)} pediu pra você indicar o trabalho dele(a) no Trust Work. Você decide se indica e quando.</p>
-<p><a href="${esc(url)}" style="background:#ff3d00;color:#fff;padding:12px 20px;border-radius:10px;text-decoration:none">Ver pedido</a></p></div>`,
+<p>Oi, ${first}. ${esc(requesterName)} está se candidatando a vagas pelo Trust Work e pediu que você fale do trabalho dele(a).</p>
+<p><b>Como funciona:</b> no Trust Work, as empresas só recebem candidatos indicados por quem já trabalhou com eles. Você entra com o LinkedIn, escreve algumas linhas e pronto. Leva uns 2 minutos, e você decide se quer indicar.</p>
+<p><a href="${esc(url)}" style="background:#ff3d00;color:#fff;padding:12px 20px;border-radius:10px;text-decoration:none">Ver pedido</a></p>
+<p style="color:#8b8d98;font-size:13px">Você recebeu esse e-mail porque ${esc(requesterName)} indicou o seu contato. Se não quiser, é só ignorar.</p></div>`,
   };
 }
 

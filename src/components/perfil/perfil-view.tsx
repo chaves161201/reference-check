@@ -139,18 +139,19 @@ export function PerfilView({
                       </div>
                       {roleAction && g.roles.every((r) => r.id) && (
                         <details className="relative shrink-0 text-right">
-                          <summary className="cursor-pointer list-none rounded-full px-2 py-1 text-[var(--tw-body)] hover:bg-[var(--tw-wash)]" aria-label={`Editar cargos em ${g.company}`} title="Editar cargos">✎</summary>
-                          <form action={roleAction} className="absolute right-0 z-10 mt-2 w-80 space-y-2 rounded-xl border border-[var(--tw-rule)] bg-white p-3 text-left shadow-lg">
+                          <summary className="grid h-10 w-10 cursor-pointer list-none place-items-center rounded-full border border-[var(--tw-rule)] bg-white text-xl text-[var(--tw-or)] hover:bg-[var(--tw-wash)]" aria-label={`Editar cargos em ${g.company}`} title="Editar cargos e textos">✎</summary>
+                          <form action={roleAction} className="absolute right-0 z-10 mt-2 max-h-[70vh] w-[min(32rem,90vw)] space-y-4 overflow-y-auto rounded-xl border border-[var(--tw-rule)] bg-white p-4 text-left shadow-lg">
                             <div className={mono}>Cargos em {g.company}</div>
                             {g.roles.map((r) => (
-                              <label key={r.id} className="block text-xs text-[var(--tw-mute)]">
-                                {r.period}
+                              <div key={r.id} className="space-y-1">
+                                <div className="text-xs text-[var(--tw-mute)]">{r.period}</div>
                                 <input type="hidden" name="id" value={r.id} />
-                                <input name="title" defaultValue={r.title === "Declarado manualmente" ? "" : r.title} maxLength={120} className="mt-1 h-10 w-full rounded-[10px] border border-[var(--tw-rule)] px-3 text-sm text-[var(--tw-ink)]" />
-                              </label>
+                                <input name="title" aria-label="Cargo" defaultValue={r.title === "Declarado manualmente" ? "" : r.title} maxLength={120} className="h-10 w-full rounded-[10px] border border-[var(--tw-rule)] px-3 text-sm text-[var(--tw-ink)]" />
+                                <textarea name="description" aria-label="Texto da experiência" defaultValue={r.description ?? ""} rows={4} maxLength={2000} placeholder="Texto da experiência" className="w-full rounded-[10px] border border-[var(--tw-rule)] px-3 py-2 text-sm text-[var(--tw-ink)]" />
+                              </div>
                             ))}
                             <button className="h-10 w-full rounded-[10px] bg-[var(--tw-or)] text-white">Salvar</button>
-                            <p className="text-xs text-[var(--tw-mute)]">Mantemos seus cargos mesmo se você sincronizar de novo.</p>
+                            <p className="text-xs text-[var(--tw-mute)]">Mantemos o que você editar mesmo se sincronizar de novo.</p>
                           </form>
                         </details>
                       )}
@@ -158,7 +159,7 @@ export function PerfilView({
                     <ol className="mt-3 space-y-4 border-l border-[var(--tw-rule)] pl-4">
                       {g.roles.map((r, j) => (
                         <li key={j}>
-                          <div className="font-medium">{r.title && r.title !== "Declarado manualmente" ? r.title : "Cargo não informado"}{r.edited && <span className="ml-2 text-xs font-normal text-[var(--tw-mute)]">editado</span>}</div>
+                          <div className="font-medium">{r.title && r.title !== "Declarado manualmente" ? r.title : "Cargo não informado"}</div>
                           {(r.period || r.duration) && <div className="text-sm text-[var(--tw-body)]">{[r.period, r.duration].filter(Boolean).join(" · ")}</div>}
                           {r.location && <div className="text-sm text-[var(--tw-mute)]">{r.location}</div>}
                           {r.description && <p className="mt-2 whitespace-pre-line text-sm text-[var(--tw-body)]">{r.description}</p>}

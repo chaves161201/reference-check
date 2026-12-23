@@ -9,7 +9,7 @@ import { validateLinkedInUrl } from "@/lib/validation";
 import { createReferral } from "@/referrals/create";
 import { findOrCreateReferee } from "@/referrals/referee";
 import { REFERRAL_ERRORS } from "@/referrals/messages";
-import { isEmail, referralInviteEmail, sendEmail } from "@/email/send";
+import { isEmail, referralInviteEmail, referralWhatsappText, sendEmail } from "@/email/send";
 import { users } from "@/db/schema";
 import { eq } from "drizzle-orm";
 
@@ -23,6 +23,8 @@ async function Inner({ searchParams }: { searchParams: Promise<{ erro?: string; 
   const userId = (session?.user as { id?: string } | undefined)?.id;
   if (!userId) redirect("/entrar?next=/indicar");
   const { erro, ok } = await searchParams;
+  const [me] = await db().select().from(users).where(eq(users.id, userId));
+  const meName = me?.name ?? "Alguém";
 
   async function enviar(form: FormData) {
     "use server";
@@ -63,7 +65,7 @@ async function Inner({ searchParams }: { searchParams: Promise<{ erro?: string; 
           <p className="mt-2 text-[#15191e]">Pra {ok} ver hoje, avise por onde vocês já conversam:</p>
           <a
             className="mt-3 inline-block h-11 rounded-[10px] bg-[#16a34a] px-5 leading-[44px] text-white"
-            href={`https://wa.me/?text=${encodeURIComponent(`Oi! Escrevi uma indicação sua no Trust Work. Ela só aparece no seu perfil se você aceitar: ${process.env.APP_URL ?? "https://trustworkoficial.vercel.app"}/entrar?next=/perfil`)}`}
+            href={`https://wa.me/?text=${encodeURIComponent(referralWhatsappText(meName, ok))}`}
             target="_blank"
             rel="noreferrer"
           >

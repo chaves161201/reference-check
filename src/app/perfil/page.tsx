@@ -30,11 +30,12 @@ async function Inner({ searchParams }: { searchParams: Promise<{ aba?: string }>
     "use server";
     const ids = form.getAll("id").map(String);
     const titles = form.getAll("title").map((t) => String(t).trim().slice(0, 120));
+    const texts = form.getAll("description").map((t) => String(t).trim().slice(0, 2000));
     for (let i = 0; i < ids.length; i++) {
       if (!titles[i]) continue;
       await db()
         .update(experiences)
-        .set({ title: titles[i], edited: true })
+        .set({ title: titles[i], description: texts[i] || null, edited: true })
         .where(and(eq(experiences.id, ids[i]), eq(experiences.userId, userId!)));
     }
     revalidatePath("/perfil");

@@ -8,6 +8,7 @@ import {
   users,
 } from "@/db/schema";
 import type { CandidateProfile } from "@/lib/linkedin-types";
+import { claimShadowUser } from "./claim";
 import { normalizeLinkedInUrl } from "./normalize";
 
 type Db = NodePgDatabase<Record<string, unknown>>;
@@ -33,14 +34,14 @@ export async function syncProfile(
   const db = database as Db;
   const p = await fetchProfile(linkedinUrl);
 
-  await db
-    .update(users)
-    .set({ linkedinUrl: normalizeLinkedInUrl(linkedinUrl) })
-    .where(eq(users.id, userId));
+  const normalized = normalizeLinkedInUrl(linkedinUrl);
+  // indicações e pedidos feitos antes da pessoa ter conta passam pra ela
+  await claimShadowUser(db, userId, normalized);
+  await db.update(users).set({ linkedinUrl: normalized }).where(eq(users.id, userId));
   // cargos que a pessoa editou à mão sobrevivem à sincronização (chave: empresa + início)
   const keep = await db.select().from(experiences).where(and(eq(experiences.userId, userId), eq(experiences.edited, true)));
   const keyOf = (company: string, start: string | null) => `${company.trim().toLowerCase()}|${start ?? ""}`;
-  const edited = new Map(keep.map((e) => [keyOf(e.companyName, e.startDate), e.title]));
+  const edited = new Map(keep.map((e) => [keyOf(e.companyName, e.startDate), { title: e.title, description: e.description }]));
   await db.delete(experiences).where(eq(experiences.userId, userId));
   if (p.experience.length) {
     await db.insert(experiences).values(
@@ -48,12 +49,12 @@ export async function syncProfile(
         userId,
         companyUrn: e.company.urn || null,
         companyName: e.company.name,
-        title: edited.get(keyOf(e.company.name, e.startDate)) ?? e.position,
+        title: edited.get(keyOf(e.company.name, e.startDate))?.title ?? e.position,
         edited: edited.has(keyOf(e.company.name, e.startDate)),
         startDate: e.startDate,
         endDate: e.endDate,
         location: e.location ?? null,
-        description: e.description ?? null,
+        description: edited.has(keyOf(e.company.name, e.startDate)) ? edited.get(keyOf(e.company.name, e.startDate))!.description : (e.description ?? null),
       })),
     );
   }
