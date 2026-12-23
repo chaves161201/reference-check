@@ -19,7 +19,7 @@ export const CLIENTE = {pele: PELE, cabelo: "#4A2F1C", roupa: COR.coral, detalhe
 // ---------- peças específicas desta história ----------
 
 // Fábrica genérica (sem nome nem logotipo): galpão com telhado, chaminé com fumaça.
-const Fabrica: React.FC<{x: number; y: number; s?: number; fumaca?: boolean}> = ({x, y, s = 1, fumaca = true}) => (
+export const Fabrica: React.FC<{x: number; y: number; s?: number; fumaca?: boolean}> = ({x, y, s = 1, fumaca = true}) => (
 	<g transform={`translate(${x} ${y}) scale(${s})`}>
 		<rect x={-220} y={-10} width={440} height={240} fill="#B9C4D6" stroke={N} strokeWidth={SW + 2} />
 		<path d="M -240 -10 L 0 -170 L 240 -10 Z" fill="#8A93AE" stroke={N} strokeWidth={SW + 2} strokeLinejoin="round" />
@@ -38,7 +38,7 @@ const Fabrica: React.FC<{x: number; y: number; s?: number; fumaca?: boolean}> = 
 );
 
 // Caixote de madeira genérico (produto não identificado).
-const Caixote: React.FC<{x: number; y: number; s?: number; rot?: number}> = ({x, y, s = 1, rot = 0}) => (
+export const Caixote: React.FC<{x: number; y: number; s?: number; rot?: number}> = ({x, y, s = 1, rot = 0}) => (
 	<g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
 		<rect x={-55} y={-55} width={110} height={110} fill="#C79A5E" stroke={N} strokeWidth={SW} />
 		<line x1={-55} y1={-10} x2={55} y2={-10} stroke={N} strokeWidth={5} />
@@ -48,7 +48,7 @@ const Caixote: React.FC<{x: number; y: number; s?: number; rot?: number}> = ({x,
 );
 
 // Pino de localização genérico.
-const Pino: React.FC<{x: number; y: number; cor?: string}> = ({x, y, cor = COR.coral}) => (
+export const Pino: React.FC<{x: number; y: number; cor?: string}> = ({x, y, cor = COR.coral}) => (
 	<g transform={`translate(${x} ${y})`}>
 		<path d="M 0 0 C -46 -70 -46 -130 0 -130 C 46 -130 46 -70 0 0 Z" fill={cor} stroke={N} strokeWidth={SW} strokeLinejoin="round" />
 		<circle cx={0} cy={-100} r={22} fill="#fff" stroke={N} strokeWidth={4} />
