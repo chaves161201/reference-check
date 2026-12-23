@@ -1,0 +1,55 @@
+import { Suspense } from "react";
+import { notFound } from "next/navigation";
+import { eq } from "drizzle-orm";
+import { auth } from "@/auth";
+import { db } from "@/db";
+import { users } from "@/db/schema";
+import { fetchProfile } from "@/lib/hdw-client";
+
+export const metadata = { title: "Diagnóstico HDW | Trust Work" };
+
+/** Só admin: mostra os campos de experiência exatamente como o HDW devolve (1 crédito). */
+async function Inner({ searchParams }: { searchParams: Promise<{ rodar?: string }> }) {
+  const session = await auth();
+  const userId = (session?.user as { id?: string } | undefined)?.id;
+  if (!userId) notFound();
+  const [me] = await db().select().from(users).where(eq(users.id, userId));
+  const admins = (process.env.ADMIN_EMAILS ?? "").toLowerCase().split(",").map((s) => s.trim()).filter(Boolean);
+  if (!me?.email || !admins.includes(me.email.toLowerCase())) notFound();
+  const { rodar } = await searchParams;
+
+  let out = "";
+  if (rodar && me.linkedinUrl) {
+    try {
+      const p = (await fetchProfile(`https://${me.linkedinUrl}`)) as unknown as Record<string, unknown>;
+      const exp = (p.experience as Record<string, unknown>[] | undefined) ?? [];
+      out = JSON.stringify(
+        {
+          topLevelKeys: Object.keys(p),
+          experiences: exp.map((e) => ({ ...e, description: typeof e.description === "string" ? e.description.slice(0, 40) + "…" : e.description })),
+        },
+        null,
+        2,
+      );
+    } catch (e) {
+      out = "Erro: " + (e instanceof Error ? e.message : String(e));
+    }
+  }
+
+  return (
+    <main className="mx-auto max-w-4xl px-6 py-10 tracking-tight">
+      <h1 className="text-3xl font-medium">Diagnóstico do HDW</h1>
+      <p className="mt-2 text-[var(--tw-body)]">Consulta o seu perfil ({me.linkedinUrl ?? "sem link"}) e mostra os campos de cada cargo como o HDW devolve. Custa 1 crédito.</p>
+      <a href="/admin/hdw?rodar=1" className="mt-4 inline-block h-11 rounded-[10px] bg-[var(--tw-or)] px-5 leading-[44px] text-white">Consultar agora</a>
+      {out && <pre className="mt-6 overflow-auto rounded-xl bg-white p-4 text-xs">{out}</pre>}
+    </main>
+  );
+}
+
+export default function Page(props: { searchParams: Promise<{ rodar?: string }> }) {
+  return (
+    <Suspense fallback={null}>
+      <Inner {...props} />
+    </Suspense>
+  );
+}
