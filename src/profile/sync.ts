@@ -37,6 +37,10 @@ export async function syncProfile(
     .update(users)
     .set({ linkedinUrl: normalizeLinkedInUrl(linkedinUrl) })
     .where(eq(users.id, userId));
+  // cargos que a pessoa editou à mão sobrevivem à sincronização (chave: empresa + início)
+  const keep = await db.select().from(experiences).where(and(eq(experiences.userId, userId), eq(experiences.edited, true)));
+  const keyOf = (company: string, start: string | null) => `${company.trim().toLowerCase()}|${start ?? ""}`;
+  const edited = new Map(keep.map((e) => [keyOf(e.companyName, e.startDate), e.title]));
   await db.delete(experiences).where(eq(experiences.userId, userId));
   if (p.experience.length) {
     await db.insert(experiences).values(
@@ -44,7 +48,8 @@ export async function syncProfile(
         userId,
         companyUrn: e.company.urn || null,
         companyName: e.company.name,
-        title: e.position,
+        title: edited.get(keyOf(e.company.name, e.startDate)) ?? e.position,
+        edited: edited.has(keyOf(e.company.name, e.startDate)),
         startDate: e.startDate,
         endDate: e.endDate,
         location: e.location ?? null,
@@ -57,9 +62,10 @@ export async function syncProfile(
     const [cur] = await db.select({ photo: users.photoUrl }).from(users).where(eq(users.id, userId));
     if (!cur?.photo?.startsWith("data:")) await db.update(users).set({ photoUrl: p.photoUrl }).where(eq(users.id, userId));
   }
+  const [prof] = await db.select({ he: candidateProfiles.headlineEdited }).from(candidateProfiles).where(eq(candidateProfiles.userId, userId));
   await db
     .update(candidateProfiles)
-    .set({ headline: p.headline ?? null, syncedAt: new Date() })
+    .set(prof?.he ? { syncedAt: new Date() } : { headline: p.headline ?? null, syncedAt: new Date() })
     .where(eq(candidateProfiles.userId, userId));
 
   // limpa bloqueios automáticos antigos e refaz com a empresa atual

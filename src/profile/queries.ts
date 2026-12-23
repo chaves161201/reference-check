@@ -11,7 +11,7 @@ export interface ProfileData {
   linkedinUrl: string | null;
   headline: string | null;
   syncedAt: Date | null;
-  experiences: { company: string; urn: string | null; title: string; start: string | null; end: string | null; location: string | null; description: string | null }[];
+  experiences: { id: string; edited: boolean; company: string; urn: string | null; title: string; start: string | null; end: string | null; location: string | null; description: string | null }[];
   received: { id: string; from: string; relation: string; body: string; status: string; score: number | null }[];
   strength: number | null;
   applications: {
@@ -69,7 +69,7 @@ export async function getProfileData(database: unknown, userId: string): Promise
     linkedinUrl: u.linkedinUrl,
     headline: p?.headline ?? null,
     syncedAt: p?.syncedAt ?? null,
-    experiences: exps.map((e) => ({ company: e.companyName, urn: e.companyUrn, title: e.title, start: e.startDate, end: e.endDate, location: e.location, description: e.description })),
+    experiences: exps.map((e) => ({ id: e.id, edited: e.edited, company: e.companyName, urn: e.companyUrn, title: e.title, start: e.startDate, end: e.endDate, location: e.location, description: e.description })),
     received: recv,
     strength: strength(accepted),
     applications: appsOut,

@@ -1,4 +1,6 @@
 export interface Exp {
+  id?: string;
+  edited?: boolean;
   company: string;
   urn: string | null;
   title: string;

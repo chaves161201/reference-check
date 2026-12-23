@@ -78,4 +78,17 @@ describe("sincronizar perfil", () => {
     const [b] = await db.select().from(schema.users).where(eq(schema.users.id, u.id));
     expect(b.photoUrl).toBe("data:image/png;base64,AAA");
   });
+
+  it("cargo e título editados à mão sobrevivem à sincronização", async () => {
+    const u = await upsertLinkedInUser(db as never, { sub: "edit-1", name: "E" });
+    await syncProfile(db, u.id, "linkedin.com/in/edit-1", async () => fake(null));
+    await db.update(schema.experiences).set({ title: "Supervisor", edited: true }).where(eq(schema.experiences.userId, u.id));
+    await db.update(schema.candidateProfiles).set({ headline: "Meu título", headlineEdited: true }).where(eq(schema.candidateProfiles.userId, u.id));
+    await syncProfile(db, u.id, "linkedin.com/in/edit-1", async () => fake(null));
+    const [x] = await db.select().from(schema.experiences).where(eq(schema.experiences.userId, u.id));
+    const [p] = await db.select().from(schema.candidateProfiles).where(eq(schema.candidateProfiles.userId, u.id));
+    expect(x.title).toBe("Supervisor");
+    expect(x.edited).toBe(true);
+    expect(p.headline).toBe("Meu título");
+  });
 });

@@ -2,10 +2,10 @@ import { hdwEnabled, manualProfile, readCompany } from "@/profile/manual";
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
-import { eq } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 import { auth } from "@/auth";
 import { db } from "@/db";
-import { candidateProfiles, users } from "@/db/schema";
+import { candidateProfiles, experiences, users } from "@/db/schema";
 import { PerfilView } from "@/components/perfil/perfil-view";
 import { chooseSlot } from "@/jobs/interview";
 import { hdwProfileToCandidateProfile } from "@/lib/discovery";
@@ -25,6 +25,26 @@ async function Inner({ searchParams }: { searchParams: Promise<{ aba?: string }>
   const data = await getProfileData(db(), userId);
   if (!data) redirect("/entrar");
   const { aba } = await searchParams;
+
+  async function editRole(form: FormData) {
+    "use server";
+    const title = String(form.get("title") ?? "").trim().slice(0, 120);
+    if (!title) return;
+    await db()
+      .update(experiences)
+      .set({ title, edited: true })
+      .where(and(eq(experiences.id, String(form.get("id"))), eq(experiences.userId, userId!)));
+    revalidatePath("/perfil");
+  }
+  async function editHeadline(form: FormData) {
+    "use server";
+    const text = String(form.get("headline") ?? "").trim().slice(0, 160);
+    await db()
+      .update(candidateProfiles)
+      .set(text ? { headline: text, headlineEdited: true } : { headline: null, headlineEdited: false })
+      .where(eq(candidateProfiles.userId, userId!));
+    revalidatePath("/perfil");
+  }
 
   async function photo(form: FormData) {
     "use server";
@@ -93,7 +113,7 @@ async function Inner({ searchParams }: { searchParams: Promise<{ aba?: string }>
   }
   const prefs = await getPreferences(db(), userId);
 
-  return <PerfilView data={data} tab={aba ?? "resumo"} respondAction={respond} chooseAction={choose} prefs={prefs} prefsAction={savePrefs} blockAction={block} photoAction={photo} syncAction={hdwEnabled() ? sync : undefined} manualAction={hdwEnabled() ? undefined : declare} />;
+  return <PerfilView data={data} tab={aba ?? "resumo"} respondAction={respond} chooseAction={choose} prefs={prefs} prefsAction={savePrefs} blockAction={block} photoAction={photo} roleAction={editRole} headlineAction={editHeadline} syncAction={hdwEnabled() ? sync : undefined} manualAction={hdwEnabled() ? undefined : declare} />;
 }
 
 export default function Perfil(props: { searchParams: Promise<{ aba?: string }> }) {

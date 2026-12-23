@@ -65,6 +65,7 @@ export const candidateProfiles = pgTable("candidate_profiles", {
     .primaryKey()
     .references(() => users.id, { onDelete: "cascade" }),
   headline: text("headline"),
+  headlineEdited: boolean("headline_edited").notNull().default(false),
   status: candidateStatus("status").notNull().default("closed"),
   statusText: text("status_text"),
   interestRoles: text("interest_roles").array().notNull().default([]),
@@ -90,6 +91,7 @@ export const experiences = pgTable(
     endDate: text("end_date"),
     location: text("location"),
     description: text("description"),
+    edited: boolean("edited").notNull().default(false),
   },
   (t) => [index("experiences_user_idx").on(t.userId)],
 );

@@ -35,6 +35,8 @@ export function PerfilView({
   syncAction,
   manualAction,
   photoAction,
+  roleAction,
+  headlineAction,
 }: {
   data: ProfileData;
   tab: string;
@@ -47,6 +49,8 @@ export function PerfilView({
   syncAction?: (formData: FormData) => Promise<void>;
   manualAction?: (formData: FormData) => Promise<void>;
   photoAction?: (formData: FormData) => Promise<void>;
+  roleAction?: (formData: FormData) => Promise<void>;
+  headlineAction?: (formData: FormData) => Promise<void>;
 }) {
   const t = TABS.some(([k]) => k === tab) ? tab : "resumo";
   const initials = data.name.split(" ").map((s) => s[0]).slice(0, 2).join("").toUpperCase();
@@ -63,7 +67,16 @@ export function PerfilView({
           {photoAction ? <PhotoMenu url={data.photoUrl} initials={initials} size={72} action={photoAction} /> : <Avatar url={data.photoUrl} initials={initials} size={72} />}
           <div className="min-w-0 flex-1">
             <h1 className="text-2xl font-medium">{data.name}</h1>
-            <p className="text-[var(--tw-body)]">{data.headline ?? "Sincronize com o LinkedIn pra importar seu cargo"}</p>
+            <p className="truncate text-[var(--tw-body)]" title={data.headline ?? ""}>{data.headline ?? "Sincronize com o LinkedIn pra importar seu cargo"}</p>
+            {headlineAction && (
+              <details className="mt-1 text-sm">
+                <summary className="cursor-pointer text-[var(--tw-or)]">Editar título</summary>
+                <form action={headlineAction} className="mt-2 flex gap-2">
+                  <input name="headline" defaultValue={data.headline ?? ""} maxLength={160} placeholder="Ex.: Especialista de novos negócios" className="h-10 min-w-0 flex-1 rounded-[10px] border border-[var(--tw-rule)] px-3" />
+                  <button className="h-10 rounded-[10px] bg-[var(--tw-or)] px-4 text-white">Salvar</button>
+                </form>
+              </details>
+            )}
             {(() => {
               const cur = data.experiences.find((e) => e.end === null);
               return (
@@ -118,7 +131,17 @@ export function PerfilView({
                     <ol className="mt-3 space-y-4 border-l border-[var(--tw-rule)] pl-4">
                       {g.roles.map((r, j) => (
                         <li key={j}>
-                          <div className="font-medium">{r.title && r.title !== "Declarado manualmente" ? r.title : "Cargo não informado"}</div>
+                          <div className="font-medium">{r.title && r.title !== "Declarado manualmente" ? r.title : "Cargo não informado"}{r.edited && <span className="ml-2 text-xs font-normal text-[var(--tw-mute)]">editado</span>}</div>
+                          {roleAction && r.id && (
+                            <details className="text-sm">
+                              <summary className="cursor-pointer text-[var(--tw-or)]">Editar cargo</summary>
+                              <form action={roleAction} className="mt-2 flex gap-2">
+                                <input type="hidden" name="id" value={r.id} />
+                                <input name="title" defaultValue={r.title} maxLength={120} className="h-10 min-w-0 flex-1 rounded-[10px] border border-[var(--tw-rule)] px-3" />
+                                <button className="h-10 rounded-[10px] bg-[var(--tw-or)] px-4 text-white">Salvar</button>
+                              </form>
+                            </details>
+                          )}
                           {(r.period || r.duration) && <div className="text-sm text-[var(--tw-body)]">{[r.period, r.duration].filter(Boolean).join(" · ")}</div>}
                           {r.location && <div className="text-sm text-[var(--tw-mute)]">{r.location}</div>}
                           {r.description && <p className="mt-2 whitespace-pre-line text-sm text-[var(--tw-body)]">{r.description}</p>}
