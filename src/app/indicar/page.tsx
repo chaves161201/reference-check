@@ -64,24 +64,31 @@ async function Inner({ searchParams }: { searchParams: Promise<{ erro?: string; 
   }
 
   return (
-    <main className="mx-auto max-w-xl px-6 py-12 text-[var(--tw-ink)] tracking-tight">
+    <main className="mx-auto max-w-xl px-6 py-10 text-[var(--tw-ink)] tracking-tight">
       <BackLink href="/vagas">Voltar</BackLink>
-      <p className="font-mono text-xs uppercase tracking-[.04em] text-[var(--tw-mute)]">Indicação no perfil da pessoa</p>
-      <h1 className="mt-2 text-4xl font-medium">Indicar alguém</h1>
-      <p className="mt-2 text-[var(--tw-body)]">Vale pra qualquer vaga. A pessoa recebe um convite e só depois a indicação aparece no perfil dela.</p>
+      {!ok && (
+        <>
+          <p className="font-mono text-xs uppercase tracking-[.04em] text-[var(--tw-mute)]">Indicação no perfil da pessoa</p>
+          <h1 className="mt-2 text-4xl font-medium">Indicar alguém</h1>
+          <p className="mt-2 text-[var(--tw-body)]">Vale pra qualquer vaga. A pessoa recebe um convite e só depois a indicação aparece no perfil dela.</p>
+        </>
+      )}
       {ok && (
-        <div role="status" className="mt-6 rounded-xl bg-[#ecfdf3] p-4 text-[#067647]">
-          <p>Indicação enviada. {ok} decide se aceita.</p>
-          <p className="mt-2 text-[#15191e]">Pra {ok} ver hoje, avise por onde vocês já conversam:</p>
-          <a
-            className="mt-3 inline-block h-11 rounded-[10px] bg-[#16a34a] px-5 leading-[44px] text-white"
-            href={`https://wa.me/?text=${encodeURIComponent(referralWhatsappText(meName, ok))}`}
-            target="_blank"
-            rel="noreferrer"
-          >
-            Avisar no WhatsApp
-          </a>
-          <a href="/indicar" className="mt-4 block text-sm text-[#15191e] underline">Indicar outra pessoa</a>
+        <div role="status" className="mt-6 rounded-xl border border-[var(--tw-rule)] bg-white p-6">
+          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#ecfdf3] text-lg text-[#067647]" aria-hidden>✓</span>
+          <h1 className="mt-4 text-2xl font-medium">Indicação enviada</h1>
+          <p className="mt-1 text-[var(--tw-body)]">{ok} decide se aceita. Pra ela ver hoje, avise por onde vocês já conversam.</p>
+          <div className="mt-5 flex flex-wrap gap-3">
+            <a
+              className="inline-block h-11 rounded-[10px] bg-[#16a34a] px-5 leading-[44px] text-white"
+              href={`https://wa.me/?text=${encodeURIComponent(referralWhatsappText(meName, ok))}`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Avisar no WhatsApp
+            </a>
+            <a href="/indicar" className="inline-block h-11 rounded-[10px] border border-[var(--tw-rule)] bg-white px-5 leading-[42px]">Indicar outra pessoa</a>
+          </div>
         </div>
       )}
       {erro && (
