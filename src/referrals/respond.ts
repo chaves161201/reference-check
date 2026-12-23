@@ -13,19 +13,16 @@ export async function respondToReferral(
   referralId: string,
   accept: boolean,
   grade: TextGrader = gradeWithClaude,
-): Promise<"ok" | "not_found" | "expired" | "already_answered"> {
+): Promise<"ok" | "not_found" | "already_answered"> {
   const db = database as Db;
   const [r] = await db
     .select()
     .from(referrals)
     .where(and(eq(referrals.id, referralId), eq(referrals.refereeId, refereeId)));
   if (!r) return "not_found";
+  // sem prazo: a indicação fica esperando até a pessoa responder (inclui as que já tinham expirado)
   if (r.status !== "pending_acceptance" && r.status !== "expired")
     return "already_answered";
-  if (r.status === "expired" || (r.expiresAt && r.expiresAt < new Date())) {
-    await db.update(referrals).set({ status: "expired" }).where(eq(referrals.id, r.id));
-    return "expired";
-  }
   await db
     .update(referrals)
     .set({ status: accept ? "accepted" : "declined" })

@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { BackLink } from "@/components/back-link";
 import { isEmail, requestEmail, sendEmail } from "@/email/send";
 import { users } from "@/db/schema";
 import { eq } from "drizzle-orm";
@@ -52,8 +53,9 @@ async function Inner({ searchParams }: { searchParams: Promise<{ erro?: string; 
 
   return (
     <main className="mx-auto max-w-xl px-6 py-12 tracking-tight">
+      <BackLink href="/vagas">Voltar ao feed</BackLink>
       <h1 className="text-4xl font-medium">Peça uma indicação</h1>
-      <p className="mt-2 text-[var(--tw-body)]">Escolha quem pode falar do seu trabalho. A pessoa decide se indica você, e ela tem 7 dias pra responder.</p>
+      <p className="mt-2 text-[var(--tw-body)]">Escolha quem pode falar do seu trabalho. A pessoa decide se indica você, quando e se quiser.</p>
       {ok && (
         <div role="status" className="mt-6 rounded-xl bg-[#ecfdf3] p-4 text-[#067647]">
           <p>Pedido registrado pra {ok}. Ele aparece no perfil da pessoa quando ela entrar.</p>

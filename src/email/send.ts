@@ -32,7 +32,7 @@ export function referralInviteEmail(referrerName: string, refereeName: string, u
     subject: `${referrerName} te indicou no Trust Work`,
     html: `<div style="font-family:Inter,Arial,sans-serif;max-width:520px;margin:auto;color:#15191e">
 <h2 style="font-weight:500">${esc(referrerName)} te indicou</h2>
-<p>Oi, ${esc(refereeName)}. ${esc(referrerName)} escreveu uma indicação pro seu perfil no Trust Work. Você tem 7 dias pra aceitar. Só depois de aceitar ela aparece no seu perfil.</p>
+<p>Oi, ${esc(refereeName)}. ${esc(referrerName)} escreveu uma indicação pro seu perfil no Trust Work. Só depois de você aceitar ela aparece no seu perfil.</p>
 <p><a href="${esc(url)}" style="background:#ff3d00;color:#fff;padding:12px 20px;border-radius:10px;text-decoration:none">Ver indicação</a></p>
 <p style="color:#8b8d98;font-size:13px">Você recebeu esse e-mail porque alguém indicou você. Se não quiser, é só ignorar.</p></div>`,
   };
@@ -43,7 +43,7 @@ export function requestEmail(requesterName: string, targetName: string, url: str
     subject: `${requesterName} pediu uma indicação sua no Trust Work`,
     html: `<div style="font-family:Inter,Arial,sans-serif;max-width:520px;margin:auto;color:#15191e">
 <h2 style="font-weight:500">${esc(requesterName)} quer uma indicação sua</h2>
-<p>Oi, ${esc(targetName)}. ${esc(requesterName)} pediu pra você indicar o trabalho dele(a) no Trust Work. Você decide se indica, e tem 7 dias.</p>
+<p>Oi, ${esc(targetName)}. ${esc(requesterName)} pediu pra você indicar o trabalho dele(a) no Trust Work. Você decide se indica e quando.</p>
 <p><a href="${esc(url)}" style="background:#ff3d00;color:#fff;padding:12px 20px;border-radius:10px;text-decoration:none">Ver pedido</a></p></div>`,
   };
 }

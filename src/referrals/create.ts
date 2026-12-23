@@ -5,7 +5,6 @@ import { experiences, notifications, referrals, users } from "@/db/schema";
 type Db = NodePgDatabase<Record<string, unknown>>;
 
 export const MIN_TEXT = 140;
-export const EXPIRES_DAYS = 7;
 
 export type CreateReferralInput = {
   relation: string;
@@ -85,7 +84,6 @@ export async function createReferral(
   const block = await coworkerBlock(db, referrerId, refereeId);
   if (block) return { ok: false, reason: block };
 
-  const expiresAt = new Date(Date.now() + EXPIRES_DAYS * 86_400_000);
   const [r] = await db
     .insert(referrals)
     .values({
@@ -94,7 +92,6 @@ export async function createReferral(
       relation: input.relation,
       togetherMonths: input.togetherMonths ?? null,
       body: input.body.trim(),
-      expiresAt,
     })
     .returning({ id: referrals.id });
   await db.insert(notifications).values({

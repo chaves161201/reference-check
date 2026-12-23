@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { BackLink } from "@/components/back-link";
 import { chooseFetcher, hdwEnabled, readCompany } from "@/profile/manual";
 import { hdwErrorMessage } from "@/lib/hdw-error";
 import { redirect } from "next/navigation";
@@ -52,16 +53,17 @@ async function Inner({ searchParams }: { searchParams: Promise<{ erro?: string; 
 
   return (
     <main className="mx-auto max-w-xl px-6 py-12 text-[var(--tw-ink)] tracking-tight">
+      <BackLink href="/vagas">Voltar ao feed</BackLink>
       <p className="font-mono text-xs uppercase tracking-[.04em] text-[var(--tw-mute)]">Indicação no perfil da pessoa</p>
       <h1 className="mt-2 text-4xl font-medium">Indicar alguém</h1>
       <p className="mt-2 text-[var(--tw-body)]">Vale pra qualquer vaga. A pessoa recebe um convite e só depois a indicação aparece no perfil dela.</p>
       {ok && (
         <div role="status" className="mt-6 rounded-xl bg-[#ecfdf3] p-4 text-[#067647]">
-          <p>Indicação enviada. {ok} tem 7 dias pra aceitar.</p>
+          <p>Indicação enviada. {ok} decide se aceita.</p>
           <p className="mt-2 text-[#15191e]">Pra {ok} ver hoje, avise por onde vocês já conversam:</p>
           <a
             className="mt-3 inline-block h-11 rounded-[10px] bg-[#16a34a] px-5 leading-[44px] text-white"
-            href={`https://wa.me/?text=${encodeURIComponent(`Oi! Escrevi uma indicação sua no Trust Work. Ela só aparece no seu perfil se você aceitar (7 dias): ${process.env.APP_URL ?? "https://trustworkoficial.vercel.app"}/entrar?next=/perfil`)}`}
+            href={`https://wa.me/?text=${encodeURIComponent(`Oi! Escrevi uma indicação sua no Trust Work. Ela só aparece no seu perfil se você aceitar: ${process.env.APP_URL ?? "https://trustworkoficial.vercel.app"}/entrar?next=/perfil`)}`}
             target="_blank"
             rel="noreferrer"
           >

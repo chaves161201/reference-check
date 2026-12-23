@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { BackLink } from "@/components/back-link";
 import { notFound } from "next/navigation";
 import { eq } from "drizzle-orm";
 import { auth } from "@/auth";
@@ -58,6 +59,7 @@ async function Inner({ searchParams }: { searchParams: Promise<{ rodar?: string 
 
   return (
     <main className="mx-auto max-w-4xl px-6 py-10 tracking-tight">
+      <BackLink href="/">Início</BackLink>
       <h1 className="text-3xl font-medium">Diagnóstico do HDW</h1>
       <p className="mt-2 text-[var(--tw-body)]">Consulta o seu perfil ({me.linkedinUrl ?? "sem link"}) e mostra os campos de cada cargo como o HDW devolve. Custa 1 crédito.</p>
       <a href="/admin/hdw?rodar=1" className="mt-4 inline-block h-11 rounded-[10px] bg-[var(--tw-or)] px-5 leading-[44px] text-white">Consultar agora</a>

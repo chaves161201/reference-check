@@ -106,10 +106,10 @@ describe("aceite da indicação", () => {
     expect(await respondToReferral(db, b.id, r.id, false)).toBe("already_answered");
   });
 
-  it("indicação vencida expira", async () => {
+  it("indicação antiga, mesmo marcada como expirada, ainda pode ser aceita (sem prazo)", async () => {
     const { b, r } = await pair();
-    await db.update(schema.referrals).set({ expiresAt: new Date(Date.now() - 1000) }).where(eq(schema.referrals.id, r.id));
-    expect(await respondToReferral(db, b.id, r.id, true)).toBe("expired");
+    await db.update(schema.referrals).set({ status: "expired", expiresAt: new Date(Date.now() - 1000) }).where(eq(schema.referrals.id, r.id));
+    expect(await respondToReferral(db, b.id, r.id, true, async () => 70)).toBe("ok");
   });
 
   it("só o indicado responde", async () => {

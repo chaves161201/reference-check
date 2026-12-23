@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { BackLink } from "@/components/back-link";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
@@ -103,6 +104,7 @@ async function Inner({ searchParams }: { searchParams: Promise<{ erro?: string }
   const f = "rounded-[10px] border border-[var(--tw-rule)] bg-white px-3 py-2";
   return (
     <main className="mx-auto max-w-5xl px-6 py-10 tracking-tight">
+      <BackLink href="/">Início</BackLink>
       <h1 className="text-3xl font-medium">{company.name}</h1>
       {company.status === "pending" && (
         <p className="mt-3 rounded-xl bg-[#fffaeb] p-4 text-[#b54708]">Cadastro em análise, em até 1 dia útil. Você já pode montar vagas, mas só publica depois da aprovação.</p>

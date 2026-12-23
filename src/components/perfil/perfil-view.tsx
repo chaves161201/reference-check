@@ -53,7 +53,8 @@ export function PerfilView({
   return (
     <div className="min-h-screen bg-[var(--tw-wash)] text-[var(--tw-ink)] tracking-tight">
       <header className="flex h-16 items-center gap-4 bg-white px-6 shadow-[0_1px_0_rgba(66,87,138,.15)]">
-        <Link href="/" aria-label="Trust Work" className="grid h-9 w-9 place-items-center rounded-[9px] bg-[var(--tw-or)] text-xl font-semibold text-white">T</Link>
+        <Link href="/vagas" aria-label="Trust Work, voltar ao feed" className="grid h-9 w-9 place-items-center rounded-[9px] bg-[var(--tw-or)] text-xl font-semibold text-white">T</Link>
+        <Link href="/vagas" className="text-sm text-[var(--tw-body)]">← Feed</Link>
         <div className="flex-1" />
         {bell && <Bell />}
         <Avatar url={data.photoUrl} initials={initials} size={36} />
@@ -184,7 +185,7 @@ export function PerfilView({
                 </div>
                 <div className={`${mono} mt-1`}>{r.relation}</div>
                 <p className="mt-3 font-[family-name:var(--font-serif,Georgia)] text-lg leading-snug">&ldquo;{r.body}&rdquo;</p>
-                {r.status === "pending_acceptance" && respondAction && (
+                {(r.status === "pending_acceptance" || r.status === "expired") && respondAction && (
                   <form action={respondAction} className="mt-4 flex gap-3">
                     <input type="hidden" name="id" value={r.id} />
                     <button name="accept" value="1" className="h-11 rounded-[10px] bg-[var(--tw-or)] px-5 text-white hover:bg-[var(--tw-or2)]">Aceitar</button>
@@ -192,7 +193,7 @@ export function PerfilView({
                   </form>
                 )}
                 {r.status === "declined" && <p className="mt-3 text-sm text-[var(--tw-mute)]">Recusada</p>}
-                {r.status === "expired" && <p className="mt-3 text-sm text-[var(--tw-mute)]">Expirou</p>}
+                
               </article>
             ))}
           </section>
