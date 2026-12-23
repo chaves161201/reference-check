@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Bell } from "@/components/bell";
 import { LinksForm } from "./links-form";
 import { PhotoMenu } from "./photo-menu";
+import { RoleEditor } from "./role-editor";
 import { LINK_KINDS, MAX_LINKS, kindLabel } from "@/profile/links";
 import { groupExperiences } from "@/profile/group-experiences";
 import type { ProfileData } from "@/profile/queries";
@@ -138,22 +139,7 @@ export function PerfilView({
                         {g.duration && <div className="text-sm text-[var(--tw-mute)]">{g.duration}</div>}
                       </div>
                       {roleAction && g.roles.every((r) => r.id) && (
-                        <details className="relative shrink-0 text-right">
-                          <summary className="grid h-10 w-10 cursor-pointer list-none place-items-center rounded-full border border-[var(--tw-rule)] bg-white text-xl text-[var(--tw-or)] hover:bg-[var(--tw-wash)]" aria-label={`Editar cargos em ${g.company}`} title="Editar cargos e textos">✎</summary>
-                          <form action={roleAction} className="absolute right-0 z-10 mt-2 max-h-[70vh] w-[min(32rem,90vw)] space-y-4 overflow-y-auto rounded-xl border border-[var(--tw-rule)] bg-white p-4 text-left shadow-lg">
-                            <div className={mono}>Cargos em {g.company}</div>
-                            {g.roles.map((r) => (
-                              <div key={r.id} className="space-y-1">
-                                <div className="text-xs text-[var(--tw-mute)]">{r.period}</div>
-                                <input type="hidden" name="id" value={r.id} />
-                                <input name="title" aria-label="Cargo" defaultValue={r.title === "Declarado manualmente" ? "" : r.title} maxLength={120} className="h-10 w-full rounded-[10px] border border-[var(--tw-rule)] px-3 text-sm text-[var(--tw-ink)]" />
-                                <textarea name="description" aria-label="Texto da experiência" defaultValue={r.description ?? ""} rows={4} maxLength={2000} placeholder="Texto da experiência" className="w-full rounded-[10px] border border-[var(--tw-rule)] px-3 py-2 text-sm text-[var(--tw-ink)]" />
-                              </div>
-                            ))}
-                            <button className="h-10 w-full rounded-[10px] bg-[var(--tw-or)] text-white">Salvar</button>
-                            <p className="text-xs text-[var(--tw-mute)]">Mantemos o que você editar mesmo se sincronizar de novo.</p>
-                          </form>
-                        </details>
+                        <RoleEditor company={g.company} action={roleAction} roles={g.roles.map((r) => ({ id: r.id!, title: r.title, period: r.period, description: r.description ?? null }))} />
                       )}
                     </div>
                     <ol className="mt-3 space-y-4 border-l border-[var(--tw-rule)] pl-4">

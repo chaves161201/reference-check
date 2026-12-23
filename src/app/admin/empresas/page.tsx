@@ -29,7 +29,7 @@ async function Inner() {
 
   return (
     <main className="mx-auto max-w-3xl px-6 py-10 tracking-tight">
-      <BackLink href="/">Início</BackLink>
+      <BackLink href="/">Voltar</BackLink>
       <h1 className="text-3xl font-medium">Empresas pendentes</h1>
       {pending.length === 0 && <p className="mt-4 text-[var(--tw-body)]">Nada pra revisar.</p>}
       <ul className="mt-4 space-y-3">

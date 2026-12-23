@@ -55,7 +55,7 @@ async function Inner({ searchParams }: { searchParams: Promise<{ erro?: string; 
 
   return (
     <main className="mx-auto max-w-xl px-6 py-12 text-[var(--tw-ink)] tracking-tight">
-      <BackLink href="/vagas">Voltar ao feed</BackLink>
+      <BackLink href="/vagas">Voltar</BackLink>
       <p className="font-mono text-xs uppercase tracking-[.04em] text-[var(--tw-mute)]">Indicação no perfil da pessoa</p>
       <h1 className="mt-2 text-4xl font-medium">Indicar alguém</h1>
       <p className="mt-2 text-[var(--tw-body)]">Vale pra qualquer vaga. A pessoa recebe um convite e só depois a indicação aparece no perfil dela.</p>

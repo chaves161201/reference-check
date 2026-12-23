@@ -12,7 +12,7 @@ async function Inner({ searchParams }: { searchParams: Promise<{ next?: string }
   const next = safeNext((await searchParams).next);
   return (
     <main className="mx-auto flex min-h-screen max-w-sm flex-col justify-center gap-4 px-6">
-      <BackLink href="/">Voltar ao início</BackLink>
+      <BackLink href="/">Voltar</BackLink>
       <h1 className="text-3xl font-medium tracking-tight">Entrar</h1>
       <p className="text-sm text-stone-600">
         Usamos o LinkedIn só pra confirmar quem você é. Ao entrar, você aceita

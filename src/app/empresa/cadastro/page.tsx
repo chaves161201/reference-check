@@ -50,7 +50,7 @@ async function Inner({ searchParams }: { searchParams: Promise<{ erro?: string }
   const f = "w-full rounded-[10px] border border-[var(--tw-rule)] bg-white px-4 py-3";
   return (
     <main className="mx-auto max-w-xl px-6 py-12 tracking-tight">
-      <BackLink href="/">Voltar ao início</BackLink>
+      <BackLink href="/">Voltar</BackLink>
       <h1 className="text-4xl font-medium">Cadastrar minha empresa</h1>
       <p className="mt-2 text-[var(--tw-body)]">Só o básico e a segurança. Nosso time revisa em até 1 dia útil, e você já pode usar o painel enquanto isso.</p>
       {erro && <p role="alert" className="mt-6 rounded-xl bg-[#fef3f2] p-4 text-[#d92d20]">{erro}</p>}

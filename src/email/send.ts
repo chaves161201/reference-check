@@ -44,13 +44,13 @@ const APP = () => process.env.APP_URL ?? "https://trustworkoficial.vercel.app";
 /** Texto curto do WhatsApp pra quem foi procurado (pedido de indicação). */
 export function requestWhatsappText(requesterName: string, targetName: string) {
   const first = targetName.split(" ")[0];
-  return `Oi, ${first}! Aqui é ${requesterName}. Estou usando o Trust Work, onde ex-colegas indicam o trabalho uns dos outros e isso abre vagas de verdade. Pedi uma indicação sua. Leva 2 minutos: entra com o LinkedIn e escreve algumas linhas sobre como foi trabalhar comigo. Você decide se quer. ${APP()}/entrar?next=/indicar`;
+  return `Oi, ${first}! Comecei a usar o Trust Work pra construir minha reputação profissional. É um lugar onde ex-colegas fazem indicações e as empresas contratam a partir delas. Pedi uma indicação sua: você entra com o LinkedIn, escreve algumas linhas sobre como foi trabalhar comigo e pronto, leva uns 2 minutos. Você decide se quer. ${APP()}/entrar?next=/indicar`;
 }
 
 /** Texto curto do WhatsApp pra quem acabou de ser indicado. */
 export function referralWhatsappText(referrerName: string, refereeName: string) {
   const first = refereeName.split(" ")[0];
-  return `Oi, ${first}! Aqui é ${referrerName}. Escrevi uma indicação sua no Trust Work, onde ex-colegas indicam o trabalho uns dos outros pra abrir vagas. Ela só aparece no seu perfil se você aceitar, leva 1 minuto: ${APP()}/entrar?next=/perfil`;
+  return `Oi, ${first}! Escrevi uma indicação sua no Trust Work, onde ex-colegas fazem indicações e as empresas contratam a partir delas. Ela só aparece no seu perfil se você aceitar, leva 1 minuto: ${APP()}/entrar?next=/perfil`;
 }
 
 export function requestEmail(requesterName: string, targetName: string, url: string) {

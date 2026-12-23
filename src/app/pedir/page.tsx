@@ -60,7 +60,7 @@ async function Inner({ searchParams }: { searchParams: Promise<{ erro?: string; 
 
   return (
     <main className="mx-auto max-w-xl px-6 py-12 tracking-tight">
-      <BackLink href="/vagas">Voltar ao feed</BackLink>
+      <BackLink href="/vagas">Voltar</BackLink>
       <h1 className="text-4xl font-medium">Peça uma indicação</h1>
       <p className="mt-2 text-[var(--tw-body)]">Escolha quem pode falar do seu trabalho. A pessoa decide se indica você, quando e se quiser.</p>
       {ok && (
