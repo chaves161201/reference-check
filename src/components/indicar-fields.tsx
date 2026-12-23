@@ -20,6 +20,13 @@ const TIPS: [RegExp, string][] = [
 
 type Hit = { name: string; slug: string; logo: string | null; industry: string | null };
 const MIN = 140;
+
+/** Faixas do medidor: até 39 pode melhorar (vermelho), 40 a 69 bom (âmbar), 70 ou mais muito bom (verde). */
+export function qualityBand(score: number) {
+  if (score >= 70) return { label: "Muito bom", bar: "#16a34a", text: "#067647" };
+  if (score >= 40) return { label: "Bom", bar: "#f79009", text: "#b54708" };
+  return { label: "Pode melhorar", bar: "#d92d20", text: "#d92d20" };
+}
 const field = "w-full rounded-[10px] border border-[var(--tw-rule)] bg-white px-4 py-3";
 
 /** Perguntas da indicação: onde, quanto tempo, relação e o texto com medidor de qualidade. */
@@ -81,6 +88,7 @@ export function IndicarFields() {
   const done = TIPS.filter(([re]) => re.test(text)).length;
   const fresh = ai && ai.text === text.trim() ? ai : null;
   const quality = fresh ? fresh.score : Math.min(100, Math.round((Math.min(n, 400) / 400) * 55 + (done / TIPS.length) * 45));
+  const band = qualityBand(quality);
   const ready = company.trim() && months > 0 && rel && n >= MIN;
 
   return (
@@ -143,8 +151,8 @@ export function IndicarFields() {
         <textarea id="body" name="body" required rows={6} value={text} onChange={(e) => setText(e.target.value)} className={field}
           placeholder="Ex.: Trabalhamos 3 anos juntos. Ela redesenhou o checkout e a conversão subiu 12%. É a pessoa que o time procura quando algo trava." />
         <div className="mt-3">
-          <div className="flex items-center justify-between text-sm"><span className="text-[var(--tw-body)]">Qualidade do texto (30% do score){busy ? " · analisando…" : fresh ? " · análise por IA" : ""}</span><b className="font-medium">{quality}</b></div>
-          <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-[var(--tw-wash)]"><i className="block h-full bg-[var(--tw-or)]" style={{ width: `${quality}%` }} /></div>
+          <div className="flex items-center justify-between text-sm"><span className="text-[var(--tw-body)]">Qualidade do texto (30% do score){busy ? " · analisando…" : fresh ? " · análise por IA" : ""}</span><b className="font-medium" style={{ color: n > 0 ? band.text : undefined }}>{n > 0 ? `${band.label} · ${quality}` : quality}</b></div>
+          <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-[var(--tw-wash)]"><i className="block h-full" style={{ width: `${quality}%`, background: band.bar }} /></div>
         </div>
         <div className="mt-3 flex flex-wrap gap-2">
           {TIPS.map(([re, label], i) => {
