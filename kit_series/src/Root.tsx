@@ -194,6 +194,9 @@ import {BASE_DISNEY_V2} from "./cenasDisney";
 import {CapaAnonimaDisneyV2, CapaAnonimaDisneyV2Grade, CapaParte2DisneyV2} from "./CapasDisney";
 import {Parte2DisneyV2} from "./VideoDisneyP2";
 import {QUADROS_DISNEY_P2V2} from "./cenasDisneyP2";
+import {AnonimaSadiaV2, TOTAL_SADIA_V2, FPS_SADIA_V2} from "./VideoSadiaV2";
+import {BASE_SADIA_V2} from "./cenasSadiaV2";
+import {CapaAnonimaSadiaV2, CapaAnonimaSadiaV2Grade} from "./CapasSadiaV2";
 
 export const RemotionRoot: React.FC = () => {
 	const dim = {width: W, height: H};
@@ -654,6 +657,12 @@ export const RemotionRoot: React.FC = () => {
 			{QUADROS_DISNEY_P2V2.map((q) => (
 				<Still key={q.n} id={`DisneyP2V2Q${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
 			))}
+			<Composition id="AnonimaSadiaV2" component={AnonimaSadiaV2} durationInFrames={TOTAL_SADIA_V2} fps={FPS_SADIA_V2} {...dim} />
+			{BASE_SADIA_V2.map((q) => (
+				<Still key={q.n} id={`SadiaV2Q${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
+			))}
+			<Still id="CapaAnonimaSadiaV2" component={CapaAnonimaSadiaV2} {...dim} />
+			<Still id="CapaAnonimaSadiaV2Grade" component={CapaAnonimaSadiaV2Grade} width={W} height={1350} />
 		</>
 	);
 };
