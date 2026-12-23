@@ -52,6 +52,7 @@ export function IndicarFields() {
   }, [relOpen]);
 
   const [searching, setSearching] = useState(false);
+  const [chosen, setChosen] = useState<Hit | null>(null);
   useEffect(() => {
     const q = company.trim();
     if (q.length < 2 || company === picked.current) {
@@ -110,14 +111,22 @@ export function IndicarFields() {
     <>
       <div className="relative">
         <label className="mb-1 block text-sm" htmlFor="company">Onde trabalharam juntos?</label>
-        <input id="company" name="company" value={company} autoComplete="off" required placeholder="Digite o nome da empresa" className={field}
-          onChange={(e) => { setCompany(e.target.value); setOpen(true); }} onFocus={() => setOpen(true)} onBlur={() => setTimeout(() => setOpen(false), 150)} />
+        <input id="company" name="company" value={company} autoComplete="off" required placeholder="Digite o nome da empresa" className={`${field} ${chosen ? "pl-14" : ""}`}
+          onChange={(e) => { setCompany(e.target.value); setChosen(null); picked.current = ""; setOpen(true); }} onFocus={() => setOpen(true)} onBlur={() => setTimeout(() => setOpen(false), 150)} />
+        {chosen && (
+          chosen.logo ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={chosen.logo} alt="" referrerPolicy="no-referrer" width={32} height={32} className="pointer-events-none absolute bottom-[10px] left-3 h-8 w-8 rounded-md object-cover" />
+          ) : (
+            <span className="pointer-events-none absolute bottom-[10px] left-3 grid h-8 w-8 place-items-center rounded-md bg-[var(--tw-wash)] text-xs font-semibold text-[var(--tw-body)]">{chosen.name.slice(0, 2).toLowerCase()}</span>
+          )
+        )}
         {open && searching && hits.length === 0 && <p className="absolute left-0 right-0 z-20 mt-1 rounded-xl border border-[var(--tw-rule)] bg-white p-3 text-sm text-[var(--tw-mute)] shadow-lg">Buscando no LinkedIn…</p>}
         {open && hits.length > 0 && (
           <ul className="absolute left-0 right-0 z-20 mt-1 overflow-hidden rounded-xl border border-[var(--tw-rule)] bg-white p-1 shadow-lg">
             {hits.map((h) => (
               <li key={h.slug}>
-                <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => { picked.current = h.name; setCompany(h.name); setHits([]); setOpen(false); }}
+                <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => { picked.current = h.name; setCompany(h.name); setChosen(h); setHits([]); setOpen(false); }}
                   className="grid w-full grid-cols-[32px_1fr] items-center gap-3 rounded-lg px-3 py-2 text-left hover:bg-[var(--tw-wash)]">
                   {h.logo ? (
                     // eslint-disable-next-line @next/next/no-img-element
