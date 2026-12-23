@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 import { auth } from "@/auth";
 import { db } from "@/db";
 import { follows } from "@/db/schema";
+import { CompanyLogo } from "@/components/company-logo";
 import { BackLink } from "@/components/back-link";
 import { FeedHeader } from "@/components/feed-header";
 import { listFeed, searchCompanies } from "@/jobs/feed";
@@ -24,11 +25,8 @@ type SP = {
 };
 const arr = (v?: string | string[]) => (v === undefined ? [] : Array.isArray(v) ? v : [v]);
 const MODEL_LABEL: Record<string, string> = { remote: "Remoto", hybrid: "Híbrido", onsite: "Presencial" };
-const COLORS = ["#820ad1", "#ea1d2c", "#3c64f4", "#00a868", "#1a1a2e", "#f71963", "#0086ff", "#be0380", "#2b5cff", "#018762"];
-
 function Logo({ name }: { name: string }) {
-  const hash = [...name].reduce((a, c) => a + c.charCodeAt(0), 0);
-  return <div className="grid h-12 w-12 shrink-0 place-items-center rounded-[10px] text-sm font-semibold text-white" style={{ background: COLORS[hash % COLORS.length] }}>{name.slice(0, 2).toLowerCase()}</div>;
+  return <CompanyLogo name={name} size={48} />;
 }
 
 const money = (n: number) => `R$ ${(n / 1000).toLocaleString("pt-BR", { maximumFractionDigits: 1 })} mil`;

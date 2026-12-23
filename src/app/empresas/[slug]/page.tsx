@@ -7,6 +7,8 @@ import { auth } from "@/auth";
 import { db } from "@/db";
 import { companies, follows, jobs } from "@/db/schema";
 import { toggleFollow } from "@/jobs/feed-user";
+import { CompanyLogo } from "@/components/company-logo";
+import { FeedHeader } from "@/components/feed-header";
 
 async function Inner({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<{ func?: string }> }) {
   const { slug } = await params;
@@ -28,30 +30,50 @@ async function Inner({ params, searchParams }: { params: Promise<{ slug: string 
     revalidatePath(`/empresas/${slug}`);
   }
 
+  const MODEL: Record<string, string> = { remote: "Remoto", hybrid: "Híbrido", onsite: "Presencial" };
   return (
-    <main className="mx-auto max-w-3xl px-6 py-10 tracking-tight">
-      <Link href="/vagas" className="text-sm text-[var(--tw-body)]">Feed</Link>
-      <div className="mt-3 flex items-center justify-between gap-4">
-        <div>
-          <h1 className="text-4xl font-medium">{co.name}</h1>
-          {co.website && <p className="text-[var(--tw-body)]">{co.website}</p>}
-        </div>
-        <form action={seguir}><button className={`h-11 rounded-[10px] px-6 ${f ? "border border-[var(--tw-rule)] bg-white" : "bg-[var(--tw-or)] text-white"}`}>{f ? "Seguindo" : "Seguir"}</button></form>
-      </div>
-      {func === "1" && (
-        <p className="mt-6 rounded-xl bg-[#fff1ec] p-4 text-[#c4290a]">
-          Você chegou pelo link do time da {co.name}. Veja as vagas abertas e <Link className="underline" href="/indicar">indique ex-colegas</Link> que merecem ser vistos.
-        </p>
-      )}
-      {co.about && <p className="mt-6 whitespace-pre-line">{co.about}</p>}
-      <h2 className="mt-8 text-xl font-medium">Vagas abertas ({open.length})</h2>
-      <ul className="mt-3 space-y-3">
-        {open.map((j) => (
-          <li key={j.id}><Link href={`/vagas/${j.id}`} className="block rounded-xl bg-white p-5"><div className="text-lg font-medium">{j.title}</div><div className="text-sm text-[var(--tw-body)]">{j.city ?? j.country}</div></Link></li>
-        ))}
-        {open.length === 0 && <li className="rounded-xl bg-white p-5 text-[var(--tw-body)]">Nenhuma vaga aberta agora. Siga a empresa pra ser avisado.</li>}
-      </ul>
-    </main>
+    <>
+      <FeedHeader />
+      <main className="mx-auto w-full max-w-[860px] px-4 py-6 tracking-tight">
+        {func === "1" && (
+          <div className="mb-4 rounded-xl bg-[#fff1ec] px-5 py-3.5 text-sm text-[#b42a00]">
+            <b className="font-medium">Você chegou pela equipe da {co.name}.</b> Indique ex-colegas que merecem uma vaga aqui. A indicação vai pro perfil da pessoa e vale pra qualquer vaga, mas não vale pras vagas da empresa onde vocês trabalham hoje.
+          </div>
+        )}
+        <section className="mb-4 rounded-xl bg-white p-7">
+          <div className="flex flex-wrap items-center gap-5">
+            <CompanyLogo name={co.name} url={co.logoUrl} size={76} />
+            <div className="min-w-0 flex-1">
+              <h1 className="text-[34px] font-medium leading-[1.1]">{co.name}</h1>
+              {co.website && <div className="text-sm text-[var(--tw-body)]">{co.website.replace(/^https?:\/\//, "")}</div>}
+            </div>
+            <form action={seguir}>
+              <button className={`h-11 rounded-[10px] px-5 text-[15px] ${f ? "border border-[var(--tw-rule)] bg-white" : "bg-[var(--tw-or)] text-white hover:bg-[var(--tw-or2)]"}`}>{f ? "Seguindo" : "Seguir"}</button>
+            </form>
+          </div>
+          {co.about && <p className="mt-5 whitespace-pre-line text-[#30343a]">{co.about}</p>}
+        </section>
+        <section className="rounded-xl bg-white p-7">
+          <h2 className="mb-1 text-[22px] font-medium">{open.length} {open.length === 1 ? "vaga aberta" : "vagas abertas"}</h2>
+          {open.map((j) => (
+            <div key={j.id} className="flex items-center gap-4 border-t border-[var(--tw-rule)] py-4 first:border-t-0">
+              <div className="min-w-0 flex-1">
+                <Link href={`/vagas/${j.id}`} className="text-[17px] font-medium hover:underline">{j.title}</Link>
+                {j.exclusive && <span className="ml-2 rounded-full bg-[var(--tw-dk)] px-2.5 py-0.5 text-xs text-white">Vaga exclusiva</span>}
+                <div className="text-sm text-[var(--tw-body)]">{[j.city ?? j.country, MODEL[j.workModel] ?? j.workModel].join(" · ")}</div>
+                {j.role && <span className="mt-1.5 inline-block rounded-full bg-[var(--tw-wash)] px-2.5 py-0.5 text-xs">{j.role}</span>}
+              </div>
+              {func === "1" ? (
+                <Link href="/indicar" className="inline-flex h-11 items-center rounded-[10px] bg-[var(--tw-or)] px-5 text-[15px] text-white hover:bg-[var(--tw-or2)]">Indicar alguém</Link>
+              ) : (
+                <Link href={`/vagas/${j.id}`} className="inline-flex h-11 items-center rounded-[10px] bg-[var(--tw-or)] px-5 text-[15px] text-white hover:bg-[var(--tw-or2)]">Ver vaga</Link>
+              )}
+            </div>
+          ))}
+          {open.length === 0 && <p className="mt-3 text-[var(--tw-body)]">Nenhuma vaga aberta agora. Siga a empresa pra ser avisado.</p>}
+        </section>
+      </main>
+    </>
   );
 }
 

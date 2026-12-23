@@ -1,10 +1,14 @@
 import { Suspense } from "react";
 import { notFound, redirect } from "next/navigation";
 import Link from "next/link";
-import { and, eq } from "drizzle-orm";
+import { revalidatePath } from "next/cache";
+import { and, eq, ne, sql } from "drizzle-orm";
 import { auth } from "@/auth";
 import { db } from "@/db";
-import { companies, jobExtras, jobs, referrals } from "@/db/schema";
+import { companies, follows, jobExtras, jobs, referrals, savedJobs } from "@/db/schema";
+import { CompanyLogo } from "@/components/company-logo";
+import { FeedHeader } from "@/components/feed-header";
+import { toggleFollow, toggleSaved } from "@/jobs/feed-user";
 import { applyToJob } from "@/jobs/jobs";
 import { ineligibleForCompany } from "@/referrals/eligibility";
 
@@ -48,55 +52,173 @@ async function Inner({ params, searchParams }: { params: Promise<{ id: string }>
   }
 
   const { job, company } = row;
+  const MODEL: Record<string, string> = { remote: "Remoto", hybrid: "Híbrido", onsite: "Presencial" };
+  const money = (n: number) => n.toLocaleString("pt-BR");
+  const salary = job.salaryMin ? `R$ ${money(job.salaryMin)}${job.salaryMax ? ` a ${money(job.salaryMax)}` : "+"}` : null;
+  const days = Math.max(0, Math.floor((Date.now() - new Date(job.createdAt).getTime()) / 86400000));
+  const [{ n: openCount }] = await db().select({ n: sql<number>`count(*)::int` }).from(jobs).where(and(eq(jobs.companyId, company.id), eq(jobs.status, "open")));
+  const similar = await db()
+    .select({ job: jobs, company: companies })
+    .from(jobs)
+    .innerJoin(companies, eq(companies.id, jobs.companyId))
+    .where(and(eq(jobs.status, "open"), eq(companies.status, "approved"), ne(jobs.id, id), job.role ? eq(jobs.role, job.role) : sql`true`))
+    .limit(4);
+  const [saved] = userId ? await db().select().from(savedJobs).where(and(eq(savedJobs.userId, userId), eq(savedJobs.jobId, id))) : [];
+  const [follow] = userId ? await db().select().from(follows).where(and(eq(follows.userId, userId), eq(follows.kind, "company"), eq(follows.ref, company.id))) : [];
+
+  async function salvar() {
+    "use server";
+    if (!userId) redirect(`/entrar?next=/vagas/${id}`);
+    await toggleSaved(db(), userId, id);
+    revalidatePath(`/vagas/${id}`);
+  }
+  async function seguir() {
+    "use server";
+    if (!userId) redirect(`/entrar?next=/vagas/${id}`);
+    await toggleFollow(db(), userId, "company", company.id);
+    revalidatePath(`/vagas/${id}`);
+  }
+
+  const card = "rounded-xl bg-white p-8";
+  const gate = !userId ? "Entre com o LinkedIn pra se candidatar." : mine.length === 0 ? (blockedRefs.size > 0 ? "Suas indicações são de pessoas que trabalham hoje nessa empresa e não valem pra vagas dela." : "Você ainda não tem indicações aceitas. Peça pra quem já trabalhou com você.") : `Você tem ${mine.length} ${mine.length === 1 ? "indicação aceita" : "indicações aceitas"}.`;
+
   return (
-    <main className="mx-auto max-w-2xl px-6 py-10 tracking-tight">
-      <Link href="/vagas" className="text-sm text-[var(--tw-body)]">Vagas</Link>
-      <h1 className="mt-3 text-4xl font-medium">{job.title}</h1>
-      <p className="text-[var(--tw-body)]">
-        <Link className="underline" href={`/empresas/${company.slug}`}>{company.name}</Link> · {job.city ?? job.country}
-        {job.salaryMin ? ` · R$ ${job.salaryMin.toLocaleString("pt-BR")}${job.salaryMax ? ` a ${job.salaryMax.toLocaleString("pt-BR")}` : "+"}` : ""}
-      </p>
-      <p className="mt-6 whitespace-pre-line">{job.description}</p>
-      {ok && <p role="status" className="mt-6 rounded-xl bg-[#ecfdf3] p-4 text-[#067647]">Candidatura enviada.</p>}
-      {erro && <p role="alert" className="mt-6 rounded-xl bg-[#fef3f2] p-4 text-[#d92d20]">{erro}</p>}
-      <section className="mt-8 rounded-xl bg-[var(--tw-wash)] p-6">
-        <h2 className="text-xl font-medium">Candidatar-se</h2>
-        {userId && mine.length === 0 ? (
-          <p className="mt-2 text-[var(--tw-body)]">
-            {blockedRefs.size > 0
-              ? `Suas indicações são de pessoas que trabalham hoje na ${company.name}, e elas não valem pra vagas da própria empresa. `
-              : "Você ainda não tem indicações aceitas. "}
-            <Link className="underline" href="/pedir">Peça uma indicação</Link> pra quem já trabalhou com você em outro lugar.
-          </p>
-        ) : (
-          <form action={candidatar} className="mt-4 space-y-4">
-            {mine.length > 0 && (
-              <fieldset>
-                <legend className="mb-2 text-sm">Escolha de 1 a 3 indicações em destaque</legend>
-                {blockedRefs.size > 0 && <p className="mb-2 text-xs text-[var(--tw-mute)]">{blockedRefs.size} indicação(ões) de quem trabalha hoje na {company.name} não aparece(m) aqui.</p>}
-                {mine.map((r) => (
-                  <label key={r.id} className="mb-2 flex gap-3 rounded-xl bg-white p-4">
-                    <input type="checkbox" name="ref" value={r.id} />
-                    <span className="text-sm">{r.body.slice(0, 140)}…</span>
+    <>
+      <FeedHeader />
+      <div className="mx-auto w-full max-w-[1296px] px-6 pt-5 text-sm text-[var(--tw-body)] tracking-tight">
+        <Link href="/vagas" className="hover:underline">Feed</Link> / <Link href={`/empresas/${company.slug}`} className="hover:underline">{company.name}</Link> / {job.title}
+      </div>
+      <section className="mx-auto w-full max-w-[1296px] px-6 pt-4 tracking-tight">
+        <div className="grid gap-6 rounded-xl bg-white p-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+          <div>
+            <div className="mb-5 flex items-center gap-3">
+              <CompanyLogo name={company.name} url={company.logoUrl} size={52} />
+              <div>
+                <Link href={`/empresas/${company.slug}`} className="font-medium">{company.name}</Link>
+                <div className="text-sm text-[var(--tw-body)]">{company.about ? company.about.slice(0, 60) : "Empresa no Trust Work"}</div>
+              </div>
+            </div>
+            <h1 className="text-[44px] font-medium leading-[1.02] tracking-[-.03em]">{job.title}</h1>
+            <p className="mt-3 text-[17px] text-[var(--tw-body)]">{[job.city ?? job.country, MODEL[job.workModel] ?? job.workModel, salary].filter(Boolean).join(" · ")}</p>
+            <div className="mt-4 flex flex-wrap gap-1.5 text-[13px]">
+              {job.exclusive && <span className="inline-flex items-center gap-1 rounded-full bg-[var(--tw-ink)] px-3 py-1 font-medium text-white"><span className="text-[var(--tw-or)]">★</span> Vaga exclusiva</span>}
+              {job.role && <span className="rounded-lg bg-[var(--tw-wash)] px-2.5 py-1">{job.role}</span>}
+              {job.seniority && <span className="rounded-lg bg-[var(--tw-wash)] px-2.5 py-1">{job.seniority}</span>}
+              <span className="rounded-lg bg-[var(--tw-wash)] px-2.5 py-1">Publicada {days === 0 ? "hoje" : `há ${days} ${days === 1 ? "dia" : "dias"}`}</span>
+            </div>
+          </div>
+          <div className="flex items-center gap-2">
+            <a href="#candidatar" className="inline-flex h-[52px] items-center rounded-[10px] bg-[var(--tw-or)] px-6 text-[15px] text-white hover:bg-[var(--tw-or2)]">Candidatar-se</a>
+            <Link href="/indicar" className="inline-flex h-[52px] items-center rounded-[10px] border border-[var(--tw-rule)] bg-white px-5 text-[15px]">Indicar alguém</Link>
+            <form action={salvar}>
+              <button aria-label={saved ? "Remover dos salvos" : "Salvar vaga"} className={`grid h-[52px] w-[52px] place-items-center rounded-[10px] border ${saved ? "border-[var(--tw-ink)] bg-[var(--tw-ink)] text-white" : "border-[var(--tw-rule)] bg-white"}`}>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill={saved ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.8"><path d="M6 4h12v17l-6-4-6 4z" /></svg>
+              </button>
+            </form>
+          </div>
+          <p className="rounded-[10px] bg-[var(--tw-wash)] px-4 py-3 text-sm text-[#30343a] lg:col-span-2">Pra se candidatar você precisa de pelo menos 1 indicação. {gate}</p>
+        </div>
+      </section>
+
+      <div className="mx-auto grid w-full max-w-[1296px] gap-4 px-6 pb-20 pt-4 tracking-tight lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start">
+        <main className="space-y-4">
+          {ok && <p role="status" className="rounded-xl bg-[#ecfdf3] p-4 text-[#067647]">Candidatura enviada. A {company.name} recebe seu perfil com as indicações escolhidas.</p>}
+          {erro && <p role="alert" className="rounded-xl bg-[#fef3f2] p-4 text-[#d92d20]">{erro}</p>}
+          {job.exclusive && (
+            <div className="flex gap-3 rounded-xl border border-[#ffd9cc] bg-[#fff8f5] p-4 text-sm">
+              <span className="text-xl leading-none text-[var(--tw-or)]">★</span>
+              <div><b className="block font-medium">Vaga exclusiva do Trust Work</b>A {company.name} só recebe candidatos pra essa vaga pelo Trust Work. Ela não está no LinkedIn nem no site da empresa.</div>
+            </div>
+          )}
+          <div className={card}>
+            <div className="grid grid-cols-2 gap-5 sm:grid-cols-4">
+              {[["Salário", salary ?? "A combinar"], ["Modelo", MODEL[job.workModel] ?? job.workModel], ["Local", job.city ?? job.country], ["Cargo", job.role ?? job.title]].map(([k, v]) => (
+                <div key={k}><span className="block text-[13px] text-[var(--tw-body)]">{k}</span><b className="block text-lg font-medium">{v}</b></div>
+              ))}
+            </div>
+          </div>
+          <div className={card}>
+            <h2 className="mb-3.5 text-2xl font-medium">Sobre a vaga</h2>
+            <p className="whitespace-pre-line text-[#30343a]">{job.description || "A empresa ainda não detalhou a vaga."}</p>
+          </div>
+          <div id="candidatar" className={`${card} scroll-mt-20`}>
+            <h2 className="mb-3.5 text-2xl font-medium">Candidatar-se</h2>
+            {userId && mine.length === 0 ? (
+              <p className="text-[var(--tw-body)]">
+                {blockedRefs.size > 0
+                  ? `Suas indicações são de pessoas que trabalham hoje na ${company.name}, e elas não valem pra vagas da própria empresa. `
+                  : "Você ainda não tem indicações aceitas. "}
+                <Link className="underline" href="/pedir">Peça uma indicação</Link> pra quem já trabalhou com você em outro lugar.
+              </p>
+            ) : (
+              <form action={candidatar} className="space-y-4">
+                {mine.length > 0 && (
+                  <fieldset>
+                    <legend className="mb-2 text-sm">Escolha de 1 a 3 indicações em destaque</legend>
+                    {blockedRefs.size > 0 && <p className="mb-2 text-xs text-[var(--tw-mute)]">{blockedRefs.size} indicação(ões) de quem trabalha hoje na {company.name} não aparece(m) aqui.</p>}
+                    {mine.map((r) => (
+                      <label key={r.id} className="mb-2 flex cursor-pointer gap-3 rounded-xl border border-[var(--tw-rule)] p-4 has-[:checked]:border-[var(--tw-ink)]">
+                        <input type="checkbox" name="ref" value={r.id} className="mt-1 accent-[#000710]" />
+                        <span className="text-sm text-[#30343a]">{r.body.slice(0, 160)}{r.body.length > 160 ? "…" : ""}</span>
+                      </label>
+                    ))}
+                  </fieldset>
+                )}
+                {extras.map((e) => (
+                  <label key={e.id} className="block">
+                    <span className="mb-1 block text-sm font-medium">{e.label} <small className="font-normal text-[var(--tw-body)]">{e.required ? "obrigatório" : "opcional"}</small></span>
+                    <input name={`extra_${e.id}`} required={e.required} className="h-11 w-full rounded-[10px] border border-[var(--tw-rule)] bg-white px-4" />
                   </label>
                 ))}
-              </fieldset>
+                <label className="block">
+                  <span className="mb-1 block text-sm font-medium">Por que você quer essa vaga? <small className="font-normal text-[var(--tw-body)]">opcional</small></span>
+                  <textarea name="texto" rows={4} maxLength={500} className="w-full rounded-[10px] border border-[var(--tw-rule)] bg-white px-4 py-3" />
+                </label>
+                <button className="h-12 rounded-[10px] bg-[var(--tw-or)] px-6 text-white hover:bg-[var(--tw-or2)]">{userId ? "Enviar candidatura" : "Entrar pra se candidatar"}</button>
+              </form>
             )}
-            {extras.map((e) => (
-              <label key={e.id} className="block">
-                <span className="mb-1 block text-sm">{e.label}{e.required ? " *" : " (opcional)"}</span>
-                <input name={`extra_${e.id}`} required={e.required} className="w-full rounded-[10px] border border-[var(--tw-rule)] bg-white px-4 py-3" />
-              </label>
-            ))}
-            <label className="block">
-              <span className="mb-1 block text-sm">Texto (opcional)</span>
-              <textarea name="texto" rows={4} className="w-full rounded-[10px] border border-[var(--tw-rule)] bg-white px-4 py-3" />
-            </label>
-            <button className="h-12 rounded-[10px] bg-[var(--tw-or)] px-6 text-white hover:bg-[var(--tw-or2)]">{userId ? "Enviar candidatura" : "Entrar pra se candidatar"}</button>
-          </form>
-        )}
-      </section>
-    </main>
+          </div>
+        </main>
+
+        <aside className="space-y-4">
+          <div className="rounded-xl bg-[var(--tw-dk)] p-6 text-[#fcfcfd]">
+            <span className="font-mono text-xs uppercase tracking-[.04em] text-[#b9bbc6]">Indicação</span>
+            <div className="my-2 text-[22px] font-medium">Conhece alguém pra essa área?</div>
+            <p className="mb-4 text-sm text-[#b9bbc6]">A indicação vai pro perfil da pessoa e vale pra qualquer vaga.</p>
+            <ul className="mb-5 space-y-1.5 text-sm text-[#dcdde3]">
+              <li>✓ Você trabalhou com a pessoa</li>
+              <li>✓ Vocês dois estiveram na mesma empresa</li>
+            </ul>
+            <Link href="/indicar" className="flex h-[52px] w-full items-center justify-center rounded-[10px] bg-[var(--tw-or)] text-[15px] text-white hover:bg-[var(--tw-or2)]">Indicar alguém</Link>
+          </div>
+          <div className="rounded-xl bg-white p-6">
+            <div className="flex items-center gap-3">
+              <CompanyLogo name={company.name} url={company.logoUrl} size={44} />
+              <Link href={`/empresas/${company.slug}`} className="font-medium">{company.name}</Link>
+            </div>
+            {company.about && <p className="mt-3.5 text-sm text-[#30343a]">{company.about}</p>}
+            <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
+              <dt className="text-[var(--tw-body)]">Vagas abertas</dt><dd className="text-right">{openCount}</dd>
+              {company.website && (<><dt className="text-[var(--tw-body)]">Site</dt><dd className="truncate text-right">{company.website.replace(/^https?:\/\//, "")}</dd></>)}
+            </dl>
+            <form action={seguir}>
+              <button className={`mt-4 h-10 w-full rounded-lg border text-sm ${follow ? "border-[var(--tw-rule)] text-[var(--tw-body)]" : "border-[var(--tw-ink)]"}`}>{follow ? "Seguindo" : `Seguir ${company.name}`}</button>
+            </form>
+          </div>
+          {similar.length > 0 && (
+            <div className="rounded-xl bg-white p-6">
+              <h2 className="mb-1 text-lg font-medium">Vagas parecidas</h2>
+              {similar.map((x) => (
+                <Link key={x.job.id} href={`/vagas/${x.job.id}`} className="flex items-center gap-3 border-t border-[var(--tw-rule)] py-3 first:border-t-0">
+                  <CompanyLogo name={x.company.name} url={x.company.logoUrl} size={36} />
+                  <span><b className="block text-[15px] font-medium leading-snug">{x.job.title}</b><small className="text-[13px] text-[var(--tw-body)]">{x.company.name} · {MODEL[x.job.workModel] ?? x.job.workModel}{x.job.exclusive ? " · Exclusiva" : ""}</small></span>
+                </Link>
+              ))}
+            </div>
+          )}
+        </aside>
+      </div>
+    </>
   );
 }
 
