@@ -1,5 +1,5 @@
 /**
- * Base de cargos. Todo mundo escolhe daqui (seguir cargo, filtrar, publicar vaga),
+ * Base de cargos, sem nível (Júnior, Pleno, Sênior ficam fora: o cargo é o mesmo). Todo mundo escolhe daqui (seguir cargo, filtrar, publicar vaga),
  * então não existe "Backend Sr", "back-end sênior" e "Dev backend senior" como cargos diferentes.
  */
 const WITH_LEVEL = [
@@ -22,6 +22,39 @@ const WITH_LEVEL = [
   "Cientista de Dados",
   "Analista de Segurança da Informação",
   "Analista de Suporte",
+  "Analista de Pré-Vendas",
+  "Especialista de Pré-Vendas",
+  "Supervisor de Pré-Vendas",
+  "Analista de Customer Success",
+  "Analista de Implantação",
+  "Analista de Cobrança",
+  "Analista de Compliance",
+  "Analista de Dados de Marketing",
+  "Desenvolvedor Python",
+  "Desenvolvedor Java",
+  "Desenvolvedor .NET",
+  "Desenvolvedor Node.js",
+  "Desenvolvedor React",
+  "Desenvolvedor PHP",
+  "Desenvolvedor Ruby",
+  "Desenvolvedor Go",
+  "Desenvolvedor Flutter",
+  "Desenvolvedor React Native",
+  "Engenheiro de Plataforma",
+  "Engenheiro de Cloud",
+  "Analista de Infraestrutura",
+  "Administrador de Banco de Dados (DBA)",
+  "Analytics Engineer",
+  "Designer Gráfico",
+  "Content Designer",
+  "Redator",
+  "Analista de Conteúdo",
+  "Analista de Performance",
+  "Analista de Parcerias",
+  "Analista de Pricing",
+  "Analista de Risco",
+  "Analista de Fraude",
+  "Analista de Crédito",
   "Analista de Sistemas",
   "Analista de Negócios",
   "Product Manager",
@@ -77,12 +110,7 @@ const NO_LEVEL = [
   "CEO",
 ] as const;
 
-const LEVELS = ["Júnior", "Pleno", "Sênior"] as const;
-
-export const ROLE_CATALOG: readonly string[] = [
-  ...WITH_LEVEL.flatMap((b) => [b, ...LEVELS.map((l) => `${b} ${l}`)]),
-  ...NO_LEVEL,
-];
+export const ROLE_CATALOG: readonly string[] = [...WITH_LEVEL, ...NO_LEVEL].sort((a, b) => a.localeCompare(b, "pt-BR"));
 
 export function normRole(s: string): string {
   return s

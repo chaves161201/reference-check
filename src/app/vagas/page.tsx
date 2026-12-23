@@ -6,7 +6,7 @@ import { auth } from "@/auth";
 import { db } from "@/db";
 import { FeedHeader } from "@/components/feed-header";
 import { FeedBar } from "@/components/feed-bar";
-import { RoleOptions } from "@/components/role-options";
+import { RoleCombobox } from "@/components/role-combobox";
 import { canonicalRole } from "@/jobs/roles";
 import { feedFor, myFollows, toggleFollow, toggleSaved, type FeedTab } from "@/jobs/feed-user";
 
@@ -70,7 +70,6 @@ async function Inner({ searchParams }: { searchParams: Promise<SP> }) {
             clearHref={tab === "tudo" ? "/vagas" : `/vagas?aba=${tab}`}
             action="/vagas"
           />
-          <RoleOptions />
           {nActive > 0 && <p className="mt-3 text-sm text-[var(--tw-body)]">Filtrando a lista. Seu feed mostra empresas e cargos que você segue.</p>}
 
           <div className="mt-4 space-y-3">
@@ -127,10 +126,10 @@ async function Inner({ searchParams }: { searchParams: Promise<SP> }) {
               </form>
             ))}
             <form action={seguirCargo} className="mt-3 flex gap-2">
-              <input name="ref" list="cargos" required placeholder="Adicionar cargo" autoComplete="off" className="h-10 min-w-0 flex-1 rounded-[10px] border border-[var(--tw-rule)] px-3 text-sm" />
+              <RoleCombobox name="ref" required placeholder="Adicionar cargo" className="h-10 w-full rounded-[10px] border border-[var(--tw-rule)] px-3 text-sm" />
               <button className="h-10 rounded-[10px] bg-[var(--tw-dk)] px-3 text-sm text-white">Seguir</button>
             </form>
-            {sp.erro === "cargo" && <p className="mt-2 text-xs text-[#d92d20]">Escolha um cargo da lista que aparece enquanto você digita.</p>}
+            {sp.erro === "cargo" && <p className="mt-2 text-xs text-[#d92d20]">Escolha uma das opções que aparecem enquanto você digita.</p>}
           </section>
           <Link href="/indicar" className="block rounded-xl bg-[var(--tw-or)] p-4 text-center text-white">Indicar alguém</Link>
         </aside>

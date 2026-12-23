@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { RoleCombobox } from "./role-combobox";
 
 type Tab = { href: string; label: string; active: boolean };
 
@@ -62,7 +63,7 @@ export function FeedBar({
           </fieldset>
           <fieldset>
             <legend className="mb-2 font-mono text-xs uppercase text-[var(--tw-mute)]">Cargo</legend>
-            <input name="cargo" list="cargos" defaultValue={role} placeholder="Comece a digitar. Ex.: Desenvolvedor Backend" className="h-10 w-full rounded-[10px] border border-[var(--tw-rule)] px-3 text-sm" />
+            <RoleCombobox name="cargo" defaultValue={role} placeholder="Digite o cargo" className="h-10 w-full rounded-[10px] border border-[var(--tw-rule)] px-3 text-sm" />
           </fieldset>
           <div className="flex items-center gap-4 sm:col-span-2">
             <button className="h-10 rounded-[10px] bg-[var(--tw-dk)] px-5 text-white">Aplicar</button>

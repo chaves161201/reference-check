@@ -8,34 +8,70 @@ import { BackLink } from "@/components/back-link";
 import { FeedHeader } from "@/components/feed-header";
 import { listFeed, searchCompanies } from "@/jobs/feed";
 import { myFollows, toggleFollow } from "@/jobs/feed-user";
+import { SearchFilters } from "@/components/search-filters";
+import { canonicalRole, roleMatches } from "@/jobs/roles";
 
 export const metadata = { title: "Pesquisa | Trust Work" };
 
-type SP = { q?: string; sugerido?: string };
+type SP = {
+  q?: string; sugerido?: string; t?: string; o?: string;
+  modelo?: string | string[]; cargo?: string; cidade?: string; sal?: string; exc?: string; seg?: string;
+};
+const arr = (v?: string | string[]) => (v === undefined ? [] : Array.isArray(v) ? v : [v]);
 const MODEL_LABEL: Record<string, string> = { remote: "Remoto", hybrid: "Híbrido", onsite: "Presencial" };
-const mono = "font-mono text-xs uppercase tracking-[.04em] text-[var(--tw-mute)]";
+const COLORS = ["#820ad1", "#ea1d2c", "#3c64f4", "#00a868", "#1a1a2e", "#f71963", "#0086ff", "#be0380", "#2b5cff", "#018762"];
+
+function Logo({ name }: { name: string }) {
+  const hash = [...name].reduce((a, c) => a + c.charCodeAt(0), 0);
+  return <div className="grid h-12 w-12 shrink-0 place-items-center rounded-[10px] text-sm font-semibold text-white" style={{ background: COLORS[hash % COLORS.length] }}>{name.slice(0, 2).toLowerCase()}</div>;
+}
+
+const money = (n: number) => `R$ ${(n / 1000).toLocaleString("pt-BR", { maximumFractionDigits: 1 })} mil`;
 
 async function Inner({ searchParams }: { searchParams: Promise<SP> }) {
   const sp = await searchParams;
   const q = (sp.q ?? "").trim();
+  const tab = sp.t === "emp" ? "emp" : "vagas";
+  const order = sp.o === "sal" ? "sal" : "rec";
+  const models = arr(sp.modelo);
+  const roleIn = (sp.cargo ?? "").trim();
+  const role = roleIn ? canonicalRole(roleIn) ?? roleIn : "";
+  const city = (sp.cidade ?? "").trim();
+  const salary = sp.sal && /^\d+$/.test(sp.sal) ? sp.sal : "";
+  const exclusive = sp.exc === "1";
+  const onlyFollowed = sp.seg === "1";
   const session = await auth();
   const userId = (session?.user as { id?: string } | undefined)?.id;
   if (!userId) redirect(`/entrar?next=${encodeURIComponent(`/busca?q=${q}`)}`);
 
-  const [companies, jobs, fol] = await Promise.all([
+  const [companies, rawJobs, fol] = await Promise.all([
     q ? searchCompanies(db(), q) : Promise.resolve([]),
-    q ? listFeed(db(), userId, { q }) : Promise.resolve([]),
+    listFeed(db(), userId, { q: q || undefined, workModel: models, exclusiveOnly: exclusive }),
     myFollows(db(), userId),
   ]);
   const following = new Set(fol.companies.map((c) => c.id));
   const waiting = fol.waiting.some((n) => n.toLowerCase() === q.toLowerCase());
+  let jobs = rawJobs;
+  if (role) jobs = jobs.filter((j) => roleMatches(j.role ?? j.title, role));
+  if (city) jobs = jobs.filter((j) => (j.city ?? "").toLowerCase().includes(city.toLowerCase()));
+  if (salary) jobs = jobs.filter((j) => (j.salaryMax ?? j.salaryMin ?? 0) >= Number(salary));
+  if (onlyFollowed) jobs = jobs.filter((j) => following.has(j.companyId));
+  if (order === "sal") jobs = [...jobs].sort((a, b) => (b.salaryMax ?? b.salaryMin ?? 0) - (a.salaryMax ?? a.salaryMin ?? 0));
+  const filtersOn = models.length + (role ? 1 : 0) + (city ? 1 : 0) + (salary ? 1 : 0) + (exclusive ? 1 : 0) + (onlyFollowed ? 1 : 0);
+
+  // empresas: as que batem com o nome, mais as das vagas que passaram nos filtros
+  const jobCompanies = new Map(jobs.map((j) => [j.companyId, { id: j.companyId, name: j.companyName, slug: j.companySlug, n: 0 }]));
+  jobs.forEach((j) => { jobCompanies.get(j.companyId)!.n++; });
+  const compList = filtersOn > 0
+    ? [...jobCompanies.values()]
+    : [...new Map([...companies.map((c) => [c.id, { id: c.id, name: c.name, slug: c.slug, n: jobs.filter((j) => j.companyId === c.id).length }] as const), ...[...jobCompanies.entries()]]).values()];
 
   async function seguir(form: FormData) {
     "use server";
     const kind = String(form.get("kind")) === "company_ext" ? "company_ext" : "company";
     await toggleFollow(db(), userId!, kind, String(form.get("ref")));
     revalidatePath("/busca");
-    redirect(`/busca?q=${encodeURIComponent(String(form.get("q") ?? ""))}`);
+    redirect(String(form.get("back") || `/busca?q=${encodeURIComponent(String(form.get("q") ?? ""))}`));
   }
   async function sugerir(form: FormData) {
     "use server";
@@ -43,63 +79,128 @@ async function Inner({ searchParams }: { searchParams: Promise<SP> }) {
     redirect(`/busca?q=${encodeURIComponent(String(form.get("q") ?? ""))}&sugerido=1`);
   }
 
+  const params = (extra: Record<string, string | undefined>) => {
+    const u = new URLSearchParams();
+    if (q) u.set("q", q);
+    models.forEach((m) => u.append("modelo", m));
+    if (role) u.set("cargo", role);
+    if (city) u.set("cidade", city);
+    if (salary) u.set("sal", salary);
+    if (exclusive) u.set("exc", "1");
+    if (onlyFollowed) u.set("seg", "1");
+    if (tab === "emp") u.set("t", "emp");
+    if (order === "sal") u.set("o", "sal");
+    for (const [k, v] of Object.entries(extra)) v === undefined ? u.delete(k) : u.set(k, v);
+    return `/busca?${u}`;
+  };
+  const back = params({});
+  const hidden: Record<string, string> = { ...(q ? { q } : {}), ...(tab === "emp" ? { t: "emp" } : {}), ...(order === "sal" ? { o: "sal" } : {}) };
+  const chips: [string, string][] = [
+    ...models.map((m) => [MODEL_LABEL[m] ?? m, `/busca?${(() => { const u = new URLSearchParams(params({}).split("?")[1]); u.delete("modelo"); models.filter((x) => x !== m).forEach((x) => u.append("modelo", x)); return u; })()}`] as [string, string]),
+    ...(role ? [[role, params({ cargo: undefined })] as [string, string]] : []),
+    ...(city ? [[city, params({ cidade: undefined })] as [string, string]] : []),
+    ...(salary ? [[`A partir de ${money(Number(salary))}`, params({ sal: undefined })] as [string, string]] : []),
+    ...(exclusive ? [["Exclusivas", params({ exc: undefined })] as [string, string]] : []),
+    ...(onlyFollowed ? [["Empresas que sigo", params({ seg: undefined })] as [string, string]] : []),
+  ];
+
   return (
     <div className="min-h-screen bg-[var(--tw-wash)] tracking-tight text-[var(--tw-ink)]">
       <FeedHeader q={q} />
-      <main className="mx-auto max-w-3xl px-6 py-8">
-        <BackLink href="/vagas">Voltar</BackLink>
-        <h1 className="text-4xl font-medium">{q ? <>Resultados para &ldquo;{q}&rdquo;</> : "Pesquisa"}</h1>
-        {!q && <p className="mt-2 text-[var(--tw-body)]">Digite o nome de uma empresa ou de uma vaga no campo do topo.</p>}
+      <div className="mx-auto grid max-w-6xl gap-8 px-6 py-8 md:grid-cols-[280px_minmax(0,1fr)]">
+        <aside>
+          <SearchFilters hidden={hidden} models={models} role={role} city={city} salary={salary} exclusive={exclusive} followed={onlyFollowed} clearHref={`/busca?${new URLSearchParams(hidden)}`} active={filtersOn} />
+        </aside>
+        <main>
+          <BackLink href="/vagas">Voltar</BackLink>
+          <h1 className="text-4xl font-medium leading-none">{q ? <>Resultados para &ldquo;{q}&rdquo;</> : "Explorar"}</h1>
+          <p className="mb-5 mt-2 text-[var(--tw-body)]">Vagas e empresas de tecnologia que aceitam indicação.</p>
 
-        {q && (
-          <>
-            <section className="mt-8">
-              <h2 className={mono}>Empresas</h2>
-              <div className="mt-3 space-y-3">
-                {companies.map((c) => (
-                  <article key={c.id} className="flex items-center justify-between gap-3 rounded-xl bg-white p-5">
-                    <Link href={`/empresas/${c.slug}`} className="text-lg font-medium">{c.name}</Link>
-                    <form action={seguir}>
-                      <input type="hidden" name="kind" value="company" /><input type="hidden" name="ref" value={c.id} /><input type="hidden" name="q" value={q} />
-                      <button className={`h-10 rounded-[10px] px-4 text-sm ${following.has(c.id) ? "border border-[var(--tw-rule)] bg-white" : "bg-[var(--tw-dk)] text-white"}`}>{following.has(c.id) ? "Seguindo" : "Seguir"}</button>
-                    </form>
-                  </article>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="inline-flex gap-1 rounded-xl border border-[var(--tw-rule)] bg-white p-1">
+              {([["vagas", "Vagas"], ["emp", "Empresas"]] as const).map(([k, l]) => (
+                <Link key={k} href={params({ t: k === "emp" ? "emp" : undefined })} className={`h-9 rounded-lg px-4 text-sm leading-9 ${tab === k ? "bg-[var(--tw-ink)] text-white" : "text-[var(--tw-body)]"}`}>{l}</Link>
+              ))}
+            </div>
+            {tab === "vagas" && (
+              <div className="inline-flex gap-1 rounded-xl border border-[var(--tw-rule)] bg-white p-1 text-sm">
+                {([["rec", "Mais recentes"], ["sal", "Maior salário"]] as const).map(([k, l]) => (
+                  <Link key={k} href={params({ o: k === "sal" ? "sal" : undefined })} className={`h-9 rounded-lg px-4 leading-9 ${order === k ? "bg-[var(--tw-wash)] text-[var(--tw-ink)]" : "text-[var(--tw-body)]"}`}>{l}</Link>
                 ))}
-                {companies.length === 0 && (
-                  <article className="rounded-xl bg-white p-5">
-                    <p><b className="font-medium">{q}</b> ainda não usa o Trust Work.</p>
-                    <p className="mt-1 text-sm text-[var(--tw-body)]">Você pode seguir mesmo assim. Quando a empresa entrar, as vagas dela aparecem no seu feed.</p>
-                    <div className="mt-4 flex flex-wrap gap-2">
-                      <form action={seguir}>
-                        <input type="hidden" name="kind" value="company_ext" /><input type="hidden" name="ref" value={q} /><input type="hidden" name="q" value={q} />
-                        <button className={`h-10 rounded-[10px] px-4 text-sm ${waiting ? "border border-[var(--tw-rule)] bg-white" : "bg-[var(--tw-dk)] text-white"}`}>{waiting ? "Seguindo" : `Seguir ${q}`}</button>
-                      </form>
-                      {sp.sugerido ? (
-                        <span className="h-10 rounded-[10px] bg-[#ecfdf3] px-4 text-sm leading-10 text-[#067647]">Anotado, vamos convidar.</span>
-                      ) : (
-                        <form action={sugerir}><input type="hidden" name="q" value={q} /><button className="h-10 rounded-[10px] bg-[var(--tw-or)] px-4 text-sm text-white">Sugerir para a empresa</button></form>
-                      )}
+              </div>
+            )}
+          </div>
+
+          {chips.length > 0 && (
+            <div className="mt-4 flex flex-wrap gap-2">
+              {chips.map(([l, href]) => <Link key={l + href} href={href} className="flex h-8 items-center gap-2 rounded-full border border-[var(--tw-ink)] bg-white px-3 text-sm">{l} <b className="font-normal opacity-60">✕</b></Link>)}
+            </div>
+          )}
+
+          <p className="mb-3 mt-4 text-sm text-[var(--tw-body)]">
+            {tab === "vagas" ? `${jobs.length} ${jobs.length === 1 ? "vaga" : "vagas"}` : `${compList.length} ${compList.length === 1 ? "empresa" : "empresas"}`}
+          </p>
+
+          {tab === "vagas" ? (
+            <div className="space-y-3">
+              {jobs.map((j) => (
+                <article key={j.id} className="grid grid-cols-[48px_minmax(0,1fr)_auto] items-start gap-4 rounded-xl bg-white p-5">
+                  <Logo name={j.companyName} />
+                  <div>
+                    <Link href={`/vagas/${j.id}`} className="text-xl font-medium hover:underline">{j.title}</Link>
+                    {j.exclusive && <span className="ml-3 rounded-full bg-[var(--tw-ink)] px-2.5 py-0.5 align-middle text-xs text-white">★ Vaga exclusiva</span>}
+                    <div className="mt-1 text-sm text-[var(--tw-body)]">{j.companyName} · {j.city ?? j.country} · {MODEL_LABEL[j.workModel] ?? j.workModel}</div>
+                    <div className="mt-2 flex flex-wrap gap-2">
+                      {j.role && <span className="rounded-lg bg-[var(--tw-wash)] px-2.5 py-1 text-[13px]">{j.role}</span>}
+                      {(j.salaryMin || j.salaryMax) && <span className="rounded-lg bg-[var(--tw-wash)] px-2.5 py-1 text-[13px]">{money((j.salaryMax ?? j.salaryMin)!)}</span>}
                     </div>
-                  </article>
-                )}
-              </div>
-            </section>
-
-            <section className="mt-8">
-              <h2 className={mono}>Vagas</h2>
-              <div className="mt-3 space-y-3">
-                {jobs.map((j) => (
-                  <Link key={j.id} href={`/vagas/${j.id}`} className="block rounded-xl bg-white p-5">
-                    <div className="text-lg font-medium">{j.title}</div>
-                    <div className="text-sm text-[var(--tw-body)]">{j.companyName} · {j.city ?? j.country} · {MODEL_LABEL[j.workModel] ?? j.workModel}</div>
-                  </Link>
-                ))}
-                {jobs.length === 0 && <p className="rounded-xl bg-white p-5 text-[var(--tw-body)]">Nenhuma vaga com esse nome.</p>}
-              </div>
-            </section>
-          </>
-        )}
-      </main>
+                  </div>
+                  <Link href={`/vagas/${j.id}`} className="h-10 rounded-[10px] bg-[var(--tw-or)] px-4 text-sm leading-10 text-white">Ver vaga</Link>
+                </article>
+              ))}
+              {jobs.length === 0 && <p className="rounded-xl bg-white p-8 text-center text-[var(--tw-body)]">{filtersOn > 0 ? "Nenhuma vaga com esses filtros. Tente tirar um deles." : "Nenhuma vaga com esse nome."}</p>}
+            </div>
+          ) : (
+            <div className="space-y-3">
+              {compList.map((c) => (
+                <article key={c.id} className="grid grid-cols-[48px_minmax(0,1fr)_auto] items-center gap-4 rounded-xl bg-white p-5">
+                  <Logo name={c.name} />
+                  <div>
+                    <Link href={`/empresas/${c.slug}`} className="text-xl font-medium hover:underline">{c.name}</Link>
+                    <div className="mt-1 text-sm text-[var(--tw-body)]">{c.n} {c.n === 1 ? "vaga aberta" : "vagas abertas"}</div>
+                  </div>
+                  <form action={seguir} className="flex gap-2">
+                    <input type="hidden" name="kind" value="company" /><input type="hidden" name="ref" value={c.id} /><input type="hidden" name="back" value={back} />
+                    <button className={`h-10 rounded-[10px] px-4 text-sm ${following.has(c.id) ? "border border-[var(--tw-rule)] bg-white" : "bg-[var(--tw-or)] text-white"}`}>{following.has(c.id) ? "Seguindo" : "Seguir"}</button>
+                    <Link href={params({ t: undefined, q: c.name })} className="h-10 rounded-[10px] border border-[var(--tw-rule)] bg-white px-4 text-sm leading-10">Ver vagas</Link>
+                  </form>
+                </article>
+              ))}
+              {compList.length === 0 && q && filtersOn === 0 && (
+                <article className="rounded-xl bg-white p-6">
+                  <p><b className="font-medium">{q}</b> ainda não usa o Trust Work.</p>
+                  <p className="mt-1 text-sm text-[var(--tw-body)]">Você pode seguir mesmo assim. Quando a empresa entrar, as vagas dela aparecem no seu feed.</p>
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    <form action={seguir}>
+                      <input type="hidden" name="kind" value="company_ext" /><input type="hidden" name="ref" value={q} /><input type="hidden" name="back" value={back} />
+                      <button className={`h-10 rounded-[10px] px-4 text-sm ${waiting ? "border border-[var(--tw-rule)] bg-white" : "bg-[var(--tw-dk)] text-white"}`}>{waiting ? "Seguindo" : `Seguir ${q}`}</button>
+                    </form>
+                    {sp.sugerido ? (
+                      <span className="h-10 rounded-[10px] bg-[#ecfdf3] px-4 text-sm leading-10 text-[#067647]">Anotado, vamos convidar.</span>
+                    ) : (
+                      <form action={sugerir}><input type="hidden" name="q" value={q} /><button className="h-10 rounded-[10px] bg-[var(--tw-or)] px-4 text-sm text-white">Sugerir para a empresa</button></form>
+                    )}
+                  </div>
+                </article>
+              )}
+              {compList.length === 0 && (!q || filtersOn > 0) && <p className="rounded-xl bg-white p-8 text-center text-[var(--tw-body)]">Nenhuma empresa com esses filtros.</p>}
+            </div>
+          )}
+          {tab === "vagas" && q && companies.length === 0 && jobs.length === 0 && (
+            <p className="mt-4 text-sm text-[var(--tw-body)]">Procurando uma empresa? Veja a aba <Link className="underline" href={params({ t: "emp" })}>Empresas</Link> pra seguir mesmo que ela ainda não use o Trust Work.</p>
+          )}
+        </main>
+      </div>
     </div>
   );
 }

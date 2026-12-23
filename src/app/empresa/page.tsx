@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { RoleOptions } from "@/components/role-options";
+import { RoleCombobox } from "@/components/role-combobox";
 import { canonicalRole } from "@/jobs/roles";
 import { BackLink } from "@/components/back-link";
 import Link from "next/link";
@@ -180,8 +180,7 @@ async function Inner({ searchParams }: { searchParams: Promise<{ erro?: string }
       </ul>
       <form action={novaVaga} className="mt-4 grid gap-3 rounded-xl bg-[var(--tw-wash)] p-4">
         <input name="title" required placeholder="Título da vaga" className={f} />
-        <input name="role" list="cargos" autoComplete="off" placeholder="Cargo (escolha da lista), usado pra quem segue cargos" className={f} />
-        <RoleOptions />
+        <RoleCombobox name="role" placeholder="Cargo (digite e escolha), usado pra quem segue cargos" className={f} />
         <textarea name="description" rows={3} placeholder="Descrição" className={f} />
         <div className="grid grid-cols-3 gap-3">
           <input name="city" placeholder="Cidade" className={f} />
