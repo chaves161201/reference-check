@@ -14,5 +14,8 @@ export async function POST(req: NextRequest) {
   last.set(uid, now);
   const { text } = (await req.json().catch(() => ({}))) as { text?: string };
   if (!text || text.trim().length < 40) return NextResponse.json({ analysis: null });
-  return NextResponse.json({ analysis: await analyzeWithClaude(text.trim()) });
+  const r = await analyzeWithClaude(text.trim());
+  if (!r.analysis) console.error("analise-ia:", r.reason);
+  const admin = (process.env.ADMIN_EMAILS ?? "").split(",").map((x) => x.trim().toLowerCase()).filter(Boolean).includes(String((session?.user as { email?: string } | undefined)?.email ?? "").toLowerCase());
+  return NextResponse.json({ analysis: r.analysis, ...(admin && r.reason ? { reason: r.reason } : {}) });
 }

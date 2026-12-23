@@ -41,6 +41,7 @@ export function IndicarFields() {
   const picked = useRef("");
   const [ai, setAi] = useState<{ text: string; score: number; projeto: boolean; resultado: boolean; jeito: boolean; dica: string } | null>(null);
   const [busy, setBusy] = useState(false);
+  const [aiWhy, setAiWhy] = useState("");
   const [relOpen, setRelOpen] = useState(false);
   const relBox = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -75,8 +76,9 @@ export function IndicarFields() {
     const id = setTimeout(async () => {
       try {
         const r = await fetch("/api/indicacao/analisar", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text: t }) });
-        const j = (await r.json()) as { analysis?: { score: number; projeto: boolean; resultado: boolean; jeito: boolean; dica: string } | null };
-        if (j.analysis) setAi({ text: t, ...j.analysis });
+        const j = (await r.json()) as { analysis?: { score: number; projeto: boolean; resultado: boolean; jeito: boolean; dica: string } | null; reason?: string };
+        if (j.analysis) { setAi({ text: t, ...j.analysis }); setAiWhy(""); }
+        else setAiWhy(j.reason ?? "");
       } catch {}
       setBusy(false);
     }, 1600);
@@ -160,6 +162,7 @@ export function IndicarFields() {
             return <span key={label} className={`rounded-full px-3 py-1 text-[13px] ${ok ? "bg-[#ecfdf3] text-[#067647]" : "bg-[var(--tw-wash)] text-[var(--tw-body)]"}`}>{ok ? "✓ " : ""}{label}</span>;
           })}
         </div>
+        {!fresh && !busy && aiWhy && <p className="mt-3 rounded-lg bg-[#fff8f5] p-3 text-xs text-[#b54708]">IA indisponível (aviso de admin): {aiWhy}</p>}
         {fresh?.dica && <p className="mt-3 rounded-lg bg-[var(--tw-wash)] p-3 text-sm text-[var(--tw-body)]">Dica: {fresh.dica}</p>}
         {n < MIN && n > 0 && <p className="mt-2 text-sm text-[#b54708]">Seu texto está curto. Conte um pouco mais do que você viu a pessoa fazendo (faltam {MIN - n} caracteres).</p>}
         {n >= MIN && <p className="mt-2 text-sm text-[var(--tw-mute)]">{n} caracteres.</p>}

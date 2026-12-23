@@ -72,10 +72,12 @@ export function parseAnalysis(raw: string): TextAnalysis | null {
   }
 }
 
-/** Análise detalhada pro formulário (nota, dicas e uma sugestão). Null sem chave ou em falha: a tela usa o sensor simples. */
-export async function analyzeWithClaude(body: string): Promise<TextAnalysis | null> {
+export type AnalysisResult = { analysis: TextAnalysis | null; reason?: string };
+
+/** Análise detalhada pro formulário (nota, dicas e uma sugestão). Sem chave ou em falha devolve o motivo; a tela usa o sensor simples. */
+export async function analyzeWithClaude(body: string): Promise<AnalysisResult> {
   const key = process.env.ANTHROPIC_API_KEY;
-  if (!key) return null;
+  if (!key) return { analysis: null, reason: "ANTHROPIC_API_KEY não encontrada no servidor (falta criar a variável e fazer Redeploy)" };
   try {
     const res = await fetch("https://api.anthropic.com/v1/messages", {
       method: "POST",
@@ -87,10 +89,15 @@ export async function analyzeWithClaude(body: string): Promise<TextAnalysis | nu
         messages: [{ role: "user", content: `<texto>${body.slice(0, 2000)}</texto>` }],
       }),
     });
-    if (!res.ok) return null;
+    if (!res.ok) {
+      const detail = (await res.text().catch(() => "")).slice(0, 200);
+      return { analysis: null, reason: `API respondeu ${res.status}: ${detail}` };
+    }
     const data = (await res.json()) as { content?: { text?: string }[] };
-    return parseAnalysis(data.content?.[0]?.text ?? "");
-  } catch {
-    return null;
+    const raw = data.content?.[0]?.text ?? "";
+    const analysis = parseAnalysis(raw);
+    return analysis ? { analysis } : { analysis: null, reason: `resposta fora do formato: ${raw.slice(0, 120)}` };
+  } catch (e) {
+    return { analysis: null, reason: `erro de rede: ${e instanceof Error ? e.message : String(e)}` };
   }
 }
