@@ -6,17 +6,16 @@ export const RELATIONS = [
   "Fui gestor(a) dele(a)",
   "Ele(a) foi meu gestor(a)",
   "Colegas no mesmo time",
-  "Colegas de outra área, no mesmo projeto",
+  "Colegas de outra área, na mesma empresa",
   "Mentoria",
   "Sócios ou cofundadores",
   "Cliente ou fornecedor",
-  "Outra relação",
 ] as const;
 
 const TIPS: [RegExp, string][] = [
   [/projeto|migra|lançou|lançamento|constru|redesenh|liderou|criou/i, "Cite um projeto"],
-  [/\d|%|reduziu|aumentou|subiu|caiu|economi/i, "Mostre um resultado"],
-  [/pessoa|time|comunica|ajuda|mentor|dono|autonom|confiável|entrega/i, "Diga como a pessoa trabalha"],
+  [/\d+([.,]\d+)?\s?(%|x\b|vezes|mil\b|milh|k\b|reais|clientes|usu[aá]rios|pessoas|vendas|oportunidades|deploys|horas|dias)|r\$\s?\d|reduz|aument|subiu|caiu|economiz|cresc|dobr|triplic|bat[eiu]\w* (a )?meta/i, "Mostre um resultado"],
+  [/comunica|ajud|mentor|dono|autonom|confi[aá]vel|entreg|proativ|responsab|colabor|refer[eê]ncia|resolv|procura quando|inspir|organizad|detalhist/i, "Diga como a pessoa trabalha"],
 ];
 
 type Hit = { name: string; slug: string; logo: string | null; industry: string | null };
@@ -33,6 +32,14 @@ export function IndicarFields() {
   const [rel, setRel] = useState("");
   const [text, setText] = useState("");
   const picked = useRef("");
+  const [relOpen, setRelOpen] = useState(false);
+  const relBox = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!relOpen) return;
+    const f = (e: MouseEvent) => { if (relBox.current && !relBox.current.contains(e.target as Node)) setRelOpen(false); };
+    document.addEventListener("mousedown", f);
+    return () => document.removeEventListener("mousedown", f);
+  }, [relOpen]);
 
   useEffect(() => {
     if (company.trim().length < 3 || company === picked.current) {
@@ -94,17 +101,23 @@ export function IndicarFields() {
         <input type="hidden" name="months" value={months || ""} />
       </div>
 
-      <fieldset>
-        <legend className="mb-2 block text-sm">Qual era a sua relação com a pessoa?</legend>
-        <div className="grid gap-2 sm:grid-cols-2">
-          {RELATIONS.map((r) => (
-            <label key={r} className="cursor-pointer">
-              <input type="radio" name="relationLabel" value={r} checked={rel === r} onChange={() => setRel(r)} required className="peer sr-only" />
-              <span className="block rounded-[10px] border border-[var(--tw-rule)] bg-white px-4 py-3 text-sm peer-checked:border-[var(--tw-dk)] peer-checked:bg-[var(--tw-dk)] peer-checked:text-white">{r}</span>
-            </label>
-          ))}
-        </div>
-      </fieldset>
+      <div ref={relBox} className="relative">
+        <span className="mb-1 block text-sm">Qual era a sua relação com a pessoa?</span>
+        <button type="button" onClick={() => setRelOpen((o) => !o)} aria-expanded={relOpen} className={`${field} flex items-center justify-between text-left ${rel ? "" : "text-[var(--tw-mute)]"}`}>
+          {rel || "Selecione"}
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className={relOpen ? "rotate-180" : ""}><path d="M6 9l6 6 6-6" /></svg>
+        </button>
+        <input type="hidden" name="relationLabel" value={rel} />
+        {relOpen && (
+          <ul className="absolute left-0 right-0 z-20 mt-1 overflow-hidden rounded-xl border border-[var(--tw-rule)] bg-white p-1 shadow-lg">
+            {RELATIONS.map((r) => (
+              <li key={r}>
+                <button type="button" onClick={() => { setRel(r); setRelOpen(false); }} className={`block w-full rounded-lg px-4 py-3 text-left text-sm hover:bg-[var(--tw-wash)] ${rel === r ? "font-medium" : ""}`}>{r}</button>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
 
       <div>
         <label className="mb-1 block text-sm" htmlFor="body">Por que você indica?</label>
