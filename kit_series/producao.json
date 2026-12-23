@@ -688,6 +688,27 @@
      "obs": "Produção noturna 2026-12-23 (sessão 00:23). Entregue em entregas/2026-12-23_Sadia_Anonima/ (Parte 1 Instagram, 56,9 s) e entregas/2026-12-23_Sadia_TikTok/ (Parte 1 TikTok 62 s + Parte 2 TikTok 62 s). Modelo novo do Instagram (12/12/2026): hook direto na aposta (Uma fábrica criou a própria companhia aérea), categoria do produto (carne/frios) nunca citada na Parte 1, sem as 3 opções no Instagram; TikTok Parte 1 mantém as 3 opções. Nomes Sadia, Transbrasil, Omar Fontana e Panair reservados para a Parte 2, que também revela a categoria (carne). Sem dado atual pesquisado: a Transbrasil não existe mais, então todo número ficou no passado, com o ano (sem aplicação da regra DADOS ATUAIS). Voz da Parte 1 precisou de 2ª geração (1ª ficou em 46,1 s, abaixo do mínimo); Parte 2 saiu certa na 1ª geração (55,7 s). Crédito ElevenLabs: 43.073 -> 44.212 caracteres usados (1.139 gastos nesta história; restam 111.459 de 155.671)."
     }
    }
+  },
+  {
+   "id": "109",
+   "empresa": "Hub Beardsley / Alka-Seltzer",
+   "formatos": {
+    "escada": {
+     "etapa": "descartada",
+     "obs": "Sessão Escada 2026-12-23 02:11. Descartada antes do roteiro: regra de descarte do manual (política partidária, saúde ou promessa financeira) - a história é sobre a descoberta de um remédio (gripe, problemas estomacais, ressaca), conteúdo de saúde."
+    }
+   }
+  },
+  {
+   "id": "115",
+   "empresa": "Família Jacuzzi",
+   "formatos": {
+    "escada": {
+     "etapa": "final",
+     "capa_pista": "Empresa em mais / de 100 países",
+     "obs": "Produção noturna 2026-12-23 (sessão 02:11), formato Escada, só Instagram. Roteiro de 36 frases (~2 s cada), 3 etapas (a cura que já estava na oficina / a banheira que virou tratamento / a banheira que vira negócio), mundo contínuo com câmera (oficina -> casa/banheira -> fábrica -> globo). 74,5 s. Gancho sem dado monetário (empresa privada, estimativas de terceiros divergentes): usei \"mais de 100 países\", do site oficial da marca (ver REVISAO.md). Entregue em entregas/2026-12-23_Jacuzzi_Escada/. Antes dela, a história 109 (Alka-Seltzer) foi descartada por ser conteúdo de saúde."
+    }
+   }
   }
  ]
 }
