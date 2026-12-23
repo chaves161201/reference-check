@@ -194,7 +194,7 @@ import {BASE_DISNEY_V2} from "./cenasDisney";
 import {CapaAnonimaDisneyV2, CapaAnonimaDisneyV2Grade, CapaParte2DisneyV2} from "./CapasDisney";
 import {Parte2DisneyV2} from "./VideoDisneyP2";
 import {QUADROS_DISNEY_P2V2} from "./cenasDisneyP2";
-import {AnonimaSadiaV2, TOTAL_SADIA_V2, FPS_SADIA_V2} from "./VideoSadiaV2";
+import {AnonimaSadiaV2, AnonimaSadiaV2TT, TOTAL_SADIA_V2, FPS_SADIA_V2} from "./VideoSadiaV2";
 import {BASE_SADIA_V2} from "./cenasSadiaV2";
 import {CapaAnonimaSadiaV2, CapaAnonimaSadiaV2Grade} from "./CapasSadiaV2";
 
@@ -663,6 +663,7 @@ export const RemotionRoot: React.FC = () => {
 			))}
 			<Still id="CapaAnonimaSadiaV2" component={CapaAnonimaSadiaV2} {...dim} />
 			<Still id="CapaAnonimaSadiaV2Grade" component={CapaAnonimaSadiaV2Grade} width={W} height={1350} />
+			<Composition id="AnonimaSadiaV2TT" component={AnonimaSadiaV2TT} durationInFrames={62 * 30} fps={30} {...dim} />
 		</>
 	);
 };
