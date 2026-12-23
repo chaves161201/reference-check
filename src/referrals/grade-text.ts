@@ -16,6 +16,11 @@ export function parseScore(raw: string): number | null {
   return n >= 0 && n <= 100 ? n : null;
 }
 
+/** Junta os blocos de texto da resposta (pode vir bloco de raciocínio antes). */
+export function textOf(data: { content?: { type?: string; text?: string }[] }): string {
+  return (data.content ?? []).filter((b) => (b.type ?? "text") === "text").map((b) => b.text ?? "").join("");
+}
+
 export type TextGrader = (body: string) => Promise<number | null>;
 
 export const gradeWithClaude: TextGrader = async (body) => {
@@ -30,14 +35,14 @@ export const gradeWithClaude: TextGrader = async (body) => {
     },
     body: JSON.stringify({
       model: "claude-haiku-5-5",
-      max_tokens: 50,
+      max_tokens: 800,
       system: RUBRIC,
       messages: [{ role: "user", content: `<texto>${body}</texto>` }],
     }),
   });
   if (!res.ok) return null;
-  const data = (await res.json()) as { content?: { text?: string }[] };
-  return parseScore(data.content?.[0]?.text ?? "");
+  const data = (await res.json()) as { content?: { type?: string; text?: string }[] };
+  return parseScore(textOf(data));
 };
 
 export interface TextAnalysis {
@@ -84,7 +89,7 @@ export async function analyzeWithClaude(body: string): Promise<AnalysisResult> {
       headers: { "content-type": "application/json", "x-api-key": key, "anthropic-version": "2023-06-01" },
       body: JSON.stringify({
         model: "claude-haiku-5-5",
-        max_tokens: 250,
+        max_tokens: 1000,
         system: ANALYSIS_PROMPT,
         messages: [{ role: "user", content: `<texto>${body.slice(0, 2000)}</texto>` }],
       }),
@@ -93,10 +98,10 @@ export async function analyzeWithClaude(body: string): Promise<AnalysisResult> {
       const detail = (await res.text().catch(() => "")).slice(0, 200);
       return { analysis: null, reason: `API respondeu ${res.status}: ${detail}` };
     }
-    const data = (await res.json()) as { content?: { text?: string }[] };
-    const raw = data.content?.[0]?.text ?? "";
+    const data = (await res.json()) as { content?: { type?: string; text?: string }[]; stop_reason?: string };
+    const raw = textOf(data);
     const analysis = parseAnalysis(raw);
-    return analysis ? { analysis } : { analysis: null, reason: `resposta fora do formato: ${raw.slice(0, 120)}` };
+    return analysis ? { analysis } : { analysis: null, reason: `resposta fora do formato (parou por ${data.stop_reason ?? "?"}): ${raw.slice(0, 120)}` };
   } catch (e) {
     return { analysis: null, reason: `erro de rede: ${e instanceof Error ? e.message : String(e)}` };
   }
