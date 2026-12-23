@@ -15,6 +15,8 @@ export function FeedBar({
   hidden,
   models,
   roles,
+  onlyCompanies,
+  onlyRoles,
   clearHref,
   action,
 }: {
@@ -23,10 +25,12 @@ export function FeedBar({
   hidden: Record<string, string>;
   models: string[];
   roles: string[];
+  onlyCompanies: boolean;
+  onlyRoles: boolean;
   clearHref: string;
   action: string;
 }) {
-  const count = models.length + roles.length;
+  const count = models.length + roles.length + (onlyCompanies ? 1 : 0) + (onlyRoles ? 1 : 0);
   const [open, setOpen] = useState(count > 0);
   return (
     <>
@@ -64,6 +68,17 @@ export function FeedBar({
           <fieldset>
             <legend className="mb-2 font-mono text-xs uppercase text-[var(--tw-mute)]">Cargos</legend>
             <RoleMulti name="cargo" defaultValues={roles} placeholder="Digite o cargo" className="h-10 w-full rounded-[10px] border border-[var(--tw-rule)] px-3 text-sm" />
+          </fieldset>
+          <fieldset className="sm:col-span-2">
+            <legend className="mb-2 font-mono text-xs uppercase text-[var(--tw-mute)]">Mostrar só</legend>
+            <div className="flex flex-wrap gap-2">
+              {([["seg", "Empresas que eu sigo", onlyCompanies], ["segc", "Cargos que eu sigo", onlyRoles]] as const).map(([n, l, on]) => (
+                <label key={n} className="cursor-pointer">
+                  <input type="checkbox" name={n} value="1" defaultChecked={on} className="peer sr-only" />
+                  <span className="inline-block h-9 rounded-full border border-[var(--tw-rule)] px-4 leading-9 text-sm peer-checked:border-[var(--tw-dk)] peer-checked:bg-[var(--tw-dk)] peer-checked:text-white">{l}</span>
+                </label>
+              ))}
+            </div>
           </fieldset>
           <div className="flex items-center gap-4 sm:col-span-2">
             <button className="h-10 rounded-[10px] bg-[var(--tw-dk)] px-5 text-white">Aplicar</button>

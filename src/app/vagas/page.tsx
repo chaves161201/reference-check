@@ -12,7 +12,7 @@ import { feedFor, myFollows, toggleFollow, toggleSaved, type FeedTab } from "@/j
 
 export const metadata = { title: "Seu feed | Trust Work" };
 
-type SP = { aba?: string; modelo?: string | string[]; cargo?: string | string[]; erro?: string };
+type SP = { aba?: string; modelo?: string | string[]; cargo?: string | string[]; seg?: string; segc?: string; erro?: string };
 const arr = (v?: string | string[]) => (v === undefined ? [] : Array.isArray(v) ? v : [v]);
 const MODEL_LABEL: Record<string, string> = { remote: "Remoto", hybrid: "Híbrido", onsite: "Presencial" };
 const REL: Record<string, string> = { pending_acceptance: "Aguardando aceite", accepted: "Aceita", declined: "Recusada", expired: "Expirou", blocked: "Bloqueada" };
@@ -27,6 +27,8 @@ async function Inner({ searchParams }: { searchParams: Promise<SP> }) {
   const filters = {
     workModel: arr(sp.modelo),
     roles: cargos,
+    onlyCompanies: sp.seg === "1",
+    onlyRoles: sp.segc === "1",
   };
   const [feed, fol] = await Promise.all([feedFor(db(), userId, tab, filters), myFollows(db(), userId)]);
 
@@ -49,7 +51,7 @@ async function Inner({ searchParams }: { searchParams: Promise<SP> }) {
     redirect("/vagas");
   }
 
-  const nActive = filters.workModel.length + filters.roles.length;
+  const nActive = filters.workModel.length + filters.roles.length + (filters.onlyCompanies ? 1 : 0) + (filters.onlyRoles ? 1 : 0);
   const qs = (o: Record<string, string>) => (Object.keys(o).length ? `/vagas?${new URLSearchParams(o)}` : "/vagas");
 
   return (
@@ -67,6 +69,8 @@ async function Inner({ searchParams }: { searchParams: Promise<SP> }) {
             hidden={tab === "tudo" ? {} : { aba: tab }}
             models={filters.workModel}
             roles={cargos}
+            onlyCompanies={!!filters.onlyCompanies}
+            onlyRoles={!!filters.onlyRoles}
             clearHref={tab === "tudo" ? "/vagas" : `/vagas?aba=${tab}`}
             action="/vagas"
           />

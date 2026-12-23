@@ -48,38 +48,61 @@ async function Inner({ searchParams }: { searchParams: Promise<SP> }) {
   const userId = (session?.user as { id?: string } | undefined)?.id;
   if (!userId) redirect(`/entrar?next=${encodeURIComponent(`/busca?q=${q}`)}`);
 
-  const [companies, rawJobs, fol] = await Promise.all([
-    q ? searchCompanies(db(), q) : Promise.resolve([]),
-    listFeed(db(), userId, { q: q || undefined, workModel: models, exclusiveOnly: exclusive }),
-    myFollows(db(), userId),
-  ]);
-  const following = new Set(fol.companies.map((c) => c.id));
-  const waitingRefs = new Set(fol.waiting.map((w) => w.ref));
-  const waiting = fol.waiting.some((w) => w.name.toLowerCase() === q.toLowerCase());
-  let hits: LinkedInCompanyHit[] = [];
-  let liError = "";
-  if (tab === "emp" && q && sp.li === "1") {
-    try {
-      const onPlatform = new Set(companies.map((c) => c.slug));
-      hits = (await searchLinkedInCompanies(q)).filter((h) => !onPlatform.has(h.slug));
-    } catch (e) {
-      liError = hdwErrorMessage(e);
+  const uid = userId!;
+  async function load() {
+    const [companies, rawJobs, fol] = await Promise.all([
+      q ? searchCompanies(db(), q) : Promise.resolve([]),
+      listFeed(db(), uid, { q: q || undefined, workModel: models, exclusiveOnly: exclusive }),
+      myFollows(db(), uid),
+    ]);
+    const following = new Set(fol.companies.map((c) => c.id));
+    const waitingRefs = new Set(fol.waiting.map((w) => w.ref));
+    const waiting = fol.waiting.some((w) => w.name.toLowerCase() === q.toLowerCase());
+    let hits: LinkedInCompanyHit[] = [];
+    let liError = "";
+    if (tab === "emp" && q && sp.li === "1") {
+      try {
+        const onPlatform = new Set(companies.map((c) => c.slug));
+        hits = (await searchLinkedInCompanies(q)).filter((h) => !onPlatform.has(h.slug));
+      } catch (e) {
+        liError = hdwErrorMessage(e);
+      }
     }
-  }
-  let jobs = rawJobs;
-  if (roles.length) jobs = jobs.filter((j) => roles.some((r) => roleMatches(j.role ?? j.title, r)));
-  if (city) jobs = jobs.filter((j) => (j.city ?? "").toLowerCase().includes(city.toLowerCase()));
-  if (salary) jobs = jobs.filter((j) => (j.salaryMax ?? j.salaryMin ?? 0) >= Number(salary));
-  if (onlyFollowed || onlyRoles) jobs = jobs.filter((j) => (onlyFollowed && following.has(j.companyId)) || (onlyRoles && fol.roles.some((r) => roleMatches(j.role ?? j.title, r))));
-  if (order === "sal") jobs = [...jobs].sort((a, b) => (b.salaryMax ?? b.salaryMin ?? 0) - (a.salaryMax ?? a.salaryMin ?? 0));
-  const filtersOn = models.length + roles.length + (city ? 1 : 0) + (salary ? 1 : 0) + (exclusive ? 1 : 0) + (onlyFollowed ? 1 : 0) + (onlyRoles ? 1 : 0);
+    let jobs = rawJobs;
+    if (roles.length) jobs = jobs.filter((j) => roles.some((r) => roleMatches(j.role ?? j.title, r)));
+    if (city) jobs = jobs.filter((j) => (j.city ?? "").toLowerCase().includes(city.toLowerCase()));
+    if (salary) jobs = jobs.filter((j) => (j.salaryMax ?? j.salaryMin ?? 0) >= Number(salary));
+    if (onlyFollowed || onlyRoles) jobs = jobs.filter((j) => (onlyFollowed && following.has(j.companyId)) || (onlyRoles && fol.roles.some((r) => roleMatches(j.role ?? j.title, r))));
+    if (order === "sal") jobs = [...jobs].sort((a, b) => (b.salaryMax ?? b.salaryMin ?? 0) - (a.salaryMax ?? a.salaryMin ?? 0));
+    const filtersOn = models.length + roles.length + (city ? 1 : 0) + (salary ? 1 : 0) + (exclusive ? 1 : 0) + (onlyFollowed ? 1 : 0) + (onlyRoles ? 1 : 0);
 
-  // empresas: as que batem com o nome, mais as das vagas que passaram nos filtros
-  const jobCompanies = new Map(jobs.map((j) => [j.companyId, { id: j.companyId, name: j.companyName, slug: j.companySlug, n: 0 }]));
-  jobs.forEach((j) => { jobCompanies.get(j.companyId)!.n++; });
-  const compList = filtersOn > 0
-    ? [...jobCompanies.values()]
-    : [...new Map([...companies.map((c) => [c.id, { id: c.id, name: c.name, slug: c.slug, n: jobs.filter((j) => j.companyId === c.id).length }] as const), ...[...jobCompanies.entries()]]).values()];
+    // empresas: as que batem com o nome, mais as das vagas que passaram nos filtros
+    const jobCompanies = new Map(jobs.map((j) => [j.companyId, { id: j.companyId, name: j.companyName, slug: j.companySlug, n: 0 }]));
+    jobs.forEach((j) => { jobCompanies.get(j.companyId)!.n++; });
+    const compList = filtersOn > 0
+      ? [...jobCompanies.values()]
+      : [...new Map([...companies.map((c) => [c.id, { id: c.id, name: c.name, slug: c.slug, n: jobs.filter((j) => j.companyId === c.id).length }] as const), ...[...jobCompanies.entries()]]).values()];
+
+    return { companies, following, waitingRefs, waiting, hits, liError, jobs, filtersOn, compList, fol };
+  }
+  let data: Awaited<ReturnType<typeof load>>;
+  try {
+    data = await load();
+  } catch (e) {
+    console.error("busca:", e);
+    const admin = (process.env.ADMIN_EMAILS ?? "").split(",").map((x) => x.trim().toLowerCase()).filter(Boolean).includes(String((session?.user as { email?: string } | undefined)?.email ?? "").toLowerCase());
+    return (
+      <div className="min-h-screen bg-[var(--tw-wash)] tracking-tight text-[var(--tw-ink)]">
+        <FeedHeader q={q} />
+        <main className="mx-auto max-w-xl px-6 py-12">
+          <h1 className="text-3xl font-medium">Não conseguimos pesquisar agora</h1>
+          <p className="mt-2 text-[var(--tw-body)]">Tente de novo em instantes.</p>
+          {admin && <pre className="mt-4 whitespace-pre-wrap rounded-xl bg-white p-4 text-xs">{e instanceof Error ? e.message.slice(0, 600) : String(e)}</pre>}
+        </main>
+      </div>
+    );
+  }
+  const { companies, following, waitingRefs, waiting, hits, liError, jobs, filtersOn, compList, fol } = data;
 
   async function seguir(form: FormData) {
     "use server";

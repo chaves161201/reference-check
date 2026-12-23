@@ -62,6 +62,9 @@ export type FeedTab = "tudo" | "salvas" | "ind";
 
 export interface FeedParams extends FeedFilters {
   roles?: string[];
+  /** Só empresas que a pessoa segue e/ou só cargos que segue. Os dois marcados valem como "qualquer um". */
+  onlyCompanies?: boolean;
+  onlyRoles?: boolean;
 }
 
 /**
@@ -114,9 +117,13 @@ export async function feedFor(database: unknown, userId: string, tab: FeedTab, f
     list = list.filter((j) => set.has(j.id));
   } else {
     const fl = await myFollows(db, userId);
-    if (fl.companies.length || fl.roles.length) {
-      const cs = new Set(fl.companies.map((c) => c.id));
-      list = list.filter((j) => cs.has(meta.get(j.id)?.companyId ?? "") || fl.roles.some((r) => roleMatches(meta.get(j.id)?.role, r)));
+    const cs = new Set(fl.companies.map((c) => c.id));
+    const byCompany = (j: { id: string }) => cs.has(meta.get(j.id)?.companyId ?? "");
+    const byRole = (j: { id: string }) => fl.roles.some((r) => roleMatches(meta.get(j.id)?.role, r));
+    if (f.onlyCompanies || f.onlyRoles) {
+      list = list.filter((j) => (f.onlyCompanies && byCompany(j)) || (f.onlyRoles && byRole(j)));
+    } else if (fl.companies.length || fl.roles.length) {
+      list = list.filter((j) => byCompany(j) || byRole(j));
     }
   }
   const saved = await db.select({ jobId: savedJobs.jobId }).from(savedJobs).where(eq(savedJobs.userId, userId));
