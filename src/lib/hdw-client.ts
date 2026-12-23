@@ -113,6 +113,47 @@ export async function fetchProfile(
   return profile;
 }
 
+/** Perfil com os cargos exatamente como no LinkedIn (1 chamada extra). Usar nos fluxos do app. */
+export async function fetchProfileExact(linkedinUrl: string): Promise<HdwProfileResponse> {
+  return withExactExperience(await fetchProfile(linkedinUrl));
+}
+
+/**
+ * O /linkedin/user devolve cargos de uma versão em cache/outro idioma (ex.: "Pre-Sales Coordinator").
+ * O endpoint dedicado de experiências devolve os cargos exatamente como estão no LinkedIn.
+ * Se ele falhar, ficamos com os dados do perfil.
+ */
+export async function withExactExperience(profile: HdwProfileResponse): Promise<HdwProfileResponse> {
+  const urn = profile.urn?.value;
+  if (!urn) return profile;
+  try {
+    const raw = await hdwPost<unknown>("/linkedin/user/experience", {
+      urn: urn.includes(":") ? urn : `fsd_profile:${urn}`,
+      count: 40,
+    });
+    const list = extractRawItems(raw) as unknown as HdwExperienceEntry[];
+    if (!list.length || !list.every((x) => typeof x?.position === "string")) return profile;
+    const complete = list.every((x) => x.company && typeof x.company === "object" && "start_date" in x);
+    if (complete) {
+      const byId = new Map(profile.experience.map((e) => [(e as unknown as { id?: string }).id, e]));
+      const merged = list.map((x) => {
+        const old = byId.get((x as unknown as { id?: string }).id);
+        return { ...x, description: x.description ?? old?.description, location: x.location ?? old?.location };
+      });
+      return { ...profile, experience: merged };
+    }
+    if (list.length === profile.experience.length) {
+      return {
+        ...profile,
+        experience: profile.experience.map((e, i) => ({ ...e, position: list[i].position, location: list[i].location ?? e.location })),
+      };
+    }
+  } catch {
+    // mantém os dados do perfil
+  }
+  return profile;
+}
+
 const SENIOR_PATTERNS =
   /\b(founder|co-founder|ceo|cto|coo|cfo|cmo|cpo|cro|vp|vice.president|head|director|partner|principal|lead|manager|gerente|diretor|s[eê]nior|sr\.)\b/i;
 

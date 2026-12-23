@@ -9,7 +9,7 @@ import { candidateProfiles, users } from "@/db/schema";
 import { PerfilView } from "@/components/perfil/perfil-view";
 import { chooseSlot } from "@/jobs/interview";
 import { hdwProfileToCandidateProfile } from "@/lib/discovery";
-import { fetchProfile } from "@/lib/hdw-client";
+import { fetchProfileExact } from "@/lib/hdw-client";
 import { validateLinkedInUrl } from "@/lib/validation";
 import { syncProfile } from "@/profile/sync";
 import { blockCompanyByName, getPreferences, savePreferences, unblockCompany } from "@/profile/preferences";
@@ -86,7 +86,7 @@ async function Inner({ searchParams }: { searchParams: Promise<{ aba?: string }>
     const url = typed ? (typed.startsWith("http") ? typed : `https://${typed}`) : data!.linkedinUrl ? `https://${data!.linkedinUrl}` : "";
     if (!validateLinkedInUrl(url).valid) return;
     try {
-      await syncProfile(db(), userId!, url, async (u) => hdwProfileToCandidateProfile(await fetchProfile(u)));
+      await syncProfile(db(), userId!, url, async (u) => hdwProfileToCandidateProfile(await fetchProfileExact(u)));
     } catch {
       // HDW fora do ar: mantém os dados atuais
     }

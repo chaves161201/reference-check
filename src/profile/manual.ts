@@ -1,6 +1,6 @@
 import type { CandidateProfile } from "@/lib/linkedin-types";
 import { hdwProfileToCandidateProfile } from "@/lib/discovery";
-import { fetchProfile } from "@/lib/hdw-client";
+import { fetchProfileExact } from "@/lib/hdw-client";
 import type { ProfileFetcher } from "./sync";
 
 /** HDW só liga quando existe chave. Sem ela, o app roda no modo manual (dados declarados). */
@@ -57,7 +57,7 @@ export function manualProfile(url: string, name: string | undefined, company: st
 
 /** HDW quando há chave; senão o perfil declarado. */
 export function chooseFetcher(opts: { name?: string; company?: string | null }): ProfileFetcher {
-  if (hdwEnabled()) return async (u) => hdwProfileToCandidateProfile(await fetchProfile(u));
+  if (hdwEnabled()) return async (u) => hdwProfileToCandidateProfile(await fetchProfileExact(u));
   return async (u) => manualProfile(u, opts.name, opts.company);
 }
 

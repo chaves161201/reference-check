@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { auth } from "@/auth";
 import { db } from "@/db";
 import { hdwProfileToCandidateProfile } from "@/lib/discovery";
-import { fetchProfile, HdwError } from "@/lib/hdw-client";
+import { fetchProfileExact, HdwError } from "@/lib/hdw-client";
 import { validateLinkedInUrl } from "@/lib/validation";
 import { syncProfile } from "@/profile/sync";
 
@@ -20,7 +20,7 @@ export async function POST(req: Request) {
   }
   try {
     const result = await syncProfile(db(), userId, linkedinUrl!, async (url) =>
-      hdwProfileToCandidateProfile(await fetchProfile(url)),
+      hdwProfileToCandidateProfile(await fetchProfileExact(url)),
     );
     return NextResponse.json(result);
   } catch (e) {
