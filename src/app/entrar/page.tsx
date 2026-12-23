@@ -1,5 +1,4 @@
 import { Suspense } from "react";
-import { BackLink } from "@/components/back-link";
 import { signIn } from "@/auth";
 
 function safeNext(n?: string) {
@@ -18,10 +17,17 @@ async function Inner({ searchParams }: { searchParams: Promise<{ next?: string }
   const next = safeNext((await searchParams).next);
   const invited = next.startsWith("/indicar") || next.startsWith("/perfil");
   return (
-    <main className="mx-auto grid min-h-screen max-w-5xl items-center gap-10 px-6 py-10 tracking-tight md:grid-cols-[1.1fr_1fr]">
+    <>
+    <header className="border-b border-[var(--tw-rule)] bg-white">
+      <div className="mx-auto flex h-16 max-w-5xl items-center px-6">
+        <a href="/" aria-label="Trust Work, ir para o site" className="flex items-center gap-3">
+          <span className="grid h-9 w-9 place-items-center rounded-[9px] bg-[var(--tw-or)] text-xl font-semibold text-white">T</span>
+          <span className="text-lg font-medium text-[var(--tw-ink)]">Trust Work</span>
+        </a>
+      </div>
+    </header>
+    <main className="mx-auto grid max-w-5xl items-center gap-10 px-6 py-12 tracking-tight md:grid-cols-[1.1fr_1fr]">
       <section>
-        <BackLink href="/">Voltar</BackLink>
-        <div className="mb-6 grid h-10 w-10 place-items-center rounded-[10px] bg-[var(--tw-or)] text-2xl font-semibold text-white">T</div>
         {invited && <p className="mb-2 font-mono text-xs uppercase tracking-[.04em] text-[var(--tw-mute)]">Alguém te chamou pro Trust Work</p>}
         <h1 className="text-4xl font-medium leading-tight">Vaga boa começa com quem já trabalhou com você.</h1>
         <p className="mt-4 text-[var(--tw-body)]">
@@ -67,6 +73,7 @@ async function Inner({ searchParams }: { searchParams: Promise<{ next?: string }
         </div>
       </section>
     </main>
+    </>
   );
 }
 
