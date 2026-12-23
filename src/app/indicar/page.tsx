@@ -58,9 +58,18 @@ async function Inner({ searchParams }: { searchParams: Promise<{ erro?: string; 
       <h1 className="mt-2 text-4xl font-medium">Indicar alguém</h1>
       <p className="mt-2 text-[var(--tw-body)]">Vale pra qualquer vaga. A pessoa recebe um convite e só depois a indicação aparece no perfil dela.</p>
       {ok && (
-        <p role="status" className="mt-6 rounded-xl bg-[#ecfdf3] p-4 text-[#067647]">
-          Indicação enviada. {ok} tem 7 dias pra aceitar.
-        </p>
+        <div role="status" className="mt-6 rounded-xl bg-[#ecfdf3] p-4 text-[#067647]">
+          <p>Indicação enviada. {ok} tem 7 dias pra aceitar.</p>
+          <p className="mt-2 text-[#15191e]">Pra {ok} ver hoje, avise por onde vocês já conversam:</p>
+          <a
+            className="mt-3 inline-block h-11 rounded-[10px] bg-[#16a34a] px-5 leading-[44px] text-white"
+            href={`https://wa.me/?text=${encodeURIComponent(`Oi! Escrevi uma indicação sua no Trust Work. Ela só aparece no seu perfil se você aceitar (7 dias): ${process.env.APP_URL ?? "https://trustworkoficial.vercel.app"}/entrar?next=/perfil`)}`}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Avisar no WhatsApp
+          </a>
+        </div>
       )}
       {erro && (
         <p role="alert" className="mt-6 rounded-xl bg-[#fef3f2] p-4 text-[#d92d20]">{erro}</p>
