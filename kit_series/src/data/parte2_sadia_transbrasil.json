@@ -1,0 +1,780 @@
+{
+  "duracao": 55.727,
+  "palavras": [
+    {
+      "palavra": "Parte",
+      "inicio": 0,
+      "fim": 0.685
+    },
+    {
+      "palavra": "2.",
+      "inicio": 0.778,
+      "fim": 1.231
+    },
+    {
+      "palavra": "Lembra",
+      "inicio": 1.428,
+      "fim": 1.73
+    },
+    {
+      "palavra": "da",
+      "inicio": 1.765,
+      "fim": 1.846
+    },
+    {
+      "palavra": "fábrica",
+      "inicio": 1.916,
+      "fim": 2.241
+    },
+    {
+      "palavra": "que",
+      "inicio": 2.287,
+      "fim": 2.357
+    },
+    {
+      "palavra": "virou",
+      "inicio": 2.392,
+      "fim": 2.577
+    },
+    {
+      "palavra": "dona",
+      "inicio": 2.624,
+      "fim": 2.821
+    },
+    {
+      "palavra": "do",
+      "inicio": 2.856,
+      "fim": 2.926
+    },
+    {
+      "palavra": "céu?",
+      "inicio": 2.961,
+      "fim": 3.402
+    },
+    {
+      "palavra": "Era",
+      "inicio": 3.529,
+      "fim": 3.727
+    },
+    {
+      "palavra": "a",
+      "inicio": 3.75,
+      "fim": 3.773
+    },
+    {
+      "palavra": "Sadia,",
+      "inicio": 3.855,
+      "fim": 4.447
+    },
+    {
+      "palavra": "e",
+      "inicio": 4.47,
+      "fim": 4.598
+    },
+    {
+      "palavra": "a",
+      "inicio": 4.632,
+      "fim": 4.656
+    },
+    {
+      "palavra": "companhia",
+      "inicio": 4.702,
+      "fim": 5.132
+    },
+    {
+      "palavra": "aérea",
+      "inicio": 5.155,
+      "fim": 5.433
+    },
+    {
+      "palavra": "que",
+      "inicio": 5.468,
+      "fim": 5.538
+    },
+    {
+      "palavra": "ela",
+      "inicio": 5.561,
+      "fim": 5.654
+    },
+    {
+      "palavra": "criou",
+      "inicio": 5.677,
+      "fim": 5.944
+    },
+    {
+      "palavra": "foi",
+      "inicio": 6.014,
+      "fim": 6.095
+    },
+    {
+      "palavra": "a",
+      "inicio": 6.118,
+      "fim": 6.142
+    },
+    {
+      "palavra": "Transbrasil.",
+      "inicio": 6.177,
+      "fim": 6.978
+    },
+    {
+      "palavra": "O",
+      "inicio": 7.105,
+      "fim": 7.187
+    },
+    {
+      "palavra": "presidente",
+      "inicio": 7.279,
+      "fim": 7.697
+    },
+    {
+      "palavra": "da",
+      "inicio": 7.744,
+      "fim": 7.814
+    },
+    {
+      "palavra": "Sadia",
+      "inicio": 7.86,
+      "fim": 8.173
+    },
+    {
+      "palavra": "se",
+      "inicio": 8.22,
+      "fim": 8.278
+    },
+    {
+      "palavra": "chamava",
+      "inicio": 8.313,
+      "fim": 8.766
+    },
+    {
+      "palavra": "Omar",
+      "inicio": 8.87,
+      "fim": 9.195
+    },
+    {
+      "palavra": "Fontana,",
+      "inicio": 9.242,
+      "fim": 10.019
+    },
+    {
+      "palavra": "da",
+      "inicio": 10.054,
+      "fim": 10.182
+    },
+    {
+      "palavra": "família",
+      "inicio": 10.252,
+      "fim": 10.623
+    },
+    {
+      "palavra": "que",
+      "inicio": 10.658,
+      "fim": 10.728
+    },
+    {
+      "palavra": "fundou",
+      "inicio": 10.774,
+      "fim": 11.041
+    },
+    {
+      "palavra": "a",
+      "inicio": 11.076,
+      "fim": 11.099
+    },
+    {
+      "palavra": "empresa.",
+      "inicio": 11.122,
+      "fim": 11.773
+    },
+    {
+      "palavra": "Ele",
+      "inicio": 11.842,
+      "fim": 12.063
+    },
+    {
+      "palavra": "olhava",
+      "inicio": 12.086,
+      "fim": 12.388
+    },
+    {
+      "palavra": "as",
+      "inicio": 12.411,
+      "fim": 12.469
+    },
+    {
+      "palavra": "estradas",
+      "inicio": 12.516,
+      "fim": 12.922
+    },
+    {
+      "palavra": "do",
+      "inicio": 12.945,
+      "fim": 13.015
+    },
+    {
+      "palavra": "Sul",
+      "inicio": 13.084,
+      "fim": 13.27
+    },
+    {
+      "palavra": "e",
+      "inicio": 13.293,
+      "fim": 13.328
+    },
+    {
+      "palavra": "pensava:",
+      "inicio": 13.363,
+      "fim": 14.048
+    },
+    {
+      "palavra": "se",
+      "inicio": 14.152,
+      "fim": 14.28
+    },
+    {
+      "palavra": "pelo",
+      "inicio": 14.35,
+      "fim": 14.57
+    },
+    {
+      "palavra": "chão",
+      "inicio": 14.605,
+      "fim": 14.779
+    },
+    {
+      "palavra": "não",
+      "inicio": 14.826,
+      "fim": 14.93
+    },
+    {
+      "palavra": "dava,",
+      "inicio": 14.977,
+      "fim": 15.453
+    },
+    {
+      "palavra": "por",
+      "inicio": 15.557,
+      "fim": 15.743
+    },
+    {
+      "palavra": "que",
+      "inicio": 15.778,
+      "fim": 15.882
+    },
+    {
+      "palavra": "não",
+      "inicio": 15.952,
+      "fim": 16.056
+    },
+    {
+      "palavra": "ir",
+      "inicio": 16.126,
+      "fim": 16.172
+    },
+    {
+      "palavra": "pelo",
+      "inicio": 16.196,
+      "fim": 16.474
+    },
+    {
+      "palavra": "ar?",
+      "inicio": 16.602,
+      "fim": 17.008
+    },
+    {
+      "palavra": "A",
+      "inicio": 17.171,
+      "fim": 17.252
+    },
+    {
+      "palavra": "ideia",
+      "inicio": 17.322,
+      "fim": 17.6
+    },
+    {
+      "palavra": "parecia",
+      "inicio": 17.647,
+      "fim": 18.03
+    },
+    {
+      "palavra": "loucura,",
+      "inicio": 18.076,
+      "fim": 18.727
+    },
+    {
+      "palavra": "mas",
+      "inicio": 18.761,
+      "fim": 18.912
+    },
+    {
+      "palavra": "funcionou.",
+      "inicio": 18.959,
+      "fim": 19.679
+    },
+    {
+      "palavra": "O",
+      "inicio": 19.772,
+      "fim": 19.841
+    },
+    {
+      "palavra": "avião",
+      "inicio": 19.922,
+      "fim": 20.189
+    },
+    {
+      "palavra": "alugado",
+      "inicio": 20.213,
+      "fim": 20.619
+    },
+    {
+      "palavra": "em",
+      "inicio": 20.642,
+      "fim": 20.7
+    },
+    {
+      "palavra": "1952",
+      "inicio": 20.747,
+      "fim": 21.78
+    },
+    {
+      "palavra": "era",
+      "inicio": 21.977,
+      "fim": 22.094
+    },
+    {
+      "palavra": "da",
+      "inicio": 22.14,
+      "fim": 22.21
+    },
+    {
+      "palavra": "Panair.",
+      "inicio": 22.279,
+      "fim": 22.929
+    },
+    {
+      "palavra": "O",
+      "inicio": 23.034,
+      "fim": 23.08
+    },
+    {
+      "palavra": "negócio",
+      "inicio": 23.162,
+      "fim": 23.545
+    },
+    {
+      "palavra": "deu",
+      "inicio": 23.58,
+      "fim": 23.719
+    },
+    {
+      "palavra": "tão",
+      "inicio": 23.789,
+      "fim": 24.009
+    },
+    {
+      "palavra": "certo",
+      "inicio": 24.044,
+      "fim": 24.404
+    },
+    {
+      "palavra": "que",
+      "inicio": 24.427,
+      "fim": 24.497
+    },
+    {
+      "palavra": "virou",
+      "inicio": 24.543,
+      "fim": 24.764
+    },
+    {
+      "palavra": "a",
+      "inicio": 24.833,
+      "fim": 24.868
+    },
+    {
+      "palavra": "Sadia",
+      "inicio": 24.915,
+      "fim": 25.379
+    },
+    {
+      "palavra": "Transportes",
+      "inicio": 25.414,
+      "fim": 26.076
+    },
+    {
+      "palavra": "Aéreos.",
+      "inicio": 26.238,
+      "fim": 26.912
+    },
+    {
+      "palavra": "O",
+      "inicio": 26.958,
+      "fim": 27.039
+    },
+    {
+      "palavra": "slogan",
+      "inicio": 27.167,
+      "fim": 27.527
+    },
+    {
+      "palavra": "era",
+      "inicio": 27.562,
+      "fim": 27.701
+    },
+    {
+      "palavra": "Pelo",
+      "inicio": 27.748,
+      "fim": 28.038
+    },
+    {
+      "palavra": "ar,",
+      "inicio": 28.131,
+      "fim": 28.247
+    },
+    {
+      "palavra": "para",
+      "inicio": 28.282,
+      "fim": 28.386
+    },
+    {
+      "palavra": "o",
+      "inicio": 28.409,
+      "fim": 28.432
+    },
+    {
+      "palavra": "seu",
+      "inicio": 28.479,
+      "fim": 28.63
+    },
+    {
+      "palavra": "lar.",
+      "inicio": 28.699,
+      "fim": 29.048
+    },
+    {
+      "palavra": "Em",
+      "inicio": 29.175,
+      "fim": 29.303
+    },
+    {
+      "palavra": "1972,",
+      "inicio": 29.349,
+      "fim": 30.429
+    },
+    {
+      "palavra": "a",
+      "inicio": 30.464,
+      "fim": 30.487
+    },
+    {
+      "palavra": "empresa",
+      "inicio": 30.51,
+      "fim": 30.87
+    },
+    {
+      "palavra": "virou",
+      "inicio": 30.905,
+      "fim": 31.126
+    },
+    {
+      "palavra": "a",
+      "inicio": 31.195,
+      "fim": 31.219
+    },
+    {
+      "palavra": "Transbrasil,",
+      "inicio": 31.288,
+      "fim": 32.124
+    },
+    {
+      "palavra": "companhia",
+      "inicio": 32.205,
+      "fim": 32.774
+    },
+    {
+      "palavra": "aérea",
+      "inicio": 32.798,
+      "fim": 33.065
+    },
+    {
+      "palavra": "independente.",
+      "inicio": 33.157,
+      "fim": 34.179
+    },
+    {
+      "palavra": "As",
+      "inicio": 34.284,
+      "fim": 34.493
+    },
+    {
+      "palavra": "estradas",
+      "inicio": 34.539,
+      "fim": 34.969
+    },
+    {
+      "palavra": "melhoraram",
+      "inicio": 35.038,
+      "fim": 35.468
+    },
+    {
+      "palavra": "nos",
+      "inicio": 35.491,
+      "fim": 35.642
+    },
+    {
+      "palavra": "anos",
+      "inicio": 35.712,
+      "fim": 35.863
+    },
+    {
+      "palavra": "1960,",
+      "inicio": 35.967,
+      "fim": 37.186
+    },
+    {
+      "palavra": "com",
+      "inicio": 37.256,
+      "fim": 37.418
+    },
+    {
+      "palavra": "os",
+      "inicio": 37.442,
+      "fim": 37.488
+    },
+    {
+      "palavra": "investimentos",
+      "inicio": 37.558,
+      "fim": 38.15
+    },
+    {
+      "palavra": "de",
+      "inicio": 38.196,
+      "fim": 38.254
+    },
+    {
+      "palavra": "Juscelino",
+      "inicio": 38.336,
+      "fim": 38.974
+    },
+    {
+      "palavra": "Kubitschek.",
+      "inicio": 39.021,
+      "fim": 39.798
+    },
+    {
+      "palavra": "A",
+      "inicio": 39.926,
+      "fim": 40.007
+    },
+    {
+      "palavra": "Transbrasil",
+      "inicio": 40.1,
+      "fim": 40.681
+    },
+    {
+      "palavra": "chegou",
+      "inicio": 40.716,
+      "fim": 40.994
+    },
+    {
+      "palavra": "a",
+      "inicio": 41.041,
+      "fim": 41.064
+    },
+    {
+      "palavra": "voar",
+      "inicio": 41.11,
+      "fim": 41.401
+    },
+    {
+      "palavra": "para",
+      "inicio": 41.447,
+      "fim": 41.586
+    },
+    {
+      "palavra": "Miami,",
+      "inicio": 41.656,
+      "fim": 42.283
+    },
+    {
+      "palavra": "Washington,",
+      "inicio": 42.364,
+      "fim": 43.142
+    },
+    {
+      "palavra": "Viena,",
+      "inicio": 43.27,
+      "fim": 43.92
+    },
+    {
+      "palavra": "Buenos",
+      "inicio": 43.955,
+      "fim": 44.349
+    },
+    {
+      "palavra": "Aires",
+      "inicio": 44.453,
+      "fim": 44.813
+    },
+    {
+      "palavra": "e",
+      "inicio": 44.941,
+      "fim": 45.069
+    },
+    {
+      "palavra": "Amsterdã.",
+      "inicio": 45.104,
+      "fim": 45.905
+    },
+    {
+      "palavra": "A",
+      "inicio": 46.032,
+      "fim": 46.102
+    },
+    {
+      "palavra": "fábrica",
+      "inicio": 46.207,
+      "fim": 46.578
+    },
+    {
+      "palavra": "que",
+      "inicio": 46.613,
+      "fim": 46.683
+    },
+    {
+      "palavra": "só",
+      "inicio": 46.706,
+      "fim": 46.834
+    },
+    {
+      "palavra": "queria",
+      "inicio": 46.903,
+      "fim": 47.159
+    },
+    {
+      "palavra": "entregar",
+      "inicio": 47.182,
+      "fim": 47.611
+    },
+    {
+      "palavra": "carne",
+      "inicio": 47.646,
+      "fim": 48.018
+    },
+    {
+      "palavra": "sem",
+      "inicio": 48.087,
+      "fim": 48.25
+    },
+    {
+      "palavra": "estragar",
+      "inicio": 48.285,
+      "fim": 48.668
+    },
+    {
+      "palavra": "no",
+      "inicio": 48.703,
+      "fim": 48.772
+    },
+    {
+      "palavra": "caminho",
+      "inicio": 48.807,
+      "fim": 49.248
+    },
+    {
+      "palavra": "virou",
+      "inicio": 49.295,
+      "fim": 49.515
+    },
+    {
+      "palavra": "uma",
+      "inicio": 49.539,
+      "fim": 49.62
+    },
+    {
+      "palavra": "das",
+      "inicio": 49.643,
+      "fim": 49.794
+    },
+    {
+      "palavra": "maiores",
+      "inicio": 49.875,
+      "fim": 50.142
+    },
+    {
+      "palavra": "companhias",
+      "inicio": 50.189,
+      "fim": 50.711
+    },
+    {
+      "palavra": "aéreas",
+      "inicio": 50.793,
+      "fim": 51.152
+    },
+    {
+      "palavra": "da",
+      "inicio": 51.199,
+      "fim": 51.257
+    },
+    {
+      "palavra": "história",
+      "inicio": 51.28,
+      "fim": 51.675
+    },
+    {
+      "palavra": "do",
+      "inicio": 51.71,
+      "fim": 51.768
+    },
+    {
+      "palavra": "Brasil.",
+      "inicio": 51.803,
+      "fim": 52.371
+    },
+    {
+      "palavra": "Salva",
+      "inicio": 52.499,
+      "fim": 52.917
+    },
+    {
+      "palavra": "e",
+      "inicio": 52.94,
+      "fim": 52.964
+    },
+    {
+      "palavra": "comenta:",
+      "inicio": 53.01,
+      "fim": 53.672
+    },
+    {
+      "palavra": "qual",
+      "inicio": 53.707,
+      "fim": 53.892
+    },
+    {
+      "palavra": "empresa",
+      "inicio": 53.939,
+      "fim": 54.334
+    },
+    {
+      "palavra": "você",
+      "inicio": 54.368,
+      "fim": 54.554
+    },
+    {
+      "palavra": "quer",
+      "inicio": 54.624,
+      "fim": 54.728
+    },
+    {
+      "palavra": "ver",
+      "inicio": 54.775,
+      "fim": 54.914
+    },
+    {
+      "palavra": "aqui?",
+      "inicio": 54.937,
+      "fim": 55.727
+    }
+  ]
+}
