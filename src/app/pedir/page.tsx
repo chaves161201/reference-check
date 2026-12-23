@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { isEmail, requestEmail, sendEmail } from "@/email/send";
 import { users } from "@/db/schema";
 import { eq } from "drizzle-orm";
+import { hdwErrorMessage } from "@/lib/hdw-error";
 import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 import { db } from "@/db";
@@ -46,8 +47,8 @@ async function Inner({ searchParams }: { searchParams: Promise<{ erro?: string; 
         await sendEmail(mail, m.subject, m.html);
       }
       target = r.ok ? `/pedir?ok=${encodeURIComponent(person.name)}` : `/pedir?erro=${encodeURIComponent(ERR[r.reason])}`;
-    } catch {
-      target = `/pedir?erro=${encodeURIComponent("Não conseguimos ler esse perfil agora. Tente de novo em instantes.")}`;
+    } catch (e) {
+      target = `/pedir?erro=${encodeURIComponent(hdwErrorMessage(e))}`;
     }
     redirect(target);
   }

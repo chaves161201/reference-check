@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { hdwErrorMessage } from "@/lib/hdw-error";
 import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 import { db } from "@/db";
@@ -46,8 +47,8 @@ async function Inner({ searchParams }: { searchParams: Promise<{ erro?: string; 
         await sendEmail(mail, m.subject, m.html);
       }
       target = r.ok ? `/indicar?ok=${encodeURIComponent(referee.name)}` : `/indicar?erro=${encodeURIComponent(REFERRAL_ERRORS[r.reason])}`;
-    } catch {
-      target = `/indicar?erro=${encodeURIComponent("Não conseguimos ler esse perfil agora. Tente de novo em instantes.")}`;
+    } catch (e) {
+      target = `/indicar?erro=${encodeURIComponent(hdwErrorMessage(e))}`;
     }
     redirect(target);
   }
