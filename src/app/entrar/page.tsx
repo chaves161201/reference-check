@@ -19,21 +19,21 @@ async function Inner({ searchParams }: { searchParams: Promise<{ next?: string }
   return (
     <>
     <header className="border-b border-[var(--tw-rule)] bg-white">
-      <div className="mx-auto flex h-16 max-w-5xl items-center px-6">
+      <div className="mx-auto flex h-16 max-w-6xl items-center px-6">
         <a href="/" aria-label="Trust Work, ir para o site" className="flex items-center gap-3">
           <span className="grid h-9 w-9 place-items-center rounded-[9px] bg-[var(--tw-or)] text-xl font-semibold text-white">T</span>
           <span className="text-lg font-medium text-[var(--tw-ink)]">Trust Work</span>
         </a>
       </div>
     </header>
-    <main className="mx-auto grid max-w-5xl items-center gap-10 px-6 py-12 tracking-tight md:grid-cols-[1.1fr_1fr]">
+    <main className="mx-auto grid min-h-[calc(100vh-4rem)] max-w-6xl items-center gap-16 px-6 py-12 tracking-tight md:grid-cols-[1.15fr_1fr]">
       <section>
         {invited && <p className="mb-2 font-mono text-xs uppercase tracking-[.04em] text-[var(--tw-mute)]">Alguém te chamou pro Trust Work</p>}
-        <h1 className="text-4xl font-medium leading-tight">Vaga boa começa com quem já trabalhou com você.</h1>
-        <p className="mt-4 text-[var(--tw-body)]">
+        <h1 className="text-5xl font-medium leading-[1.1]">Vaga boa começa com quem já trabalhou com você.</h1>
+        <p className="mt-5 text-lg text-[var(--tw-body)]">
           O Trust Work é uma plataforma onde ex-colegas indicam o trabalho uns dos outros e as empresas de tecnologia contratam a partir dessas indicações. Menos currículo solto, mais confiança.
         </p>
-        <ol className="mt-8 space-y-5">
+        <ol className="mt-10 space-y-6">
           {STEPS.map(([n, t, d]) => (
             <li key={n} className="flex gap-4">
               <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white font-mono text-sm text-[var(--tw-ink)]">{n}</span>
@@ -46,7 +46,8 @@ async function Inner({ searchParams }: { searchParams: Promise<{ next?: string }
         </ol>
       </section>
 
-      <section className="rounded-xl bg-white p-6 shadow-sm">
+      <section className="space-y-5">
+      <div className="rounded-xl bg-white p-8 shadow-sm">
         <h2 className="text-2xl font-medium">{invited ? "Entre pra ver e responder" : "Entrar"}</h2>
         <p className="mt-2 text-sm text-[var(--tw-body)]">
           {invited ? "Leva cerca de 2 minutos. Você decide se quer indicar." : "É grátis pra quem busca vaga."}
@@ -71,6 +72,12 @@ async function Inner({ searchParams }: { searchParams: Promise<{ next?: string }
         <div className="mt-5 border-t border-[var(--tw-rule)] pt-4 text-sm text-[var(--tw-body)]">
           É uma empresa? <a className="underline" href="/empresa/cadastro">Cadastre sua empresa</a>
         </div>
+      </div>
+      <div className="rounded-xl bg-[#000710] p-6 text-white">
+        <p className="font-mono text-xs uppercase tracking-[.04em] text-white/60">Exemplo de indicação</p>
+        <p className="mt-3 text-lg leading-snug">&ldquo;Liderou o redesenho do checkout e a conversão subiu 12%. É quem o time procura quando algo trava.&rdquo;</p>
+        <p className="mt-3 text-sm text-white/60">Carolina Mendes, que trabalhou 3 anos com o candidato</p>
+      </div>
       </section>
     </main>
     </>
