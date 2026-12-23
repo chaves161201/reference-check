@@ -122,9 +122,6 @@ export function PerfilView({
             <p className="basis-full text-xs text-[var(--tw-mute)]">Seu empregador atual nunca vê você, mesmo com a busca ligada.</p>
           </section>
         )}
-            </form>
-          </section>
-        )}
         <nav className="my-4 flex gap-1" aria-label="Seções do perfil">
           {TABS.map(([k, label]) => (
             <Link key={k} href={`/perfil?aba=${k}`} className={`h-10 rounded-[10px] px-4 text-[15px] leading-10 ${t === k ? "bg-white font-medium" : "text-[var(--tw-body)]"}`}>
