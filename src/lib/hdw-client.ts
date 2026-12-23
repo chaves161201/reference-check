@@ -223,3 +223,35 @@ export async function fetchExperienceRaw(urn: string): Promise<unknown> {
 export async function fetchProfileWithParam(linkedinUrl: string, extra: Record<string, unknown>): Promise<unknown> {
   return hdwPost<unknown>("/linkedin/user", { user: linkedinUrl, with_experience: true, ...extra });
 }
+
+
+export interface LinkedInCompanyHit {
+  name: string;
+  slug: string;
+  url: string;
+  logo: string | null;
+  industry: string | null;
+  location: string | null;
+}
+
+/** Busca páginas de empresa no LinkedIn pelo nome (1 chamada = alguns créditos, só no clique do usuário). */
+export async function searchLinkedInCompanies(q: string, count = 6): Promise<LinkedInCompanyHit[]> {
+  const data = await hdwPost<unknown>("/linkedin/search/companies", { keywords: q, count });
+  const str = (v: unknown) => (typeof v === "string" && v.trim() ? v.trim() : null);
+  return extractRawItems(data)
+    .map((raw) => {
+      const name = str(raw.name) ?? "";
+      const url = str(raw.url) ?? str(raw.company_url) ?? str(raw.linkedin_url) ?? "";
+      const slug = str(raw.alias) ?? str(raw.slug) ?? url.match(/\/company\/([^/?#]+)/)?.[1] ?? "";
+      const loc = raw.location;
+      return {
+        name,
+        slug: slug.toLowerCase(),
+        url,
+        logo: str(raw.logo) ?? str(raw.logo_url) ?? str(raw.image) ?? str(raw.picture),
+        industry: str(raw.industry),
+        location: typeof loc === "string" ? loc : loc && typeof loc === "object" ? str((loc as Record<string, unknown>).name) ?? str((loc as Record<string, unknown>).city) : null,
+      };
+    })
+    .filter((h) => h.name && h.slug);
+}

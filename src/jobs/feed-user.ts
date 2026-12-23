@@ -6,6 +6,14 @@ import { normRole, roleMatches } from "./roles";
 
 type Db = NodePgDatabase<Record<string, unknown>>;
 
+/** Empresa seguida antes de entrar na plataforma: "Nome||slug-do-linkedin" (ou só o nome, nas antigas). */
+export const extRef = (name: string, slug: string) => `${name.replace(/\|\|/g, " ")}||${slug}`;
+export function parseExtRef(ref: string): { name: string; slug: string | null } {
+  const [name, slug] = ref.split("||");
+  return { name, slug: slug || null };
+}
+const slugOf = (url: string | null) => url?.match(/\/company\/([^/?#]+)/)?.[1]?.toLowerCase() ?? null;
+
 export async function toggleSaved(database: unknown, userId: string, jobId: string) {
   const db = database as Db;
   const [has] = await db.select().from(savedJobs).where(and(eq(savedJobs.userId, userId), eq(savedJobs.jobId, jobId)));
@@ -38,12 +46,14 @@ export async function myFollows(database: unknown, userId: string) {
   const cos = companyIds.length
     ? await db.select({ id: companies.id, name: companies.name }).from(companies).where(inArray(companies.id, companyIds))
     : [];
-  // empresas seguidas pelo nome, que ainda não estavam na plataforma: se entraram, viram empresa de verdade
-  const ext = rows.filter((r) => r.kind === "company_ext").map((r) => r.ref);
-  const approved = ext.length ? await db.select({ id: companies.id, name: companies.name }).from(companies).where(eq(companies.status, "approved")) : [];
+  // empresas seguidas antes de entrarem: quando entram (mesmo slug do LinkedIn ou mesmo nome), viram empresa de verdade
+  const ext = rows.filter((r) => r.kind === "company_ext").map((r) => ({ ref: r.ref, ...parseExtRef(r.ref) }));
+  const approved = ext.length ? await db.select({ id: companies.id, name: companies.name, linkedinUrl: companies.linkedinUrl }).from(companies).where(eq(companies.status, "approved")) : [];
+  const bySlug = new Map(approved.flatMap((c) => (slugOf(c.linkedinUrl) ? [[slugOf(c.linkedinUrl)!, c] as const] : [])));
   const byName = new Map(approved.map((c) => [normRole(c.name), c]));
-  const joined = ext.map((n) => byName.get(normRole(n))).filter((c): c is { id: string; name: string } => !!c);
-  const waiting = ext.filter((n) => !byName.has(normRole(n)));
+  const found = ext.map((e) => ({ e, c: (e.slug && bySlug.get(e.slug)) || byName.get(normRole(e.name)) }));
+  const joined = found.flatMap((f) => (f.c ? [{ id: f.c.id, name: f.c.name }] : []));
+  const waiting = found.filter((f) => !f.c).map((f) => ({ ref: f.e.ref, name: f.e.name, slug: f.e.slug }));
   const all = [...cos, ...joined.filter((j) => !cos.some((c) => c.id === j.id))];
   return { companies: all, waiting, roles: rows.filter((r) => r.kind === "role").map((r) => r.ref) };
 }

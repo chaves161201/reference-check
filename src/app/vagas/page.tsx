@@ -23,10 +23,10 @@ async function Inner({ searchParams }: { searchParams: Promise<SP> }) {
   const userId = (session?.user as { id?: string } | undefined)?.id;
   if (!userId) redirect("/entrar?next=/vagas");
   const tab: FeedTab = sp.aba === "salvas" ? "salvas" : sp.aba === "ind" ? "ind" : "tudo";
-  const cargo = arr(sp.cargo)[0] ?? "";
+  const cargos = [...new Set(arr(sp.cargo).filter(Boolean).map((c) => canonicalRole(c) ?? c))];
   const filters = {
     workModel: arr(sp.modelo),
-    roles: cargo ? [canonicalRole(cargo) ?? cargo] : [],
+    roles: cargos,
   };
   const [feed, fol] = await Promise.all([feedFor(db(), userId, tab, filters), myFollows(db(), userId)]);
 
@@ -66,7 +66,7 @@ async function Inner({ searchParams }: { searchParams: Promise<SP> }) {
             showFilters={tab !== "ind"}
             hidden={tab === "tudo" ? {} : { aba: tab }}
             models={filters.workModel}
-            role={cargo}
+            roles={cargos}
             clearHref={tab === "tudo" ? "/vagas" : `/vagas?aba=${tab}`}
             action="/vagas"
           />
@@ -111,10 +111,10 @@ async function Inner({ searchParams }: { searchParams: Promise<SP> }) {
                 <span>{c.name}</span><input type="hidden" name="kind" value="company" /><input type="hidden" name="ref" value={c.id} /><button className="text-[var(--tw-mute)]">Deixar de seguir</button>
               </form>
             ))}
-            {fol.waiting.map((n) => (
-              <form key={n} action={seguir} className="mt-2 flex items-center justify-between gap-2 text-sm">
-                <span>{n}<small className="block text-[var(--tw-mute)]">Avisamos quando entrar</small></span>
-                <input type="hidden" name="kind" value="company_ext" /><input type="hidden" name="ref" value={n} /><button className="text-[var(--tw-mute)]">Deixar de seguir</button>
+            {fol.waiting.map((w) => (
+              <form key={w.ref} action={seguir} className="mt-2 flex items-center justify-between gap-2 text-sm">
+                <span>{w.name}<small className="block text-[var(--tw-mute)]">Avisamos quando entrar</small></span>
+                <input type="hidden" name="kind" value="company_ext" /><input type="hidden" name="ref" value={w.ref} /><button className="text-[var(--tw-mute)]">Deixar de seguir</button>
               </form>
             ))}
           </section>

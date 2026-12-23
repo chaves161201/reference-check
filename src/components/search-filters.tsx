@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { RoleCombobox } from "./role-combobox";
+import { RoleMulti } from "./role-multi";
 
 const MODELS = [["remote", "Remoto"], ["hybrid", "Híbrido"], ["onsite", "Presencial"]] as const;
 const SALARIES = [["", "Qualquer salário"], ["3000", "A partir de R$ 3 mil"], ["5000", "A partir de R$ 5 mil"], ["8000", "A partir de R$ 8 mil"], ["12000", "A partir de R$ 12 mil"], ["20000", "A partir de R$ 20 mil"]] as const;
@@ -13,21 +13,23 @@ const label = "mb-2 block font-medium";
 export function SearchFilters({
   hidden,
   models,
-  role,
+  roles,
   city,
   salary,
   exclusive,
   followed,
+  followedRoles,
   clearHref,
   active,
 }: {
   hidden: Record<string, string>;
   models: string[];
-  role: string;
+  roles: string[];
   city: string;
   salary: string;
   exclusive: boolean;
   followed: boolean;
+  followedRoles: boolean;
   clearHref: string;
   active: number;
 }) {
@@ -47,8 +49,8 @@ export function SearchFilters({
         ))}
       </div>
       <div className={group}>
-        <span className={label}>Cargo</span>
-        <RoleCombobox name="cargo" defaultValue={role} placeholder="Digite o cargo" submitOnPick className="h-10 w-full rounded-lg border border-[var(--tw-rule)] px-3 text-[15px]" />
+        <span className={label}>Cargos</span>
+        <RoleMulti name="cargo" defaultValues={roles} placeholder="Digite o cargo" submitOnChange className="h-10 w-full rounded-lg border border-[var(--tw-rule)] px-3 text-[15px]" />
       </div>
       <div className={group}>
         <span className={label}>Cidade</span>
@@ -63,6 +65,7 @@ export function SearchFilters({
       <div className={group}>
         <label className="flex items-center gap-3 py-1.5 text-[15px]"><input type="checkbox" name="exc" value="1" defaultChecked={exclusive} className="h-[18px] w-[18px] accent-[var(--tw-or)]" /> Só vagas exclusivas</label>
         <label className="flex items-center gap-3 py-1.5 text-[15px]"><input type="checkbox" name="seg" value="1" defaultChecked={followed} className="h-[18px] w-[18px] accent-[var(--tw-or)]" /> Só empresas que eu sigo</label>
+        <label className="flex items-center gap-3 py-1.5 text-[15px]"><input type="checkbox" name="segc" value="1" defaultChecked={followedRoles} className="h-[18px] w-[18px] accent-[var(--tw-or)]" /> Só cargos que eu sigo</label>
       </div>
     </form>
   );

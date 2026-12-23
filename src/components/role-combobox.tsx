@@ -14,6 +14,7 @@ export function RoleCombobox({
   required,
   className,
   submitOnPick,
+  onPick,
 }: {
   name: string;
   defaultValue?: string;
@@ -21,6 +22,8 @@ export function RoleCombobox({
   required?: boolean;
   className?: string;
   submitOnPick?: boolean;
+  /** Se informado, o campo só serve pra escolher: chama onPick e limpa (não envia valor no formulário). */
+  onPick?: (role: string) => void;
 }) {
   const [value, setValue] = useState(defaultValue);
   const [open, setOpen] = useState(false);
@@ -29,6 +32,12 @@ export function RoleCombobox({
   const options = q ? ROLE_CATALOG.filter((r) => normRole(r).includes(q)).slice(0, 8) : [];
 
   const pick = (r: string) => {
+    if (onPick) {
+      setValue("");
+      setOpen(false);
+      onPick(r);
+      return;
+    }
     setValue(r);
     setOpen(false);
     if (ref.current) {
@@ -41,7 +50,7 @@ export function RoleCombobox({
     <div className="relative min-w-0 flex-1">
       <input
         ref={ref}
-        name={name}
+        name={onPick ? undefined : name}
         value={value}
         required={required}
         autoComplete="off"

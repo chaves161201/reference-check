@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { RoleCombobox } from "./role-combobox";
+import { RoleMulti } from "./role-multi";
 
 type Tab = { href: string; label: string; active: boolean };
 
@@ -14,7 +14,7 @@ export function FeedBar({
   showFilters,
   hidden,
   models,
-  role,
+  roles,
   clearHref,
   action,
 }: {
@@ -22,11 +22,11 @@ export function FeedBar({
   showFilters: boolean;
   hidden: Record<string, string>;
   models: string[];
-  role: string;
+  roles: string[];
   clearHref: string;
   action: string;
 }) {
-  const count = models.length + (role ? 1 : 0);
+  const count = models.length + roles.length;
   const [open, setOpen] = useState(count > 0);
   return (
     <>
@@ -62,8 +62,8 @@ export function FeedBar({
             </div>
           </fieldset>
           <fieldset>
-            <legend className="mb-2 font-mono text-xs uppercase text-[var(--tw-mute)]">Cargo</legend>
-            <RoleCombobox name="cargo" defaultValue={role} placeholder="Digite o cargo" className="h-10 w-full rounded-[10px] border border-[var(--tw-rule)] px-3 text-sm" />
+            <legend className="mb-2 font-mono text-xs uppercase text-[var(--tw-mute)]">Cargos</legend>
+            <RoleMulti name="cargo" defaultValues={roles} placeholder="Digite o cargo" className="h-10 w-full rounded-[10px] border border-[var(--tw-rule)] px-3 text-sm" />
           </fieldset>
           <div className="flex items-center gap-4 sm:col-span-2">
             <button className="h-10 rounded-[10px] bg-[var(--tw-dk)] px-5 text-white">Aplicar</button>
