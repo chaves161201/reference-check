@@ -35,9 +35,10 @@ async function Inner({ searchParams }: { searchParams: Promise<{ rodar?: string 
         2,
       );
       try {
-        const raw = await fetchExperienceRaw(`https://${me.linkedinUrl}`);
+        const urn = (p.urn as { type?: string; value?: string } | null)?.value ?? "";
+        const raw = await fetchExperienceRaw(urn);
         const list = (Array.isArray(raw) ? raw : (raw as { items?: unknown[] })?.items ?? [raw]) as Record<string, unknown>[];
-        out += "\n\n--- /linkedin/user/experience ---\n" + JSON.stringify(list.slice(0, 8).map((e) => ({ position: e?.position, title: e?.title, interval: e?.interval, keys: e ? Object.keys(e) : null })), null, 2);
+        out += "\n\n--- /linkedin/user/experience ---\n" + JSON.stringify(list.slice(0, 10).map((e) => ({ position: e?.position, interval: e?.interval, location: e?.location })), null, 2);
       } catch (e) {
         out += "\n\n--- /linkedin/user/experience --- erro: " + (e instanceof Error ? e.message.slice(0, 300) : String(e));
       }
