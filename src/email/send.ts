@@ -38,6 +38,16 @@ export function referralInviteEmail(referrerName: string, refereeName: string, u
   };
 }
 
+export function requestEmail(requesterName: string, targetName: string, url: string) {
+  return {
+    subject: `${requesterName} pediu uma indicação sua no Trust Work`,
+    html: `<div style="font-family:Inter,Arial,sans-serif;max-width:520px;margin:auto;color:#15191e">
+<h2 style="font-weight:500">${esc(requesterName)} quer uma indicação sua</h2>
+<p>Oi, ${esc(targetName)}. ${esc(requesterName)} pediu pra você indicar o trabalho dele(a) no Trust Work. Você decide se indica, e tem 7 dias.</p>
+<p><a href="${esc(url)}" style="background:#ff3d00;color:#fff;padding:12px 20px;border-radius:10px;text-decoration:none">Ver pedido</a></p></div>`,
+  };
+}
+
 export function isEmail(s: string) {
   return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(s.trim());
 }

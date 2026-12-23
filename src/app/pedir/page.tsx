@@ -1,4 +1,7 @@
 import { Suspense } from "react";
+import { isEmail, requestEmail, sendEmail } from "@/email/send";
+import { users } from "@/db/schema";
+import { eq } from "drizzle-orm";
 import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 import { db } from "@/db";
@@ -35,6 +38,13 @@ async function Inner({ searchParams }: { searchParams: Promise<{ erro?: string; 
         hdwProfileToCandidateProfile(await fetchProfile(u)),
       );
       const r = await createRequest(db(), userId!, person.id, String(form.get("message") ?? ""));
+      const mail = String(form.get("email") ?? "").trim();
+      if (r.ok && isEmail(mail)) {
+        const [me] = await db().select().from(users).where(eq(users.id, userId!));
+        const base = process.env.APP_URL ?? "https://trustworkoficial.vercel.app";
+        const m = requestEmail(me?.name ?? "Alguém", person.name, `${base}/entrar?next=/indicar`);
+        await sendEmail(mail, m.subject, m.html);
+      }
       target = r.ok ? `/pedir?ok=${encodeURIComponent(person.name)}` : `/pedir?erro=${encodeURIComponent(ERR[r.reason])}`;
     } catch {
       target = `/pedir?erro=${encodeURIComponent("Não conseguimos ler esse perfil agora. Tente de novo em instantes.")}`;
@@ -46,12 +56,29 @@ async function Inner({ searchParams }: { searchParams: Promise<{ erro?: string; 
     <main className="mx-auto max-w-xl px-6 py-12 tracking-tight">
       <h1 className="text-4xl font-medium">Peça uma indicação</h1>
       <p className="mt-2 text-[var(--tw-body)]">Escolha quem pode falar do seu trabalho. A pessoa decide se indica você, e ela tem 7 dias pra responder.</p>
-      {ok && <p role="status" className="mt-6 rounded-xl bg-[#ecfdf3] p-4 text-[#067647]">Pedido enviado pra {ok}.</p>}
+      {ok && (
+        <div role="status" className="mt-6 rounded-xl bg-[#ecfdf3] p-4 text-[#067647]">
+          <p>Pedido registrado pra {ok}. Ele aparece no perfil da pessoa quando ela entrar.</p>
+          <p className="mt-2 text-[#15191e]">Pra ela ver hoje, avise por onde vocês já conversam:</p>
+          <a
+            className="mt-3 inline-block h-11 rounded-[10px] bg-[#16a34a] px-5 leading-[44px] text-white"
+            href={`https://wa.me/?text=${encodeURIComponent(`Oi! Pedi uma indicação sua no Trust Work. Você decide se indica, leva 2 minutos: ${process.env.APP_URL ?? "https://trustworkoficial.vercel.app"}/entrar?next=/indicar`)}`}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Avisar no WhatsApp
+          </a>
+        </div>
+      )}
       {erro && <p role="alert" className="mt-6 rounded-xl bg-[#fef3f2] p-4 text-[#d92d20]">{erro}</p>}
       <form action={pedir} className="mt-8 space-y-5">
         <label className="block">
           <span className="mb-1 block text-sm">Link do LinkedIn da pessoa</span>
           <input name="url" required placeholder="linkedin.com/in/nome" className="w-full rounded-[10px] border border-[var(--tw-rule)] bg-white px-4 py-3" />
+        </label>
+        <label className="block">
+          <span className="mb-1 block text-sm">E-mail da pessoa, pra avisar (opcional)</span>
+          <input name="email" type="email" placeholder="nome@email.com" className="w-full rounded-[10px] border border-[var(--tw-rule)] bg-white px-4 py-3" />
         </label>
         <label className="block">
           <span className="mb-1 block text-sm">Mensagem (opcional)</span>
