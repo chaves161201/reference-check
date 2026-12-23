@@ -55,7 +55,7 @@ export function PerfilView({
     <div className="min-h-screen bg-[var(--tw-wash)] text-[var(--tw-ink)] tracking-tight">
       <header className="flex h-16 items-center gap-4 bg-white px-6 shadow-[0_1px_0_rgba(66,87,138,.15)]">
         <Link href="/vagas" aria-label="Trust Work, voltar ao feed" className="grid h-9 w-9 place-items-center rounded-[9px] bg-[var(--tw-or)] text-xl font-semibold text-white">T</Link>
-        <Link href="/vagas" className="text-sm text-[var(--tw-body)]">← Feed</Link>
+        <Link href="/vagas" className="text-sm text-[var(--tw-body)]">Feed</Link>
         <div className="flex-1" />
         {bell && <Bell />}
         <Avatar url={data.photoUrl} initials={initials} size={36} />

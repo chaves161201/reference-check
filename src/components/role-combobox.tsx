@@ -51,6 +51,7 @@ export function RoleCombobox({
       <input
         ref={ref}
         name={onPick ? undefined : name}
+        data-nosubmit={onPick ? "1" : undefined}
         value={value}
         required={required}
         autoComplete="off"

@@ -19,7 +19,7 @@ export const metadata = { title: "Pesquisa | Trust Work" };
 
 type SP = {
   q?: string; sugerido?: string; t?: string; o?: string;
-  modelo?: string | string[]; cargo?: string | string[]; cidade?: string; sal?: string; exc?: string; seg?: string; segc?: string; li?: string;
+  modelo?: string | string[]; cargo?: string | string[]; exc?: string; seg?: string; segc?: string; li?: string;
 };
 const arr = (v?: string | string[]) => (v === undefined ? [] : Array.isArray(v) ? v : [v]);
 const MODEL_LABEL: Record<string, string> = { remote: "Remoto", hybrid: "Híbrido", onsite: "Presencial" };
@@ -39,8 +39,6 @@ async function Inner({ searchParams }: { searchParams: Promise<SP> }) {
   const order = sp.o === "sal" ? "sal" : "rec";
   const models = arr(sp.modelo);
   const roles = [...new Set(arr(sp.cargo).map((c) => c.trim()).filter(Boolean).map((c) => canonicalRole(c) ?? c))];
-  const city = (sp.cidade ?? "").trim();
-  const salary = sp.sal && /^\d+$/.test(sp.sal) ? sp.sal : "";
   const exclusive = sp.exc === "1";
   const onlyFollowed = sp.seg === "1";
   const onlyRoles = sp.segc === "1";
@@ -70,11 +68,9 @@ async function Inner({ searchParams }: { searchParams: Promise<SP> }) {
     }
     let jobs = rawJobs;
     if (roles.length) jobs = jobs.filter((j) => roles.some((r) => roleMatches(j.role ?? j.title, r)));
-    if (city) jobs = jobs.filter((j) => (j.city ?? "").toLowerCase().includes(city.toLowerCase()));
-    if (salary) jobs = jobs.filter((j) => (j.salaryMax ?? j.salaryMin ?? 0) >= Number(salary));
     if (onlyFollowed || onlyRoles) jobs = jobs.filter((j) => (onlyFollowed && following.has(j.companyId)) || (onlyRoles && fol.roles.some((r) => roleMatches(j.role ?? j.title, r))));
     if (order === "sal") jobs = [...jobs].sort((a, b) => (b.salaryMax ?? b.salaryMin ?? 0) - (a.salaryMax ?? a.salaryMin ?? 0));
-    const filtersOn = models.length + roles.length + (city ? 1 : 0) + (salary ? 1 : 0) + (exclusive ? 1 : 0) + (onlyFollowed ? 1 : 0) + (onlyRoles ? 1 : 0);
+    const filtersOn = models.length + roles.length + (exclusive ? 1 : 0) + (onlyFollowed ? 1 : 0) + (onlyRoles ? 1 : 0);
 
     // empresas: as que batem com o nome, mais as das vagas que passaram nos filtros
     const jobCompanies = new Map(jobs.map((j) => [j.companyId, { id: j.companyId, name: j.companyName, slug: j.companySlug, n: 0 }]));
@@ -122,8 +118,6 @@ async function Inner({ searchParams }: { searchParams: Promise<SP> }) {
     if (q) u.set("q", q);
     models.forEach((m) => u.append("modelo", m));
     roles.forEach((r) => u.append("cargo", r));
-    if (city) u.set("cidade", city);
-    if (salary) u.set("sal", salary);
     if (exclusive) u.set("exc", "1");
     if (onlyFollowed) u.set("seg", "1");
     if (onlyRoles) u.set("segc", "1");
@@ -138,8 +132,6 @@ async function Inner({ searchParams }: { searchParams: Promise<SP> }) {
   const chips: [string, string][] = [
     ...models.map((m) => [MODEL_LABEL[m] ?? m, `/busca?${(() => { const u = new URLSearchParams(params({}).split("?")[1]); u.delete("modelo"); models.filter((x) => x !== m).forEach((x) => u.append("modelo", x)); return u; })()}`] as [string, string]),
     ...roles.map((r) => [r, `/busca?${(() => { const u = new URLSearchParams(params({}).split("?")[1]); u.delete("cargo"); roles.filter((x) => x !== r).forEach((x) => u.append("cargo", x)); return u; })()}`] as [string, string]),
-    ...(city ? [[city, params({ cidade: undefined })] as [string, string]] : []),
-    ...(salary ? [[`A partir de ${money(Number(salary))}`, params({ sal: undefined })] as [string, string]] : []),
     ...(exclusive ? [["Exclusivas", params({ exc: undefined })] as [string, string]] : []),
     ...(onlyFollowed ? [["Empresas que sigo", params({ seg: undefined })] as [string, string]] : []),
     ...(onlyRoles ? [["Cargos que sigo", params({ segc: undefined })] as [string, string]] : []),
@@ -147,10 +139,10 @@ async function Inner({ searchParams }: { searchParams: Promise<SP> }) {
 
   return (
     <div className="min-h-screen bg-[var(--tw-wash)] tracking-tight text-[var(--tw-ink)]">
-      <FeedHeader q={q} />
+      <FeedHeader q={q} mode={tab} />
       <div className="mx-auto grid max-w-6xl gap-8 px-6 py-8 md:grid-cols-[280px_minmax(0,1fr)]">
         <aside>
-          <SearchFilters hidden={hidden} models={models} roles={roles} city={city} salary={salary} exclusive={exclusive} followed={onlyFollowed} followedRoles={onlyRoles} clearHref={`/busca?${new URLSearchParams(hidden)}`} active={filtersOn} />
+          <SearchFilters hidden={hidden} models={models} roles={roles} exclusive={exclusive} followed={onlyFollowed} followedRoles={onlyRoles} clearHref={`/busca?${new URLSearchParams(hidden)}`} active={filtersOn} />
         </aside>
         <main>
           <BackLink href="/vagas">Voltar</BackLink>
@@ -160,7 +152,7 @@ async function Inner({ searchParams }: { searchParams: Promise<SP> }) {
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="inline-flex gap-1 rounded-xl border border-[var(--tw-rule)] bg-white p-1">
               {([["vagas", "Vagas"], ["emp", "Empresas"]] as const).map(([k, l]) => (
-                <Link key={k} href={params({ t: k === "emp" ? "emp" : undefined })} className={`h-9 rounded-lg px-4 text-sm leading-9 ${tab === k ? "bg-[var(--tw-ink)] text-white" : "text-[var(--tw-body)]"}`}>{l}</Link>
+                <Link key={k} href={params({ t: k === "emp" ? "emp" : undefined, li: k === "emp" && q ? "1" : undefined })} className={`h-9 rounded-lg px-4 text-sm leading-9 ${tab === k ? "bg-[var(--tw-ink)] text-white" : "text-[var(--tw-body)]"}`}>{l}</Link>
               ))}
             </div>
             {tab === "vagas" && (
@@ -219,7 +211,7 @@ async function Inner({ searchParams }: { searchParams: Promise<SP> }) {
               ))}
               {tab === "emp" && q && filtersOn === 0 && (
                 <section className="rounded-xl bg-white p-5">
-                  {sp.li === "1" ? (
+                  {sp.li === "1" && (
                     <>
                       <h2 className="font-medium">Empresas no LinkedIn</h2>
                       <p className="mt-1 text-sm text-[var(--tw-body)]">Ainda não usam o Trust Work. Siga e a gente avisa quando entrarem.</p>
@@ -248,12 +240,7 @@ async function Inner({ searchParams }: { searchParams: Promise<SP> }) {
                         })}
                       </div>
                     </>
-                  ) : hdwEnabled() ? (
-                    <div className="flex flex-wrap items-center justify-between gap-3">
-                      <p className="text-sm text-[var(--tw-body)]">Não está na lista? Procure a página da empresa no LinkedIn.</p>
-                      <Link href={params({ li: "1" })} className="h-10 rounded-[10px] bg-[var(--tw-dk)] px-4 text-sm leading-10 text-white">Buscar &ldquo;{q}&rdquo; no LinkedIn</Link>
-                    </div>
-                  ) : null}
+                  )}
                 </section>
               )}
               {compList.length === 0 && q && filtersOn === 0 && (!hdwEnabled() || (sp.li === "1" && hits.length === 0)) && (
@@ -277,7 +264,7 @@ async function Inner({ searchParams }: { searchParams: Promise<SP> }) {
             </div>
           )}
           {tab === "vagas" && q && companies.length === 0 && jobs.length === 0 && (
-            <p className="mt-4 text-sm text-[var(--tw-body)]">Procurando uma empresa? Veja a aba <Link className="underline" href={params({ t: "emp" })}>Empresas</Link> pra seguir mesmo que ela ainda não use o Trust Work.</p>
+            <p className="mt-4 text-sm text-[var(--tw-body)]">Procurando uma empresa? Veja a aba <Link className="underline" href={params({ t: "emp", li: "1" })}>Empresas</Link> pra seguir mesmo que ela ainda não use o Trust Work.</p>
           )}
         </main>
       </div>

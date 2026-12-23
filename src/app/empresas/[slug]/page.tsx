@@ -30,7 +30,7 @@ async function Inner({ params, searchParams }: { params: Promise<{ slug: string 
 
   return (
     <main className="mx-auto max-w-3xl px-6 py-10 tracking-tight">
-      <Link href="/vagas" className="text-sm text-[var(--tw-body)]">← Feed</Link>
+      <Link href="/vagas" className="text-sm text-[var(--tw-body)]">Feed</Link>
       <div className="mt-3 flex items-center justify-between gap-4">
         <div>
           <h1 className="text-4xl font-medium">{co.name}</h1>

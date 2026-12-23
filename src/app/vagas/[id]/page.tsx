@@ -46,7 +46,7 @@ async function Inner({ params, searchParams }: { params: Promise<{ id: string }>
   const { job, company } = row;
   return (
     <main className="mx-auto max-w-2xl px-6 py-10 tracking-tight">
-      <Link href="/vagas" className="text-sm text-[var(--tw-body)]">← Vagas</Link>
+      <Link href="/vagas" className="text-sm text-[var(--tw-body)]">Vagas</Link>
       <h1 className="mt-3 text-4xl font-medium">{job.title}</h1>
       <p className="text-[var(--tw-body)]">
         <Link className="underline" href={`/empresas/${company.slug}`}>{company.name}</Link> · {job.city ?? job.country}

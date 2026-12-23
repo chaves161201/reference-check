@@ -25,7 +25,7 @@ async function Inner() {
 
   return (
     <main className="mx-auto max-w-3xl px-6 py-10 tracking-tight">
-      <Link href="/empresa" className="text-sm text-[var(--tw-body)]">← Painel</Link>
+      <Link href="/empresa" className="text-sm text-[var(--tw-body)]">Painel</Link>
       <h1 className="mt-2 text-3xl font-medium">Buscar candidatos</h1>
       <p className="mt-1 text-[var(--tw-body)]">Quem trabalha na sua empresa ou bloqueou vocês não aparece.</p>
       {people.length === 0 && <p className="mt-6 rounded-xl bg-white p-6 text-[var(--tw-body)]">Ninguém disponível por enquanto.</p>}
