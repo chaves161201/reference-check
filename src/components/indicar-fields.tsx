@@ -121,7 +121,7 @@ export function IndicarFields() {
       </div>
 
       <div ref={relBox} className="relative">
-        <span className="mb-1 block text-sm">Qual era a sua relação com a pessoa?</span>
+        <span className="mb-1 block text-sm">Qual era a sua relação com a pessoa indicada?</span>
         <button type="button" onClick={() => setRelOpen((o) => !o)} aria-expanded={relOpen} className={`${field} flex items-center justify-between text-left ${rel ? "" : "text-[var(--tw-mute)]"}`}>
           {rel || "Selecione"}
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className={relOpen ? "rotate-180" : ""}><path d="M6 9l6 6 6-6" /></svg>
