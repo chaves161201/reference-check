@@ -29,12 +29,15 @@ async function Inner({ searchParams }: { searchParams: Promise<{ aba?: string }>
 
   async function editRole(form: FormData) {
     "use server";
-    const title = String(form.get("title") ?? "").trim().slice(0, 120);
-    if (!title) return;
-    await db()
-      .update(experiences)
-      .set({ title, edited: true })
-      .where(and(eq(experiences.id, String(form.get("id"))), eq(experiences.userId, userId!)));
+    const ids = form.getAll("id").map(String);
+    const titles = form.getAll("title").map((t) => String(t).trim().slice(0, 120));
+    for (let i = 0; i < ids.length; i++) {
+      if (!titles[i]) continue;
+      await db()
+        .update(experiences)
+        .set({ title: titles[i], edited: true })
+        .where(and(eq(experiences.id, ids[i]), eq(experiences.userId, userId!)));
+    }
     revalidatePath("/perfil");
   }
   async function saveLinks(form: FormData) {

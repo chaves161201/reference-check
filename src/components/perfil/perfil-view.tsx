@@ -153,22 +153,33 @@ export function PerfilView({
               <ul className="mt-3 divide-y divide-[var(--tw-rule)]">
                 {groupExperiences(data.experiences).map((g, i) => (
                   <li key={i} className="py-4">
-                    <div className="font-medium">{g.company}</div>
-                    {g.duration && <div className="text-sm text-[var(--tw-mute)]">{g.duration}</div>}
+                    <div className="flex items-start justify-between gap-3">
+                      <div>
+                        <div className="font-medium">{g.company}</div>
+                        {g.duration && <div className="text-sm text-[var(--tw-mute)]">{g.duration}</div>}
+                      </div>
+                      {roleAction && g.roles.every((r) => r.id) && (
+                        <details className="relative shrink-0 text-right">
+                          <summary className="cursor-pointer list-none rounded-full px-2 py-1 text-[var(--tw-body)] hover:bg-[var(--tw-wash)]" aria-label={`Editar cargos em ${g.company}`} title="Editar cargos">✎</summary>
+                          <form action={roleAction} className="absolute right-0 z-10 mt-2 w-80 space-y-2 rounded-xl border border-[var(--tw-rule)] bg-white p-3 text-left shadow-lg">
+                            <div className={mono}>Cargos em {g.company}</div>
+                            {g.roles.map((r) => (
+                              <label key={r.id} className="block text-xs text-[var(--tw-mute)]">
+                                {r.period}
+                                <input type="hidden" name="id" value={r.id} />
+                                <input name="title" defaultValue={r.title === "Declarado manualmente" ? "" : r.title} maxLength={120} className="mt-1 h-10 w-full rounded-[10px] border border-[var(--tw-rule)] px-3 text-sm text-[var(--tw-ink)]" />
+                              </label>
+                            ))}
+                            <button className="h-10 w-full rounded-[10px] bg-[var(--tw-or)] text-white">Salvar</button>
+                            <p className="text-xs text-[var(--tw-mute)]">Mantemos seus cargos mesmo se você sincronizar de novo.</p>
+                          </form>
+                        </details>
+                      )}
+                    </div>
                     <ol className="mt-3 space-y-4 border-l border-[var(--tw-rule)] pl-4">
                       {g.roles.map((r, j) => (
                         <li key={j}>
                           <div className="font-medium">{r.title && r.title !== "Declarado manualmente" ? r.title : "Cargo não informado"}{r.edited && <span className="ml-2 text-xs font-normal text-[var(--tw-mute)]">editado</span>}</div>
-                          {roleAction && r.id && (
-                            <details className="text-sm">
-                              <summary className="cursor-pointer text-[var(--tw-or)]">Editar cargo</summary>
-                              <form action={roleAction} className="mt-2 flex gap-2">
-                                <input type="hidden" name="id" value={r.id} />
-                                <input name="title" defaultValue={r.title} maxLength={120} className="h-10 min-w-0 flex-1 rounded-[10px] border border-[var(--tw-rule)] px-3" />
-                                <button className="h-10 rounded-[10px] bg-[var(--tw-or)] px-4 text-white">Salvar</button>
-                              </form>
-                            </details>
-                          )}
                           {(r.period || r.duration) && <div className="text-sm text-[var(--tw-body)]">{[r.period, r.duration].filter(Boolean).join(" · ")}</div>}
                           {r.location && <div className="text-sm text-[var(--tw-mute)]">{r.location}</div>}
                           {r.description && <p className="mt-2 whitespace-pre-line text-sm text-[var(--tw-body)]">{r.description}</p>}
