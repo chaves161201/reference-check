@@ -32,6 +32,7 @@ export function PerfilView({
   prefsAction,
   blockAction,
   syncAction,
+  manualAction,
 }: {
   data: ProfileData;
   tab: string;
@@ -43,6 +44,7 @@ export function PerfilView({
   prefsAction?: (formData: FormData) => Promise<void>;
   blockAction?: (formData: FormData) => Promise<void>;
   syncAction?: (formData: FormData) => Promise<void>;
+  manualAction?: (formData: FormData) => Promise<void>;
 }) {
   const t = TABS.some(([k]) => k === tab) ? tab : "resumo";
   const initials = data.name.split(" ").map((s) => s[0]).slice(0, 2).join("").toUpperCase();
@@ -61,6 +63,15 @@ export function PerfilView({
             <h1 className="text-2xl font-medium">{data.name}</h1>
             <p className="text-[var(--tw-body)]">{data.headline ?? "Sincronize com o LinkedIn pra importar seu cargo"}</p>
           </div>
+          {manualAction && (
+            <form action={manualAction} className="flex w-64 flex-col gap-2">
+              {!data.linkedinUrl && <input name="url" required placeholder="linkedin.com/in/seu-perfil" className="h-10 rounded-[10px] border border-[var(--tw-rule)] px-3 text-sm" />}
+              <input name="company" placeholder="Onde você trabalha hoje" className="h-10 rounded-[10px] border border-[var(--tw-rule)] px-3 text-sm" />
+              <label className="flex items-center gap-2 text-xs"><input type="checkbox" name="noCompany" /> Não trabalho em nenhuma empresa hoje</label>
+              <button className="h-10 rounded-[10px] border border-[var(--tw-rule)] bg-white px-4 text-sm hover:bg-[var(--tw-wash)]">Salvar onde trabalho</button>
+              <small className="text-[var(--tw-mute)]">Usamos isso pra impedir indicação entre colegas da mesma empresa.</small>
+            </form>
+          )}
           {syncAction && (
             <form action={syncAction} className="flex flex-col items-end gap-1">
               {!data.linkedinUrl && <input name="url" required placeholder="linkedin.com/in/seu-perfil" className="h-10 w-56 rounded-[10px] border border-[var(--tw-rule)] px-3 text-sm" />}

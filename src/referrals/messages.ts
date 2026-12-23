@@ -9,6 +9,6 @@ export const REFERRAL_ERRORS: Record<Reason, string> = {
   current_coworker:
     "Vocês trabalham hoje na mesma empresa. Pra proteger a confiança, quem trabalha junto não indica. Quando um dos dois sair, dá pra indicar.",
   ambiguous_company:
-    "Não conseguimos confirmar onde um de vocês trabalha hoje. Sincronize seu perfil com o LinkedIn e tente de novo.",
+    "Não conseguimos confirmar onde um de vocês trabalha hoje. Confira se você informou onde trabalha hoje no seu perfil, e se a pessoa foi informada no formulário.",
   not_found: "Não encontramos essa pessoa.",
 };

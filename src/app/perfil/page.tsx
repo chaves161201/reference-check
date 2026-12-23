@@ -1,3 +1,4 @@
+import { hdwEnabled, manualProfile, readCompany } from "@/profile/manual";
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
@@ -76,9 +77,19 @@ async function Inner({ searchParams }: { searchParams: Promise<{ aba?: string }>
     }
     revalidatePath("/perfil");
   }
+  async function declare(form: FormData) {
+    "use server";
+    const typed = String(form.get("url") ?? "").trim();
+    const url = typed ? (typed.startsWith("http") ? typed : `https://${typed}`) : data!.linkedinUrl ? `https://${data!.linkedinUrl}` : "";
+    if (!validateLinkedInUrl(url).valid) return;
+    const company = readCompany(form);
+    if (company === undefined) return;
+    await syncProfile(db(), userId!, url, async (u) => manualProfile(u, data!.name, company));
+    revalidatePath("/perfil");
+  }
   const prefs = await getPreferences(db(), userId);
 
-  return <PerfilView data={data} tab={aba ?? "resumo"} statusAction={saveStatus} respondAction={respond} chooseAction={choose} prefs={prefs} prefsAction={savePrefs} blockAction={block} syncAction={sync} />;
+  return <PerfilView data={data} tab={aba ?? "resumo"} statusAction={saveStatus} respondAction={respond} chooseAction={choose} prefs={prefs} prefsAction={savePrefs} blockAction={block} syncAction={hdwEnabled() ? sync : undefined} manualAction={hdwEnabled() ? undefined : declare} />;
 }
 
 export default function Perfil(props: { searchParams: Promise<{ aba?: string }> }) {

@@ -2,12 +2,11 @@ import { Suspense } from "react";
 import { isEmail, requestEmail, sendEmail } from "@/email/send";
 import { users } from "@/db/schema";
 import { eq } from "drizzle-orm";
+import { chooseFetcher, hdwEnabled, readCompany } from "@/profile/manual";
 import { hdwErrorMessage } from "@/lib/hdw-error";
 import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 import { db } from "@/db";
-import { hdwProfileToCandidateProfile } from "@/lib/discovery";
-import { fetchProfile } from "@/lib/hdw-client";
 import { validateLinkedInUrl } from "@/lib/validation";
 import { findOrCreateReferee } from "@/referrals/referee";
 import { createRequest } from "@/referrals/request";
@@ -18,7 +17,7 @@ const ERR = {
   self: "Você não pode pedir pra si mesmo.",
   duplicate: "Você já tem um pedido aberto pra essa pessoa.",
   current_coworker: "Essa pessoa trabalha hoje na mesma empresa que você, então não pode te indicar. Peça pra alguém de fora.",
-  ambiguous_company: "Não conseguimos confirmar onde vocês trabalham hoje. Sincronize seu perfil e tente de novo.",
+  ambiguous_company: "Não conseguimos confirmar onde vocês trabalham hoje. Informe onde você trabalha hoje no seu perfil e tente de novo.",
   not_found: "Não encontramos essa pessoa.",
 } as const;
 
@@ -35,9 +34,7 @@ async function Inner({ searchParams }: { searchParams: Promise<{ erro?: string; 
     if (!v.valid) redirect(`/pedir?erro=${encodeURIComponent(v.error ?? "Link inválido.")}`);
     let target: string;
     try {
-      const person = await findOrCreateReferee(db(), url, async (u) =>
-        hdwProfileToCandidateProfile(await fetchProfile(u)),
-      );
+      const person = await findOrCreateReferee(db(), url, chooseFetcher({ name: String(form.get("personName") ?? ""), company: readCompany(form) }));
       const r = await createRequest(db(), userId!, person.id, String(form.get("message") ?? ""));
       const mail = String(form.get("email") ?? "").trim();
       if (r.ok && isEmail(mail)) {
@@ -77,6 +74,14 @@ async function Inner({ searchParams }: { searchParams: Promise<{ erro?: string; 
           <span className="mb-1 block text-sm">Link do LinkedIn da pessoa</span>
           <input name="url" required placeholder="linkedin.com/in/nome" className="w-full rounded-[10px] border border-[var(--tw-rule)] bg-white px-4 py-3" />
         </label>
+        {!hdwEnabled() && (
+          <div className="space-y-3 rounded-xl bg-white p-4">
+            <p className="text-sm text-[var(--tw-body)]">Ainda não lemos o LinkedIn automaticamente. Preencha pra gente checar se vocês não trabalham na mesma empresa hoje.</p>
+            <input name="personName" placeholder="Nome da pessoa" className="w-full rounded-[10px] border border-[var(--tw-rule)] bg-white px-4 py-3" />
+            <input name="company" placeholder="Onde ela trabalha hoje" className="w-full rounded-[10px] border border-[var(--tw-rule)] bg-white px-4 py-3" />
+            <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="noCompany" /> Ela não trabalha em nenhuma empresa hoje</label>
+          </div>
+        )}
         <label className="block">
           <span className="mb-1 block text-sm">E-mail da pessoa, pra avisar (opcional)</span>
           <input name="email" type="email" placeholder="nome@email.com" className="w-full rounded-[10px] border border-[var(--tw-rule)] bg-white px-4 py-3" />

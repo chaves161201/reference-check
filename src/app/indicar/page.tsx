@@ -1,10 +1,9 @@
 import { Suspense } from "react";
+import { chooseFetcher, hdwEnabled, readCompany } from "@/profile/manual";
 import { hdwErrorMessage } from "@/lib/hdw-error";
 import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 import { db } from "@/db";
-import { hdwProfileToCandidateProfile } from "@/lib/discovery";
-import { fetchProfile } from "@/lib/hdw-client";
 import { validateLinkedInUrl } from "@/lib/validation";
 import { createReferral } from "@/referrals/create";
 import { findOrCreateReferee } from "@/referrals/referee";
@@ -31,9 +30,7 @@ async function Inner({ searchParams }: { searchParams: Promise<{ erro?: string; 
     if (!v.valid) redirect(`/indicar?erro=${encodeURIComponent(v.error ?? "Link inválido.")}`);
     let target: string;
     try {
-      const referee = await findOrCreateReferee(db(), url, async (u) =>
-        hdwProfileToCandidateProfile(await fetchProfile(u)),
-      );
+      const referee = await findOrCreateReferee(db(), url, chooseFetcher({ name: String(form.get("personName") ?? ""), company: readCompany(form) }));
       const r = await createReferral(db(), userId!, referee.id, {
         relation: String(form.get("relation") ?? "").trim() || "Trabalhamos juntos",
         togetherMonths: Number(form.get("months")) || undefined,
@@ -80,6 +77,14 @@ async function Inner({ searchParams }: { searchParams: Promise<{ erro?: string; 
           <span className="mb-1 block text-sm">Link do LinkedIn da pessoa</span>
           <input name="url" required placeholder="linkedin.com/in/nome" className={field} />
         </label>
+        {!hdwEnabled() && (
+          <div className="space-y-3 rounded-xl bg-white p-4">
+            <p className="text-sm text-[var(--tw-body)]">Ainda não lemos o LinkedIn automaticamente. Preencha pra gente checar se vocês não trabalham na mesma empresa hoje.</p>
+            <input name="personName" placeholder="Nome da pessoa" className="w-full rounded-[10px] border border-[var(--tw-rule)] bg-white px-4 py-3" />
+            <input name="company" placeholder="Onde ela trabalha hoje" className="w-full rounded-[10px] border border-[var(--tw-rule)] bg-white px-4 py-3" />
+            <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="noCompany" /> Ela não trabalha em nenhuma empresa hoje</label>
+          </div>
+        )}
         <label className="block">
           <span className="mb-1 block text-sm">E-mail da pessoa, pra avisar (opcional)</span>
           <input name="email" type="email" placeholder="nome@email.com" className={field} />
