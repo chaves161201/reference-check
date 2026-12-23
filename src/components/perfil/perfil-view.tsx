@@ -84,7 +84,7 @@ export function PerfilView({
             </form>
           )}
           {syncAction && (
-            <form action={syncAction} className="flex flex-col items-end gap-1">
+            <form action={syncAction} className="flex flex-col items-stretch gap-1 text-center">
               {!data.linkedinUrl && <input name="url" required placeholder="linkedin.com/in/seu-perfil" className="h-10 w-56 rounded-[10px] border border-[var(--tw-rule)] px-3 text-sm" />}
               <button className="h-10 rounded-[10px] border border-[var(--tw-rule)] bg-white px-4 text-sm hover:bg-[var(--tw-wash)]">Sincronizar com o LinkedIn</button>
               <small className="text-[var(--tw-mute)]">{data.syncedAt ? `Última vez: ${data.syncedAt.toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short", timeZone: "America/Sao_Paulo" })}` : "Ainda não sincronizado"}</small>

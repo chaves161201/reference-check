@@ -4,6 +4,21 @@ import { useState } from "react";
 
 type Row = { kind: string; url: string };
 
+const EXAMPLES: Record<string, string> = {
+  portfolio: "seusite.com/portfolio",
+  github: "github.com/seu-usuario",
+  gitlab: "gitlab.com/seu-usuario",
+  site: "seusite.com.br",
+  blog: "medium.com/@seu-usuario",
+  behance: "behance.net/seu-usuario",
+  dribbble: "dribbble.com/seu-usuario",
+  kaggle: "kaggle.com/seu-usuario",
+  stackoverflow: "stackoverflow.com/users/123/seu-nome",
+  youtube: "youtube.com/@seu-canal",
+  cv: "drive.google.com/seu-curriculo",
+  other: "endereco-do-link.com",
+};
+
 /** Começa com uma linha (ou os links salvos) e cresce com "Adicionar outro link". */
 export function LinksForm({
   initial,
@@ -27,7 +42,7 @@ export function LinksForm({
               <option key={k} value={k}>{label}</option>
             ))}
           </select>
-          <input name="url" value={r.url} onChange={(e) => set(i, { url: e.target.value })} placeholder="github.com/seu-usuario" className="h-11 min-w-0 flex-1 rounded-[10px] border border-[var(--tw-rule)] px-3" />
+          <input name="url" value={r.url} onChange={(e) => set(i, { url: e.target.value })} placeholder={EXAMPLES[r.kind] ?? "endereco-do-link.com"} className="h-11 min-w-0 flex-1 rounded-[10px] border border-[var(--tw-rule)] px-3" />
           {rows.length > 1 && (
             <button type="button" aria-label="Remover link" onClick={() => setRows((x) => x.filter((_, j) => j !== i))} className="h-11 w-11 rounded-[10px] border border-[var(--tw-rule)] text-[var(--tw-mute)]">
               ×
