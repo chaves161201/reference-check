@@ -8,6 +8,7 @@ import { auth } from "@/auth";
 import { db } from "@/db";
 import { validateLinkedInUrl } from "@/lib/validation";
 import { createReferral } from "@/referrals/create";
+import { checkCommonCompany } from "@/referrals/common-company";
 import { findOrCreateReferee } from "@/referrals/referee";
 import { REFERRAL_ERRORS } from "@/referrals/messages";
 import { isEmail, referralInviteEmail, referralWhatsappText, sendEmail } from "@/email/send";
@@ -17,6 +18,8 @@ import { eq } from "drizzle-orm";
 export const metadata = { title: "Indicar alguém | Trust Work" };
 
 const field = "w-full rounded-[10px] border border-[var(--tw-rule)] bg-white px-4 py-3";
+
+class CompanyMismatch extends Error {}
 
 async function Inner({ searchParams }: { searchParams: Promise<{ erro?: string; ok?: string }> }) {
   const session = await auth();
@@ -34,8 +37,15 @@ async function Inner({ searchParams }: { searchParams: Promise<{ erro?: string; 
     let target: string;
     try {
       const referee = await findOrCreateReferee(db(), url, chooseFetcher({ name: String(form.get("personName") ?? ""), company: readCompany(form) }));
+      const company = String(form.get("company") ?? "").trim().slice(0, 80);
+      const check = company ? await checkCommonCompany(db(), userId!, referee.id, company) : ({ status: "unknown" } as const);
+      if (check.status === "not_both") {
+        const quem = check.who === "indicado" ? `${referee.name} não aparece trabalhando na ${company} no LinkedIn` : check.who === "voce" ? `Você não aparece trabalhando na ${company} no seu perfil` : `Nenhum de vocês aparece na ${company} no LinkedIn`;
+        const dica = check.common.length ? ` Empresas em comum: ${check.common.join(", ")}.` : " Não achamos nenhuma empresa em comum nos dois perfis.";
+        throw new CompanyMismatch(`${quem}.${dica} Escolha uma empresa em que vocês dois trabalharam.`);
+      }
       const r = await createReferral(db(), userId!, referee.id, {
-        relation: [String(form.get("relationLabel") ?? "").trim() || "Trabalhamos juntos", String(form.get("company") ?? "").trim().slice(0, 80)].filter(Boolean).join(" · "),
+        relation: [String(form.get("relationLabel") ?? "").trim() || "Trabalhamos juntos", company, check.status === "unknown" ? "vínculo não confirmado" : ""].filter(Boolean).join(" · "),
         togetherMonths: Number(form.get("months")) || undefined,
         body: String(form.get("body") ?? ""),
       });
@@ -48,7 +58,7 @@ async function Inner({ searchParams }: { searchParams: Promise<{ erro?: string; 
       }
       target = r.ok ? `/indicar?ok=${encodeURIComponent(referee.name)}` : `/indicar?erro=${encodeURIComponent(REFERRAL_ERRORS[r.reason])}`;
     } catch (e) {
-      target = `/indicar?erro=${encodeURIComponent(hdwErrorMessage(e))}`;
+      target = `/indicar?erro=${encodeURIComponent(e instanceof CompanyMismatch ? e.message : hdwErrorMessage(e))}`;
     }
     redirect(target);
   }
@@ -71,11 +81,13 @@ async function Inner({ searchParams }: { searchParams: Promise<{ erro?: string; 
           >
             Avisar no WhatsApp
           </a>
+          <a href="/indicar" className="mt-4 block text-sm text-[#15191e] underline">Indicar outra pessoa</a>
         </div>
       )}
       {erro && (
         <p role="alert" className="mt-6 rounded-xl bg-[#fef3f2] p-4 text-[#d92d20]">{erro}</p>
       )}
+      {!ok && (
       <form action={enviar} className="mt-8 space-y-5">
         <label className="block">
           <span className="mb-1 block text-sm">Link do LinkedIn da pessoa</span>
@@ -95,6 +107,7 @@ async function Inner({ searchParams }: { searchParams: Promise<{ erro?: string; 
         </label>
         <IndicarFields />
       </form>
+      )}
     </main>
   );
 }
