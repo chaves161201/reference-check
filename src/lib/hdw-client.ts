@@ -172,3 +172,8 @@ export async function searchByCompany(
 
   return ready;
 }
+
+/** Diagnóstico: endpoint dedicado de experiências (formato cru). */
+export async function fetchExperienceRaw(linkedinUrl: string): Promise<unknown> {
+  return hdwPost<unknown>("/linkedin/user/experience", { user: linkedinUrl });
+}

@@ -4,7 +4,7 @@ import { eq } from "drizzle-orm";
 import { auth } from "@/auth";
 import { db } from "@/db";
 import { users } from "@/db/schema";
-import { fetchProfile } from "@/lib/hdw-client";
+import { fetchExperienceRaw, fetchProfile } from "@/lib/hdw-client";
 
 export const metadata = { title: "Diagnóstico HDW | Trust Work" };
 
@@ -25,12 +25,22 @@ async function Inner({ searchParams }: { searchParams: Promise<{ rodar?: string 
       const exp = (p.experience as Record<string, unknown>[] | undefined) ?? [];
       out = JSON.stringify(
         {
+          fetched_at: p.fetched_at,
+          headline: p.headline,
+          headlines: p.headlines,
           topLevelKeys: Object.keys(p),
           experiences: exp.map((e) => ({ ...e, description: typeof e.description === "string" ? e.description.slice(0, 40) + "…" : e.description })),
         },
         null,
         2,
       );
+      try {
+        const raw = await fetchExperienceRaw(`https://${me.linkedinUrl}`);
+        const list = (Array.isArray(raw) ? raw : (raw as { items?: unknown[] })?.items ?? [raw]) as Record<string, unknown>[];
+        out += "\n\n--- /linkedin/user/experience ---\n" + JSON.stringify(list.slice(0, 8).map((e) => ({ position: e?.position, title: e?.title, interval: e?.interval, keys: e ? Object.keys(e) : null })), null, 2);
+      } catch (e) {
+        out += "\n\n--- /linkedin/user/experience --- erro: " + (e instanceof Error ? e.message.slice(0, 300) : String(e));
+      }
     } catch (e) {
       out = "Erro: " + (e instanceof Error ? e.message : String(e));
     }
