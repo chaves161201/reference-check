@@ -63,6 +63,7 @@ async function Inner({ searchParams }: { searchParams: Promise<{ next?: string }
             Entrar com LinkedIn
           </button>
         </form>
+        <p className="mt-3 text-center text-xs text-[var(--tw-mute)]">Ao entrar, você aceita os <a className="underline" href="/termos">Termos de uso</a> e a <a className="underline" href="/privacidade">Política de privacidade</a>.</p>
         <ul className="mt-6 space-y-2 text-sm text-[var(--tw-body)]">
           <li>✓ Lemos só o seu nome, foto, e-mail e a experiência do perfil público.</li>
           <li>✓ Não publicamos nada no seu LinkedIn e não falamos com seus contatos.</li>

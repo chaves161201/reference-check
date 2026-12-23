@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { auth } from "@/auth";
 import { db } from "@/db";
+import { follows } from "@/db/schema";
 import { BackLink } from "@/components/back-link";
 import { FeedHeader } from "@/components/feed-header";
 import { listFeed, searchCompanies } from "@/jobs/feed";
@@ -107,7 +108,8 @@ async function Inner({ searchParams }: { searchParams: Promise<SP> }) {
   }
   async function sugerir(form: FormData) {
     "use server";
-    // o registro da sugestão entra junto com a tabela de sugestões; por ora só confirma na tela
+    const nome = String(form.get("q") ?? "").trim().slice(0, 80);
+    if (nome) await db().insert(follows).values({ userId: userId!, kind: "company_suggest", ref: nome }).onConflictDoNothing();
     redirect(`/busca?q=${encodeURIComponent(String(form.get("q") ?? ""))}&sugerido=1`);
   }
 

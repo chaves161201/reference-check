@@ -50,7 +50,7 @@ export default function Landing() {
 <details><summary>Como a empresa prova que é a empresa?</summary><p>Com e-mail profissional do mesmo domínio do site, página no LinkedIn, CNPJ ativo e revisão do nosso time antes de publicar vagas.</p></details></div></div></section>
 
 <section className="fin"><div className="in"><h2>Entre com quem já viu você trabalhar.</h2><div className="cta" style={{justifyContent:"center",marginTop:"24px"}}><a className="b1" href="/entrar">Entrar com LinkedIn</a><a className="b2" href="/empresa/cadastro">Cadastrar minha empresa</a></div></div></section>
-<footer><div className="in"><span className="lgo" style={{width:"28px",height:"28px",fontSize:"16px"}}>T</span><span>Trust Work</span><span style={{flex:"1"}}></span><a href="/entrar">Entrar</a></div></footer>
+<footer><div className="in"><span className="lgo" style={{width:"28px",height:"28px",fontSize:"16px"}}>T</span><span>Trust Work</span><span style={{flex:"1"}}></span><a href="/termos">Termos</a><a href="/privacidade">Privacidade</a><a href="/entrar">Entrar</a></div></footer>
 
     </div>
   );
