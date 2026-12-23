@@ -53,6 +53,39 @@ export function IndicarFields() {
 
   const [searching, setSearching] = useState(false);
   const [chosen, setChosen] = useState<Hit | null>(null);
+  type Common = { status: string; name?: string; companies?: string[]; message?: string };
+  const [common, setCommon] = useState<Common | null>(null);
+  const [checking, setChecking] = useState(false);
+
+  // quando o link do LinkedIn é preenchido, buscamos as empresas em comum entre os dois perfis
+  useEffect(() => {
+    const input = document.querySelector<HTMLInputElement>('input[name="url"]');
+    if (!input) return;
+    let last = "";
+    const run = async () => {
+      const v = input.value.trim();
+      if (!/linkedin\.com\/in\//i.test(v) || v === last) return;
+      last = v;
+      setChecking(true);
+      setCommon(null);
+      setCompany("");
+      setChosen(null);
+      try {
+        const r = await fetch(`/api/indicacao/em-comum?url=${encodeURIComponent(v)}`);
+        setCommon((await r.json()) as Common);
+      } catch {
+        setCommon({ status: "unknown" });
+      }
+      setChecking(false);
+    };
+    input.addEventListener("change", run);
+    input.addEventListener("blur", run);
+    run();
+    return () => {
+      input.removeEventListener("change", run);
+      input.removeEventListener("blur", run);
+    };
+  }, []);
   useEffect(() => {
     const q = company.trim();
     if (q.length < 2 || company === picked.current) {
@@ -105,13 +138,35 @@ export function IndicarFields() {
   const fresh = ai && ai.text === text.trim() ? ai : null;
   const quality = fresh ? fresh.score : Math.min(100, Math.round((Math.min(n, 400) / 400) * 55 + (done / TIPS.length) * 45));
   const band = qualityBand(quality);
-  const ready = company.trim() && months > 0 && rel && n >= MIN;
+  const ready = common?.status !== "none" && common?.status !== "self" && company.trim() && months > 0 && rel && n >= MIN;
 
   return (
     <>
+      {checking && <p className="rounded-lg bg-[var(--tw-wash)] p-3 text-sm text-[var(--tw-body)]">Lendo o LinkedIn dos dois pra achar empresas em comum…</p>}
+      {common?.status === "error" && <p role="alert" className="rounded-lg bg-[#fef3f2] p-3 text-sm text-[#d92d20]">{common.message}</p>}
+      {common?.status === "none" && (
+        <p role="alert" className="rounded-lg bg-[#fef3f2] p-3 text-sm text-[#d92d20]">
+          Não achamos nenhuma empresa em comum entre o seu perfil e o de {common.name}. A indicação precisa de um lugar onde vocês trabalharam juntos. Confira se o link é da pessoa certa e se os dois perfis têm as experiências.
+        </p>
+      )}
+      {common?.status === "self" && <p role="alert" className="rounded-lg bg-[#fef3f2] p-3 text-sm text-[#d92d20]">Esse link é o seu próprio perfil.</p>}
+      {common?.status === "common" && (
+        <fieldset>
+          <legend className="mb-2 block text-sm">Onde trabalharam juntos?</legend>
+          <div className="flex flex-wrap gap-2">
+            {common.companies!.map((c) => (
+              <button key={c} type="button" onClick={() => { setCompany(c); picked.current = c; }} aria-pressed={company === c}
+                className={`h-11 rounded-[10px] border px-4 text-sm ${company === c ? "border-[var(--tw-dk)] bg-[var(--tw-dk)] text-white" : "border-[var(--tw-rule)] bg-white"}`}>{c}</button>
+            ))}
+          </div>
+          <p className="mt-2 text-xs text-[var(--tw-mute)]">Só aparecem empresas que estão nos dois perfis do LinkedIn.</p>
+          <input type="hidden" name="together" value={company} />
+        </fieldset>
+      )}
+      {(!common || common.status === "unknown" || common.status === "invalid") && !checking && (
       <div className="relative">
         <label className="mb-1 block text-sm" htmlFor="company">Onde trabalharam juntos?</label>
-        <input id="company" name="company" value={company} autoComplete="off" required placeholder="Digite o nome da empresa" className={`${field} ${chosen ? "pl-14" : ""}`}
+        <input id="company" name="together" value={company} autoComplete="off" required placeholder="Digite o nome da empresa" className={`${field} ${chosen ? "pl-14" : ""}`}
           onChange={(e) => { setCompany(e.target.value); setChosen(null); picked.current = ""; setOpen(true); }} onFocus={() => setOpen(true)} onBlur={() => setTimeout(() => setOpen(false), 150)} />
         {chosen && (
           chosen.logo ? (
@@ -139,6 +194,7 @@ export function IndicarFields() {
           </ul>
         )}
       </div>
+      )}
 
       <div>
         <span className="mb-1 block text-sm">Quanto tempo trabalharam juntos?</span>

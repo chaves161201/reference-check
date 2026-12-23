@@ -37,7 +37,7 @@ async function Inner({ searchParams }: { searchParams: Promise<{ erro?: string; 
     let target: string;
     try {
       const referee = await findOrCreateReferee(db(), url, chooseFetcher({ name: String(form.get("personName") ?? ""), company: readCompany(form) }));
-      const company = String(form.get("company") ?? "").trim().slice(0, 80);
+      const company = String(form.get("together") ?? "").trim().slice(0, 80);
       const check = company ? await checkCommonCompany(db(), userId!, referee.id, company) : ({ status: "unknown" } as const);
       if (check.status === "not_both") {
         const quem = check.who === "indicado" ? `${referee.name} não aparece trabalhando na ${company} no LinkedIn` : check.who === "voce" ? `Você não aparece trabalhando na ${company} no seu perfil` : `Nenhum de vocês aparece na ${company} no LinkedIn`;
