@@ -12,7 +12,7 @@ async function Inner({ searchParams }: { searchParams: Promise<{ aba?: string }>
       bell={false}
       data={{
         name: "Arthur Chaves", photoUrl: null, linkedinUrl: null,
-        headline: "Engenheiro de Software Sênior · São Paulo", status: "open", statusText: null, syncedAt: null,
+        headline: "Engenheiro de Software Sênior · São Paulo", syncedAt: null,
         experiences: [{ company: "Nubank", title: "Engenheiro Sênior", urn: null, location: "São Paulo", description: "Liderei o time de pagamentos.", start: "2022-03", end: null }, { company: "Itaú", title: "Engenheiro", urn: null, location: null, description: null, start: "2019-01", end: "2022-02" }],
         received: [{ id: "1", from: "Carolina Mendes", relation: "Trabalhamos 3 anos juntos", body: "Liderou o redesenho do checkout e a conversão subiu 12%.", status: "accepted", score: 92 }],
         strength: 92,

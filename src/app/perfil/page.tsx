@@ -26,17 +26,6 @@ async function Inner({ searchParams }: { searchParams: Promise<{ aba?: string }>
   if (!data) redirect("/entrar");
   const { aba } = await searchParams;
 
-  async function saveStatus(form: FormData) {
-    "use server";
-    const s = String(form.get("status"));
-    if (!["closed", "open", "looking"].includes(s)) return;
-    await db()
-      .update(candidateProfiles)
-      .set({ status: s as "closed" | "open" | "looking" })
-      .where(eq(candidateProfiles.userId, userId!));
-    revalidatePath("/perfil");
-  }
-
   async function photo(form: FormData) {
     "use server";
     if (form.get("op") === "remove") {
@@ -104,7 +93,7 @@ async function Inner({ searchParams }: { searchParams: Promise<{ aba?: string }>
   }
   const prefs = await getPreferences(db(), userId);
 
-  return <PerfilView data={data} tab={aba ?? "resumo"} statusAction={saveStatus} respondAction={respond} chooseAction={choose} prefs={prefs} prefsAction={savePrefs} blockAction={block} photoAction={photo} syncAction={hdwEnabled() ? sync : undefined} manualAction={hdwEnabled() ? undefined : declare} />;
+  return <PerfilView data={data} tab={aba ?? "resumo"} respondAction={respond} chooseAction={choose} prefs={prefs} prefsAction={savePrefs} blockAction={block} photoAction={photo} syncAction={hdwEnabled() ? sync : undefined} manualAction={hdwEnabled() ? undefined : declare} />;
 }
 
 export default function Perfil(props: { searchParams: Promise<{ aba?: string }> }) {

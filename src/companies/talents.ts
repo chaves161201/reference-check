@@ -5,20 +5,20 @@ import { blockedCompanies, candidateProfiles, experiences, companies, talentItem
 type Db = NodePgDatabase<Record<string, unknown>>;
 
 /**
- * Busca ativa: só quem está aberto ou procurando, sem quem bloqueou a empresa
- * e sem quem trabalha hoje nela (pelo ID da empresa no LinkedIn).
+ * Busca ativa: só quem tem conta (aceitou os termos), sem quem bloqueou a empresa
+ * e sem quem trabalha hoje nela (pelo ID da empresa no LinkedIn ou pelo nome).
  */
 export async function searchCandidates(database: unknown, companyId: string) {
   const db = database as Db;
   const [co] = await db.select().from(companies).where(eq(companies.id, companyId));
   if (!co) return [];
   const open = await db
-    .select({ id: users.id, name: users.name, headline: candidateProfiles.headline, status: candidateProfiles.status })
+    .select({ id: users.id, name: users.name, headline: candidateProfiles.headline, consentAt: users.consentAt })
     .from(candidateProfiles)
     .innerJoin(users, eq(users.id, candidateProfiles.userId));
   const out = [];
   for (const c of open) {
-    if (c.status === "closed") continue;
+    if (!c.consentAt) continue;
     const [blocked] = await db
       .select({ id: blockedCompanies.id })
       .from(blockedCompanies)
@@ -28,7 +28,7 @@ export async function searchCandidates(database: unknown, companyId: string) {
     const works = exps.some(
       (e) => e.endDate === null && ((co.linkedinUrn && e.companyUrn === co.linkedinUrn) || e.companyName.trim().toLowerCase() === co.name.trim().toLowerCase()),
     );
-    if (!works) out.push(c);
+    if (!works) out.push({ id: c.id, name: c.name, headline: c.headline });
   }
   return out;
 }

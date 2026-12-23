@@ -44,17 +44,17 @@ describe("entrevista, proposta e talentos", () => {
     expect(await sendProposal(db, appId, "Queremos você")).toBe("ok");
   });
 
-  it("busca ativa exclui fechados, bloqueados e quem trabalha na empresa", async () => {
-    const mk = async (name: string, status: "open" | "closed", exp?: [string, string]) => {
-      const [u] = await db.insert(schema.users).values({ name }).returning();
-      await db.insert(schema.candidateProfiles).values({ userId: u.id, status });
+  it("busca ativa exclui sem conta, bloqueados e quem trabalha na empresa", async () => {
+    const mk = async (name: string, withAccount: boolean, exp?: [string, string]) => {
+      const [u] = await db.insert(schema.users).values({ name, consentAt: withAccount ? new Date() : null }).returning();
+      await db.insert(schema.candidateProfiles).values({ userId: u.id });
       if (exp) await db.insert(schema.experiences).values({ userId: u.id, companyUrn: exp[0], companyName: exp[1], title: "x", endDate: null });
       return u;
     };
-    await mk("Aberto", "open", ["company:9", "Outra"]);
-    await mk("Fechado", "closed");
-    await mk("Funcionario", "open", ["company:1", "Nubank"]);
-    const b = await mk("Bloqueou", "open");
+    await mk("Aberto", true, ["company:9", "Outra"]);
+    await mk("SemConta", false);
+    await mk("Funcionario", true, ["company:1", "Nubank"]);
+    const b = await mk("Bloqueou", true);
     await db.insert(schema.blockedCompanies).values({ userId: b.id, companyId: coId });
     expect((await searchCandidates(db, coId)).map((x) => x.name)).toEqual(["Aberto"]);
   });

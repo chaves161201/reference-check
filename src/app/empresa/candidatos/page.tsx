@@ -27,14 +27,14 @@ async function Inner() {
     <main className="mx-auto max-w-3xl px-6 py-10 tracking-tight">
       <Link href="/empresa" className="text-sm text-[var(--tw-body)]">← Painel</Link>
       <h1 className="mt-2 text-3xl font-medium">Buscar candidatos</h1>
-      <p className="mt-1 text-[var(--tw-body)]">Só aparece quem está aberto a propostas. Quem trabalha na sua empresa ou bloqueou vocês fica de fora.</p>
+      <p className="mt-1 text-[var(--tw-body)]">Quem trabalha na sua empresa ou bloqueou vocês não aparece.</p>
       {people.length === 0 && <p className="mt-6 rounded-xl bg-white p-6 text-[var(--tw-body)]">Ninguém disponível por enquanto.</p>}
       <ul className="mt-6 space-y-3">
         {people.map((p) => (
           <li key={p.id} className="flex items-center justify-between gap-3 rounded-xl bg-white p-5">
             <div>
               <div className="font-medium">{p.name}</div>
-              <div className="text-sm text-[var(--tw-body)]">{p.headline ?? ""} · {p.status === "looking" ? "Procurando ativamente" : "Aberto a propostas"}</div>
+              <div className="text-sm text-[var(--tw-body)]">{p.headline ?? ""}</div>
             </div>
             <form action={salvar} className="flex gap-2">
               <input type="hidden" name="id" value={p.id} />

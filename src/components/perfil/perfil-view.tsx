@@ -9,15 +9,9 @@ const TABS = [
   ["indicacoes", "Indicações"],
   ["pedidos", "Pedidos"],
   ["candidaturas", "Candidaturas"],
-  ["status", "Status"],
   ["preferencias", "Preferências"],
 ] as const;
 
-const STATUS_LABEL = {
-  closed: "Fechado a propostas",
-  open: "Aberto a propostas",
-  looking: "Procurando ativamente",
-} as const;
 
 const STAGE_LABEL: Record<string, string> = { new: "Recebida", review: "Em análise", interview: "Entrevista", offer: "Proposta", hired: "Contratado", rejected: "Encerrada" };
 
@@ -32,7 +26,6 @@ const mono = "font-mono text-[12px] uppercase tracking-[.04em] text-[var(--tw-mu
 export function PerfilView({
   data,
   tab,
-  statusAction,
   respondAction,
   chooseAction,
   bell = true,
@@ -45,7 +38,6 @@ export function PerfilView({
 }: {
   data: ProfileData;
   tab: string;
-  statusAction?: (formData: FormData) => Promise<void>;
   respondAction?: (formData: FormData) => Promise<void>;
   chooseAction?: (formData: FormData) => Promise<void>;
   bell?: boolean;
@@ -248,21 +240,6 @@ export function PerfilView({
           </section>
         )}
 
-        {t === "status" && (
-          <section className="rounded-xl bg-white p-6">
-            <div className={mono}>Seu status</div>
-            <p className="mt-2 text-lg font-medium">{STATUS_LABEL[data.status]}</p>
-            {statusAction && (
-              <form action={statusAction} className="mt-4 flex flex-wrap items-center gap-3">
-                <select name="status" defaultValue={data.status} className="h-12 rounded-[10px] border border-[var(--tw-rule)] bg-white px-3">
-                  {Object.entries(STATUS_LABEL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
-                </select>
-                <button className="h-12 rounded-[10px] bg-[var(--tw-or)] px-6 text-white hover:bg-[var(--tw-or2)]">Salvar</button>
-              </form>
-            )}
-            <p className="mt-4 text-sm text-[var(--tw-mute)]">Seu empregador atual nunca vê que você está aberto.</p>
-          </section>
-        )}
       </main>
     </div>
   );
