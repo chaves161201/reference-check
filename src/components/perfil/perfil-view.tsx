@@ -19,6 +19,12 @@ const STATUS_LABEL = {
 
 const STAGE_LABEL: Record<string, string> = { new: "Recebida", review: "Em análise", interview: "Entrevista", offer: "Proposta", hired: "Contratado", rejected: "Encerrada" };
 
+function Avatar({ url, initials, size }: { url: string | null; initials: string; size: number }) {
+  // eslint-disable-next-line @next/next/no-img-element
+  if (url) return <img src={url} alt="" referrerPolicy="no-referrer" width={size} height={size} style={{ width: size, height: size }} className="shrink-0 rounded-full object-cover" />;
+  return <span style={{ width: size, height: size }} className="grid shrink-0 place-items-center rounded-full bg-[var(--tw-wash)] text-xl">{initials}</span>;
+}
+
 const mono = "font-mono text-[12px] uppercase tracking-[.04em] text-[var(--tw-mute)]";
 
 export function PerfilView({
@@ -33,6 +39,7 @@ export function PerfilView({
   blockAction,
   syncAction,
   manualAction,
+  photoAction,
 }: {
   data: ProfileData;
   tab: string;
@@ -45,6 +52,7 @@ export function PerfilView({
   blockAction?: (formData: FormData) => Promise<void>;
   syncAction?: (formData: FormData) => Promise<void>;
   manualAction?: (formData: FormData) => Promise<void>;
+  photoAction?: (formData: FormData) => Promise<void>;
 }) {
   const t = TABS.some(([k]) => k === tab) ? tab : "resumo";
   const initials = data.name.split(" ").map((s) => s[0]).slice(0, 2).join("").toUpperCase();
@@ -54,14 +62,34 @@ export function PerfilView({
         <Link href="/" aria-label="Trust Work" className="grid h-9 w-9 place-items-center rounded-[9px] bg-[var(--tw-or)] text-xl font-semibold text-white">T</Link>
         <div className="flex-1" />
         {bell && <Bell />}
-        <span className="grid h-9 w-9 place-items-center rounded-full bg-[var(--tw-dk)] text-sm text-white">{initials}</span>
+        <Avatar url={data.photoUrl} initials={initials} size={36} />
       </header>
       <main className="mx-auto max-w-3xl px-6 py-8">
         <section className="flex items-center gap-5 rounded-xl bg-white p-6">
-          <div className="grid h-16 w-16 place-items-center rounded-full bg-[var(--tw-wash)] text-xl">{initials}</div>
+          <div className="flex flex-col items-center gap-1">
+            <Avatar url={data.photoUrl} initials={initials} size={72} />
+            {photoAction && (
+              <form action={photoAction} className="flex w-44 flex-col items-center gap-1 text-center">
+                <input type="file" name="file" accept="image/jpeg,image/png,image/webp" aria-label="Escolher nova foto" className="w-full text-[11px]" />
+                <div className="flex gap-2 text-xs">
+                  <button className="text-[var(--tw-or)] underline">Salvar foto</button>
+                  {data.photoUrl && <button name="op" value="remove" className="text-[var(--tw-mute)] underline">Remover</button>}
+                </div>
+                <small className="text-[var(--tw-mute)]">JPG, PNG ou WebP até 300 KB</small>
+              </form>
+            )}
+          </div>
           <div className="min-w-0 flex-1">
             <h1 className="text-2xl font-medium">{data.name}</h1>
             <p className="text-[var(--tw-body)]">{data.headline ?? "Sincronize com o LinkedIn pra importar seu cargo"}</p>
+            {(() => {
+              const cur = data.experiences.find((e) => e.end === null);
+              return (
+                <p className="mt-1 text-sm">
+                  {cur ? <>Trabalha hoje na <b className="font-medium">{cur.company}</b>{cur.title && cur.title !== "Declarado manualmente" ? <> · {cur.title}</> : null}</> : <span className="text-[var(--tw-mute)]">Empresa atual: não informada</span>}
+                </p>
+              );
+            })()}
           </div>
           {manualAction && (
             <form action={manualAction} className="flex w-64 flex-col gap-2">
@@ -86,6 +114,25 @@ export function PerfilView({
             </div>
           )}
         </section>
+        {statusAction && (
+          <section className={`mt-4 flex flex-wrap items-center gap-4 rounded-xl p-5 ${data.status === "closed" ? "bg-white" : "bg-[#ecfdf3]"}`}>
+            <div className="min-w-0 flex-1">
+              <div className={mono}>Aparecer nas buscas das empresas</div>
+              <p className="mt-1 text-lg font-medium">{data.status === "closed" ? "Você está oculto" : `Você aparece como: ${STATUS_LABEL[data.status]}`}</p>
+              <p className="text-sm text-[var(--tw-body)]">Seu empregador atual nunca vê você, mesmo com a busca ligada. Você pode mudar quando quiser.</p>
+            </div>
+            <form action={statusAction} className="flex gap-2">
+              {data.status === "closed" ? (
+                <>
+                  <button name="status" value="open" className="h-11 rounded-[10px] bg-[var(--tw-or)] px-5 text-white hover:bg-[var(--tw-or2)]">Aparecer nas buscas</button>
+                  <button name="status" value="looking" className="h-11 rounded-[10px] border border-[var(--tw-rule)] bg-white px-4 text-sm">Procurando ativamente</button>
+                </>
+              ) : (
+                <button name="status" value="closed" className="h-11 rounded-[10px] border border-[var(--tw-rule)] bg-white px-5">Parar de aparecer</button>
+              )}
+            </form>
+          </section>
+        )}
         <nav className="my-4 flex gap-1" aria-label="Seções do perfil">
           {TABS.map(([k, label]) => (
             <Link key={k} href={`/perfil?aba=${k}`} className={`h-10 rounded-[10px] px-4 text-[15px] leading-10 ${t === k ? "bg-white font-medium" : "text-[var(--tw-body)]"}`}>

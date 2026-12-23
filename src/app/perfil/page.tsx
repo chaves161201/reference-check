@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import { eq } from "drizzle-orm";
 import { auth } from "@/auth";
 import { db } from "@/db";
-import { candidateProfiles } from "@/db/schema";
+import { candidateProfiles, users } from "@/db/schema";
 import { PerfilView } from "@/components/perfil/perfil-view";
 import { chooseSlot } from "@/jobs/interview";
 import { hdwProfileToCandidateProfile } from "@/lib/discovery";
@@ -34,6 +34,21 @@ async function Inner({ searchParams }: { searchParams: Promise<{ aba?: string }>
       .update(candidateProfiles)
       .set({ status: s as "closed" | "open" | "looking" })
       .where(eq(candidateProfiles.userId, userId!));
+    revalidatePath("/perfil");
+  }
+
+  async function photo(form: FormData) {
+    "use server";
+    if (form.get("op") === "remove") {
+      await db().update(users).set({ photoUrl: null }).where(eq(users.id, userId!));
+      revalidatePath("/perfil");
+      return;
+    }
+    const f = form.get("file");
+    if (!(f instanceof File) || f.size === 0) return;
+    if (!["image/jpeg", "image/png", "image/webp"].includes(f.type) || f.size > 300_000) return;
+    const url = `data:${f.type};base64,${Buffer.from(await f.arrayBuffer()).toString("base64")}`;
+    await db().update(users).set({ photoUrl: url }).where(eq(users.id, userId!));
     revalidatePath("/perfil");
   }
 
@@ -89,7 +104,7 @@ async function Inner({ searchParams }: { searchParams: Promise<{ aba?: string }>
   }
   const prefs = await getPreferences(db(), userId);
 
-  return <PerfilView data={data} tab={aba ?? "resumo"} statusAction={saveStatus} respondAction={respond} chooseAction={choose} prefs={prefs} prefsAction={savePrefs} blockAction={block} syncAction={hdwEnabled() ? sync : undefined} manualAction={hdwEnabled() ? undefined : declare} />;
+  return <PerfilView data={data} tab={aba ?? "resumo"} statusAction={saveStatus} respondAction={respond} chooseAction={choose} prefs={prefs} prefsAction={savePrefs} blockAction={block} photoAction={photo} syncAction={hdwEnabled() ? sync : undefined} manualAction={hdwEnabled() ? undefined : declare} />;
 }
 
 export default function Perfil(props: { searchParams: Promise<{ aba?: string }> }) {

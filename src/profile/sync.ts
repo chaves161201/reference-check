@@ -50,6 +50,11 @@ export async function syncProfile(
       })),
     );
   }
+  if (p.photoUrl) {
+    // foto enviada pela pessoa (data:) nunca é trocada pela do LinkedIn
+    const [cur] = await db.select({ photo: users.photoUrl }).from(users).where(eq(users.id, userId));
+    if (!cur?.photo?.startsWith("data:")) await db.update(users).set({ photoUrl: p.photoUrl }).where(eq(users.id, userId));
+  }
   await db
     .update(candidateProfiles)
     .set({ headline: p.headline ?? null, syncedAt: new Date() })

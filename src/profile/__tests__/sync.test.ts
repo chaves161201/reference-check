@@ -66,4 +66,16 @@ describe("sincronizar perfil", () => {
     expect(blocks).toHaveLength(0);
     expect(exp).toHaveLength(1);
   });
+
+  it("puxa a foto do LinkedIn, mas não troca uma foto enviada pela pessoa", async () => {
+    const u = await upsertLinkedInUser(db as never, { sub: "photo-1", name: "P" });
+    const withPhoto = (): CandidateProfile => ({ ...fake(null), photoUrl: "https://media.licdn.com/x.jpg" });
+    await syncProfile(db, u.id, "linkedin.com/in/photo-1", async () => withPhoto());
+    const [a] = await db.select().from(schema.users).where(eq(schema.users.id, u.id));
+    expect(a.photoUrl).toBe("https://media.licdn.com/x.jpg");
+    await db.update(schema.users).set({ photoUrl: "data:image/png;base64,AAA" }).where(eq(schema.users.id, u.id));
+    await syncProfile(db, u.id, "linkedin.com/in/photo-1", async () => withPhoto());
+    const [b] = await db.select().from(schema.users).where(eq(schema.users.id, u.id));
+    expect(b.photoUrl).toBe("data:image/png;base64,AAA");
+  });
 });

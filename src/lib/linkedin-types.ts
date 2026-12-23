@@ -20,6 +20,7 @@ export interface CandidateProfile {
   name: string;
   url: string;
   headline?: string;
+  photoUrl?: string;
   currentCompany: CompanyIdentifier | null;
   experience: ExperienceEntry[];
 }

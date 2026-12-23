@@ -38,6 +38,11 @@ export interface HdwProfileResponse {
   experience: HdwExperienceEntry[];
   follower_count?: number | null;
   connection_count?: number | null;
+  image?: string | null;
+  picture?: string | null;
+  profile_picture?: string | null;
+  photo?: string | null;
+  avatar?: string | null;
 }
 
 export interface SearchParams {
@@ -85,9 +90,15 @@ export function hdwProfileToCandidateProfile(
     name: profile.name || "",
     url: profile.url || "",
     headline: profile.headline || "",
+    photoUrl: pickPhoto(profile),
     currentCompany,
     experience,
   };
+}
+
+function pickPhoto(p: HdwProfileResponse): string | undefined {
+  const v = p.image ?? p.picture ?? p.profile_picture ?? p.photo ?? p.avatar;
+  return typeof v === "string" && v.startsWith("https://") ? v : undefined;
 }
 
 export function apiResponseToReferenceCandidate(
