@@ -10,6 +10,7 @@ import { myCompany } from "@/companies/access";
 import { moveApplication } from "@/jobs/funnel";
 import { publishJob } from "@/jobs/jobs";
 import { offerInterview, sendProposal } from "@/jobs/interview";
+import { employeeReferredApplications } from "@/jobs/employee-tag";
 import { parseExtras } from "@/jobs/extras";
 import { jobExtras } from "@/db/schema";
 
@@ -34,6 +35,8 @@ async function Inner({ searchParams }: { searchParams: Promise<{ erro?: string }
     .innerJoin(jobs, eq(jobs.id, applications.jobId))
     .innerJoin(users, eq(users.id, applications.candidateId))
     .where(eq(jobs.companyId, company.id));
+
+  const empRef = await employeeReferredApplications(db(), company.id);
 
   async function novaVaga(form: FormData) {
     "use server";
@@ -100,6 +103,7 @@ async function Inner({ searchParams }: { searchParams: Promise<{ erro?: string }
         <p className="mt-3 rounded-xl bg-[#fffaeb] p-4 text-[#b54708]">Cadastro em análise, em até 1 dia útil. Você já pode montar vagas, mas só publica depois da aprovação.</p>
       )}
       {company.status === "rejected" && <p className="mt-3 rounded-xl bg-[#fef3f2] p-4 text-[#d92d20]">Não conseguimos aprovar esse cadastro. Fale com a gente.</p>}
+      <p className="mt-3 rounded-xl bg-white p-4 text-sm">Link para os funcionários: <code>{(process.env.APP_URL ?? "https://trustworkoficial.vercel.app") + "/empresas/" + company.slug + "?func=1"}</code></p>
       {erro && <p role="alert" className="mt-3 rounded-xl bg-[#fef3f2] p-4 text-[#d92d20]">{erro}</p>}
 
       <div className="mt-8 flex items-center justify-between"><h2 className="text-xl font-medium">Candidatos</h2><Link href="/empresa/candidatos" className="text-[var(--tw-or)]">Buscar candidatos</Link></div>
@@ -111,6 +115,7 @@ async function Inner({ searchParams }: { searchParams: Promise<{ erro?: string }
               <form key={a.id} action={mover} className="mt-2 rounded-lg bg-white p-3 text-sm">
                 <input type="hidden" name="id" value={a.id} />
                 <div className="font-medium">{a.name}</div>
+                {empRef.has(a.id) && <span className="mb-1 inline-block rounded-full bg-[#fff1ec] px-2 py-0.5 text-xs text-[#c4290a]">Indicado por funcionário</span>}
                 <div className="text-[var(--tw-body)]">{a.jobTitle}</div>
                 <select name="stage" defaultValue={k} className={`${f} mt-2 w-full`}>
                   {STAGES.map(([s, l]) => <option key={s} value={s}>{l}</option>)}

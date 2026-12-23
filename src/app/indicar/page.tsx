@@ -8,6 +8,9 @@ import { validateLinkedInUrl } from "@/lib/validation";
 import { createReferral } from "@/referrals/create";
 import { findOrCreateReferee } from "@/referrals/referee";
 import { REFERRAL_ERRORS } from "@/referrals/messages";
+import { isEmail, referralInviteEmail, sendEmail } from "@/email/send";
+import { users } from "@/db/schema";
+import { eq } from "drizzle-orm";
 
 export const metadata = { title: "Indicar alguém | Trust Work" };
 
@@ -35,6 +38,13 @@ async function Inner({ searchParams }: { searchParams: Promise<{ erro?: string; 
         togetherMonths: Number(form.get("months")) || undefined,
         body: String(form.get("body") ?? ""),
       });
+      const mail = String(form.get("email") ?? "").trim();
+      if (r.ok && isEmail(mail)) {
+        const [me] = await db().select().from(users).where(eq(users.id, userId!));
+        const base = process.env.APP_URL ?? "https://trustworkoficial.vercel.app";
+        const m = referralInviteEmail(me?.name ?? "Alguém", referee.name, `${base}/entrar?next=/perfil?aba=indicacoes`);
+        await sendEmail(mail, m.subject, m.html);
+      }
       target = r.ok ? `/indicar?ok=${encodeURIComponent(referee.name)}` : `/indicar?erro=${encodeURIComponent(REFERRAL_ERRORS[r.reason])}`;
     } catch {
       target = `/indicar?erro=${encodeURIComponent("Não conseguimos ler esse perfil agora. Tente de novo em instantes.")}`;
@@ -59,6 +69,10 @@ async function Inner({ searchParams }: { searchParams: Promise<{ erro?: string; 
         <label className="block">
           <span className="mb-1 block text-sm">Link do LinkedIn da pessoa</span>
           <input name="url" required placeholder="linkedin.com/in/nome" className={field} />
+        </label>
+        <label className="block">
+          <span className="mb-1 block text-sm">E-mail da pessoa, pra avisar (opcional)</span>
+          <input name="email" type="email" placeholder="nome@email.com" className={field} />
         </label>
         <label className="block">
           <span className="mb-1 block text-sm">Como vocês trabalharam juntos?</span>

@@ -8,13 +8,15 @@ import { db } from "@/db";
 import { companies, follows, jobs } from "@/db/schema";
 import { toggleFollow } from "@/jobs/feed-user";
 
-async function Inner({ params }: { params: Promise<{ slug: string }> }) {
+async function Inner({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<{ func?: string }> }) {
   const { slug } = await params;
+  const { func } = await searchParams;
   const [co] = await db().select().from(companies).where(and(eq(companies.slug, slug), eq(companies.status, "approved")));
   if (!co) notFound();
   const open = await db().select().from(jobs).where(and(eq(jobs.companyId, co.id), eq(jobs.status, "open")));
   const session = await auth();
   const userId = (session?.user as { id?: string } | undefined)?.id;
+  if (func === "1" && !userId) redirect(`/entrar?next=${encodeURIComponent(`/empresas/${slug}?func=1`)}`);
   const [f] = userId
     ? await db().select().from(follows).where(and(eq(follows.userId, userId), eq(follows.kind, "company"), eq(follows.ref, co.id)))
     : [];
@@ -36,6 +38,11 @@ async function Inner({ params }: { params: Promise<{ slug: string }> }) {
         </div>
         <form action={seguir}><button className={`h-11 rounded-[10px] px-6 ${f ? "border border-[var(--tw-rule)] bg-white" : "bg-[var(--tw-or)] text-white"}`}>{f ? "Seguindo" : "Seguir"}</button></form>
       </div>
+      {func === "1" && (
+        <p className="mt-6 rounded-xl bg-[#fff1ec] p-4 text-[#c4290a]">
+          Você chegou pelo link do time da {co.name}. Veja as vagas abertas e <Link className="underline" href="/indicar">indique ex-colegas</Link> que merecem ser vistos.
+        </p>
+      )}
       {co.about && <p className="mt-6 whitespace-pre-line">{co.about}</p>}
       <h2 className="mt-8 text-xl font-medium">Vagas abertas ({open.length})</h2>
       <ul className="mt-3 space-y-3">
@@ -48,7 +55,7 @@ async function Inner({ params }: { params: Promise<{ slug: string }> }) {
   );
 }
 
-export default function Page(props: { params: Promise<{ slug: string }> }) {
+export default function Page(props: { params: Promise<{ slug: string }>; searchParams: Promise<{ func?: string }> }) {
   return (
     <Suspense fallback={null}>
       <Inner {...props} />
