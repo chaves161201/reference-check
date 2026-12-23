@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Bell } from "@/components/bell";
 import { PhotoMenu } from "./photo-menu";
+import { groupExperiences } from "@/profile/group-experiences";
 import type { ProfileData } from "@/profile/queries";
 
 const TABS = [
@@ -137,13 +138,20 @@ export function PerfilView({
               <p className="mt-3 text-[var(--tw-body)]">Nenhuma experiência importada ainda.</p>
             ) : (
               <ul className="mt-3 divide-y divide-[var(--tw-rule)]">
-                {data.experiences.map((e, i) => (
-                  <li key={i} className="flex justify-between gap-4 py-3">
-                    <div>
-                      <div className="font-medium">{e.title}</div>
-                      <div className="text-sm text-[var(--tw-body)]">{e.company}</div>
-                    </div>
-                    <div className="text-sm text-[var(--tw-mute)]">{e.start ?? ""} {e.start ? "a" : ""} {e.end ?? "hoje"}</div>
+                {groupExperiences(data.experiences).map((g, i) => (
+                  <li key={i} className="py-4">
+                    <div className="font-medium">{g.company}</div>
+                    {g.duration && <div className="text-sm text-[var(--tw-mute)]">{g.duration}</div>}
+                    <ol className="mt-3 space-y-4 border-l border-[var(--tw-rule)] pl-4">
+                      {g.roles.map((r, j) => (
+                        <li key={j}>
+                          <div className="font-medium">{r.title && r.title !== "Declarado manualmente" ? r.title : "Cargo não informado"}</div>
+                          {(r.period || r.duration) && <div className="text-sm text-[var(--tw-body)]">{[r.period, r.duration].filter(Boolean).join(" · ")}</div>}
+                          {r.location && <div className="text-sm text-[var(--tw-mute)]">{r.location}</div>}
+                          {r.description && <p className="mt-2 whitespace-pre-line text-sm text-[var(--tw-body)]">{r.description}</p>}
+                        </li>
+                      ))}
+                    </ol>
                   </li>
                 ))}
               </ul>

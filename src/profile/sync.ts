@@ -47,6 +47,8 @@ export async function syncProfile(
         title: e.position,
         startDate: e.startDate,
         endDate: e.endDate,
+        location: e.location ?? null,
+        description: e.description ?? null,
       })),
     );
   }

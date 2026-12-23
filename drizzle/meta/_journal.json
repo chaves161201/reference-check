@@ -29,6 +29,13 @@
       "when": 1797975749540,
       "tag": "0003_tricky_baron_strucker",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797989099622,
+      "tag": "0004_lumpy_sebastian_shaw",
+      "breakpoints": true
     }
   ]
 }

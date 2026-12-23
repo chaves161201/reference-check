@@ -88,6 +88,8 @@ export const experiences = pgTable(
     title: text("title").notNull(),
     startDate: text("start_date"),
     endDate: text("end_date"),
+    location: text("location"),
+    description: text("description"),
   },
   (t) => [index("experiences_user_idx").on(t.userId)],
 );

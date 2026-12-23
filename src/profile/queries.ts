@@ -13,7 +13,7 @@ export interface ProfileData {
   status: "closed" | "open" | "looking";
   statusText: string | null;
   syncedAt: Date | null;
-  experiences: { company: string; title: string; start: string | null; end: string | null }[];
+  experiences: { company: string; urn: string | null; title: string; start: string | null; end: string | null; location: string | null; description: string | null }[];
   received: { id: string; from: string; relation: string; body: string; status: string; score: number | null }[];
   strength: number | null;
   applications: {
@@ -73,7 +73,7 @@ export async function getProfileData(database: unknown, userId: string): Promise
     status: p?.status ?? "closed",
     statusText: p?.statusText ?? null,
     syncedAt: p?.syncedAt ?? null,
-    experiences: exps.map((e) => ({ company: e.companyName, title: e.title, start: e.startDate, end: e.endDate })),
+    experiences: exps.map((e) => ({ company: e.companyName, urn: e.companyUrn, title: e.title, start: e.startDate, end: e.endDate, location: e.location, description: e.description })),
     received: recv,
     strength: strength(accepted),
     applications: appsOut,
