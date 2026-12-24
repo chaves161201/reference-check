@@ -758,6 +758,17 @@
      "obs": "Produção noturna 2026-12-24 (sessão 00:23). Entregue em entregas/2026-12-24_AppleDell_Anonima/ (Parte 1 Instagram, 57,43 s) e entregas/2026-12-24_AppleDell_TikTok/ (Parte 1 TikTok 61,93 s + Parte 2 TikTok 61,93 s). Antes dela, foram descartadas: 145 (Amil, saúde - critério de exclusão do manual), 139 (Toyota/Kaizen, sem material para Parte 2) e 133 (Levi's, roteiro da Parte 1 chegou a ser escrito e validado, mas descartada ao escrever a Parte 2 por falta de informação nova no `.md`, sem gasto de voz). Modelo novo do Instagram (12/12/2026): hook só etiqueta na tela, categoria escondida (nunca computador/tecnologia/iMac/iPod/iTunes/iPhone), sem as 3 opções no Instagram (CTA 'Comenta que eu te conto a resposta no direct.'); opções A/B/C só na Parte 1 do TikTok (correta em C, alternando de Sadia que estava em B). Nunca revela Apple, Dell, Steve Jobs nem Michael Dell na Parte 1; todos revelados na Parte 2 com informação nova (produtos nomeados iMac/iPod/iTunes/iPhone, atribuição completa das duas citações, 'uma das empresas mais valiosas do mundo'). Voz da Parte 1 precisou de 3 gerações (1ª e 2ª ficaram curtas para o Instagram, ajustadas com fator 0,92; a 3ª foi necessária só depois que a etapa 5 revelou o card do TikTok acima de 7 s, remédio do manual 'acrescente história' em vez de esticar o card). Voz da Parte 2 também precisou de 3 gerações pelo mesmo motivo (curta demais nas 2 primeiras). Nenhum dado financeiro/de posição datado exigiu pesquisa DADOS ATUAIS (só comparação qualitativa 'valia mais', sem número de ranking/faturamento no `.md`). Capa da Parte 2 teve um artefato de fonte na palavra 'Levou' (glifo quebrado com WebkitTextStroke pesado), resolvido trocando a frase-pista. Crédito ElevenLabs: 44.755 -> 47.033 caracteres usados (2.278 gastos nesta história; restam 108.638 de 155.671)."
     }
    }
+  },
+  {
+   "id": "35",
+   "empresa": "Honda",
+   "formatos": {
+    "escada": {
+     "etapa": "final",
+     "capa_pista": "Mais de 500 milhões / de motos fabricadas",
+     "obs": "Produção noturna 2026-12-24 (sessão 02:11), formato Escada, só Instagram. Roteiro de 36 frases (~2 s cada), 4 etapas (o produto que ninguém queria / a moto que não podia vender / a aposta que ninguém esperava / a moto mais vendida do mundo), mundo contínuo com câmera (loja de motos grandes -> garagem com as cinquentinhas -> painel da campanha -> painel do resultado com bandeira americana -> globo). 81,5 s. Gancho sem dado monetário (faturamento disponível é da Honda inteira, não só da linha de motos): usei \"mais de 500 milhões de motos fabricadas\", marco oficial da própria Honda (maio/2025, ver REVISAO.md). Entregue em entregas/2026-12-24_Honda_Escada/. Nenhuma história descartada nesta sessão (a 35 foi a primeira sugestão do seletor e tinha material suficiente). Crédito ElevenLabs: 47.033 -> 47.597 caracteres usados (564 gastos nesta história)."
+    }
+   }
   }
  ]
 }
