@@ -20,7 +20,9 @@ Estrutura (etapa 6 do manual): Parte 2 + pergunta de lembrete, revelação curta
 | 12 | A história virou uma das provocações mais irônicas do mundo da tecnologia. | 12 | Metadado do `.md` ("é deliciosamente irônica") — lição/desfecho |
 | 13 (CTA) | Salva e comenta: qual empresa você quer ver aqui? | 9 | CTA fixo do Original/Parte 2 |
 
-Total: 150 palavras. `node scripts/checar_fatos.mjs 141 roteiros/parte2_appledell-falas.txt` → ver aviso esperado abaixo.
+Total: 167 palavras (150 originais + 17 numa frase acrescentada: "Isso levou dez anos inteiros de trabalho, e a virada não aconteceu da noite para o dia." — elaboração do prazo de "dez anos" já dado no `.md`, sem inventar dado novo). `node scripts/checar_fatos.mjs 141 roteiros/parte2_appledell-falas.txt` → ver aviso esperado abaixo.
+
+Voz: 1ª e 2ª gerações (150 palavras) ficaram em 47,0 s e 45,4 s, abaixo do mínimo de 52 s. Acrescentei a frase acima e gerei uma 3ª vez (167 palavras): 52,0 s (51,967 s exatos no json) — dentro da faixa, sem precisar de ajuste de velocidade.
 
 ## O que a Parte 2 traz de novo (não repetido da Parte 1)
 Nomes completos: Michael Dell, Steve Jobs, Apple, Dell. Produtos nomeados: iMac, iPod, iTunes, iPhone. Atribuição completa das duas citações (a de Dell em 1996 e a de Jobs dez anos depois, agora com o nome "Michael Dell" dentro da própria citação). Detalhe "uma das empresas mais valiosas do mundo" e a ligação explícita entre o comunicado e a provocação original.

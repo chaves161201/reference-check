@@ -1,0 +1,840 @@
+{
+  "duracao": 51.967,
+  "palavras": [
+    {
+      "palavra": "Parte",
+      "inicio": 0,
+      "fim": 0.569
+    },
+    {
+      "palavra": "2.",
+      "inicio": 0.662,
+      "fim": 1.103
+    },
+    {
+      "palavra": "Lembra",
+      "inicio": 1.231,
+      "fim": 1.533
+    },
+    {
+      "palavra": "do",
+      "inicio": 1.567,
+      "fim": 1.625
+    },
+    {
+      "palavra": "empresário",
+      "inicio": 1.649,
+      "fim": 2.148
+    },
+    {
+      "palavra": "que",
+      "inicio": 2.171,
+      "fim": 2.241
+    },
+    {
+      "palavra": "decretou",
+      "inicio": 2.276,
+      "fim": 2.694
+    },
+    {
+      "palavra": "a",
+      "inicio": 2.74,
+      "fim": 2.763
+    },
+    {
+      "palavra": "morte",
+      "inicio": 2.81,
+      "fim": 3.042
+    },
+    {
+      "palavra": "do",
+      "inicio": 3.088,
+      "fim": 3.135
+    },
+    {
+      "palavra": "rival?",
+      "inicio": 3.158,
+      "fim": 3.646
+    },
+    {
+      "palavra": "Era",
+      "inicio": 3.75,
+      "fim": 3.924
+    },
+    {
+      "palavra": "Michael",
+      "inicio": 3.994,
+      "fim": 4.272
+    },
+    {
+      "palavra": "Dell,",
+      "inicio": 4.354,
+      "fim": 4.574
+    },
+    {
+      "palavra": "falando",
+      "inicio": 4.609,
+      "fim": 4.876
+    },
+    {
+      "palavra": "sobre",
+      "inicio": 4.923,
+      "fim": 5.178
+    },
+    {
+      "palavra": "a",
+      "inicio": 5.213,
+      "fim": 5.248
+    },
+    {
+      "palavra": "Apple,",
+      "inicio": 5.375,
+      "fim": 5.7
+    },
+    {
+      "palavra": "em",
+      "inicio": 5.724,
+      "fim": 5.851
+    },
+    {
+      "palavra": "1996.",
+      "inicio": 5.933,
+      "fim": 7.129
+    },
+    {
+      "palavra": "Foi",
+      "inicio": 7.175,
+      "fim": 7.361
+    },
+    {
+      "palavra": "ele",
+      "inicio": 7.384,
+      "fim": 7.5
+    },
+    {
+      "palavra": "quem",
+      "inicio": 7.535,
+      "fim": 7.674
+    },
+    {
+      "palavra": "disse:",
+      "inicio": 7.721,
+      "fim": 8.092
+    },
+    {
+      "palavra": "eu",
+      "inicio": 8.173,
+      "fim": 8.29
+    },
+    {
+      "palavra": "fecharia",
+      "inicio": 8.359,
+      "fim": 8.858
+    },
+    {
+      "palavra": "a",
+      "inicio": 8.882,
+      "fim": 8.905
+    },
+    {
+      "palavra": "empresa",
+      "inicio": 8.94,
+      "fim": 9.497
+    },
+    {
+      "palavra": "e",
+      "inicio": 9.567,
+      "fim": 9.66
+    },
+    {
+      "palavra": "devolveria",
+      "inicio": 9.729,
+      "fim": 10.24
+    },
+    {
+      "palavra": "o",
+      "inicio": 10.263,
+      "fim": 10.286
+    },
+    {
+      "palavra": "dinheiro",
+      "inicio": 10.333,
+      "fim": 10.67
+    },
+    {
+      "palavra": "para",
+      "inicio": 10.716,
+      "fim": 10.879
+    },
+    {
+      "palavra": "os",
+      "inicio": 10.902,
+      "fim": 10.948
+    },
+    {
+      "palavra": "acionistas.",
+      "inicio": 11.018,
+      "fim": 11.807
+    },
+    {
+      "palavra": "Quem",
+      "inicio": 11.854,
+      "fim": 12.005
+    },
+    {
+      "palavra": "voltou",
+      "inicio": 12.051,
+      "fim": 12.353
+    },
+    {
+      "palavra": "para",
+      "inicio": 12.388,
+      "fim": 12.504
+    },
+    {
+      "palavra": "reconstruir",
+      "inicio": 12.539,
+      "fim": 13.038
+    },
+    {
+      "palavra": "tudo",
+      "inicio": 13.084,
+      "fim": 13.352
+    },
+    {
+      "palavra": "foi",
+      "inicio": 13.421,
+      "fim": 13.572
+    },
+    {
+      "palavra": "Steve",
+      "inicio": 13.607,
+      "fim": 13.909
+    },
+    {
+      "palavra": "Jobs.",
+      "inicio": 13.978,
+      "fim": 14.513
+    },
+    {
+      "palavra": "Ele",
+      "inicio": 14.559,
+      "fim": 14.756
+    },
+    {
+      "palavra": "relançou",
+      "inicio": 14.791,
+      "fim": 15.105
+    },
+    {
+      "palavra": "a",
+      "inicio": 15.128,
+      "fim": 15.151
+    },
+    {
+      "palavra": "empresa",
+      "inicio": 15.174,
+      "fim": 15.534
+    },
+    {
+      "palavra": "com",
+      "inicio": 15.581,
+      "fim": 15.674
+    },
+    {
+      "palavra": "o",
+      "inicio": 15.697,
+      "fim": 15.72
+    },
+    {
+      "palavra": "iMac,",
+      "inicio": 15.755,
+      "fim": 16.347
+    },
+    {
+      "palavra": "o",
+      "inicio": 16.417,
+      "fim": 16.498
+    },
+    {
+      "palavra": "iPod",
+      "inicio": 16.533,
+      "fim": 16.927
+    },
+    {
+      "palavra": "e",
+      "inicio": 16.974,
+      "fim": 17.009
+    },
+    {
+      "palavra": "o",
+      "inicio": 17.043,
+      "fim": 17.09
+    },
+    {
+      "palavra": "iTunes.",
+      "inicio": 17.125,
+      "fim": 17.787
+    },
+    {
+      "palavra": "Anos",
+      "inicio": 17.949,
+      "fim": 18.193
+    },
+    {
+      "palavra": "depois,",
+      "inicio": 18.239,
+      "fim": 18.657
+    },
+    {
+      "palavra": "veio",
+      "inicio": 18.68,
+      "fim": 18.866
+    },
+    {
+      "palavra": "o",
+      "inicio": 18.889,
+      "fim": 18.913
+    },
+    {
+      "palavra": "iPhone,",
+      "inicio": 18.936,
+      "fim": 19.482
+    },
+    {
+      "palavra": "e",
+      "inicio": 19.505,
+      "fim": 19.633
+    },
+    {
+      "palavra": "a",
+      "inicio": 19.667,
+      "fim": 19.691
+    },
+    {
+      "palavra": "Apple",
+      "inicio": 19.725,
+      "fim": 20.039
+    },
+    {
+      "palavra": "decolou",
+      "inicio": 20.062,
+      "fim": 20.48
+    },
+    {
+      "palavra": "de",
+      "inicio": 20.526,
+      "fim": 20.596
+    },
+    {
+      "palavra": "vez.",
+      "inicio": 20.643,
+      "fim": 21.142
+    },
+    {
+      "palavra": "Isso",
+      "inicio": 21.339,
+      "fim": 21.583
+    },
+    {
+      "palavra": "levou",
+      "inicio": 21.618,
+      "fim": 21.896
+    },
+    {
+      "palavra": "dez",
+      "inicio": 21.966,
+      "fim": 22.163
+    },
+    {
+      "palavra": "anos",
+      "inicio": 22.233,
+      "fim": 22.361
+    },
+    {
+      "palavra": "inteiros",
+      "inicio": 22.442,
+      "fim": 22.767
+    },
+    {
+      "palavra": "de",
+      "inicio": 22.79,
+      "fim": 22.837
+    },
+    {
+      "palavra": "trabalho,",
+      "inicio": 22.883,
+      "fim": 23.475
+    },
+    {
+      "palavra": "e",
+      "inicio": 23.499,
+      "fim": 23.626
+    },
+    {
+      "palavra": "a",
+      "inicio": 23.661,
+      "fim": 23.684
+    },
+    {
+      "palavra": "virada",
+      "inicio": 23.731,
+      "fim": 24.091
+    },
+    {
+      "palavra": "não",
+      "inicio": 24.126,
+      "fim": 24.207
+    },
+    {
+      "palavra": "aconteceu",
+      "inicio": 24.253,
+      "fim": 24.718
+    },
+    {
+      "palavra": "da",
+      "inicio": 24.753,
+      "fim": 24.811
+    },
+    {
+      "palavra": "noite",
+      "inicio": 24.857,
+      "fim": 25.078
+    },
+    {
+      "palavra": "para",
+      "inicio": 25.124,
+      "fim": 25.229
+    },
+    {
+      "palavra": "o",
+      "inicio": 25.252,
+      "fim": 25.275
+    },
+    {
+      "palavra": "dia.",
+      "inicio": 25.345,
+      "fim": 25.774
+    },
+    {
+      "palavra": "A",
+      "inicio": 26.204,
+      "fim": 26.285
+    },
+    {
+      "palavra": "Apple",
+      "inicio": 26.413,
+      "fim": 26.587
+    },
+    {
+      "palavra": "não",
+      "inicio": 26.622,
+      "fim": 26.738
+    },
+    {
+      "palavra": "só",
+      "inicio": 26.772,
+      "fim": 26.889
+    },
+    {
+      "palavra": "se",
+      "inicio": 26.958,
+      "fim": 27.016
+    },
+    {
+      "palavra": "recuperou:",
+      "inicio": 27.04,
+      "fim": 27.759
+    },
+    {
+      "palavra": "virou",
+      "inicio": 27.899,
+      "fim": 28.189
+    },
+    {
+      "palavra": "uma",
+      "inicio": 28.212,
+      "fim": 28.282
+    },
+    {
+      "palavra": "das",
+      "inicio": 28.305,
+      "fim": 28.456
+    },
+    {
+      "palavra": "empresas",
+      "inicio": 28.502,
+      "fim": 28.967
+    },
+    {
+      "palavra": "mais",
+      "inicio": 29.048,
+      "fim": 29.257
+    },
+    {
+      "palavra": "valiosas",
+      "inicio": 29.303,
+      "fim": 29.803
+    },
+    {
+      "palavra": "do",
+      "inicio": 29.849,
+      "fim": 29.919
+    },
+    {
+      "palavra": "mundo.",
+      "inicio": 29.965,
+      "fim": 30.441
+    },
+    {
+      "palavra": "Dez",
+      "inicio": 30.523,
+      "fim": 30.778
+    },
+    {
+      "palavra": "anos",
+      "inicio": 30.848,
+      "fim": 30.975
+    },
+    {
+      "palavra": "depois",
+      "inicio": 31.01,
+      "fim": 31.312
+    },
+    {
+      "palavra": "da",
+      "inicio": 31.335,
+      "fim": 31.382
+    },
+    {
+      "palavra": "provocação,",
+      "inicio": 31.428,
+      "fim": 32.252
+    },
+    {
+      "palavra": "Jobs",
+      "inicio": 32.334,
+      "fim": 32.647
+    },
+    {
+      "palavra": "mandou",
+      "inicio": 32.717,
+      "fim": 33.007
+    },
+    {
+      "palavra": "o",
+      "inicio": 33.03,
+      "fim": 33.053
+    },
+    {
+      "palavra": "comunicado",
+      "inicio": 33.1,
+      "fim": 33.68
+    },
+    {
+      "palavra": "inteiro,",
+      "inicio": 33.704,
+      "fim": 34.238
+    },
+    {
+      "palavra": "com",
+      "inicio": 34.273,
+      "fim": 34.423
+    },
+    {
+      "palavra": "nome",
+      "inicio": 34.493,
+      "fim": 34.76
+    },
+    {
+      "palavra": "e",
+      "inicio": 34.783,
+      "fim": 34.807
+    },
+    {
+      "palavra": "tudo.",
+      "inicio": 34.876,
+      "fim": 35.294
+    },
+    {
+      "palavra": "Pessoal,",
+      "inicio": 35.317,
+      "fim": 35.747
+    },
+    {
+      "palavra": "parece",
+      "inicio": 35.77,
+      "fim": 36.026
+    },
+    {
+      "palavra": "que",
+      "inicio": 36.049,
+      "fim": 36.119
+    },
+    {
+      "palavra": "o",
+      "inicio": 36.142,
+      "fim": 36.165
+    },
+    {
+      "palavra": "Michael",
+      "inicio": 36.211,
+      "fim": 36.49
+    },
+    {
+      "palavra": "Dell",
+      "inicio": 36.571,
+      "fim": 36.722
+    },
+    {
+      "palavra": "não",
+      "inicio": 36.769,
+      "fim": 36.896
+    },
+    {
+      "palavra": "é",
+      "inicio": 36.943,
+      "fim": 36.978
+    },
+    {
+      "palavra": "bom",
+      "inicio": 37.024,
+      "fim": 37.187
+    },
+    {
+      "palavra": "em",
+      "inicio": 37.21,
+      "fim": 37.268
+    },
+    {
+      "palavra": "prever",
+      "inicio": 37.303,
+      "fim": 37.558
+    },
+    {
+      "palavra": "o",
+      "inicio": 37.581,
+      "fim": 37.605
+    },
+    {
+      "palavra": "futuro.",
+      "inicio": 37.639,
+      "fim": 38.197
+    },
+    {
+      "palavra": "Nossa",
+      "inicio": 38.243,
+      "fim": 38.487
+    },
+    {
+      "palavra": "empresa",
+      "inicio": 38.51,
+      "fim": 38.917
+    },
+    {
+      "palavra": "hoje",
+      "inicio": 38.963,
+      "fim": 39.196
+    },
+    {
+      "palavra": "vale",
+      "inicio": 39.23,
+      "fim": 39.428
+    },
+    {
+      "palavra": "mais",
+      "inicio": 39.497,
+      "fim": 39.706
+    },
+    {
+      "palavra": "do",
+      "inicio": 39.741,
+      "fim": 39.799
+    },
+    {
+      "palavra": "que",
+      "inicio": 39.846,
+      "fim": 39.915
+    },
+    {
+      "palavra": "a",
+      "inicio": 39.95,
+      "fim": 39.974
+    },
+    {
+      "palavra": "dele.",
+      "inicio": 40.055,
+      "fim": 40.438
+    },
+    {
+      "palavra": "Jobs",
+      "inicio": 40.566,
+      "fim": 40.914
+    },
+    {
+      "palavra": "nunca",
+      "inicio": 40.984,
+      "fim": 41.193
+    },
+    {
+      "palavra": "confirmou",
+      "inicio": 41.227,
+      "fim": 41.669
+    },
+    {
+      "palavra": "se",
+      "inicio": 41.715,
+      "fim": 41.796
+    },
+    {
+      "palavra": "guardou",
+      "inicio": 41.843,
+      "fim": 42.145
+    },
+    {
+      "palavra": "rancor",
+      "inicio": 42.179,
+      "fim": 42.493
+    },
+    {
+      "palavra": "por",
+      "inicio": 42.539,
+      "fim": 42.679
+    },
+    {
+      "palavra": "dez",
+      "inicio": 42.725,
+      "fim": 43.004
+    },
+    {
+      "palavra": "anos,",
+      "inicio": 43.097,
+      "fim": 43.398
+    },
+    {
+      "palavra": "mas",
+      "inicio": 43.433,
+      "fim": 43.619
+    },
+    {
+      "palavra": "claramente",
+      "inicio": 43.654,
+      "fim": 44.188
+    },
+    {
+      "palavra": "não",
+      "inicio": 44.223,
+      "fim": 44.316
+    },
+    {
+      "palavra": "esqueceu.",
+      "inicio": 44.339,
+      "fim": 44.943
+    },
+    {
+      "palavra": "A",
+      "inicio": 44.989,
+      "fim": 45.059
+    },
+    {
+      "palavra": "história",
+      "inicio": 45.105,
+      "fim": 45.442
+    },
+    {
+      "palavra": "virou",
+      "inicio": 45.465,
+      "fim": 45.686
+    },
+    {
+      "palavra": "uma",
+      "inicio": 45.709,
+      "fim": 45.778
+    },
+    {
+      "palavra": "das",
+      "inicio": 45.802,
+      "fim": 45.953
+    },
+    {
+      "palavra": "provocações",
+      "inicio": 45.999,
+      "fim": 46.684
+    },
+    {
+      "palavra": "mais",
+      "inicio": 46.754,
+      "fim": 46.939
+    },
+    {
+      "palavra": "irônicas",
+      "inicio": 47.021,
+      "fim": 47.578
+    },
+    {
+      "palavra": "do",
+      "inicio": 47.624,
+      "fim": 47.694
+    },
+    {
+      "palavra": "mundo",
+      "inicio": 47.741,
+      "fim": 47.926
+    },
+    {
+      "palavra": "da",
+      "inicio": 47.973,
+      "fim": 48.054
+    },
+    {
+      "palavra": "tecnologia.",
+      "inicio": 48.1,
+      "fim": 48.878
+    },
+    {
+      "palavra": "Salva",
+      "inicio": 48.948,
+      "fim": 49.401
+    },
+    {
+      "palavra": "e",
+      "inicio": 49.436,
+      "fim": 49.47
+    },
+    {
+      "palavra": "comenta:",
+      "inicio": 49.517,
+      "fim": 50.144
+    },
+    {
+      "palavra": "qual",
+      "inicio": 50.167,
+      "fim": 50.318
+    },
+    {
+      "palavra": "empresa",
+      "inicio": 50.353,
+      "fim": 50.748
+    },
+    {
+      "palavra": "você",
+      "inicio": 50.782,
+      "fim": 50.945
+    },
+    {
+      "palavra": "quer",
+      "inicio": 50.991,
+      "fim": 51.096
+    },
+    {
+      "palavra": "ver",
+      "inicio": 51.131,
+      "fim": 51.27
+    },
+    {
+      "palavra": "aqui?",
+      "inicio": 51.305,
+      "fim": 51.967
+    }
+  ]
+}
