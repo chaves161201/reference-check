@@ -5,6 +5,9 @@ import { auth } from "@/auth";
 import { db } from "@/db";
 import { registerCompany } from "@/companies/register";
 import { lookupReceita } from "@/companies/verify";
+import { checkLoginEmail } from "@/companies/login-code";
+import { eq } from "drizzle-orm";
+import { users } from "@/db/schema";
 
 export const metadata = { title: "Cadastrar empresa | Trust Work" };
 
@@ -25,8 +28,10 @@ const slugify = (s: string) =>
 async function Inner({ searchParams }: { searchParams: Promise<{ erro?: string }> }) {
   const session = await auth();
   const userId = (session?.user as { id?: string } | undefined)?.id;
-  if (!userId) redirect("/entrar?next=/empresa/cadastro");
+  if (!userId) redirect("/empresa/entrar?next=/empresa/cadastro");
   const { erro } = await searchParams;
+  const [me] = await db().select({ email: users.email }).from(users).where(eq(users.id, userId));
+  const mine = me?.email && checkLoginEmail(me.email).ok ? me.email : "";
 
   async function cadastrar(form: FormData) {
     "use server";
@@ -58,7 +63,7 @@ async function Inner({ searchParams }: { searchParams: Promise<{ erro?: string }
         <label className="block"><span className="mb-1 block text-sm">Nome da empresa</span><input name="name" required className={f} /></label>
         <label className="block"><span className="mb-1 block text-sm">Site</span><input name="site" required placeholder="empresa.com.br" className={f} /></label>
         <label className="block"><span className="mb-1 block text-sm">Página da empresa no LinkedIn (opcional)</span><input name="linkedin" className={f} /></label>
-        <label className="block"><span className="mb-1 block text-sm">E-mail profissional</span><input name="email" type="email" required className={f} /></label>
+        <label className="block"><span className="mb-1 block text-sm">E-mail profissional</span><input name="email" type="email" required defaultValue={mine} className={f} /></label>
         <label className="block"><span className="mb-1 block text-sm">CNPJ</span><input name="cnpj" required placeholder="00.000.000/0000-00" className={f} /></label>
         <button className="h-12 rounded-[10px] bg-[var(--tw-or)] px-6 text-white hover:bg-[var(--tw-or2)]">Cadastrar</button>
       </form>

@@ -12,7 +12,7 @@ export const metadata = { title: "Buscar candidatos | Trust Work" };
 async function Inner() {
   const session = await auth();
   const userId = (session?.user as { id?: string } | undefined)?.id;
-  if (!userId) redirect("/entrar?next=/empresa/candidatos");
+  if (!userId) redirect("/empresa/entrar?next=/empresa/candidatos");
   const mine = await myCompany(db(), userId);
   if (!mine) redirect("/empresa/cadastro");
   const people = await searchCandidates(db(), mine.company.id);

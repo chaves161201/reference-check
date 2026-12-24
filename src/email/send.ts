@@ -70,6 +70,18 @@ export function requestEmail(requesterName: string, targetName: string, url: str
   };
 }
 
+export function loginCodeEmail(code: string, minutes: number) {
+  return {
+    subject: `Seu código do Trust Work: ${code}`,
+    html: `<div style="font-family:Inter,Arial,sans-serif;max-width:480px;margin:auto;color:#15191e">
+<h2 style="font-weight:500">Seu código de acesso</h2>
+<p>Use este código pra entrar no painel da sua empresa no Trust Work:</p>
+<p style="font-size:32px;letter-spacing:8px;font-weight:600;margin:16px 0">${esc(code)}</p>
+<p>Ele vale por ${minutes} minutos e só funciona uma vez.</p>
+<p style="color:#8b8d98;font-size:13px">Se não foi você, é só ignorar este e-mail. Ninguém entra sem o código.</p></div>`,
+  };
+}
+
 export function isEmail(s: string) {
   return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(s.trim());
 }

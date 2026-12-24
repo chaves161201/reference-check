@@ -71,7 +71,7 @@ async function Inner({ searchParams }: { searchParams: Promise<{ next?: string }
         </ul>
         <p className="mt-5 text-xs text-[var(--tw-mute)]">Ao entrar você aceita que a gente leia seu perfil público pra validar as indicações.</p>
         <div className="mt-5 border-t border-[var(--tw-rule)] pt-4 text-sm text-[var(--tw-body)]">
-          É uma empresa? <a className="underline" href="/empresa/cadastro">Cadastre sua empresa</a>
+          É uma empresa? <a className="underline" href="/empresa/entrar">Entrar como empresa</a> ou <a className="underline" href="/empresa/cadastro">cadastrar minha empresa</a>
         </div>
       </div>
       <div className="rounded-xl bg-[#000710] p-6 text-white">

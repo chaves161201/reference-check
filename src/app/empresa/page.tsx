@@ -26,7 +26,7 @@ const PUB_ERR = { not_found: "Vaga não encontrada.", company_not_approved: "Sua
 async function Inner({ searchParams }: { searchParams: Promise<{ erro?: string }> }) {
   const session = await auth();
   const userId = (session?.user as { id?: string } | undefined)?.id;
-  if (!userId) redirect("/entrar?next=/empresa");
+  if (!userId) redirect("/empresa/entrar?next=/empresa");
   const mine = await myCompany(db(), userId);
   if (!mine) redirect("/empresa/cadastro");
   const { company } = mine;

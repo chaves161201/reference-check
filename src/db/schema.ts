@@ -348,3 +348,18 @@ export const follows = pgTable(
   },
   (t) => [uniqueIndex("follows_uq").on(t.userId, t.kind, t.ref)],
 );
+
+/** Código de 6 dígitos do login da empresa por e-mail. Só o hash fica guardado. */
+export const loginCodes = pgTable(
+  "login_codes",
+  {
+    id: id(),
+    email: text("email").notNull(),
+    codeHash: text("code_hash").notNull(),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+    attempts: integer("attempts").notNull().default(0),
+    usedAt: timestamp("used_at", { withTimezone: true }),
+    createdAt: createdAt(),
+  },
+  (t) => [index("login_codes_email_idx").on(t.email, t.createdAt)],
+);
