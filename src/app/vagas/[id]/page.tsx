@@ -2,10 +2,11 @@ import { Suspense } from "react";
 import { notFound, redirect } from "next/navigation";
 import Link from "next/link";
 import { revalidatePath } from "next/cache";
-import { and, eq, ne, sql } from "drizzle-orm";
+import { and, eq, inArray, ne, sql } from "drizzle-orm";
 import { auth } from "@/auth";
 import { db } from "@/db";
-import { companies, follows, jobExtras, jobs, referrals, savedJobs } from "@/db/schema";
+import { companies, follows, jobExtras, jobs, referrals, savedJobs, users } from "@/db/schema";
+import { ReferralPicker } from "@/components/referral-picker";
 import { BackLink } from "@/components/back-link";
 import { JobDescription } from "@/components/job-description";
 import { CompanyLogo } from "@/components/company-logo";
@@ -43,12 +44,23 @@ async function Inner({ params, searchParams }: { params: Promise<{ id: string }>
   // colega atual que trabalha na empresa da vaga não vale pra essa vaga (RN-001)
   const blockedRefs = userId ? await ineligibleForCompany(db(), row.company.id, userId, accepted) : new Set<string>();
   const mine = accepted.filter((r) => !blockedRefs.has(r.id));
+  const refNames = mine.length
+    ? await db().select({ id: users.id, name: users.name }).from(users).where(inArray(users.id, mine.map((r) => r.referrerId)))
+    : [];
+  const pickerItems = mine.map((r) => ({
+    id: r.id,
+    name: refNames.find((u) => u.id === r.referrerId)?.name ?? "Ex-colega",
+    relation: r.relation,
+    score: r.score,
+    body: r.body,
+  }));
 
   async function candidatar(form: FormData) {
     "use server";
     if (!userId) redirect(`/entrar?next=/vagas/${id}`);
     const answers: Record<string, string> = {};
     for (const [k, v] of form.entries()) if (k.startsWith("extra_")) answers[k.slice(6)] = String(v);
+    if (!String(form.get("texto") ?? "").trim()) redirect(`/vagas/${id}?erro=${encodeURIComponent("Conte por que você quer essa vaga.")}#candidatar`);
     const r = await applyToJob(db(), userId, id, form.getAll("ref").map(String), String(form.get("texto") ?? ""), answers);
     redirect(r.ok ? `/vagas/${id}?ok=1` : `/vagas/${id}?erro=${encodeURIComponent(ERR[r.reason])}`);
   }
@@ -165,16 +177,10 @@ async function Inner({ params, searchParams }: { params: Promise<{ id: string }>
             ) : (
               <form action={candidatar} className="space-y-4">
                 {mine.length > 0 && (
-                  <fieldset>
-                    <legend className="mb-2 text-sm">Escolha de 1 a 3 indicações em destaque</legend>
+                  <div>
                     {blockedRefs.size > 0 && <p className="mb-2 text-xs text-[var(--tw-mute)]">{blockedRefs.size} indicação(ões) de quem trabalha hoje na {company.name} não aparece(m) aqui.</p>}
-                    {mine.map((r) => (
-                      <label key={r.id} className="mb-2 flex cursor-pointer gap-3 rounded-xl border border-[var(--tw-rule)] p-4 has-[:checked]:border-[var(--tw-ink)]">
-                        <input type="checkbox" name="ref" value={r.id} className="mt-1 accent-[#000710]" />
-                        <span className="text-sm text-[#30343a]">{r.body.slice(0, 160)}{r.body.length > 160 ? "…" : ""}</span>
-                      </label>
-                    ))}
-                  </fieldset>
+                    <ReferralPicker items={pickerItems} />
+                  </div>
                 )}
                 {extras.map((e) => (
                   <label key={e.id} className="block">
@@ -183,8 +189,8 @@ async function Inner({ params, searchParams }: { params: Promise<{ id: string }>
                   </label>
                 ))}
                 <label className="block">
-                  <span className="mb-1 block text-sm font-medium">Por que você quer essa vaga? <small className="font-normal text-[var(--tw-body)]">opcional</small></span>
-                  <textarea name="texto" rows={4} maxLength={500} className="w-full rounded-[10px] border border-[var(--tw-rule)] bg-white px-4 py-3" />
+                  <span className="mb-1 block text-sm font-medium">Por que você quer essa vaga? <small className="font-normal text-[var(--tw-body)]">obrigatório</small></span>
+                  <textarea name="texto" rows={4} maxLength={500} required className="w-full rounded-[10px] border border-[var(--tw-rule)] bg-white px-4 py-3" />
                 </label>
                 <button className="h-12 rounded-[10px] bg-[var(--tw-or)] px-6 text-white hover:bg-[var(--tw-or2)]">{userId ? "Enviar candidatura" : "Entrar pra se candidatar"}</button>
               </form>
