@@ -709,6 +709,46 @@
      "obs": "Produção noturna 2026-12-23 (sessão 02:11), formato Escada, só Instagram. Roteiro de 36 frases (~2 s cada), 3 etapas (a cura que já estava na oficina / a banheira que virou tratamento / a banheira que vira negócio), mundo contínuo com câmera (oficina -> casa/banheira -> fábrica -> globo). 74,5 s. Gancho sem dado monetário (empresa privada, estimativas de terceiros divergentes): usei \"mais de 100 países\", do site oficial da marca (ver REVISAO.md). Entregue em entregas/2026-12-23_Jacuzzi_Escada/. Antes dela, a história 109 (Alka-Seltzer) foi descartada por ser conteúdo de saúde."
     }
    }
+  },
+  {
+   "id": "145",
+   "empresa": "Edson Bueno / Amil / Casa de Saúde São José",
+   "formatos": {
+    "anonima": {
+     "etapa": "descartada",
+     "obs": "Produção noturna 2026-12-24 (sessão 00:23). Descartada antes do roteiro: regra de descarte do manual (política partidária, saúde ou promessa financeira) - a história é sobre a fundação da Amil, maior empresa de PLANOS DE SAÚDE do Brasil (negócio é literalmente saúde/assistência médica), mesmo critério já aplicado ao Botox (id 67) e ao Alka-Seltzer (id 109)."
+    }
+   }
+  },
+  {
+   "id": "139",
+   "empresa": "Toyota Motor (Sistema Toyota de Produção)",
+   "formatos": {
+    "anonima": {
+     "etapa": "descartada",
+     "obs": "Produção noturna 2026-12-24 (sessão 00:23). Descartada antes do roteiro: material insuficiente para a Parte 2 (regra do passo 1 do manual - precisa de pelo menos uns 100 palavras de fatos que a Parte 1 não vai usar). O `.md` não tem nenhum nome de pessoa, citação nem número além dos já usados na Parte 1 (1946, 2008, GM/Ford/Chrysler, 'Kaizen'); história abstrata de gestão, sem cena/personagem concreto para sustentar uma Parte 2 de 150+ palavras sem inventar dado. Além disso, a Toyota já tem 2 Anônimas publicadas (id 86 e id 147/Toyota-Lexus)."
+    }
+   }
+  },
+  {
+   "id": "133",
+   "empresa": "Jacob Davis e Levi Strauss (Levi's)",
+   "formatos": {
+    "anonima": {
+     "etapa": "descartada",
+     "obs": "Produção noturna 2026-12-24 (sessão 00:23). Descartada DEPOIS de escrever o roteiro da Parte 1 (chegou a ser validado com `checar_fatos.mjs`, sem gasto de voz): ao escrever a Parte 2 ficou claro que não sobra informação nova suficiente no `.md` (regra do passo 1) - fora os nomes Jacob Davis, Levi Strauss, Reno/Nevada e a atribuição da citação, não há mais nenhum número, citação adicional ou desfecho que a Parte 1 já não tivesse usado; uma Parte 2 fiel ao `.md` (sem inventar dado) ficou em ~90-120 palavras, abaixo do mínimo de 150-160 e insuficiente para os 51-56,5 s de narração exigidos, o que estouraria o card final além dos 7 s permitidos. Arquivos de rascunho não commitados (removidos)."
+    }
+   }
+  },
+  {
+   "id": "141",
+   "empresa": "Steve Jobs / Apple / Michael Dell",
+   "formatos": {
+    "anonima": {
+     "etapa": "roteiro",
+     "obs": "Produção noturna 2026-12-24 (sessão 00:23). Roteiros da Parte 1 e da Parte 2 escritos e validados (`checar_fatos.mjs`, só o aviso esperado de dado datado na citação do comunicado de Jobs, reproduzida como no `.md`). Voz da Parte 1: 1ª geração 40,5 s (146 palavras), 2ª geração 47,0 s (162 palavras, 2 frases de história acrescentadas), ainda abaixo do mínimo de 51 s; como as 2 gerações permitidas já foram usadas, apliquei o ajuste de duração sem gerar de novo (fator 0,92, piso da fórmula do manual) -> narração final 51,08 s. Nunca revela Apple, Dell, Steve Jobs, Michael Dell, iMac, iPod, iTunes nem iPhone na Parte 1 (todos reservados para a Parte 2). Antes desta história, foram descartadas: 145 (Amil, saúde), 139 (Toyota/Kaizen, sem material para Parte 2) e 133 (Levi's, sem material para Parte 2, descoberto só depois de escrever o roteiro da Parte 1)."
+    }
+   }
   }
  ]
 }
