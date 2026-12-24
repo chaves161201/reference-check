@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { auth } from "@/auth";
 import { db } from "@/db";
+import { FollowList } from "@/components/follow-list";
 import { FeedHeader } from "@/components/feed-header";
 import { FeedBar } from "@/components/feed-bar";
 import { RoleCombobox } from "@/components/role-combobox";
@@ -39,7 +40,7 @@ async function Inner({ searchParams }: { searchParams: Promise<SP> }) {
   }
   async function seguir(form: FormData) {
     "use server";
-    await toggleFollow(db(), userId!, String(form.get("kind")) === "role" ? "role" : "company", String(form.get("ref")));
+    await toggleFollow(db(), userId!, ({ role: "role", company_ext: "company_ext" } as const)[String(form.get("kind")) as "role"] ?? "company", String(form.get("ref")));
     revalidatePath("/vagas");
   }
   async function seguirCargo(form: FormData) {
@@ -107,34 +108,22 @@ async function Inner({ searchParams }: { searchParams: Promise<SP> }) {
         </main>
 
         <aside className="space-y-4">
-          <section className="rounded-xl bg-white p-4">
-            <h2 className="font-mono text-xs uppercase text-[var(--tw-mute)]">Empresas que você segue</h2>
-            {fol.companies.length === 0 && fol.waiting.length === 0 && <p className="mt-2 text-sm text-[var(--tw-body)]">Pesquise uma empresa no topo e siga.</p>}
-            {fol.companies.map((c) => (
-              <form key={c.id} action={seguir} className="mt-2 flex items-center justify-between text-sm">
-                <span>{c.name}</span><input type="hidden" name="kind" value="company" /><input type="hidden" name="ref" value={c.id} /><button className="text-[var(--tw-mute)]">Deixar de seguir</button>
-              </form>
-            ))}
-            {fol.waiting.map((w) => (
-              <form key={w.ref} action={seguir} className="mt-2 flex items-center justify-between gap-2 text-sm">
-                <span>{w.name}<small className="block text-[var(--tw-mute)]">Avisamos quando entrar</small></span>
-                <input type="hidden" name="kind" value="company_ext" /><input type="hidden" name="ref" value={w.ref} /><button className="text-[var(--tw-mute)]">Deixar de seguir</button>
-              </form>
-            ))}
-          </section>
-          <section className="rounded-xl bg-white p-4">
-            <h2 className="font-mono text-xs uppercase text-[var(--tw-mute)]">Cargos que você segue</h2>
-            {fol.roles.map((r) => (
-              <form key={r} action={seguir} className="mt-2 flex items-center justify-between text-sm">
-                <span>{r}</span><input type="hidden" name="kind" value="role" /><input type="hidden" name="ref" value={r} /><button className="text-[var(--tw-mute)]">Deixar</button>
-              </form>
-            ))}
+          <FollowList
+            title="Empresas que você segue"
+            action={seguir}
+            empty="Pesquise uma empresa no topo e siga."
+            items={[
+              ...fol.companies.map((c) => ({ key: c.id, label: c.name, kind: "company", ref: c.id })),
+              ...fol.waiting.map((w) => ({ key: w.ref, label: w.name, sub: "Avisamos quando entrar", kind: "company_ext", ref: w.ref })),
+            ]}
+          />
+          <FollowList title="Cargos que você segue" action={seguir} unfollow="Deixar" items={fol.roles.map((r) => ({ key: r, label: r, kind: "role", ref: r }))}>
             <form action={seguirCargo} className="mt-3 flex gap-2">
               <RoleCombobox name="ref" required placeholder="Adicionar cargo" className="h-10 w-full rounded-[10px] border border-[var(--tw-rule)] px-3 text-sm" />
               <button className="h-10 rounded-[10px] bg-[var(--tw-dk)] px-3 text-sm text-white">Seguir</button>
             </form>
             {sp.erro === "cargo" && <p className="mt-2 text-xs text-[#d92d20]">Escolha uma das opções que aparecem enquanto você digita.</p>}
-          </section>
+          </FollowList>
           <Link href="/indicar" className="block rounded-xl bg-[var(--tw-or)] p-4 text-center text-white">Indicar alguém</Link>
         </aside>
       </div>
