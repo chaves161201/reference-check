@@ -117,7 +117,7 @@ async function Inner({ searchParams }: { searchParams: Promise<SP> }) {
               ...fol.waiting.map((w) => ({ key: w.ref, label: w.name, sub: "Avisamos quando entrar", kind: "company_ext", ref: w.ref })),
             ]}
           />
-          <FollowList title="Cargos que você segue" action={seguir} unfollow="Deixar" items={fol.roles.map((r) => ({ key: r, label: r, kind: "role", ref: r }))}>
+          <FollowList title="Cargos que você segue" action={seguir} empty="Siga cargos pra ver as vagas deles no feed."  items={fol.roles.map((r) => ({ key: r, label: r, kind: "role", ref: r }))}>
             <form action={seguirCargo} className="mt-3 flex gap-2">
               <RoleCombobox name="ref" required placeholder="Adicionar cargo" className="h-10 w-full rounded-[10px] border border-[var(--tw-rule)] px-3 text-sm" />
               <button className="h-10 rounded-[10px] bg-[var(--tw-dk)] px-3 text-sm text-white">Seguir</button>
