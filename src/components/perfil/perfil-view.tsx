@@ -68,9 +68,16 @@ export function PerfilView({
             {(() => {
               const cur = data.experiences.find((e) => e.end === null);
               return (
-                <p className="mt-1 text-sm">
-                  {cur ? <>Trabalha hoje na <b className="font-medium">{cur.company}</b>{cur.title && cur.title !== "Declarado manualmente" ? <> · {cur.title}</> : null}</> : <span className="text-[var(--tw-mute)]">Empresa atual: não informada</span>}
-                </p>
+                <div className="mt-1 text-sm">
+                  {cur ? (
+                    <>
+                      <p>Trabalha hoje na <b className="font-medium">{cur.company}</b></p>
+                      {cur.title && cur.title !== "Declarado manualmente" && <p className="text-[var(--tw-body)]">{cur.title}</p>}
+                    </>
+                  ) : (
+                    <p className="text-[var(--tw-mute)]">Empresa atual: não informada</p>
+                  )}
+                </div>
               );
             })()}
           </div>
