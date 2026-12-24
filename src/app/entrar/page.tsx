@@ -1,5 +1,4 @@
 import { Suspense } from "react";
-import { signIn } from "@/auth";
 
 function safeNext(n?: string) {
   return n && n.startsWith("/") && !n.startsWith("//") ? n : "/vagas";
@@ -52,17 +51,12 @@ async function Inner({ searchParams }: { searchParams: Promise<{ next?: string }
         <p className="mt-2 text-sm text-[var(--tw-body)]">
           {invited ? "Leva cerca de 2 minutos. Você decide se quer indicar." : "É grátis pra quem busca vaga."}
         </p>
-        <form
-          className="mt-5"
-          action={async () => {
-            "use server";
-            await signIn("linkedin", { redirectTo: next });
-          }}
+        <a
+          href={`/api/entrar/linkedin?next=${encodeURIComponent(next)}`}
+          className="mt-5 grid h-12 w-full place-items-center rounded-[10px] bg-[var(--tw-or)] text-white hover:bg-[var(--tw-or2)]"
         >
-          <button type="submit" className="h-12 w-full rounded-[10px] bg-[var(--tw-or)] text-white hover:bg-[var(--tw-or2)]">
-            Entrar com LinkedIn
-          </button>
-        </form>
+          Entrar com LinkedIn
+        </a>
         <p className="mt-3 text-center text-xs text-[var(--tw-mute)]">Ao entrar, você aceita os <a className="underline" href="/termos">Termos de uso</a> e a <a className="underline" href="/privacidade">Política de privacidade</a>.</p>
         <ul className="mt-6 space-y-2 text-sm text-[var(--tw-body)]">
           <li>✓ Lemos só o seu nome, foto, e-mail e a experiência do perfil público.</li>
