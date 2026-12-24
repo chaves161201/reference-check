@@ -745,8 +745,17 @@
    "empresa": "Steve Jobs / Apple / Michael Dell",
    "formatos": {
     "anonima": {
-     "etapa": "roteiro",
-     "obs": "Produção noturna 2026-12-24 (sessão 00:23). Roteiros da Parte 1 e da Parte 2 escritos e validados (`checar_fatos.mjs`, só o aviso esperado de dado datado na citação do comunicado de Jobs, reproduzida como no `.md`). Voz da Parte 1: 1ª geração 40,5 s (146 palavras), 2ª geração 47,0 s (162 palavras, 2 frases de história acrescentadas), ainda abaixo do mínimo de 51 s; como as 2 gerações permitidas já foram usadas, apliquei o ajuste de duração sem gerar de novo (fator 0,92, piso da fórmula do manual) -> narração final 51,08 s. Nunca revela Apple, Dell, Steve Jobs, Michael Dell, iMac, iPod, iTunes nem iPhone na Parte 1 (todos reservados para a Parte 2). Antes desta história, foram descartadas: 145 (Amil, saúde), 139 (Toyota/Kaizen, sem material para Parte 2) e 133 (Levi's, sem material para Parte 2, descoberto só depois de escrever o roteiro da Parte 1)."
+     "etapa": "final",
+     "capa_pista": "Decretou a morte. / Ela se vingou.",
+     "opcoes": [
+      "Microsoft",
+      "IBM",
+      "Apple"
+     ],
+     "correta": "C",
+     "parte2": "final",
+     "tiktok": "final",
+     "obs": "Produção noturna 2026-12-24 (sessão 00:23). Entregue em entregas/2026-12-24_AppleDell_Anonima/ (Parte 1 Instagram, 57,43 s) e entregas/2026-12-24_AppleDell_TikTok/ (Parte 1 TikTok 61,93 s + Parte 2 TikTok 61,93 s). Antes dela, foram descartadas: 145 (Amil, saúde - critério de exclusão do manual), 139 (Toyota/Kaizen, sem material para Parte 2) e 133 (Levi's, roteiro da Parte 1 chegou a ser escrito e validado, mas descartada ao escrever a Parte 2 por falta de informação nova no `.md`, sem gasto de voz). Modelo novo do Instagram (12/12/2026): hook só etiqueta na tela, categoria escondida (nunca computador/tecnologia/iMac/iPod/iTunes/iPhone), sem as 3 opções no Instagram (CTA 'Comenta que eu te conto a resposta no direct.'); opções A/B/C só na Parte 1 do TikTok (correta em C, alternando de Sadia que estava em B). Nunca revela Apple, Dell, Steve Jobs nem Michael Dell na Parte 1; todos revelados na Parte 2 com informação nova (produtos nomeados iMac/iPod/iTunes/iPhone, atribuição completa das duas citações, 'uma das empresas mais valiosas do mundo'). Voz da Parte 1 precisou de 3 gerações (1ª e 2ª ficaram curtas para o Instagram, ajustadas com fator 0,92; a 3ª foi necessária só depois que a etapa 5 revelou o card do TikTok acima de 7 s, remédio do manual 'acrescente história' em vez de esticar o card). Voz da Parte 2 também precisou de 3 gerações pelo mesmo motivo (curta demais nas 2 primeiras). Nenhum dado financeiro/de posição datado exigiu pesquisa DADOS ATUAIS (só comparação qualitativa 'valia mais', sem número de ranking/faturamento no `.md`). Capa da Parte 2 teve um artefato de fonte na palavra 'Levou' (glifo quebrado com WebkitTextStroke pesado), resolvido trocando a frase-pista. Crédito ElevenLabs: 44.755 -> 47.033 caracteres usados (2.278 gastos nesta história; restam 108.638 de 155.671)."
     }
    }
   }
