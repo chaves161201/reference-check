@@ -202,6 +202,9 @@ import {CapaAnonimaSadiaV2, CapaAnonimaSadiaV2Grade} from "./CapasSadiaV2";
 import {Parte2SadiaV2} from "./VideoSadiaP2V2";
 import {QUADROS_SADIA_P2V2} from "./cenasSadiaP2V2";
 import {CapaParte2SadiaV2} from "./CapasParte2SadiaV2";
+import {AnonimaAppleDellV2, TOTAL_APPLEDELL_V2, FPS_APPLEDELL_V2} from "./VideoAppleDellV2";
+import {BASE_APPLEDELL_V2} from "./cenasAppleDellV2";
+import {CapaAnonimaAppleDellV2, CapaAnonimaAppleDellV2Grade} from "./CapasAppleDellV2";
 
 export const RemotionRoot: React.FC = () => {
 	const dim = {width: W, height: H};
@@ -677,6 +680,12 @@ export const RemotionRoot: React.FC = () => {
 				<Still key={q.n} id={`SadiaP2V2Q${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
 			))}
 			<Still id="CapaParte2SadiaV2" component={CapaParte2SadiaV2} {...dim} />
+			<Composition id="AnonimaAppleDellV2" component={AnonimaAppleDellV2} durationInFrames={TOTAL_APPLEDELL_V2} fps={FPS_APPLEDELL_V2} {...dim} />
+			{BASE_APPLEDELL_V2.map((q) => (
+				<Still key={q.n} id={`AppleDellV2Q${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
+			))}
+			<Still id="CapaAnonimaAppleDellV2" component={CapaAnonimaAppleDellV2} {...dim} />
+			<Still id="CapaAnonimaAppleDellV2Grade" component={CapaAnonimaAppleDellV2Grade} width={W} height={1350} />
 		</>
 	);
 };
