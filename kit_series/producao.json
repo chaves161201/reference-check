@@ -13,16 +13,17 @@
    "empresa": "Melitta Bentz / Melitta",
    "formatos": {
     "anonima": {
-     "etapa": "previa",
-     "obs": "Producao noturna 2026-12-25 (sessao 00:23). Roteiro da Parte 1 pronto em roteiros/anonima_melitta.md e roteiros/anonima_melitta-falas.txt (153 palavras, modelo novo do Instagram, sem opcoes). Historias descartadas antes desta (ver entradas 111 e 54 acima): Victorinox e Fanta, por falta de material novo para a Parte 2. Cenas e capa do Instagram prontas (src/cenasMelittaV2.tsx, VideoMelittaV2.tsx, CapasMelitta.tsx), stills conferidos (15 cenas + capa), sem nome/marca em nenhum frame. Video final do Instagram renderizado e conferido (56,5 s, loudnorm, comprimido 4,5 MB). Frames conferidos aos 3s, 28s e 53s: tudo ok. TikTok Parte 1 pronto (62 s, 3 opcoes A) Mallory B) Walita C) Melitta, correta C, alternando a letra do ultimo item do producao.json que era B). CTA 'Comenta A, B ou C. A resposta esta na Parte 2.' Nao gastou credito de voz novo (clipe fixo cta_opcoes_tt reutilizado). Parte 2 pronta (62 s): revela Melitta Bentz, Dresden, citacoes exatas do marido, papel mata-borrao, registro em 1908, e trajetoria pesquisada de faturamento (2023: 2,149 bi euros; 2025: 2,53 bi euros, +18%) e 5.500 funcionarios em 75 paises (fonte: comunicado oficial Melitta Group, 'Melitta Group preliminary figures 2025', republicado por yumda.com; WebFetch direto ao dominio melitta-group.com e yumda.com bloqueado nesta sessao, dado via WebSearch). Capa da Parte 2 sem nome da empresa (cena do papel de secar tinta).",
-     "tiktok": "parte1_final",
+     "etapa": "final",
+     "obs": "Produção noturna 2026-12-25 (sessão 00:23). Entregue em entregas/2026-12-25_Melitta_Anonima/ (Parte 1 Instagram, 56,5 s) e entregas/2026-12-25_Melitta_TikTok/ (Parte 1 TikTok 62 s + Parte 2 TikTok 62 s). Descartadas antes desta história: Victorinox (id 111) e Fanta/Coca-Cola filial alema (id 54), por falta de material novo para a Parte 2 (ver entradas acima). Modelo novo do Instagram (12/12/2026): hook direto na aposta, categoria escondida (nunca 'cafe'/'filtro'/'coador' como substantivo), sem as 3 opcoes no Instagram; TikTok Parte 1 mantem as 3 opcoes (A Mallory, B Walita, C Melitta, correta C). Dado atual pesquisado na web (ver REVISAO.md): comunicado oficial Melitta Group 'preliminary figures 2025' (faturamento 2023: 2.149 milhoes de euros; 2025: 2,53 bilhoes, +18%; ~5.500 funcionarios, ~75 paises), WebFetch direto bloqueado nesta sessao para melitta-group.com e yumda.com, dado obtido via WebSearch. Credito ElevenLabs: 108.074 -> 107.317 caracteres restantes (757 gastos).",
+     "tiktok": "final",
      "opcoes": [
       "Mallory",
       "Walita",
       "Melitta"
      ],
      "correta": "C",
-     "parte2": "final"
+     "parte2": "final",
+     "capa_pista": "Furou uma panela. / Mudou o mundo."
     }
    }
   },
