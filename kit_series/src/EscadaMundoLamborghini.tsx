@@ -7,37 +7,41 @@ import {Pessoa} from "./pessoasV2";
 import {SemChrome} from "./cenasBarbieV2";
 import {Pop, Sobre, Nuvem, Chao, clamp, lerp, ease, type Pose} from "./escadaLib";
 
-// Escada, Lamborghini (25/12/2026): UM mundo só. Da esquerda para a direita: a fazenda com o trator (origem),
-// o escritório da rival onde você é ignorado, a garagem da vingança (construção do carro novo), o salão de
-// lançamento (comparação com a rival), a linha que cresce (novos modelos) e o globo final. No fechamento a
-// câmera volta pra fazenda (eco do início). Empresa e rival secretas até a última frase: nenhuma palavra
-// "Lamborghini" nem "Ferrari" em tela, só "carro esportivo de luxo", "a rival", "o seu"/"o dele".
+// Escada, Lamborghini (25/12/2026): UM mundo só. Da esquerda para a direita: a fazenda com o trator e o carro
+// comprado (origem), o escritório da rival onde você é ignorado, a garagem da vingança (construção do carro
+// novo), o salão de lançamento (comparação com a rival), a linha que cresce (novos modelos) e o globo final.
+// No fechamento a câmera volta pra fazenda (eco do início). Cada zona tem uma folga de terreno vazio antes da
+// próxima construção, pra nenhum objeto cair atrás de um prédio. Empresa e rival secretas até a última frase:
+// nenhuma palavra "Lamborghini" nem "Ferrari" em tela, só "carro esportivo de luxo", "a rival", "o seu"/"o dele".
 
 const N = COR.navy;
 const SW = 6;
 const FPS = 30;
 
 const CX_FAZENDA = 500;
-const CX_RIVAL = 1150;
-const CX_OFICINA = 1800;
-const CX_LANCAMENTO = 2450;
-const CX_LINHA = 3100;
-const CX_MUNDO = 3750;
+const CX_CARRO_COMPRADO = 1050;
+const CX_RIVAL = 1550;
+const CX_OFICINA = 2300;
+const CX_LANCAMENTO = 3500;
+const CX_LANCAMENTO_RIVAL = 2950; // carro da rival, numa clareira própria entre a oficina e o palco
+const CX_FALSA = 3950;
+const CX_LINHA = 4300;
+const CX_MUNDO = 5000;
 const CHAO = 1200;
 
 const POSES: Pose[] = [
-	[820, 1000, 0.28], [820, 1000, 0.29], [820, 1000, 0.3], [820, 1000, 0.31], // 1-4 gancho: fazenda ao longe
-	[500, 1050, 0.75], [550, 1020, 0.6], // 5-6 trator e prosperidade
-	[950, 1030, 0.62], [950, 1000, 0.85], [1150, 1010, 0.55], [1150, 950, 0.65], [1150, 940, 0.68], [1150, 880, 0.5], // 7-12 compra, defeito, escritório, espera
-	[1550, 1000, 0.5], [1700, 1000, 0.55], [1800, 1020, 0.72], [1850, 1000, 0.8], [1800, 980, 0.82], [1800, 900, 0.5], // 13-18 promessa, oficina, engenheiros
-	[2150, 1000, 0.52], [2450, 1000, 0.68], [2450, 980, 0.75], [2450, 950, 0.58], [2450, 950, 0.6], [2450, 880, 0.44], // 19-24 lançamento, comparação
-	[2775, 850, 0.4], [2775, 800, 0.36], [2775, 750, 0.33], [2775, 700, 0.3], // 25-28 falsa conclusão
-	[2950, 1000, 0.5], [3050, 980, 0.5], [3100, 960, 0.48], [3150, 940, 0.46], [3100, 880, 0.4], // 29-33 linha que cresce
-	[3550, 850, 0.34], [3750, 800, 0.3], // 34-35 recorde e globo
-	[500, 1000, 0.4], [700, 1000, 0.46], // 36-37 eco e revelação
+	[750, 1000, 0.28], [750, 1000, 0.29], [750, 1000, 0.3], [750, 1000, 0.31], // 1-4 gancho: fazenda ao longe
+	[500, 1050, 0.75], [580, 1020, 0.6], // 5-6 trator e prosperidade
+	[1050, 1030, 0.62], [1050, 1000, 0.85], [1300, 1010, 0.5], [1550, 950, 0.62], [1550, 940, 0.65], [1550, 880, 0.48], // 7-12 compra, defeito, escritório, espera
+	[1900, 1000, 0.48], [2100, 1000, 0.52], [2300, 1020, 0.72], [2350, 1000, 0.78], [2300, 980, 0.8], [2300, 900, 0.48], // 13-18 promessa, oficina, engenheiros
+	[2900, 1000, 0.48], [3500, 1000, 0.68], [3500, 980, 0.75], [3225, 960, 0.4], [3225, 950, 0.42], [3500, 880, 0.4], // 19-24 lançamento, comparação
+	[3950, 850, 0.4], [3950, 800, 0.36], [3950, 750, 0.33], [3950, 700, 0.3], // 25-28 falsa conclusão
+	[4100, 1000, 0.5], [4250, 980, 0.5], [4300, 960, 0.48], [4350, 940, 0.46], [4300, 880, 0.4], // 29-33 linha que cresce
+	[4700, 850, 0.34], [5000, 800, 0.3], // 34-35 recorde e globo
+	[500, 1000, 0.4], [750, 1000, 0.46], // 36-37 eco e revelação
 ];
 
-// ---------- pessoas (sempre as mesmas, do início ao fim) ----------
+// ---------- pessoas (sempre as mesmas, do início ao fim, uma de cada vez em cena) ----------
 const VOCE = {pele: "#E0B088", cabelo: "#2B1B17", roupa: "#2F3E55", detalhe: "#fff"};
 const ENGENHEIRO = {pele: "#F2C6A0", cabelo: "#8A5A3C", roupa: "#C9D4E8", detalhe: N};
 
@@ -94,7 +98,7 @@ const CarroEsportivo: React.FC<{x: number; y: number; s?: number; cor?: string; 
 	</g>
 );
 
-// chave/ferramenta cruzada com um X (defeito na embreagem)
+// etiqueta de aviso (defeito na embreagem)
 const AvisoDefeito: React.FC<{x: number; y: number}> = ({x, y}) => (
 	<g transform={`translate(${x} ${y}) rotate(-8)`}>
 		<rect x={-82} y={-32} width={164} height={58} rx={8} fill={COR.amarelo} stroke={N} strokeWidth={5} />
@@ -115,7 +119,7 @@ const Escritorio: React.FC<{cx: number; chao: number}> = ({cx, chao}) => (
 	</g>
 );
 
-// banco de espera + relógio de parede (os ponteiros andam com o tempo de espera)
+// banco de espera + relógio de parede (os ponteiros andam com o tempo de espera), à frente da fachada
 const SalaEspera: React.FC<{cx: number; chao: number; progresso: number}> = ({cx, chao, progresso}) => {
 	const ang = progresso * 540;
 	return (
@@ -128,7 +132,7 @@ const SalaEspera: React.FC<{cx: number; chao: number; progresso: number}> = ({cx
 	);
 };
 
-// galpão/oficina: aberto na frente, bancada de ferramentas
+// galpão/oficina: aberto na frente
 const Garagem: React.FC<{cx: number; chao: number}> = ({cx, chao}) => (
 	<g>
 		<rect x={cx - 250} y={chao - 310} width={500} height={310} fill="#EFE6D6" stroke={N} strokeWidth={SW + 1} />
@@ -149,26 +153,17 @@ const Chassi: React.FC<{x: number; y: number; opacidade: number}> = ({x, y, opac
 	</g>
 );
 
-// painel de lançamento: moldura com cortina e holofote
+// palco de lançamento: plataforma e cortinas bem afastadas do centro (nada tapa o carro nem a comparação)
 const Palco: React.FC<{cx: number; chao: number}> = ({cx, chao}) => (
 	<g>
 		<rect x={cx - 280} y={chao - 40} width={560} height={40} fill="#8A5A3C" stroke={N} strokeWidth={SW} />
-		<path d={`M ${cx - 280} ${chao - 600} L ${cx - 280} ${chao - 40}`} stroke={N} strokeWidth={0} />
-		<path d={`M ${cx - 300} ${chao - 600} Q ${cx - 220} ${chao - 500} ${cx - 300} ${chao - 40} Z`} fill="#C9432E" stroke={N} strokeWidth={SW} />
-		<path d={`M ${cx + 300} ${chao - 600} Q ${cx + 220} ${chao - 500} ${cx + 300} ${chao - 40} Z`} fill="#C9432E" stroke={N} strokeWidth={SW} />
+		<path d={`M ${cx - 300} ${chao - 600} Q ${cx - 230} ${chao - 500} ${cx - 300} ${chao - 40} Z`} fill="#C9432E" stroke={N} strokeWidth={SW} />
+		<path d={`M ${cx + 300} ${chao - 600} Q ${cx + 230} ${chao - 500} ${cx + 300} ${chao - 40} Z`} fill="#C9432E" stroke={N} strokeWidth={SW} />
 	</g>
 );
 
-// painel comparativo: duas barras (a sua cresce, a da rival fica parada)
-const PainelComparacao: React.FC<{cx: number; chao: number; crescer: number}> = ({cx, chao, crescer}) => (
-	<g>
-		<rect x={cx - 150} y={chao - 240} width={70} height={240 * 0.55} fill="#9AA3C7" stroke={N} strokeWidth={5} transform={`translate(0 ${240 - 240 * 0.55})`} />
-		<rect x={cx + 80} y={chao - 240} width={70} height={240 * crescer} fill={COR.coral} stroke={N} strokeWidth={5} transform={`translate(0 ${240 - 240 * crescer})`} />
-	</g>
-);
-
-// linha de montagem: trilho com carros crescendo em tamanho
-const LinhaMontagem: React.FC<{cx: number; chao: number; cor?: string}> = ({cx, chao}) => (
+// linha de montagem: trilho com pontos de apoio pros carros crescerem em cima
+const LinhaMontagem: React.FC<{cx: number; chao: number}> = ({cx, chao}) => (
 	<g>
 		<rect x={cx - 320} y={chao + 4} width={640} height={16} fill="#8A5A3C" />
 		{[0, 1, 2, 3, 4].map((i) => (
@@ -228,6 +223,8 @@ export const MundoLamborghini: React.FC<{inicios: number[]}> = ({inicios: S}) =>
 	const vx = fx - 540 / z;
 	const vy = fy - 760 / z;
 
+	// janelas de tempo mutuamente exclusivas pro "você": só uma cópia dele em cena a cada momento
+	const naFazenda = t < A(9);
 	const naRival = t >= A(9) && t < A(13);
 	const naOficina = t >= A(13) && t < A(19);
 	const noLancamento = t >= A(19) && t < A(25);
@@ -235,7 +232,6 @@ export const MundoLamborghini: React.FC<{inicios: number[]}> = ({inicios: S}) =>
 	const noEco = t >= A(36);
 
 	const esperaProg = clamp((t - A(10)) / Math.max(0.1, A(12) - A(10)));
-	const crescerBarra = t < A(22) ? 0 : t < A(23) ? lerp(0, 0.95, ease(clamp((t - A(22)) / 0.8))) : 0.95;
 	const acenderPinos = t < A(34) ? 0 : t < A(34) + 0.4 ? 3 : t < A(35) ? 6 : t < A(35) + 0.5 ? 9 : 10;
 
 	return (
@@ -245,8 +241,9 @@ export const MundoLamborghini: React.FC<{inicios: number[]}> = ({inicios: S}) =>
 				<Nuvem x={-100} y={-200} s={1.2} />
 				<Nuvem x={900} y={-320} s={1} />
 				<Nuvem x={1800} y={-900} s={1.1} />
-				<Nuvem x={2700} y={-700} s={1} />
-				<Nuvem x={3600} y={-1050} s={1.15} />
+				<Nuvem x={2800} y={-700} s={1} />
+				<Nuvem x={3800} y={-1050} s={1.15} />
+				<Nuvem x={4600} y={-650} s={1} />
 				<Chao />
 
 				{/* fazenda, à esquerda */}
@@ -256,14 +253,13 @@ export const MundoLamborghini: React.FC<{inicios: number[]}> = ({inicios: S}) =>
 				<Pop t={t} de={A(6)} ate={A(7)} ox={CX_FAZENDA + 220} oy={CHAO - 60}>
 					<Moedas x={CX_FAZENDA + 220} y={CHAO - 60} s={1.1} />
 				</Pop>
-				{/* você, sempre o mesmo personagem */}
-				<Pessoa x={CX_FAZENDA - 220} y={CHAO} s={0.85} tipo="pai" expr={t < A(6) ? "neutro" : "feliz"} {...VOCE} />
+				{naFazenda && <Pessoa x={CX_FAZENDA - 220} y={CHAO} s={0.85} tipo="pai" expr={t < A(6) ? "neutro" : "feliz"} {...VOCE} />}
 
-				{/* o carro esportivo comprado (cena 7), estacionado entre a fazenda e a rival */}
-				{t >= A(7) && t < A(13) && (
+				{/* o carro esportivo comprado (cena 7), numa clareira só dele, longe de qualquer prédio */}
+				{t >= A(7) && (
 					<g>
-						<CarroEsportivo x={CX_FAZENDA + 520} y={CHAO} s={0.9} cor="#9AA3C7" />
-						{t >= A(8) && t < A(9) && <AvisoDefeito x={CX_FAZENDA + 520} y={CHAO - 160} />}
+						<CarroEsportivo x={CX_CARRO_COMPRADO} y={CHAO} s={0.9} cor="#9AA3C7" />
+						{t >= A(8) && t < A(9) && <AvisoDefeito x={CX_CARRO_COMPRADO} y={CHAO - 160} />}
 					</g>
 				)}
 
@@ -276,7 +272,7 @@ export const MundoLamborghini: React.FC<{inicios: number[]}> = ({inicios: S}) =>
 
 				{/* oficina da vingança */}
 				<Garagem cx={CX_OFICINA} chao={CHAO} />
-				<Chassi x={CX_OFICINA} y={CHAO - 40} opacidade={naOficina || noLancamento ? 1 : 0} />
+				<Chassi x={CX_OFICINA} y={CHAO - 40} opacidade={t >= A(15) ? 1 : 0} />
 				{naOficina && (
 					<Pessoa x={CX_OFICINA - 180} y={CHAO} s={0.8} tipo="pai" expr="pensativo" {...VOCE} bracoD={[60, -280]} />
 				)}
@@ -301,6 +297,9 @@ export const MundoLamborghini: React.FC<{inicios: number[]}> = ({inicios: S}) =>
 					</g>
 				</Pop>
 
+				{/* o carro velho da rival, numa clareira própria bem à esquerda do palco, pra comparação */}
+				{t >= A(22) && t < A(29) && <CarroEsportivo x={CX_LANCAMENTO_RIVAL} y={CHAO} s={0.85} cor="#9AA3C7" />}
+
 				{/* salão de lançamento */}
 				<Palco cx={CX_LANCAMENTO} chao={CHAO} />
 				{t >= A(20) && (
@@ -308,14 +307,11 @@ export const MundoLamborghini: React.FC<{inicios: number[]}> = ({inicios: S}) =>
 						<CarroEsportivo x={CX_LANCAMENTO} y={CHAO} s={1.1} cor={COR.coral} acento={t >= A(21) ? clamp((t - A(21)) / 0.6) : 0} />
 					</Pop>
 				)}
-				{/* silhueta da rival ao lado, pra comparação (cena 22) */}
-				{t >= A(22) && t < A(25) && <CarroEsportivo x={CX_LANCAMENTO - 420} y={CHAO} s={0.85} cor="#9AA3C7" />}
-				{noLancamento && t >= A(22) && <PainelComparacao cx={CX_LANCAMENTO - 420} chao={CHAO - 420} crescer={crescerBarra} />}
 				{noLancamento && <Pessoa x={CX_LANCAMENTO + 260} y={CHAO} s={0.8} tipo="pai" expr="feliz" {...VOCE} />}
 
 				{/* interrogação gigante da falsa conclusão */}
-				<Pop t={t} de={A(26) - 0.2} ate={A(29) - 0.1} ox={2775} oy={400}>
-					<text x={2775} y={540} textAnchor="middle" fontFamily={FONTE} fontWeight={700} fontSize={640} fill={COR.amarelo} stroke={N} strokeWidth={18} paintOrder="stroke">
+				<Pop t={t} de={A(26) - 0.2} ate={A(29) - 0.1} ox={CX_FALSA} oy={400}>
+					<text x={CX_FALSA} y={540} textAnchor="middle" fontFamily={FONTE} fontWeight={700} fontSize={640} fill={COR.amarelo} stroke={N} strokeWidth={18} paintOrder="stroke">
 						?
 					</text>
 				</Pop>
@@ -323,23 +319,17 @@ export const MundoLamborghini: React.FC<{inicios: number[]}> = ({inicios: S}) =>
 				{/* linha que não para de crescer: carros maiores e mais numerosos */}
 				<LinhaMontagem cx={CX_LINHA} chao={CHAO} />
 				{[0, 1, 2].map((i) => (
-					<Pop key={i} t={t} de={A(29) + 0.25 * i} ox={CX_LINHA - 180 + i * 180} oy={CHAO}>
-						<CarroEsportivo x={CX_LINHA - 180 + i * 180} y={CHAO} s={0.55 + i * 0.12} cor={i === 2 ? COR.coral : i === 1 ? "#F4C95D" : "#7FD1C7"} acento={1} />
+					<Pop key={i} t={t} de={A(29) + 0.25 * i} ox={CX_LINHA - 220 + i * 220} oy={CHAO}>
+						<CarroEsportivo x={CX_LINHA - 220 + i * 220} y={CHAO} s={0.55 + i * 0.12} cor={i === 2 ? COR.coral : i === 1 ? "#F4C95D" : "#7FD1C7"} acento={1} />
 					</Pop>
 				))}
-				{naLinha && <Pessoa x={CX_LINHA + 280} y={CHAO} s={0.8} tipo="mae" expr="surpreso" {...ENGENHEIRO} bracoD={[-60, -260]} />}
+				{naLinha && <Pessoa x={CX_LINHA + 330} y={CHAO} s={0.8} tipo="mae" expr="surpreso" {...ENGENHEIRO} bracoD={[-60, -260]} />}
 
 				{/* globo, por fim */}
 				{t >= A(30) && <Globo cx={CX_MUNDO} cy={CHAO - 420} r={340} acender={acenderPinos} />}
 
 				{/* eco do início: volta pra fazenda, você feliz, o carro de resultado ao lado */}
-				{noEco && (
-					<>
-						<Trator x={CX_FAZENDA - 60} y={CHAO} s={0.95} />
-						<CarroEsportivo x={CX_FAZENDA + 420} y={CHAO} s={0.9} cor={COR.coral} acento={1} />
-						<Pessoa x={CX_FAZENDA + 650} y={CHAO} s={0.85} tipo="pai" expr="feliz" {...VOCE} />
-					</>
-				)}
+				{noEco && <Pessoa x={CX_FAZENDA + 650} y={CHAO} s={0.85} tipo="pai" expr="feliz" {...VOCE} />}
 			</svg>
 
 			{/* véu escuro para o número final e véu amarelo da revelação */}
