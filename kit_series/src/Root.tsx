@@ -213,6 +213,8 @@ import {CapaParte2AppleDellV2} from "./CapasAppleDellP2V2";
 import {AnonimaMelittaV2, AnonimaMelittaV2TT, TOTAL_MELITTA, FPS_MELITTA} from "./VideoMelittaV2";
 import {BASE_MELITTA_V2} from "./cenasMelittaV2";
 import {CapaAnonimaMelitta, CapaAnonimaMelittaGrade} from "./CapasMelitta";
+import {Parte2Melitta} from "./VideoMelittaP2";
+import {QUADROS_MELITTA_P2} from "./cenasMelittaP2";
 
 export const RemotionRoot: React.FC = () => {
 	const dim = {width: W, height: H};
@@ -710,6 +712,10 @@ export const RemotionRoot: React.FC = () => {
 			<Still id="CapaAnonimaMelitta" component={CapaAnonimaMelitta} {...dim} />
 			<Still id="CapaAnonimaMelittaGrade" component={CapaAnonimaMelittaGrade} width={W} height={1350} />
 			<Composition id="AnonimaMelittaV2TT" component={AnonimaMelittaV2TT} durationInFrames={62 * 30} fps={30} {...dim} />
+			<Composition id="Parte2Melitta" component={Parte2Melitta} durationInFrames={62 * 30} fps={30} {...dim} />
+			{QUADROS_MELITTA_P2.map((q) => (
+				<Still key={q.n} id={`MelittaP2Q${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
+			))}
 		</>
 	);
 };
