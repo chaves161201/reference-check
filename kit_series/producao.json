@@ -808,6 +808,46 @@
      "obs": "Produção noturna 2026-12-24 (sessão 02:11), formato Escada, só Instagram. Roteiro de 36 frases (~2 s cada), 4 etapas (o produto que ninguém queria / a moto que não podia vender / a aposta que ninguém esperava / a moto mais vendida do mundo), mundo contínuo com câmera (loja de motos grandes -> garagem com as cinquentinhas -> painel da campanha -> painel do resultado com bandeira americana -> globo). 81,5 s. Gancho sem dado monetário (faturamento disponível é da Honda inteira, não só da linha de motos): usei \"mais de 500 milhões de motos fabricadas\", marco oficial da própria Honda (maio/2025, ver REVISAO.md). Entregue em entregas/2026-12-24_Honda_Escada/. Nenhuma história descartada nesta sessão (a 35 foi a primeira sugestão do seletor e tinha material suficiente). Crédito ElevenLabs: 47.033 -> 47.597 caracteres usados (564 gastos nesta história)."
     }
    }
+  },
+  {
+   "id": "31",
+   "empresa": "Disney",
+   "formatos": {
+    "escada": {
+     "etapa": "descartada",
+     "obs": "Sessão Escada 2026-12-25 02:11. Descartada antes do roteiro: material é um único incidente (renomear faxineiros para \"atores\"), sem jornada de 3 a 6 etapas de construção de empresa com pontos de virada nomeáveis que o formato Escada exige; não sustenta a estrutura \"Primeiro você... Depois...\" até um resultado. Pulando com --pular=31."
+    }
+   }
+  },
+  {
+   "id": "90",
+   "empresa": "Starbucks / Howard Schultz (Frappuccino)",
+   "formatos": {
+    "escada": {
+     "etapa": "descartada",
+     "obs": "Sessão Escada 2026-12-25 02:11. Descartada: história de um produto (Mazagran -> Frappuccino) dentro de uma empresa já revelada duas vezes na Anônima (histórias 100 e 77), não uma jornada de criação da empresa; a revelação final do Escada é \"você criou <Empresa>\", que não combina com um caso de pivô de produto. Decisão conservadora para não repetir marca pela 3ª vez. Pulando com --pular=31,90."
+    }
+   }
+  },
+  {
+   "id": "69",
+   "empresa": "Samsung",
+   "formatos": {
+    "escada": {
+     "etapa": "descartada",
+     "obs": "Sessão Escada 2026-12-25 02:11. Descartada: material é um único incidente dramático (queima de celulares defeituosos), sem jornada de 3 a 6 etapas de construção de empresa com pontos de virada nomeáveis. Pulando com --pular=31,90,69."
+    }
+   }
+  },
+  {
+   "id": "132",
+   "empresa": "Ferrucio Lamborghini / Ferrari (Enzo Ferrari)",
+   "formatos": {
+    "escada": {
+     "etapa": "roteiro",
+     "obs": "Sessão Escada 2026-12-25 02:11, em andamento. História selecionada após 3 descartes (31 Disney, 90 Starbucks-Frappuccino, 69 Samsung, ver obs de cada). Lamborghini: jornada fazendeiro/fabricante de tratores -> reclamação ignorada pela Ferrari -> decisão de construir carro melhor -> 350GT (1964) com engenheiros recrutados da Ferrari -> Miura/Countach/Diablo."
+    }
+   }
   }
  ]
 }
