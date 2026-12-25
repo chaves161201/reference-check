@@ -9,6 +9,36 @@
  ],
  "producao": [
   {
+   "id": "76",
+   "empresa": "Melitta Bentz / Melitta",
+   "formatos": {
+    "anonima": {
+     "etapa": "roteiro",
+     "obs": "Producao noturna 2026-12-25 (sessao 00:23). Roteiro da Parte 1 pronto em roteiros/anonima_melitta.md e roteiros/anonima_melitta-falas.txt (153 palavras, modelo novo do Instagram, sem opcoes). Historias descartadas antes desta (ver entradas 111 e 54 acima): Victorinox e Fanta, por falta de material novo para a Parte 2."
+    }
+   }
+  },
+  {
+   "id": "111",
+   "empresa": "Karl Elsener / Victorinox",
+   "formatos": {
+    "anonima": {
+     "etapa": "descartada",
+     "obs": "Producao noturna 2026-12-25 (sessao 00:23). Descartada: o .md (oportunidades-disfarcadas/historias/111-victorinox.md) nao traz ano/data nenhuma e quase todo fato (a notinha de jornal, Karl Elsener comprando e desmontando canivetes alemaes, montando a fabrica, o brasao suico como marca, o nome Victorinox dos pais Victor e Victoria, 800+ modelos, 25,7 milhoes de unidades/ano, 150 paises) e necessario para fechar a Parte 1. Sobra so a lista de ferramentas adicionadas depois (abridor de latas, chave de fenda etc.), uns 35 palavras, nao da para os ~100 palavras novas exigidas para a Parte 2, sem citacao nem outros nomes no .md. Seguiu para a proxima historia."
+    }
+   }
+  },
+  {
+   "id": "54",
+   "empresa": "Coca-Cola / filial alema (Fanta)",
+   "formatos": {
+    "anonima": {
+     "etapa": "descartada",
+     "obs": "Producao noturna 2026-12-25 (sessao 00:23). Descartada: o .md (oportunidades-disfarcadas/historias/54-fanta.md) tem so uns 160 palavras de fatos unicos no total (Problema+Virada+Resultado), quase tudo necessario para fechar a Parte 1 (guerra, corte do concentrado, malte e soro de leite, resultado ruim, populacao consumindo mesmo assim, sabor laranja criado pela filial italiana, 3o refrigerante mais vendido). Sobra so a entrada nos EUA em 1960 e a etimologia do nome (Fantastic), uns 25 palavras, bem abaixo dos ~100 palavras novas exigidas para a Parte 2. Sem nomes de pessoas nem citacao no .md. Seguiu para a proxima historia."
+    }
+   }
+  },
+  {
    "id": "82",
    "empresa": "Bette Graham / Liquid Paper (Mistake Out Company)",
    "formatos": {
