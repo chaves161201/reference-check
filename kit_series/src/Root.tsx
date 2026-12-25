@@ -210,7 +210,7 @@ import {CapaAnonimaAppleDellV2, CapaAnonimaAppleDellV2Grade} from "./CapasAppleD
 import {Parte2AppleDellV2} from "./VideoAppleDellP2";
 import {QUADROS_APPLEDELL_P2V2} from "./cenasAppleDellP2V2";
 import {CapaParte2AppleDellV2} from "./CapasAppleDellP2V2";
-import {AnonimaMelittaV2, TOTAL_MELITTA, FPS_MELITTA} from "./VideoMelittaV2";
+import {AnonimaMelittaV2, AnonimaMelittaV2TT, TOTAL_MELITTA, FPS_MELITTA} from "./VideoMelittaV2";
 import {BASE_MELITTA_V2} from "./cenasMelittaV2";
 import {CapaAnonimaMelitta, CapaAnonimaMelittaGrade} from "./CapasMelitta";
 
@@ -709,6 +709,7 @@ export const RemotionRoot: React.FC = () => {
 			))}
 			<Still id="CapaAnonimaMelitta" component={CapaAnonimaMelitta} {...dim} />
 			<Still id="CapaAnonimaMelittaGrade" component={CapaAnonimaMelittaGrade} width={W} height={1350} />
+			<Composition id="AnonimaMelittaV2TT" component={AnonimaMelittaV2TT} durationInFrames={62 * 30} fps={30} {...dim} />
 		</>
 	);
 };

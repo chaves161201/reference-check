@@ -1,0 +1,780 @@
+{
+  "duracao": 53.747,
+  "palavras": [
+    {
+      "palavra": "Um",
+      "inicio": 0,
+      "fim": 0.128
+    },
+    {
+      "palavra": "marido",
+      "inicio": 0.151,
+      "fim": 0.488
+    },
+    {
+      "palavra": "chato",
+      "inicio": 0.534,
+      "fim": 0.871
+    },
+    {
+      "palavra": "mudou",
+      "inicio": 0.906,
+      "fim": 1.196
+    },
+    {
+      "palavra": "o",
+      "inicio": 1.219,
+      "fim": 1.242
+    },
+    {
+      "palavra": "mundo.",
+      "inicio": 1.265,
+      "fim": 1.8
+    },
+    {
+      "palavra": "Ele",
+      "inicio": 1.823,
+      "fim": 2.02
+    },
+    {
+      "palavra": "não",
+      "inicio": 2.055,
+      "fim": 2.159
+    },
+    {
+      "palavra": "sabia,",
+      "inicio": 2.194,
+      "fim": 2.635
+    },
+    {
+      "palavra": "mas",
+      "inicio": 2.659,
+      "fim": 2.786
+    },
+    {
+      "palavra": "aquela",
+      "inicio": 2.856,
+      "fim": 3.053
+    },
+    {
+      "palavra": "implicância",
+      "inicio": 3.077,
+      "fim": 3.692
+    },
+    {
+      "palavra": "ia",
+      "inicio": 3.727,
+      "fim": 3.82
+    },
+    {
+      "palavra": "virar",
+      "inicio": 3.843,
+      "fim": 4.017
+    },
+    {
+      "palavra": "um",
+      "inicio": 4.04,
+      "fim": 4.087
+    },
+    {
+      "palavra": "produto",
+      "inicio": 4.133,
+      "fim": 4.54
+    },
+    {
+      "palavra": "usado",
+      "inicio": 4.563,
+      "fim": 4.865
+    },
+    {
+      "palavra": "em",
+      "inicio": 4.888,
+      "fim": 4.934
+    },
+    {
+      "palavra": "quase",
+      "inicio": 5.004,
+      "fim": 5.341
+    },
+    {
+      "palavra": "toda",
+      "inicio": 5.41,
+      "fim": 5.642
+    },
+    {
+      "palavra": "cozinha",
+      "inicio": 5.689,
+      "fim": 5.979
+    },
+    {
+      "palavra": "do",
+      "inicio": 6.002,
+      "fim": 6.06
+    },
+    {
+      "palavra": "planeta.",
+      "inicio": 6.095,
+      "fim": 6.699
+    },
+    {
+      "palavra": "No",
+      "inicio": 6.827,
+      "fim": 6.908
+    },
+    {
+      "palavra": "início",
+      "inicio": 6.978,
+      "fim": 7.303
+    },
+    {
+      "palavra": "do",
+      "inicio": 7.338,
+      "fim": 7.396
+    },
+    {
+      "palavra": "século",
+      "inicio": 7.442,
+      "fim": 7.721
+    },
+    {
+      "palavra": "20,",
+      "inicio": 7.767,
+      "fim": 8.034
+    },
+    {
+      "palavra": "numa",
+      "inicio": 8.081,
+      "fim": 8.208
+    },
+    {
+      "palavra": "cidade",
+      "inicio": 8.231,
+      "fim": 8.51
+    },
+    {
+      "palavra": "alemã,",
+      "inicio": 8.533,
+      "fim": 9.021
+    },
+    {
+      "palavra": "uma",
+      "inicio": 9.067,
+      "fim": 9.207
+    },
+    {
+      "palavra": "mulher",
+      "inicio": 9.253,
+      "fim": 9.474
+    },
+    {
+      "palavra": "repetia",
+      "inicio": 9.497,
+      "fim": 9.985
+    },
+    {
+      "palavra": "a",
+      "inicio": 10.008,
+      "fim": 10.031
+    },
+    {
+      "palavra": "mesma",
+      "inicio": 10.101,
+      "fim": 10.379
+    },
+    {
+      "palavra": "receita",
+      "inicio": 10.403,
+      "fim": 10.844
+    },
+    {
+      "palavra": "todos",
+      "inicio": 10.937,
+      "fim": 11.238
+    },
+    {
+      "palavra": "os",
+      "inicio": 11.308,
+      "fim": 11.366
+    },
+    {
+      "palavra": "dias.",
+      "inicio": 11.389,
+      "fim": 11.865
+    },
+    {
+      "palavra": "Mesmos",
+      "inicio": 11.912,
+      "fim": 12.33
+    },
+    {
+      "palavra": "ingredientes,",
+      "inicio": 12.4,
+      "fim": 13.271
+    },
+    {
+      "palavra": "mesma",
+      "inicio": 13.34,
+      "fim": 13.689
+    },
+    {
+      "palavra": "quantidade,",
+      "inicio": 13.723,
+      "fim": 14.49
+    },
+    {
+      "palavra": "mas",
+      "inicio": 14.559,
+      "fim": 14.733
+    },
+    {
+      "palavra": "o",
+      "inicio": 14.768,
+      "fim": 14.792
+    },
+    {
+      "palavra": "resultado",
+      "inicio": 14.815,
+      "fim": 15.337
+    },
+    {
+      "palavra": "nunca",
+      "inicio": 15.384,
+      "fim": 15.627
+    },
+    {
+      "palavra": "saía",
+      "inicio": 15.674,
+      "fim": 15.906
+    },
+    {
+      "palavra": "igual.",
+      "inicio": 15.941,
+      "fim": 16.429
+    },
+    {
+      "palavra": "Ainda",
+      "inicio": 16.475,
+      "fim": 16.847
+    },
+    {
+      "palavra": "assim,",
+      "inicio": 16.87,
+      "fim": 17.16
+    },
+    {
+      "palavra": "o",
+      "inicio": 17.195,
+      "fim": 17.218
+    },
+    {
+      "palavra": "marido",
+      "inicio": 17.264,
+      "fim": 17.59
+    },
+    {
+      "palavra": "reclamava",
+      "inicio": 17.613,
+      "fim": 18.135
+    },
+    {
+      "palavra": "todo",
+      "inicio": 18.228,
+      "fim": 18.518
+    },
+    {
+      "palavra": "santo",
+      "inicio": 18.588,
+      "fim": 18.867
+    },
+    {
+      "palavra": "dia.",
+      "inicio": 18.948,
+      "fim": 19.354
+    },
+    {
+      "palavra": "Hoje",
+      "inicio": 19.377,
+      "fim": 19.645
+    },
+    {
+      "palavra": "ficou",
+      "inicio": 19.691,
+      "fim": 19.958
+    },
+    {
+      "palavra": "forte.",
+      "inicio": 20.051,
+      "fim": 20.62
+    },
+    {
+      "palavra": "Amanhã,",
+      "inicio": 20.724,
+      "fim": 21.421
+    },
+    {
+      "palavra": "fraco.",
+      "inicio": 21.549,
+      "fim": 22.175
+    },
+    {
+      "palavra": "Cansada,",
+      "inicio": 22.245,
+      "fim": 22.849
+    },
+    {
+      "palavra": "ela",
+      "inicio": 22.872,
+      "fim": 22.965
+    },
+    {
+      "palavra": "foi",
+      "inicio": 23.011,
+      "fim": 23.127
+    },
+    {
+      "palavra": "atrás",
+      "inicio": 23.151,
+      "fim": 23.487
+    },
+    {
+      "palavra": "do",
+      "inicio": 23.511,
+      "fim": 23.557
+    },
+    {
+      "palavra": "motivo.",
+      "inicio": 23.604,
+      "fim": 24.172
+    },
+    {
+      "palavra": "O",
+      "inicio": 24.207,
+      "fim": 24.277
+    },
+    {
+      "palavra": "problema",
+      "inicio": 24.358,
+      "fim": 24.753
+    },
+    {
+      "palavra": "era",
+      "inicio": 24.776,
+      "fim": 24.892
+    },
+    {
+      "palavra": "o",
+      "inicio": 24.915,
+      "fim": 24.939
+    },
+    {
+      "palavra": "pano",
+      "inicio": 25.008,
+      "fim": 25.252
+    },
+    {
+      "palavra": "reaproveitado",
+      "inicio": 25.299,
+      "fim": 25.984
+    },
+    {
+      "palavra": "para",
+      "inicio": 26.03,
+      "fim": 26.146
+    },
+    {
+      "palavra": "coar.",
+      "inicio": 26.193,
+      "fim": 26.68
+    },
+    {
+      "palavra": "Ele",
+      "inicio": 26.703,
+      "fim": 26.877
+    },
+    {
+      "palavra": "guardava",
+      "inicio": 26.912,
+      "fim": 27.225
+    },
+    {
+      "palavra": "resíduos",
+      "inicio": 27.272,
+      "fim": 27.678
+    },
+    {
+      "palavra": "do",
+      "inicio": 27.713,
+      "fim": 27.771
+    },
+    {
+      "palavra": "preparo",
+      "inicio": 27.818,
+      "fim": 28.224
+    },
+    {
+      "palavra": "anterior",
+      "inicio": 28.247,
+      "fim": 28.746
+    },
+    {
+      "palavra": "e",
+      "inicio": 28.793,
+      "fim": 28.897
+    },
+    {
+      "palavra": "mudava",
+      "inicio": 28.944,
+      "fim": 29.315
+    },
+    {
+      "palavra": "o",
+      "inicio": 29.339,
+      "fim": 29.362
+    },
+    {
+      "palavra": "sabor",
+      "inicio": 29.408,
+      "fim": 29.768
+    },
+    {
+      "palavra": "toda",
+      "inicio": 29.838,
+      "fim": 30.082
+    },
+    {
+      "palavra": "vez.",
+      "inicio": 30.151,
+      "fim": 30.616
+    },
+    {
+      "palavra": "Pegou",
+      "inicio": 30.685,
+      "fim": 30.952
+    },
+    {
+      "palavra": "uma",
+      "inicio": 30.976,
+      "fim": 31.057
+    },
+    {
+      "palavra": "panela",
+      "inicio": 31.103,
+      "fim": 31.452
+    },
+    {
+      "palavra": "velha,",
+      "inicio": 31.521,
+      "fim": 31.858
+    },
+    {
+      "palavra": "fez",
+      "inicio": 31.893,
+      "fim": 32.078
+    },
+    {
+      "palavra": "furos",
+      "inicio": 32.16,
+      "fim": 32.415
+    },
+    {
+      "palavra": "no",
+      "inicio": 32.485,
+      "fim": 32.566
+    },
+    {
+      "palavra": "fundo",
+      "inicio": 32.647,
+      "fim": 32.961
+    },
+    {
+      "palavra": "e",
+      "inicio": 33.007,
+      "fim": 33.042
+    },
+    {
+      "palavra": "forrou",
+      "inicio": 33.123,
+      "fim": 33.414
+    },
+    {
+      "palavra": "com",
+      "inicio": 33.46,
+      "fim": 33.553
+    },
+    {
+      "palavra": "papel.",
+      "inicio": 33.599,
+      "fim": 34.168
+    },
+    {
+      "palavra": "Deixou",
+      "inicio": 34.238,
+      "fim": 34.563
+    },
+    {
+      "palavra": "a",
+      "inicio": 34.598,
+      "fim": 34.621
+    },
+    {
+      "palavra": "água",
+      "inicio": 34.667,
+      "fim": 34.888
+    },
+    {
+      "palavra": "passar",
+      "inicio": 34.935,
+      "fim": 35.213
+    },
+    {
+      "palavra": "uma",
+      "inicio": 35.283,
+      "fim": 35.469
+    },
+    {
+      "palavra": "vez",
+      "inicio": 35.538,
+      "fim": 35.701
+    },
+    {
+      "palavra": "só,",
+      "inicio": 35.747,
+      "fim": 35.991
+    },
+    {
+      "palavra": "sem",
+      "inicio": 36.026,
+      "fim": 36.165
+    },
+    {
+      "palavra": "reaproveitar.",
+      "inicio": 36.2,
+      "fim": 37.024
+    },
+    {
+      "palavra": "Funcionou.",
+      "inicio": 37.117,
+      "fim": 37.895
+    },
+    {
+      "palavra": "O",
+      "inicio": 37.988,
+      "fim": 38.023
+    },
+    {
+      "palavra": "marido",
+      "inicio": 38.116,
+      "fim": 38.464
+    },
+    {
+      "palavra": "aprovou,",
+      "inicio": 38.487,
+      "fim": 39.103
+    },
+    {
+      "palavra": "e",
+      "inicio": 39.137,
+      "fim": 39.23
+    },
+    {
+      "palavra": "o",
+      "inicio": 39.277,
+      "fim": 39.3
+    },
+    {
+      "palavra": "mundo",
+      "inicio": 39.346,
+      "fim": 39.555
+    },
+    {
+      "palavra": "inteiro",
+      "inicio": 39.59,
+      "fim": 39.881
+    },
+    {
+      "palavra": "aprovou",
+      "inicio": 39.904,
+      "fim": 40.252
+    },
+    {
+      "palavra": "depois",
+      "inicio": 40.298,
+      "fim": 40.566
+    },
+    {
+      "palavra": "dele.",
+      "inicio": 40.635,
+      "fim": 40.995
+    },
+    {
+      "palavra": "Era",
+      "inicio": 41.134,
+      "fim": 41.343
+    },
+    {
+      "palavra": "1908.",
+      "inicio": 41.413,
+      "fim": 42.597
+    },
+    {
+      "palavra": "Na",
+      "inicio": 42.76,
+      "fim": 42.922
+    },
+    {
+      "palavra": "época,",
+      "inicio": 43.015,
+      "fim": 43.224
+    },
+    {
+      "palavra": "a",
+      "inicio": 43.247,
+      "fim": 43.271
+    },
+    {
+      "palavra": "empresa",
+      "inicio": 43.294,
+      "fim": 43.572
+    },
+    {
+      "palavra": "já",
+      "inicio": 43.619,
+      "fim": 43.677
+    },
+    {
+      "palavra": "estava",
+      "inicio": 43.7,
+      "fim": 44.002
+    },
+    {
+      "palavra": "entre",
+      "inicio": 44.025,
+      "fim": 44.223
+    },
+    {
+      "palavra": "as",
+      "inicio": 44.246,
+      "fim": 44.316
+    },
+    {
+      "palavra": "40",
+      "inicio": 44.443,
+      "fim": 44.768
+    },
+    {
+      "palavra": "maiores",
+      "inicio": 44.896,
+      "fim": 45.256
+    },
+    {
+      "palavra": "da",
+      "inicio": 45.279,
+      "fim": 45.337
+    },
+    {
+      "palavra": "Alemanha,",
+      "inicio": 45.36,
+      "fim": 45.906
+    },
+    {
+      "palavra": "presente",
+      "inicio": 45.953,
+      "fim": 46.405
+    },
+    {
+      "palavra": "em",
+      "inicio": 46.429,
+      "fim": 46.475
+    },
+    {
+      "palavra": "17",
+      "inicio": 46.556,
+      "fim": 47.021
+    },
+    {
+      "palavra": "países.",
+      "inicio": 47.125,
+      "fim": 47.926
+    },
+    {
+      "palavra": "Hoje,",
+      "inicio": 48.054,
+      "fim": 48.402
+    },
+    {
+      "palavra": "são",
+      "inicio": 48.425,
+      "fim": 48.6
+    },
+    {
+      "palavra": "mais",
+      "inicio": 48.623,
+      "fim": 48.809
+    },
+    {
+      "palavra": "de",
+      "inicio": 48.832,
+      "fim": 48.89
+    },
+    {
+      "palavra": "75.",
+      "inicio": 48.983,
+      "fim": 49.993
+    },
+    {
+      "palavra": "Comenta",
+      "inicio": 50.357,
+      "fim": 50.868
+    },
+    {
+      "palavra": "á,",
+      "inicio": 50.903,
+      "fim": 50.996
+    },
+    {
+      "palavra": "bê",
+      "inicio": 51.042,
+      "fim": 51.216
+    },
+    {
+      "palavra": "ou",
+      "inicio": 51.239,
+      "fim": 51.286
+    },
+    {
+      "palavra": "cê.",
+      "inicio": 51.332,
+      "fim": 51.681
+    },
+    {
+      "palavra": "A",
+      "inicio": 51.843,
+      "fim": 51.924
+    },
+    {
+      "palavra": "resposta",
+      "inicio": 51.994,
+      "fim": 52.4
+    },
+    {
+      "palavra": "está",
+      "inicio": 52.424,
+      "fim": 52.575
+    },
+    {
+      "palavra": "na",
+      "inicio": 52.621,
+      "fim": 52.691
+    },
+    {
+      "palavra": "Parte",
+      "inicio": 52.737,
+      "fim": 52.969
+    },
+    {
+      "palavra": "2.",
+      "inicio": 53.062,
+      "fim": 53.747
+    }
+  ]
+}
