@@ -215,6 +215,7 @@ import {BASE_MELITTA_V2} from "./cenasMelittaV2";
 import {CapaAnonimaMelitta, CapaAnonimaMelittaGrade} from "./CapasMelitta";
 import {Parte2Melitta} from "./VideoMelittaP2";
 import {QUADROS_MELITTA_P2} from "./cenasMelittaP2";
+import {CapaParte2Melitta} from "./CapasMelittaP2";
 
 export const RemotionRoot: React.FC = () => {
 	const dim = {width: W, height: H};
@@ -716,6 +717,7 @@ export const RemotionRoot: React.FC = () => {
 			{QUADROS_MELITTA_P2.map((q) => (
 				<Still key={q.n} id={`MelittaP2Q${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
 			))}
+			<Still id="CapaParte2Melitta" component={CapaParte2Melitta} {...dim} />
 		</>
 	);
 };

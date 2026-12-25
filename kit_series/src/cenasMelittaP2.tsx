@@ -152,7 +152,7 @@ const CenaCitacoes: React.FC = () => (
 );
 
 // 5. Cansada, ela forrou o fundo da panela com papel mata-borrão, o mesmo tipo usado para secar tinta na época.
-const CenaMataBorrao: React.FC = () => (
+export const CenaMataBorrao: React.FC = () => (
 	<Cena fundo="#FFE9C7">
 		<Svg>
 			<rect width={W} height={H} fill="#FFE9C7" />

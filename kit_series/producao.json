@@ -14,14 +14,15 @@
    "formatos": {
     "anonima": {
      "etapa": "previa",
-     "obs": "Producao noturna 2026-12-25 (sessao 00:23). Roteiro da Parte 1 pronto em roteiros/anonima_melitta.md e roteiros/anonima_melitta-falas.txt (153 palavras, modelo novo do Instagram, sem opcoes). Historias descartadas antes desta (ver entradas 111 e 54 acima): Victorinox e Fanta, por falta de material novo para a Parte 2. Cenas e capa do Instagram prontas (src/cenasMelittaV2.tsx, VideoMelittaV2.tsx, CapasMelitta.tsx), stills conferidos (15 cenas + capa), sem nome/marca em nenhum frame. Video final do Instagram renderizado e conferido (56,5 s, loudnorm, comprimido 4,5 MB). Frames conferidos aos 3s, 28s e 53s: tudo ok. TikTok Parte 1 pronto (62 s, 3 opcoes A) Mallory B) Walita C) Melitta, correta C, alternando a letra do ultimo item do producao.json que era B). CTA 'Comenta A, B ou C. A resposta esta na Parte 2.' Nao gastou credito de voz novo (clipe fixo cta_opcoes_tt reutilizado).",
+     "obs": "Producao noturna 2026-12-25 (sessao 00:23). Roteiro da Parte 1 pronto em roteiros/anonima_melitta.md e roteiros/anonima_melitta-falas.txt (153 palavras, modelo novo do Instagram, sem opcoes). Historias descartadas antes desta (ver entradas 111 e 54 acima): Victorinox e Fanta, por falta de material novo para a Parte 2. Cenas e capa do Instagram prontas (src/cenasMelittaV2.tsx, VideoMelittaV2.tsx, CapasMelitta.tsx), stills conferidos (15 cenas + capa), sem nome/marca em nenhum frame. Video final do Instagram renderizado e conferido (56,5 s, loudnorm, comprimido 4,5 MB). Frames conferidos aos 3s, 28s e 53s: tudo ok. TikTok Parte 1 pronto (62 s, 3 opcoes A) Mallory B) Walita C) Melitta, correta C, alternando a letra do ultimo item do producao.json que era B). CTA 'Comenta A, B ou C. A resposta esta na Parte 2.' Nao gastou credito de voz novo (clipe fixo cta_opcoes_tt reutilizado). Parte 2 pronta (62 s): revela Melitta Bentz, Dresden, citacoes exatas do marido, papel mata-borrao, registro em 1908, e trajetoria pesquisada de faturamento (2023: 2,149 bi euros; 2025: 2,53 bi euros, +18%) e 5.500 funcionarios em 75 paises (fonte: comunicado oficial Melitta Group, 'Melitta Group preliminary figures 2025', republicado por yumda.com; WebFetch direto ao dominio melitta-group.com e yumda.com bloqueado nesta sessao, dado via WebSearch). Capa da Parte 2 sem nome da empresa (cena do papel de secar tinta).",
      "tiktok": "parte1_final",
      "opcoes": [
       "Mallory",
       "Walita",
       "Melitta"
      ],
-     "correta": "C"
+     "correta": "C",
+     "parte2": "final"
     }
    }
   },
