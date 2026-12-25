@@ -844,8 +844,9 @@
    "empresa": "Ferrucio Lamborghini / Ferrari (Enzo Ferrari)",
    "formatos": {
     "escada": {
-     "etapa": "roteiro",
-     "obs": "Sessão Escada 2026-12-25 02:11, em andamento. História selecionada após 3 descartes (31 Disney, 90 Starbucks-Frappuccino, 69 Samsung, ver obs de cada). Lamborghini: jornada fazendeiro/fabricante de tratores -> reclamação ignorada pela Ferrari -> decisão de construir carro melhor -> 350GT (1964) com engenheiros recrutados da Ferrari -> Miura/Countach/Diablo."
+     "etapa": "final",
+     "capa_pista": "Marca de mais de 3 bilhões de euros",
+     "obs": "Produção noturna 2026-12-25 (sessão 02:11), formato Escada, só Instagram. Roteiro de 37 frases (~2 s cada), 4 etapas (o cliente que ninguém ouviu / a garagem da vingança / o carro que não devia existir / a linha que não para de crescer), mundo contínuo com câmera (src/EscadaMundoLamborghini.tsx: fazenda -> escritório da rival -> oficina -> salão de lançamento -> linha de montagem -> globo). 85 s. Entrega em entregas/2026-12-25_Lamborghini_Escada/. Antes dela, 3 histórias descartadas nesta sessão (31 Disney, 90 Starbucks-Frappuccino, 69 Samsung, ver obs de cada), no limite de 4 tentativas do manual. Dado atual pesquisado na web: receita recorde da Automobili Lamborghini em 2025, 3,20 bilhões de euros (ver REVISAO.md, fonte comunicado oficial Audi/Grupo Volkswagen, 19/03/2026). A rival da história (Ferrari) nunca é nomeada, nem depois da revelação. Sem CTA falado, sem resposta_direct, sem pasta em posts/, sem TikTok. Crédito ElevenLabs: 107.317 -> 106.732 caracteres restantes (585 gastos nesta história)."
     }
    }
   }
