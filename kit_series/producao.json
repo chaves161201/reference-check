@@ -13,8 +13,8 @@
    "empresa": "Melitta Bentz / Melitta",
    "formatos": {
     "anonima": {
-     "etapa": "roteiro",
-     "obs": "Producao noturna 2026-12-25 (sessao 00:23). Roteiro da Parte 1 pronto em roteiros/anonima_melitta.md e roteiros/anonima_melitta-falas.txt (153 palavras, modelo novo do Instagram, sem opcoes). Historias descartadas antes desta (ver entradas 111 e 54 acima): Victorinox e Fanta, por falta de material novo para a Parte 2."
+     "etapa": "storyboard",
+     "obs": "Producao noturna 2026-12-25 (sessao 00:23). Roteiro da Parte 1 pronto em roteiros/anonima_melitta.md e roteiros/anonima_melitta-falas.txt (153 palavras, modelo novo do Instagram, sem opcoes). Historias descartadas antes desta (ver entradas 111 e 54 acima): Victorinox e Fanta, por falta de material novo para a Parte 2. Cenas e capa do Instagram prontas (src/cenasMelittaV2.tsx, VideoMelittaV2.tsx, CapasMelitta.tsx), stills conferidos (15 cenas + capa), sem nome/marca em nenhum frame."
     }
    }
   },
