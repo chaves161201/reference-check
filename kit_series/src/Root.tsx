@@ -84,6 +84,8 @@ import {EscadaHonda, TOTAL_HONDA_ESCADA, FPS_HONDA_ESCADA} from "./VideoHondaEsc
 import {CapaHondaEscada, CapaHondaEscadaGrade} from "./CapasHondaEscada";
 import {EscadaLamborghini, TOTAL_LAMBO_ESCADA, FPS_LAMBO_ESCADA} from "./VideoLamborghiniEscada";
 import {CapaLamborghiniEscada, CapaLamborghiniEscadaGrade} from "./CapasLamborghiniEscada";
+import {EscadaIntel, TOTAL_INTEL_ESCADA, FPS_INTEL_ESCADA} from "./VideoIntelEscada";
+import {CapaIntelEscada, CapaIntelEscadaGrade} from "./CapasIntelEscada";
 import {AnonimaPostit, TOTAL_POSTIT, FPS_POSTIT} from "./VideoPostitV3";
 import {BASE_POSTIT_V3} from "./cenasPostitV3";
 import {CapaAnonimaPostit, CapaAnonimaPostitGrade} from "./CapasPostitV3";
@@ -378,6 +380,9 @@ export const RemotionRoot: React.FC = () => {
 			<Composition id="EscadaLamborghini" component={EscadaLamborghini} durationInFrames={TOTAL_LAMBO_ESCADA} fps={FPS_LAMBO_ESCADA} {...dim} />
 			<Still id="CapaLamborghiniEscada" component={CapaLamborghiniEscada} {...dim} />
 			<Still id="CapaLamborghiniEscadaGrade" component={CapaLamborghiniEscadaGrade} width={W} height={1350} />
+			<Composition id="EscadaIntel" component={EscadaIntel} durationInFrames={TOTAL_INTEL_ESCADA} fps={FPS_INTEL_ESCADA} {...dim} />
+			<Still id="CapaIntelEscada" component={CapaIntelEscada} {...dim} />
+			<Still id="CapaIntelEscadaGrade" component={CapaIntelEscadaGrade} width={W} height={1350} />
 			<Composition id="AnonimaPostit" component={AnonimaPostit} durationInFrames={TOTAL_POSTIT} fps={FPS_POSTIT} {...dim} />
 			{BASE_POSTIT_V3.map((q) => (
 				<Still key={q.n} id={`PostitQ${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />

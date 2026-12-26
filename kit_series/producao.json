@@ -878,6 +878,17 @@
      "obs": "Produção noturna 2026-12-25 (sessão 02:11), formato Escada, só Instagram. Roteiro de 37 frases (~2 s cada), 4 etapas (o cliente que ninguém ouviu / a garagem da vingança / o carro que não devia existir / a linha que não para de crescer), mundo contínuo com câmera (src/EscadaMundoLamborghini.tsx: fazenda -> escritório da rival -> oficina -> salão de lançamento -> linha de montagem -> globo). 85 s. Entrega em entregas/2026-12-25_Lamborghini_Escada/. Antes dela, 3 histórias descartadas nesta sessão (31 Disney, 90 Starbucks-Frappuccino, 69 Samsung, ver obs de cada), no limite de 4 tentativas do manual. Dado atual pesquisado na web: receita recorde da Automobili Lamborghini em 2025, 3,20 bilhões de euros (ver REVISAO.md, fonte comunicado oficial Audi/Grupo Volkswagen, 19/03/2026). A rival da história (Ferrari) nunca é nomeada, nem depois da revelação. Sem CTA falado, sem resposta_direct, sem pasta em posts/, sem TikTok. Crédito ElevenLabs: 107.317 -> 106.732 caracteres restantes (585 gastos nesta história)."
     }
    }
+  },
+  {
+   "id": "15",
+   "empresa": "Intel / Andy Grove e Gordon Moore",
+   "formatos": {
+    "escada": {
+     "etapa": "final",
+     "capa_pista": "Empresa de mais de 50 bilhões de dólares",
+     "obs": "Produção noturna 2026-12-26 (sessão 02:11), formato Escada, só Instagram. Roteiro de 42 frases (~2 s cada), 5 etapas (o vale da morte / a pergunta do estranho / a porta giratória / o adeus ao negócio antigo / a etiqueta em todo canto), mundo contínuo com câmera (src/EscadaMundoIntel.tsx: fábrica com gráfico caindo -> sala de reunião -> corredor com porta giratória -> linha de produção -> globo). 86 s. Entrega em entregas/2026-12-26_Intel_Escada/. Primeira tentativa, serviu de primeira. Dado atual pesquisado na web: receita anual da Intel Corporation em 2025, 52,9 bilhões de dólares (ver REVISAO.md, fonte comunicado oficial intc.com/SEC, 22/01/2026). Andy Grove e Gordon Moore nunca nomeados (roteiro todo em 2ª pessoa). Sem CTA falado, sem resposta_direct, sem pasta em posts/, sem TikTok. Crédito ElevenLabs: 105.533 -> 104.921 caracteres restantes."
+    }
+   }
   }
  ]
 }
