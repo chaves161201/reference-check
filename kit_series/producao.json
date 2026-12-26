@@ -9,6 +9,25 @@
  ],
  "producao": [
   {
+   "id": "136",
+   "empresa": "Sony / Akio Morita (Walkman)",
+   "formatos": {
+    "anonima": {
+     "etapa": "final",
+     "capa_pista": "Apostou o cargo. / Venceu o mundo.",
+     "obs": "Producao noturna 2026-12-26 (sessao 00:23/03:23). Descartada antes desta historia: Asa Griggs Candler / Coca-Cola Company (id 117), por falta de material novo para a Parte 2 (.md muito curto, ja esgotado na Parte 1). Entregue em entregas/2026-12-26_Sony_Anonima/ (Parte 1 Instagram, 58,0 s) e entregas/2026-12-26_Sony_TikTok/ (Parte 1 TikTok 62,0 s + Parte 2 TikTok 62,0 s). Modelo novo do Instagram (12/12/2026): hook so etiqueta na tela (\"Duvido voce adivinhar a empresa\"), categoria escondida (nunca \"walkman\", \"toca-fitas\", \"cassete\" nem \"Sony\" na Parte 1), sem as 3 opcoes no Instagram (CTA \"Comenta que eu te conto a resposta no direct.\"); opcoes A/B/C so na Parte 1 do TikTok (A Sony, B Panasonic, C Philips, correta A, alternando de C que estava na entrada anterior/Melitta). CORRECAO ANTES DO RENDER: a 1a versao da frase 11 da Parte 1 tinha um fato nao sourceado no .md (\"dois fones de saida, para duas pessoas ouvirem juntas\", detalhe real do Walkman mas ausente desta historia); troquei pela frase real do .md (\"a visao de um lider que ja tinha acertado antes\") e regerei a voz (2a e ultima geracao permitida), antes de gastar qualquer render de video. Pesquisa DADOS ATUAIS: total historico de unidades do Walkman vendidas tem fontes divergentes (365-420 milhoes, sem consenso) -- mantive o dado do livro no passado (mais de 300 milhoes), sem reivindicar validade atual, conforme a regra de dados datados (ver REVISAO.md em entregas/2026-12-26_Sony_Anonima/). Parte 2 revela Akio Morita, Sony, Walkman, o contexto dos radiogravadores concorrentes, 2 citacoes diretas ainda nao usadas na Parte 1, o ano do iPod (2001) e a licao final sobre \"o proprio caminho\". Credito ElevenLabs: 48.939 -> 50.138 caracteres usados (1.199 gastos nesta historia, dentro do esperado ~850+900 por historia; restam 105.533 de 155.671, renova em 2027-01-07).",
+     "tiktok": "final",
+     "opcoes": [
+      "Sony",
+      "Panasonic",
+      "Philips"
+     ],
+     "correta": "A",
+     "parte2": "final"
+    }
+   }
+  },
+  {
    "id": "117",
    "empresa": "Asa Griggs Candler / Coca-Cola Company",
    "formatos": {
