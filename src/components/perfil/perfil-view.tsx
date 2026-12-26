@@ -97,20 +97,29 @@ export function PerfilView({
               <small className="text-[var(--tw-mute)]">{data.syncedAt ? `Última vez: ${data.syncedAt.toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short", timeZone: "America/Sao_Paulo" })}` : "Ainda não sincronizado"}</small>
             </form>
           )}
-          {(syncAction || manualAction) && data.credibility && (
-            <div className="text-right" title="Só você vê este número. Cresce quando suas indicações são aceitas e levam gente a entrevista.">
-              <div className={mono}>Credibilidade</div>
-              <div className="text-3xl font-medium text-[#067647]">{data.credibility.score}</div>
-              <div className="text-xs text-[var(--tw-mute)]">só você vê</div>
-            </div>
-          )}
-          {data.strength !== null && (
-            <div className="text-right">
-              <div className={mono}>Força</div>
-              <div className="text-3xl font-medium text-[var(--tw-or)]">{data.strength}</div>
-            </div>
-          )}
         </section>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          <div className="rounded-xl bg-white p-5">
+            <div className="flex items-baseline justify-between">
+              <span className={mono}>Força</span>
+              <b className="text-4xl font-medium text-[var(--tw-or)]">{data.strength ?? "–"}</b>
+            </div>
+            <p className="mt-2 text-sm text-[var(--tw-body)]">
+              {data.strength !== null ? "Quanto as indicações que você recebeu pesam pras empresas. As empresas veem esse número." : "Aparece quando você receber a primeira indicação."}
+            </p>
+          </div>
+          {(syncAction || manualAction) && (
+            <div className="rounded-xl bg-white p-5">
+              <div className="flex items-baseline justify-between">
+                <span className={mono}>Credibilidade</span>
+                <b className="text-4xl font-medium text-[#067647]">{data.credibility?.score ?? "–"}</b>
+              </div>
+              <p className="mt-2 text-sm text-[var(--tw-body)]">
+                {data.credibility ? "Quanto a sua palavra vale quando você indica alguém. Só você vê." : "Aparece depois que você indicar alguém. Só você vê."}
+              </p>
+            </div>
+          )}
+        </div>
         <nav className="my-4 flex gap-1" aria-label="Seções do perfil">
           {TABS.map(([k, label]) => (
             <Link key={k} href={`/perfil?aba=${k}`} className={`h-10 rounded-[10px] px-4 text-[15px] leading-10 ${t === k ? "bg-white font-medium" : "text-[var(--tw-body)]"}`}>
