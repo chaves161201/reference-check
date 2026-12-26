@@ -9,6 +9,16 @@
  ],
  "producao": [
   {
+   "id": "117",
+   "empresa": "Asa Griggs Candler / Coca-Cola Company",
+   "formatos": {
+    "anonima": {
+     "etapa": "descartada",
+     "obs": "Sessao Anonima 2026-12-26 (producao noturna 00:23/03:23). Descartada antes do roteiro: o .md (fato surpresa + problema + virada + resultado) e muito curto e a Parte 1 (Anonima) ja precisa usar praticamente todo o material disponivel (dor de cabeca, elixir do concorrente, compra da formula por US$ 2.300, virou a marca mais valiosa do mundo) para fechar a historia; nao sobra material novo (nomes, numeros, citacoes, desfecho) para a Parte 2 alem do nome de Candler, que e so a revelacao da identidade. Nao atende ao minimo de uns 100 palavras de fatos novos que o manual exige. Pulando com --pular=117."
+    }
+   }
+  },
+  {
    "id": "76",
    "empresa": "Melitta Bentz / Melitta",
    "formatos": {
