@@ -218,6 +218,12 @@ import {CapaAnonimaMelitta, CapaAnonimaMelittaGrade} from "./CapasMelitta";
 import {Parte2Melitta} from "./VideoMelittaP2";
 import {QUADROS_MELITTA_P2} from "./cenasMelittaP2";
 import {CapaParte2Melitta} from "./CapasMelittaP2";
+import {AnonimaSonyV2, AnonimaSonyV2TT, TOTAL_SONY, FPS_SONY} from "./VideoSonyV2";
+import {BASE_SONY_V2} from "./cenasSonyV2";
+import {CapaAnonimaSony, CapaAnonimaSonyGrade} from "./CapasSony";
+import {Parte2Sony} from "./VideoSonyP2";
+import {QUADROS_SONY_P2} from "./cenasSonyP2";
+import {CapaParte2Sony} from "./CapasSonyP2";
 
 export const RemotionRoot: React.FC = () => {
 	const dim = {width: W, height: H};
@@ -723,6 +729,18 @@ export const RemotionRoot: React.FC = () => {
 				<Still key={q.n} id={`MelittaP2Q${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
 			))}
 			<Still id="CapaParte2Melitta" component={CapaParte2Melitta} {...dim} />
+			<Composition id="AnonimaSonyV2" component={AnonimaSonyV2} durationInFrames={TOTAL_SONY} fps={FPS_SONY} {...dim} />
+			{BASE_SONY_V2.map((q) => (
+				<Still key={q.n} id={`SonyV2Q${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
+			))}
+			<Still id="CapaAnonimaSony" component={CapaAnonimaSony} {...dim} />
+			<Still id="CapaAnonimaSonyGrade" component={CapaAnonimaSonyGrade} width={W} height={1350} />
+			<Composition id="AnonimaSonyV2TT" component={AnonimaSonyV2TT} durationInFrames={62 * 30} fps={30} {...dim} />
+			<Composition id="Parte2Sony" component={Parte2Sony} durationInFrames={62 * 30} fps={30} {...dim} />
+			{QUADROS_SONY_P2.map((q) => (
+				<Still key={q.n} id={`SonyP2Q${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
+			))}
+			<Still id="CapaParte2Sony" component={CapaParte2Sony} {...dim} />
 		</>
 	);
 };
