@@ -97,6 +97,13 @@ export function PerfilView({
               <small className="text-[var(--tw-mute)]">{data.syncedAt ? `Última vez: ${data.syncedAt.toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short", timeZone: "America/Sao_Paulo" })}` : "Ainda não sincronizado"}</small>
             </form>
           )}
+          {(syncAction || manualAction) && data.credibility && (
+            <div className="text-right" title="Só você vê este número. Cresce quando suas indicações são aceitas e levam gente a entrevista.">
+              <div className={mono}>Credibilidade</div>
+              <div className="text-3xl font-medium text-[#067647]">{data.credibility.score}</div>
+              <div className="text-xs text-[var(--tw-mute)]">só você vê</div>
+            </div>
+          )}
           {data.strength !== null && (
             <div className="text-right">
               <div className={mono}>Força</div>

@@ -62,7 +62,7 @@ async function Inner({ params, searchParams }: { params: Promise<{ id: string }>
     for (const [k, v] of form.entries()) if (k.startsWith("extra_")) answers[k.slice(6)] = String(v);
     if (!String(form.get("texto") ?? "").trim()) redirect(`/vagas/${id}?erro=${encodeURIComponent("Conte por que você quer essa vaga.")}#candidatar`);
     const r = await applyToJob(db(), userId, id, form.getAll("ref").map(String), String(form.get("texto") ?? ""), answers);
-    redirect(r.ok ? `/vagas/${id}?ok=1` : `/vagas/${id}?erro=${encodeURIComponent(ERR[r.reason])}`);
+    redirect(r.ok ? `/vagas/${id}/enviada` : `/vagas/${id}?erro=${encodeURIComponent(ERR[r.reason])}`);
   }
 
   const { job, company } = row;
