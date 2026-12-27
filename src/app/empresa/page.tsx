@@ -1,38 +1,26 @@
 import { Suspense } from "react";
-import { RoleCombobox } from "@/components/role-combobox";
-import { canonicalRole } from "@/jobs/roles";
 import Link from "next/link";
-import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { desc, eq, inArray } from "drizzle-orm";
-import { auth, signOut } from "@/auth";
+
 import { db } from "@/db";
 import { applicationReferrals, applications, candidateProfiles, experiences, jobs, referrals, users } from "@/db/schema";
 import { kindLabel } from "@/profile/links";
-import { myCompany } from "@/companies/access";
 import { moveApplication } from "@/jobs/funnel";
-import { publishJob } from "@/jobs/jobs";
 import { offerInterview, sendProposal } from "@/jobs/interview";
 import { employeeReferredApplications } from "@/jobs/employee-tag";
-import { parseExtras } from "@/jobs/extras";
 import { jobExtras } from "@/db/schema";
-import { CompanyLogo } from "@/components/company-logo";
+import { redirect } from "next/navigation";
+import { CompanyShell } from "@/components/company-shell";
+import { requireCompany } from "@/companies/guard";
 
 export const metadata = { title: "Painel da empresa | Trust Work" };
 
 const STAGES = [["new", "Novos"], ["review", "Em análise"], ["interview", "Entrevista"], ["offer", "Proposta"], ["hired", "Contratados"]] as const;
-const PUB_ERR = { not_found: "Vaga não encontrada.", company_not_approved: "Sua empresa ainda está em análise. Você publica assim que for aprovada.", plan_limit: "Você chegou no limite de vagas do plano gratuito (5)." } as const;
 
-async function Inner({ searchParams }: { searchParams: Promise<{ erro?: string; aba?: string; c?: string; vaga?: string; nova?: string }> }) {
-  const session = await auth();
-  const userId = (session?.user as { id?: string } | undefined)?.id;
-  if (!userId) redirect("/empresa/entrar?next=/empresa");
-  const mine = await myCompany(db(), userId);
-  if (!mine) redirect("/empresa/cadastro");
-  const { company } = mine;
-  const { erro, aba, c: openId, vaga: jobFilter, nova } = await searchParams;
-  const tab = aba === "vagas" || aba === "perfil" ? aba : "candidatos";
-
+async function Inner({ searchParams }: { searchParams: Promise<{ erro?: string; c?: string; vaga?: string; q?: string; func?: string }> }) {
+  const { company } = await requireCompany("/empresa");
+  const { erro, c: openId, vaga: jobFilter, q: nameQ, func } = await searchParams;
   const myJobs = await db().select().from(jobs).where(eq(jobs.companyId, company.id)).orderBy(desc(jobs.createdAt));
   const apps = await db()
     .select({ id: applications.id, stage: applications.stage, jobId: jobs.id, jobTitle: jobs.title, name: users.name, candidateId: applications.candidateId })
@@ -47,31 +35,6 @@ async function Inner({ searchParams }: { searchParams: Promise<{ erro?: string; 
   const linksOf = new Map(linkRows.map((r) => [r.id, r.links]));
   const empRef = await employeeReferredApplications(db(), company.id);
 
-  async function novaVaga(form: FormData) {
-    "use server";
-    const title = String(form.get("title") ?? "").trim();
-    if (!title) return;
-    const [created] = await db().insert(jobs).values({
-      companyId: company.id,
-      salaryMin: Number(form.get("salMin")) || null,
-      salaryMax: Number(form.get("salMax")) || null,
-      city: String(form.get("city") ?? "").trim() || null,
-      title,
-      role: canonicalRole(String(form.get("role") ?? "")) ?? (String(form.get("role") ?? "").trim() || null),
-      description: String(form.get("description") ?? ""),
-      workModel: String(form.get("workModel") ?? "hybrid"),
-      exclusive: form.get("exclusive") === "on",
-    }).returning({ id: jobs.id });
-    const extras = parseExtras(String(form.get("extras") ?? ""));
-    if (extras.length) await db().insert(jobExtras).values(extras.map((e) => ({ ...e, jobId: created.id })));
-    revalidatePath("/empresa");
-  }
-  async function publicar(form: FormData) {
-    "use server";
-    const r = await publishJob(db(), String(form.get("id")));
-    revalidatePath("/empresa");
-    if (!r.ok) redirect(`/empresa?erro=${encodeURIComponent(PUB_ERR[r.reason])}`);
-  }
   async function mover(form: FormData) {
     "use server";
     const stage = String(form.get("stage")) as "new" | "review" | "interview" | "offer" | "hired" | "rejected";
@@ -103,12 +66,7 @@ async function Inner({ searchParams }: { searchParams: Promise<{ erro?: string; 
     revalidatePath("/empresa");
     if (r === "message_required") redirect(`/empresa?erro=${encodeURIComponent("Escreva a mensagem da proposta.")}`);
   }
-  async function sair() {
-    "use server";
-    await signOut({ redirectTo: "/" });
-  }
-
-  const shown = apps.filter((a) => !jobFilter || a.jobId === jobFilter);
+  const shown = apps.filter((a) => (!jobFilter || a.jobId === jobFilter) && (!nameQ || a.name.toLowerCase().includes(nameQ.toLowerCase())) && (func !== "1" || empRef.has(a.id)));
   const sel = openId ? apps.find((a) => a.id === openId) : undefined;
   const selData = sel
     ? await (async () => {
@@ -131,66 +89,36 @@ async function Inner({ searchParams }: { searchParams: Promise<{ erro?: string; 
   const initialsOf = (n: string) => n.split(" ").filter(Boolean).slice(0, 2).map((x) => x[0]).join("").toUpperCase();
   const q = (extra: Record<string, string | undefined>) => {
     const p = new URLSearchParams();
-    const base: Record<string, string | undefined> = { aba: tab === "candidatos" ? undefined : tab, vaga: jobFilter, ...extra };
+    const base: Record<string, string | undefined> = { vaga: jobFilter, q: nameQ, func, ...extra };
     for (const [k, v] of Object.entries(base)) if (v) p.set(k, v);
     const str = p.toString();
     return `/empresa${str ? `?${str}` : ""}`;
   };
-  const appUrl = (process.env.APP_URL ?? "https://trustworkoficial.vercel.app") + "/empresas/" + company.slug + "?func=1";
   const f = "h-11 w-full rounded-[10px] border border-[var(--tw-rule)] bg-white px-3.5 text-sm";
   const mono = "font-mono text-[12px] uppercase tracking-[.04em] text-[var(--tw-mute)]";
-  const pill = (st: string) => st === "open" ? ["Aberta", "bg-[#ecfdf3] text-[#067647]"] : ["Rascunho", "bg-[var(--tw-wash)] text-[var(--tw-body)]"];
-  const TABS = [["candidatos", "Candidatos"], ["vagas", "Vagas"], ["perfil", "Perfil da empresa"]] as const;
 
   return (
-    <div className="min-h-screen bg-[var(--tw-wash)] tracking-tight">
-      <header className="bg-white shadow-[0_1px_0_rgba(66,87,138,.15)]">
-        <div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-6">
-          <Link href="/empresa" aria-label="Trust Work, painel da empresa" className="grid h-9 w-9 place-items-center rounded-[9px] bg-[var(--tw-or)] text-xl font-semibold text-white">T</Link>
-          <div className="flex min-w-0 items-center gap-2">
-            <span className="truncate font-medium">{company.name}</span>
-            {company.status === "pending" && <span className="rounded-full bg-[#fffaeb] px-2.5 py-0.5 text-xs text-[#b54708]">Em análise</span>}
-            {company.status === "approved" && <span className="rounded-full bg-[#ecfdf3] px-2.5 py-0.5 text-xs text-[#067647]">Aprovada</span>}
-          </div>
-          <nav className="ml-6 hidden gap-1 sm:flex" aria-label="Seções">
-            {TABS.map(([k, label]) => (
-              <Link key={k} href={k === "candidatos" ? "/empresa" : `/empresa?aba=${k}`} className={`h-10 rounded-[10px] px-4 text-[15px] leading-10 ${tab === k ? "bg-[var(--tw-wash)] font-medium" : "text-[var(--tw-body)] hover:bg-[var(--tw-wash)]"}`}>{label}</Link>
-            ))}
-          </nav>
-          <div className="flex-1" />
-          <Link href="/empresa/candidatos" className="hidden h-10 items-center rounded-[10px] border border-[var(--tw-rule)] bg-white px-4 text-sm hover:bg-[var(--tw-wash)] md:inline-flex">Buscar candidatos</Link>
-          <Link href="/empresa?aba=vagas&nova=1" className="inline-flex h-10 items-center rounded-[10px] bg-[var(--tw-or)] px-4 text-sm font-medium text-white hover:bg-[var(--tw-or2)]">Nova vaga</Link>
-          <form action={sair}><button className="h-10 rounded-[10px] px-3 text-sm text-[var(--tw-body)] hover:bg-[var(--tw-wash)]">Sair</button></form>
-        </div>
-        <nav className="mx-auto flex max-w-7xl gap-1 overflow-x-auto px-6 pb-2 sm:hidden" aria-label="Seções">
-          {TABS.map(([k, label]) => (
-            <Link key={k} href={k === "candidatos" ? "/empresa" : `/empresa?aba=${k}`} className={`h-9 shrink-0 rounded-[10px] px-3 text-sm leading-9 ${tab === k ? "bg-[var(--tw-wash)] font-medium" : "text-[var(--tw-body)]"}`}>{label}</Link>
-          ))}
-        </nav>
-      </header>
-
-      <main className="mx-auto max-w-7xl px-6 py-8">
-        {company.status === "pending" && (
-          <p className="mb-4 rounded-xl bg-[#fffaeb] p-4 text-sm text-[#b54708]">Cadastro em análise, em até 1 dia útil. Você já pode montar vagas, mas só publica depois da aprovação.</p>
-        )}
-        {company.status === "rejected" && <p className="mb-4 rounded-xl bg-[#fef3f2] p-4 text-sm text-[#d92d20]">Não conseguimos aprovar esse cadastro. Fale com a gente.</p>}
+    <CompanyShell company={company} active="candidatos">
         {erro && <p role="alert" className="mb-4 rounded-xl bg-[#fef3f2] p-4 text-sm text-[#d92d20]">{erro}</p>}
-
-        {tab === "candidatos" && (
-          <>
+        <>
             <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
               <div>
                 <h1 className="text-3xl font-medium">Candidatos</h1>
                 <p className="text-sm text-[var(--tw-body)]">{apps.length === 0 ? "Quando alguém se candidatar com indicação, aparece aqui." : `${shown.length} ${shown.length === 1 ? "candidato" : "candidatos"}${jobFilter ? " nessa vaga" : " em todas as vagas"}`}</p>
               </div>
-              {myJobs.length > 1 && (
-                <div className="flex flex-wrap gap-2">
-                  <Link href="/empresa" className={`rounded-full px-3.5 py-1.5 text-sm ${!jobFilter ? "bg-[var(--tw-ink)] text-white" : "bg-white text-[var(--tw-body)]"}`}>Todas as vagas</Link>
-                  {myJobs.filter((j) => countByJob.get(j.id)).map((j) => (
-                    <Link key={j.id} href={`/empresa?vaga=${j.id}`} className={`rounded-full px-3.5 py-1.5 text-sm ${jobFilter === j.id ? "bg-[var(--tw-ink)] text-white" : "bg-white text-[var(--tw-body)]"}`}>{j.title} ({countByJob.get(j.id)})</Link>
-                  ))}
-                </div>
-              )}
+              <form action="/empresa" className="flex gap-2">
+                {jobFilter && <input type="hidden" name="vaga" value={jobFilter} />}
+                {func === "1" && <input type="hidden" name="func" value="1" />}
+                <input name="q" defaultValue={nameQ} placeholder="Buscar por nome" className="h-10 w-48 rounded-[10px] border border-[var(--tw-rule)] bg-white px-3.5 text-sm" />
+                <button className="h-10 rounded-[10px] border border-[var(--tw-rule)] bg-white px-4 text-sm hover:bg-[var(--tw-wash)]">Buscar</button>
+              </form>
+            </div>
+            <div className="mb-5 flex flex-wrap gap-2">
+              <Link href={q({ vaga: undefined })} className={`rounded-full px-3.5 py-1.5 text-sm ${!jobFilter ? "bg-[var(--tw-ink)] text-white" : "bg-white text-[var(--tw-body)]"}`}>Todas as vagas</Link>
+              {myJobs.filter((j) => countByJob.get(j.id)).map((j) => (
+                <Link key={j.id} href={q({ vaga: j.id })} className={`rounded-full px-3.5 py-1.5 text-sm ${jobFilter === j.id ? "bg-[var(--tw-ink)] text-white" : "bg-white text-[var(--tw-body)]"}`}>{j.title} ({countByJob.get(j.id)})</Link>
+              ))}
+              <Link href={q({ func: func === "1" ? undefined : "1" })} className={`rounded-full px-3.5 py-1.5 text-sm ${func === "1" ? "bg-[var(--tw-ink)] text-white" : "bg-white text-[var(--tw-body)]"}`}>Indicados por funcionário</Link>
             </div>
             <div className="flex gap-3 overflow-x-auto pb-4">
               {STAGES.map(([k, label]) => {
@@ -290,92 +218,12 @@ async function Inner({ searchParams }: { searchParams: Promise<{ erro?: string; 
                 </aside>
               </>
             )}
-          </>
-        )}
-
-        {tab === "vagas" && (
-          <>
-            <div className="mb-5 flex items-end justify-between"><div><h1 className="text-3xl font-medium">Vagas</h1><p className="text-sm text-[var(--tw-body)]">{myJobs.length} {myJobs.length === 1 ? "vaga" : "vagas"} no total</p></div></div>
-            <div className="grid gap-3 md:grid-cols-2">
-              {myJobs.length === 0 && <p className="rounded-xl bg-white p-6 text-[var(--tw-body)]">Você ainda não criou vagas. Use o botão &ldquo;Nova vaga&rdquo;.</p>}
-              {myJobs.map((j) => {
-                const [label, cls] = pill(j.status);
-                return (
-                  <article key={j.id} className="rounded-xl bg-white p-5">
-                    <div className="flex items-start justify-between gap-3">
-                      <h2 className="text-lg font-medium">{j.title}</h2>
-                      <span className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs ${cls}`}>{label}</span>
-                    </div>
-                    <p className="mt-1 text-sm text-[var(--tw-body)]">{[j.role, j.city, { remote: "Remoto", hybrid: "Híbrido", onsite: "Presencial" }[j.workModel as string]].filter(Boolean).join(" · ")}</p>
-                    <div className="mt-4 flex items-center justify-between gap-3">
-                      <Link href={`/empresa?vaga=${j.id}`} className="text-sm underline">{countByJob.get(j.id) ?? 0} {(countByJob.get(j.id) ?? 0) === 1 ? "candidato" : "candidatos"}</Link>
-                      {j.status !== "open" ? (
-                        <form action={publicar}><input type="hidden" name="id" value={j.id} /><button className="h-10 rounded-[10px] bg-[var(--tw-or)] px-5 text-sm text-white hover:bg-[var(--tw-or2)]">Publicar</button></form>
-                      ) : (
-                        <Link href={`/vagas/${j.id}`} className="text-sm text-[var(--tw-body)] underline">Ver como candidato</Link>
-                      )}
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
-
-            <details open={nova === "1"} className="mt-6 rounded-xl bg-white p-6">
-              <summary className="cursor-pointer text-lg font-medium">Nova vaga</summary>
-              <form action={novaVaga} className="mt-4 grid gap-3">
-                <input name="title" required placeholder="Título da vaga" className={f} />
-                <RoleCombobox name="role" placeholder="Cargo (digite e escolha), usado pra quem segue cargos" className={f} />
-                <textarea name="description" rows={10} placeholder={"Descreva a vaga em seções. Exemplo:\n## Sobre a vaga\nTexto livre.\n## O que você vai fazer\n- Item\n## O que buscamos\n- Item\n## Diferenciais\n- Item\n## Benefícios\n- Item\n## Como é o processo\n- Conversa com RH | 30 min"} className={`${f} h-auto py-3`} />
-                <div className="grid gap-3 sm:grid-cols-3">
-                  <input name="city" placeholder="Cidade" className={f} />
-                  <input name="salMin" type="number" min={0} placeholder="Salário mín. (R$)" className={f} />
-                  <input name="salMax" type="number" min={0} placeholder="Salário máx. (R$)" className={f} />
-                </div>
-                <textarea name="extras" rows={3} placeholder={"Pedidos extras na candidatura, um por linha. * = obrigatório\nEx.: *GitHub\nPortfólio\nPor que você quer essa vaga?"} className={`${f} h-auto py-3`} />
-                <div className="flex flex-wrap items-center gap-3">
-                  <select name="workModel" className={`${f} w-auto`}><option value="remote">Remoto</option><option value="hybrid">Híbrido</option><option value="onsite">Presencial</option></select>
-                  <label className="text-sm"><input type="checkbox" name="exclusive" /> Vaga exclusiva</label>
-                  <button className="ml-auto h-11 rounded-[10px] bg-[var(--tw-dk)] px-6 text-white">Criar vaga</button>
-                </div>
-              </form>
-            </details>
-          </>
-        )}
-
-        {tab === "perfil" && (
-          <>
-            <h1 className="mb-5 text-3xl font-medium">Perfil da empresa</h1>
-            <div className="grid gap-4 md:grid-cols-[2fr_1fr]">
-              <section className="rounded-xl bg-white p-6">
-                <div className="flex items-center gap-4">
-                  <CompanyLogo name={company.name} url={company.logoUrl} size={64} />
-                  <div><h2 className="text-xl font-medium">{company.name}</h2>{company.website && <p className="text-sm text-[var(--tw-body)]">{company.website}</p>}</div>
-                </div>
-                <div className={`${mono} mt-6`}>Sobre</div>
-                <p className="mt-2 text-[#30343a]">{company.about || "Ainda sem descrição."}</p>
-                <Link href={`/empresas/${company.slug}`} className="mt-5 inline-block text-sm underline">Ver como o candidato vê</Link>
-              </section>
-              <section className="space-y-4">
-                <div className="rounded-xl bg-white p-6">
-                  <div className={mono}>Link para os funcionários</div>
-                  <p className="mt-2 break-all rounded-lg bg-[var(--tw-wash)] p-3 font-mono text-xs">{appUrl}</p>
-                  <p className="mt-2 text-sm text-[var(--tw-body)]">Quem entra por esse link vê as vagas e indica ex-colegas.</p>
-                </div>
-                <div className="rounded-xl bg-white p-6">
-                  <div className={mono}>Plano</div>
-                  <p className="mt-2 font-medium">{company.plan === "free" ? "Gratuito" : company.plan}</p>
-                  <p className="text-sm text-[var(--tw-body)]">Até 5 vagas abertas.</p>
-                </div>
-              </section>
-            </div>
-          </>
-        )}
-      </main>
-    </div>
+        </>
+    </CompanyShell>
   );
 }
 
-export default function Empresa(props: { searchParams: Promise<{ erro?: string; aba?: string; c?: string; vaga?: string; nova?: string }> }) {
+export default function Empresa(props: { searchParams: Promise<{ erro?: string; c?: string; vaga?: string; q?: string; func?: string }> }) {
   return (
     <Suspense fallback={null}>
       <Inner {...props} />

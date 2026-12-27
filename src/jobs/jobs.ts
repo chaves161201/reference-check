@@ -9,7 +9,9 @@ import {
   companies,
   jobs,
   referrals,
+  users,
 } from "@/db/schema";
+import { notifyCompany } from "@/companies/notify";
 
 type Db = NodePgDatabase<Record<string, unknown>>;
 
@@ -103,6 +105,8 @@ export async function applyToJob(
   await db
     .insert(applicationReferrals)
     .values(picked.map((referralId) => ({ applicationId: a.id, referralId })));
+  const [cand] = await db.select({ name: users.name }).from(users).where(eq(users.id, candidateId));
+  await notifyCompany(db, j.companyId, { type: "application_new", title: "Nova candidatura", subtitle: `${cand?.name ?? "Alguém"} · ${j.title}`, href: `/empresa?c=${a.id}` });
   return { ok: true, applicationId: a.id };
 }
 

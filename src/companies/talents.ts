@@ -43,3 +43,34 @@ export async function saveTalent(database: unknown, companyId: string, listName:
   await db.insert(talentItems).values({ listId: list.id, candidateId }).onConflictDoNothing();
   return list.id;
 }
+
+/** Listas de talentos da empresa, com as pessoas de cada uma. */
+export async function listTalents(database: unknown, companyId: string) {
+  const db = database as Db;
+  const lists = await db.select().from(talentLists).where(eq(talentLists.companyId, companyId));
+  const out = [];
+  for (const l of lists) {
+    const people = await db
+      .select({ id: users.id, name: users.name, headline: candidateProfiles.headline })
+      .from(talentItems)
+      .innerJoin(users, eq(users.id, talentItems.candidateId))
+      .leftJoin(candidateProfiles, eq(candidateProfiles.userId, users.id))
+      .where(eq(talentItems.listId, l.id));
+    out.push({ id: l.id, name: l.name, people });
+  }
+  return out;
+}
+
+export async function removeTalent(database: unknown, companyId: string, listId: string, candidateId: string) {
+  const db = database as Db;
+  const [l] = await db.select().from(talentLists).where(and(eq(talentLists.id, listId), eq(talentLists.companyId, companyId)));
+  if (!l) return false;
+  await db.delete(talentItems).where(and(eq(talentItems.listId, listId), eq(talentItems.candidateId, candidateId)));
+  return true;
+}
+
+export async function deleteTalentList(database: unknown, companyId: string, listId: string) {
+  const db = database as Db;
+  const r = await db.delete(talentLists).where(and(eq(talentLists.id, listId), eq(talentLists.companyId, companyId))).returning({ id: talentLists.id });
+  return r.length > 0;
+}

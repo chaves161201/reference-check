@@ -1,6 +1,7 @@
 import { eq } from "drizzle-orm";
 import type { NodePgDatabase } from "drizzle-orm/node-postgres";
-import { applications, interviewOffers, notifications, proposals } from "@/db/schema";
+import { applications, interviewOffers, jobs, notifications, proposals, users } from "@/db/schema";
+import { notifyCompany } from "@/companies/notify";
 
 type Db = NodePgDatabase<Record<string, unknown>>;
 
@@ -46,6 +47,9 @@ export async function chooseSlot(database: unknown, candidateId: string, offerId
   if (o.chosen) return "already_chosen" as const;
   if (!o.slots.some((s) => s.getTime() === slot.getTime())) return "invalid_slot" as const;
   await db.update(interviewOffers).set({ chosen: slot }).where(eq(interviewOffers.id, offerId));
+  const [job] = await db.select({ companyId: jobs.companyId, title: jobs.title }).from(jobs).where(eq(jobs.id, a.jobId));
+  const [cand] = await db.select({ name: users.name }).from(users).where(eq(users.id, candidateId));
+  if (job) await notifyCompany(db, job.companyId, { type: "slot_chosen", title: "Candidato escolheu horário", subtitle: `${cand?.name ?? "Alguém"} · ${job.title}`, href: `/empresa?c=${a.id}` });
   return "ok" as const;
 }
 
