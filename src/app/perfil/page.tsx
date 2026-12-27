@@ -18,13 +18,13 @@ import { getProfileData } from "@/profile/queries";
 
 export const metadata = { title: "Meu perfil | Trust Work" };
 
-async function Inner({ searchParams }: { searchParams: Promise<{ aba?: string }> }) {
+async function Inner({ searchParams }: { searchParams: Promise<{ aba?: string; rel?: string }> }) {
   const session = await auth();
   const userId = (session?.user as { id?: string } | undefined)?.id;
   if (!userId) redirect("/entrar");
   const data = await getProfileData(db(), userId);
   if (!data) redirect("/entrar");
-  const { aba } = await searchParams;
+  const { aba, rel } = await searchParams;
 
   async function editRole(form: FormData) {
     "use server";
@@ -97,10 +97,10 @@ async function Inner({ searchParams }: { searchParams: Promise<{ aba?: string }>
     revalidatePath("/perfil");
   }
 
-  return <PerfilView data={data} tab={aba ?? "resumo"} respondAction={respond} chooseAction={choose} photoAction={photo} roleAction={editRole} linksAction={saveLinks} syncAction={hdwEnabled() ? sync : undefined} manualAction={hdwEnabled() ? undefined : declare} />;
+  return <PerfilView data={data} tab={aba ?? "resumo"} rel={rel} respondAction={respond} chooseAction={choose} photoAction={photo} roleAction={editRole} linksAction={saveLinks} syncAction={hdwEnabled() ? sync : undefined} manualAction={hdwEnabled() ? undefined : declare} />;
 }
 
-export default function Perfil(props: { searchParams: Promise<{ aba?: string }> }) {
+export default function Perfil(props: { searchParams: Promise<{ aba?: string; rel?: string }> }) {
   return (
     <Suspense fallback={null}>
       <Inner {...props} />
