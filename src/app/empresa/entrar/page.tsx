@@ -1,7 +1,9 @@
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { AuthError } from "next-auth";
-import { signIn } from "@/auth";
+import { auth, signIn } from "@/auth";
+import { db } from "@/db";
+import { myCompany } from "@/companies/access";
 import { db } from "@/db";
 import { CODE_TTL_MIN, checkLoginEmail, issueCode } from "@/companies/login-code";
 import { loginCodeEmail, sendEmail } from "@/email/send";
@@ -27,6 +29,10 @@ const STEPS = [
 async function Inner({ searchParams }: { searchParams: Promise<{ next?: string; e?: string; erro?: string }> }) {
   const sp = await searchParams;
   const next = safeNext(sp.next);
+  // Quem já está logado (ex.: pelo LinkedIn) e é membro de uma empresa entra direto, sem código.
+  const session = await auth();
+  const uid = (session?.user as { id?: string } | undefined)?.id;
+  if (uid && (await myCompany(db(), uid))) redirect(next);
   const nextQs = next === "/empresa" ? "" : `&next=${encodeURIComponent(next)}`;
   const mail = sp.e ? checkLoginEmail(sp.e) : null;
   const email = mail?.ok ? mail.email : null;
