@@ -2,10 +2,10 @@ import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import Link from "next/link";
-import { and, eq } from "drizzle-orm";
+import { eq } from "drizzle-orm";
 import { auth, signOut } from "@/auth";
 import { db } from "@/db";
-import { blockedCompanies, candidateProfiles, companies, users } from "@/db/schema";
+import { candidateProfiles, users } from "@/db/schema";
 import { FeedHeader } from "@/components/feed-header";
 import { BackLink } from "@/components/back-link";
 import { hdwEnabled } from "@/profile/manual";
@@ -31,11 +31,6 @@ async function Inner({ searchParams }: { searchParams: Promise<{ sync?: string }
   const [me] = await db().select().from(users).where(eq(users.id, userId));
   if (!me) redirect("/entrar");
   const [profile] = await db().select({ syncedAt: candidateProfiles.syncedAt }).from(candidateProfiles).where(eq(candidateProfiles.userId, userId));
-  const blocked = await db()
-    .select({ id: blockedCompanies.id, name: companies.name, origin: blockedCompanies.origin })
-    .from(blockedCompanies)
-    .innerJoin(companies, eq(companies.id, blockedCompanies.companyId))
-    .where(eq(blockedCompanies.userId, userId));
   const auto = hdwEnabled();
 
   async function sincronizar(form: FormData) {
@@ -43,11 +38,6 @@ async function Inner({ searchParams }: { searchParams: Promise<{ sync?: string }
     const r = await syncFromForm(userId!, form, { linkedinUrl: me.linkedinUrl, name: me.name });
     revalidatePath("/perfil");
     redirect(`/configuracoes?sync=${r}`);
-  }
-  async function desbloquear(form: FormData) {
-    "use server";
-    await db().delete(blockedCompanies).where(and(eq(blockedCompanies.id, String(form.get("id"))), eq(blockedCompanies.userId, userId!), eq(blockedCompanies.origin, "manual")));
-    revalidatePath("/configuracoes");
   }
   async function sair() {
     "use server";
@@ -98,28 +88,6 @@ async function Inner({ searchParams }: { searchParams: Promise<{ sync?: string }
               <p className="mt-2 text-xs text-[var(--tw-mute)]">Usamos isso pra saber quais indicações valem em cada vaga. Cargos que você editou à mão são mantidos.</p>
             </div>
           </dl>
-        </section>
-
-        <section className={card}>
-          <div className={mono}>Privacidade</div>
-          <div className="mt-3">
-            <div className="font-medium">Empresas bloqueadas</div>
-            <p className="text-sm text-[var(--tw-body)]">Essas empresas não veem seu perfil nas buscas.</p>
-            {blocked.length === 0 ? (
-              <p className="mt-3 text-sm text-[var(--tw-mute)]">Nenhuma empresa bloqueada.</p>
-            ) : (
-              <ul className="mt-3 divide-y divide-[var(--tw-rule)]">
-                {blocked.map((b) => (
-                  <li key={b.id} className="flex items-center justify-between py-3">
-                    <span>{b.name}{b.origin === "auto" && <small className="ml-2 text-[var(--tw-mute)]">empregador atual, automático</small>}</span>
-                    {b.origin === "manual" && (
-                      <form action={desbloquear}><input type="hidden" name="id" value={b.id} /><button className={btn}>Desbloquear</button></form>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
         </section>
 
         <section className={card}>
