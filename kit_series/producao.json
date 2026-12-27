@@ -919,6 +919,25 @@
      "obs": "Produção noturna 2026-12-27 (sessão 00:23). Descartada antes do roteiro: material insuficiente para a Parte 2 (regra do passo 1 - precisa de pelo menos uns 100 palavras de fatos que a Parte 1 não vai usar). O .md não traz número, citação nem desfecho além do que a Parte 1 anônima já conta (o mecânico visitou o matadouro, viu a esteira, aplicou na fábrica, revolucionou a indústria); a única coisa nova seria o nome (Henry Ford), Detroit e 'carros', fino demais para sustentar 150+ palavras sem repetir a Parte 1, igual ao caso da Toyota/Kaizen (id 139, 2026-12-24). Pulando com --pular=10,137,93."
     }
    }
+  },
+  {
+   "id": "89",
+   "empresa": "Chad Hurley e Steven Chen / YouTube",
+   "formatos": {
+    "anonima": {
+     "etapa": "final",
+     "capa_pista": "Queria paquera. / Virou gigante.",
+     "opcoes": [
+      "YouTube",
+      "Vimeo",
+      "Dailymotion"
+     ],
+     "correta": "A",
+     "parte2": "final",
+     "tiktok": "final",
+     "obs": "Produção noturna 2026-12-27 (sessão 00:23). Entregue em entregas/2026-12-27_Youtube_Anonima/ (Parte 1 Instagram, 57,5 s) e entregas/2026-12-27_Youtube_TikTok/ (Parte 1 TikTok 62 s + Parte 2 TikTok 62 s). Antes dela, foram descartadas: 10 (TAM, já produzida como TAM_Original antes do producao.json existir), 137 (Coca-Cola, já produzida e entregue por completo) e 93 (Ford/linha de montagem, sem material para Parte 2, igual ao caso Toyota/Kaizen). Modelo novo do Instagram (12/12/2026): hook só etiqueta na tela, categoria mantida genérica (nunca YouTube/Google/Chad Hurley/Steven Chen), sem as 3 opções no Instagram (CTA 'Comenta que eu te conto a resposta no direct.'); opções A/B/C só na Parte 1 do TikTok (correta em A, alternando de Apple/Dell que estava em C). Nunca revela YouTube, Google, Chad Hurley nem Steven Chen na Parte 1; todos revelados na Parte 2 com informação nova (nomes e idades dos fundadores, o comprador Google, a frase do .md sobre ser 'o maior portal de vídeos do mundo', e o dado DADOS ATUAIS de que hoje fatura mais do que a Disney). Voz da Parte 1 precisou de 2 gerações (1ª ficou curta, 43,3 s; acrescentei 3 frases de história e a 2ª deu 53,4 s, dentro da faixa). Voz da Parte 2 também precisou de 2 gerações pelo mesmo motivo (1ª deu 45,6 s, curta; acrescentei 2 frases de reflexão e a 2ª deu 55,0 s). Dado DADOS ATUAIS pesquisado na web: YouTube ultrapassou a Disney e é hoje a maior empresa de mídia do mundo em receita (Forbes Brasil, março/2026, ver REVISAO.md; não consegui abrir o artigo original nesta sessão, rede não permitia o host, dado vem do resumo da busca). Crédito ElevenLabs: 104.921 -> 103.364 caracteres restantes (1.557 gastos nesta história: 977 na Parte 1 + 958 na Parte 2, já contando as regenerações, mais o clipe CTA reaproveitado sem custo extra)."
+    }
+   }
   }
  ]
 }
