@@ -4,7 +4,6 @@ import { AuthError } from "next-auth";
 import { auth, signIn } from "@/auth";
 import { db } from "@/db";
 import { myCompany } from "@/companies/access";
-import { db } from "@/db";
 import { CODE_TTL_MIN, checkLoginEmail, issueCode } from "@/companies/login-code";
 import { loginCodeEmail, sendEmail } from "@/email/send";
 
