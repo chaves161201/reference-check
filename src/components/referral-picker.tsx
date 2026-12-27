@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-export type PickerRef = { id: string; name: string; relation: string; score: number | null; body: string };
+export type PickerRef = { id: string; name: string; relation: string; body: string };
 
 /** Aba "Indicações": abre, desce a lista e escolhe de 1 a 3. */
 export function ReferralPicker({ items, max = 3 }: { items: PickerRef[]; max?: number }) {
@@ -38,7 +38,6 @@ export function ReferralPicker({ items, max = 3 }: { items: PickerRef[]; max?: n
                   <span className="min-w-0">
                     <span className="flex flex-wrap items-baseline gap-x-2">
                       <b className="text-sm font-medium">{r.name}</b>
-                      {r.score != null && <span className="font-mono text-xs text-[var(--tw-mute)]">NOTA {r.score}</span>}
                     </span>
                     <span className="block text-xs text-[var(--tw-body)]">{r.relation}</span>
                     <span className="mt-1 block text-sm text-[#30343a]">{r.body.slice(0, 140)}{r.body.length > 140 ? "…" : ""}</span>

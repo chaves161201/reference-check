@@ -54,7 +54,6 @@ async function Inner({ params, searchParams }: { params: Promise<{ id: string }>
     id: r.id,
     name: refNames.find((u) => u.id === r.referrerId)?.name ?? "Ex-colega",
     relation: r.relation,
-    score: r.score,
     body: r.body,
   }));
 

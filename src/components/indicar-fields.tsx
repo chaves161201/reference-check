@@ -1,16 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { RELATIONS } from "@/referrals/relations";
 
-export const RELATIONS = [
-  "Fui gestor(a) dele(a)",
-  "Ele(a) foi meu gestor(a)",
-  "Colegas no mesmo time",
-  "Colegas de outra área, na mesma empresa",
-  "Mentoria",
-  "Sócios ou cofundadores",
-  "Cliente ou fornecedor",
-] as const;
 
 const TIPS: [RegExp, string][] = [
   [/projeto|migra|lançou|lançamento|constru|redesenh|liderou|criou/i, "Cite um projeto"],

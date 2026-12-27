@@ -40,7 +40,7 @@ async function Inner({ params }: { params: Promise<{ id: string }> }) {
     .where(and(eq(applications.jobId, id), eq(applications.candidateId, userId)));
   if (!row) redirect(`/vagas/${id}`);
   const refs = await db()
-    .select({ name: users.name, score: referrals.score })
+    .select({ name: users.name })
     .from(applicationReferrals)
     .innerJoin(referrals, eq(referrals.id, applicationReferrals.referralId))
     .innerJoin(users, eq(users.id, referrals.referrerId))

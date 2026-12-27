@@ -82,7 +82,7 @@ describe("aceite da indicação", () => {
 
   it("aceita, avisa quem indicou e não aceita duas vezes", async () => {
     const { a, b, r } = await pair();
-    expect(await respondToReferral(db, b.id, r.id, true, async () => 80)).toBe("ok");
+    expect(await respondToReferral(db, b.id, r.id, true)).toBe("ok");
     const [scored] = await db.select().from(schema.referrals).where(eq(schema.referrals.id, r.id));
     expect(scored.textScore).toBe(80);
     expect(scored.score).toBe(Math.round(scored.credibilityScore! * 0.7 + 80 * 0.3));
@@ -95,7 +95,7 @@ describe("aceite da indicação", () => {
   it("indicação antiga, mesmo marcada como expirada, ainda pode ser aceita (sem prazo)", async () => {
     const { b, r } = await pair();
     await db.update(schema.referrals).set({ status: "expired", expiresAt: new Date(Date.now() - 1000) }).where(eq(schema.referrals.id, r.id));
-    expect(await respondToReferral(db, b.id, r.id, true, async () => 70)).toBe("ok");
+    expect(await respondToReferral(db, b.id, r.id, true)).toBe("ok");
   });
 
   it("só o indicado responde", async () => {

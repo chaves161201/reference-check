@@ -6,6 +6,8 @@ import { RoleEditor } from "./role-editor";
 import { LINK_KINDS, MAX_LINKS, kindLabel } from "@/profile/links";
 import { groupExperiences } from "@/profile/group-experiences";
 import type { ProfileData } from "@/profile/queries";
+import { RELATION_OPTIONS, relationKey } from "@/referrals/relations";
+import { RelationFilter } from "@/components/relation-filter";
 
 const TABS = [
   ["resumo", "Experiência"],
@@ -54,11 +56,10 @@ export function PerfilView({
 }) {
   const tabKey = tab === "indicacoes" ? "recebidas" : tab;
   const t = TABS.some(([k]) => k === tabKey) ? tabKey : "resumo";
-  const labelOf = (rel: string) => rel.split(" · ")[0];
-  const nice = (l: string) => (l === "Fui gestor(a) dele(a)" ? "Foi seu liderado" : l === "Ele(a) foi meu gestor(a)" ? "Foi seu gestor" : l);
-  const relCounts = data.received.reduce<Record<string, number>>((m, r) => ((m[labelOf(r.relation)] = (m[labelOf(r.relation)] ?? 0) + 1), m), {});
-  const relActive = rel && relCounts[rel] ? rel : "";
-  const receivedShown = relActive ? data.received.filter((r) => labelOf(r.relation) === relActive) : data.received;
+  const relActive = RELATION_OPTIONS.some((o) => o.key === rel) ? (rel as string) : "";
+  const receivedShown = relActive ? data.received.filter((r) => relationKey(r.relation) === relActive) : data.received;
+  const givenShown = relActive ? data.given.filter((r) => relationKey(r.relation) === relActive) : data.given;
+  const countLine = (shown: number, total: number) => (relActive ? `${shown} de ${total}` : `${total}`);
   const initials = data.name.split(" ").map((s) => s[0]).slice(0, 2).join("").toUpperCase();
   return (
     <div className="min-h-screen bg-[var(--tw-wash)] text-[var(--tw-ink)] tracking-tight">
@@ -171,20 +172,17 @@ export function PerfilView({
 
         {t === "recebidas" && (
           <section className="space-y-3">
-            <div className={mono}>Indicações que você recebeu</div>
-            {data.received.length > 0 && (
-              <div className="flex flex-wrap gap-2" aria-label="Filtrar por relação">
-                {[["", `Todas (${data.received.length})`], ...Object.entries(relCounts).map(([l, n]) => [l, `${nice(l)} (${n})`])].map(([k, label]) => (
-                  <Link key={k} href={k ? `/perfil?aba=recebidas&rel=${encodeURIComponent(k)}` : "/perfil?aba=recebidas"}
-                    className={`rounded-full px-3.5 py-1.5 text-sm ${relActive === k ? "bg-[var(--tw-ink)] text-white" : "bg-white text-[var(--tw-body)] hover:bg-[var(--tw-wash)]"}`}>
-                    {label}
-                  </Link>
-                ))}
+            <div className="flex flex-wrap items-end justify-between gap-3 rounded-xl bg-white p-5">
+              <div>
+                <div className="text-4xl font-medium">{countLine(receivedShown.length, data.received.length)}</div>
+                <div className="text-sm text-[var(--tw-body)]">{data.received.length === 1 ? "indicação recebida" : "indicações recebidas"}</div>
               </div>
-            )}
+              {data.received.length > 0 && <RelationFilter tab="recebidas" value={relActive} options={RELATION_OPTIONS.map((o) => ({ key: o.key, label: o.asRecipient }))} />}
+            </div>
             {data.received.length === 0 && (
               <p className="rounded-xl bg-white p-6 text-[var(--tw-body)]">Você ainda não recebeu indicações. Peça pra quem já trabalhou com você.</p>
             )}
+            {data.received.length > 0 && receivedShown.length === 0 && <p className="rounded-xl bg-white p-6 text-[var(--tw-body)]">Nenhuma indicação com essa relação.</p>}
             {receivedShown.map((r) => (
               <article key={r.id} className="rounded-xl bg-white p-6">
                 <div className="flex justify-between">
@@ -208,11 +206,18 @@ export function PerfilView({
 
         {t === "feitas" && (
           <section className="space-y-3">
-            <div className={mono}>Indicações que você fez</div>
+            <div className="flex flex-wrap items-end justify-between gap-3 rounded-xl bg-white p-5">
+              <div>
+                <div className="text-4xl font-medium">{countLine(givenShown.length, data.given.length)}</div>
+                <div className="text-sm text-[var(--tw-body)]">{data.given.length === 1 ? "indicação feita" : "indicações feitas"}</div>
+              </div>
+              {data.given.length > 0 && <RelationFilter tab="feitas" value={relActive} options={RELATION_OPTIONS.map((o) => ({ key: o.key, label: o.asIndicator }))} />}
+            </div>
             {data.given.length === 0 && (
               <p className="rounded-xl bg-white p-6 text-[var(--tw-body)]">Você ainda não indicou ninguém. <Link className="underline" href="/indicar">Indicar alguém</Link></p>
             )}
-            {data.given.map((r) => (
+            {data.given.length > 0 && givenShown.length === 0 && <p className="rounded-xl bg-white p-6 text-[var(--tw-body)]">Nenhuma indicação com essa relação.</p>}
+            {givenShown.map((r) => (
               <article key={r.id} className="rounded-xl bg-white p-6">
                 <div className="flex justify-between gap-3">
                   <div className="font-medium">Para {r.to}</div>
