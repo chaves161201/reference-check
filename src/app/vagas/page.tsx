@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { welcomeGate } from "@/components/welcome-gate";
 import { revalidatePath } from "next/cache";
 import { auth } from "@/auth";
 import { db } from "@/db";
@@ -23,6 +24,7 @@ async function Inner({ searchParams }: { searchParams: Promise<SP> }) {
   const session = await auth();
   const userId = (session?.user as { id?: string } | undefined)?.id;
   if (!userId) redirect("/entrar?next=/vagas");
+  await welcomeGate(userId, "/vagas");
   const tab: FeedTab = sp.aba === "salvas" ? "salvas" : sp.aba === "ind" ? "ind" : "tudo";
   const cargos = [...new Set(arr(sp.cargo).filter(Boolean).map((c) => canonicalRole(c) ?? c))];
   const filters = {

@@ -1,7 +1,7 @@
 import { cleanLinks } from "@/profile/links";
-import { hdwEnabled, manualProfile, readCompany } from "@/profile/manual";
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
+import { welcomeGate } from "@/components/welcome-gate";
 import { revalidatePath } from "next/cache";
 import { and, eq } from "drizzle-orm";
 import { auth } from "@/auth";
@@ -9,10 +9,6 @@ import { db } from "@/db";
 import { candidateProfiles, experiences, users } from "@/db/schema";
 import { PerfilView } from "@/components/perfil/perfil-view";
 import { chooseSlot } from "@/jobs/interview";
-import { hdwProfileToCandidateProfile } from "@/lib/discovery";
-import { fetchProfileExact } from "@/lib/hdw-client";
-import { validateLinkedInUrl } from "@/lib/validation";
-import { syncProfile } from "@/profile/sync";
 import { respondToReferral } from "@/referrals/respond";
 import { getProfileData } from "@/profile/queries";
 
@@ -22,6 +18,7 @@ async function Inner({ searchParams }: { searchParams: Promise<{ aba?: string; r
   const session = await auth();
   const userId = (session?.user as { id?: string } | undefined)?.id;
   if (!userId) redirect("/entrar");
+  await welcomeGate(userId, "/perfil");
   const data = await getProfileData(db(), userId);
   if (!data) redirect("/entrar");
   const { aba, rel } = await searchParams;
@@ -74,30 +71,7 @@ async function Inner({ searchParams }: { searchParams: Promise<{ aba?: string; r
     revalidatePath("/perfil");
   }
 
-  async function sync(form: FormData) {
-    "use server";
-    const typed = String(form.get("url") ?? "").trim();
-    const url = typed ? (typed.startsWith("http") ? typed : `https://${typed}`) : data!.linkedinUrl ? `https://${data!.linkedinUrl}` : "";
-    if (!validateLinkedInUrl(url).valid) return;
-    try {
-      await syncProfile(db(), userId!, url, async (u) => hdwProfileToCandidateProfile(await fetchProfileExact(u)));
-    } catch {
-      // HDW fora do ar: mantém os dados atuais
-    }
-    revalidatePath("/perfil");
-  }
-  async function declare(form: FormData) {
-    "use server";
-    const typed = String(form.get("url") ?? "").trim();
-    const url = typed ? (typed.startsWith("http") ? typed : `https://${typed}`) : data!.linkedinUrl ? `https://${data!.linkedinUrl}` : "";
-    if (!validateLinkedInUrl(url).valid) return;
-    const company = readCompany(form);
-    if (company === undefined) return;
-    await syncProfile(db(), userId!, url, async (u) => manualProfile(u, data!.name, company));
-    revalidatePath("/perfil");
-  }
-
-  return <PerfilView data={data} tab={aba ?? "resumo"} rel={rel} respondAction={respond} chooseAction={choose} photoAction={photo} roleAction={editRole} linksAction={saveLinks} syncAction={hdwEnabled() ? sync : undefined} manualAction={hdwEnabled() ? undefined : declare} />;
+  return <PerfilView data={data} tab={aba ?? "resumo"} rel={rel} respondAction={respond} chooseAction={choose} photoAction={photo} roleAction={editRole} linksAction={saveLinks} />;
 }
 
 export default function Perfil(props: { searchParams: Promise<{ aba?: string; rel?: string }> }) {

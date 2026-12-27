@@ -5,6 +5,7 @@ import { PhotoMenu } from "./photo-menu";
 import { RoleEditor } from "./role-editor";
 import { LINK_KINDS, MAX_LINKS, kindLabel } from "@/profile/links";
 import { groupExperiences } from "@/profile/group-experiences";
+import { GearIcon } from "@/components/gear-icon";
 import type { ProfileData } from "@/profile/queries";
 import { RELATION_OPTIONS, relationKey } from "@/referrals/relations";
 import { RelationFilter } from "@/components/relation-filter";
@@ -36,8 +37,6 @@ export function PerfilView({
   respondAction,
   chooseAction,
   bell = true,
-  syncAction,
-  manualAction,
   photoAction,
   roleAction,
   linksAction,
@@ -48,8 +47,6 @@ export function PerfilView({
   respondAction?: (formData: FormData) => Promise<void>;
   chooseAction?: (formData: FormData) => Promise<void>;
   bell?: boolean;
-  syncAction?: (formData: FormData) => Promise<void>;
-  manualAction?: (formData: FormData) => Promise<void>;
   photoAction?: (formData: FormData) => Promise<void>;
   roleAction?: (formData: FormData) => Promise<void>;
   linksAction?: (formData: FormData) => Promise<void>;
@@ -65,9 +62,9 @@ export function PerfilView({
     <div className="min-h-screen bg-[var(--tw-wash)] text-[var(--tw-ink)] tracking-tight">
       <header className="flex h-16 items-center gap-4 bg-white px-6 shadow-[0_1px_0_rgba(66,87,138,.15)]">
         <Link href="/vagas" aria-label="Trust Work, voltar ao feed" className="grid h-9 w-9 place-items-center rounded-[9px] bg-[var(--tw-or)] text-xl font-semibold text-white">T</Link>
-        <Link href="/vagas" className="text-sm text-[var(--tw-body)]">Feed</Link>
         <div className="flex-1" />
         {bell && <Bell />}
+        <Link href="/configuracoes" aria-label="Configurações" title="Configurações" className="grid h-9 w-9 place-items-center rounded-full hover:bg-[var(--tw-wash)]"><GearIcon /></Link>
         <Avatar url={data.photoUrl} initials={initials} size={36} />
       </header>
       <main className="mx-auto max-w-3xl px-6 py-8">
@@ -91,22 +88,6 @@ export function PerfilView({
               );
             })()}
           </div>
-          {manualAction && (
-            <form action={manualAction} className="flex w-64 flex-col gap-2">
-              {!data.linkedinUrl && <input name="url" required placeholder="linkedin.com/in/seu-perfil" className="h-10 rounded-[10px] border border-[var(--tw-rule)] px-3 text-sm" />}
-              <input name="company" placeholder="Onde você trabalha hoje" className="h-10 rounded-[10px] border border-[var(--tw-rule)] px-3 text-sm" />
-              <label className="flex items-center gap-2 text-xs"><input type="checkbox" name="noCompany" /> Não trabalho em nenhuma empresa hoje</label>
-              <button className="h-10 rounded-[10px] border border-[var(--tw-rule)] bg-white px-4 text-sm hover:bg-[var(--tw-wash)]">Salvar onde trabalho</button>
-              <small className="text-[var(--tw-mute)]">Usamos isso pra saber quais indicações valem em cada vaga.</small>
-            </form>
-          )}
-          {syncAction && (
-            <form action={syncAction} className="flex flex-col items-stretch gap-1 text-center">
-              {!data.linkedinUrl && <input name="url" required placeholder="linkedin.com/in/seu-perfil" className="h-10 w-56 rounded-[10px] border border-[var(--tw-rule)] px-3 text-sm" />}
-              <button className="h-10 rounded-[10px] border border-[var(--tw-rule)] bg-white px-4 text-sm hover:bg-[var(--tw-wash)]">Sincronizar com o LinkedIn</button>
-              <small className="text-[var(--tw-mute)]">{data.syncedAt ? `Última vez: ${data.syncedAt.toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short", timeZone: "America/Sao_Paulo" })}` : "Ainda não sincronizado"}</small>
-            </form>
-          )}
         </section>
         <nav className="my-4 flex gap-1 overflow-x-auto" aria-label="Seções do perfil">
           {TABS.map(([k, label]) => (

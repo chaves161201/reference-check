@@ -4,6 +4,7 @@ import { auth } from "@/auth";
 import { db } from "@/db";
 import { users } from "@/db/schema";
 import { Bell } from "@/components/bell";
+import { GearIcon } from "@/components/gear-icon";
 import { SearchBox } from "@/components/search-box";
 
 /** Faixa do topo das telas do candidato: logo, pesquisa, sino e foto (leva ao perfil). */
@@ -17,6 +18,7 @@ export async function FeedHeader({ q, mode = "vagas" }: { q?: string; mode?: "va
       <Link href="/vagas" aria-label="Trust Work, feed" className="grid h-9 w-9 place-items-center rounded-[9px] bg-[var(--tw-or)] text-xl font-semibold text-white">T</Link>
       <div className="flex-1"><SearchBox q={q} mode={mode} /></div>
       <Bell />
+      <Link href="/configuracoes" aria-label="Configurações" title="Configurações" className="grid h-9 w-9 place-items-center rounded-full hover:bg-[var(--tw-wash)]"><GearIcon /></Link>
       <Link href="/perfil" aria-label="Meu perfil" title="Meu perfil" className="shrink-0">
         {me?.photoUrl ? (
           // eslint-disable-next-line @next/next/no-img-element
