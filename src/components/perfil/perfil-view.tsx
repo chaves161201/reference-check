@@ -98,28 +98,6 @@ export function PerfilView({
             </form>
           )}
         </section>
-        <div className="mt-4 grid gap-3 sm:grid-cols-2">
-          <div className="rounded-xl bg-white p-5">
-            <div className="flex items-baseline justify-between">
-              <span className={mono}>Força</span>
-              <b className="text-4xl font-medium text-[var(--tw-or)]">{data.strength ?? "–"}</b>
-            </div>
-            <p className="mt-2 text-sm text-[var(--tw-body)]">
-              {data.strength !== null ? "Quanto as indicações que você recebeu pesam pras empresas. As empresas veem esse número." : "Aparece quando você receber a primeira indicação."}
-            </p>
-          </div>
-          {(syncAction || manualAction) && (
-            <div className="rounded-xl bg-white p-5">
-              <div className="flex items-baseline justify-between">
-                <span className={mono}>Credibilidade</span>
-                <b className="text-4xl font-medium text-[#067647]">{data.credibility?.score ?? "–"}</b>
-              </div>
-              <p className="mt-2 text-sm text-[var(--tw-body)]">
-                {data.credibility ? "Quanto a sua palavra vale quando você indica alguém. Só você vê." : "Aparece depois que você indicar alguém. Só você vê."}
-              </p>
-            </div>
-          )}
-        </div>
         <nav className="my-4 flex gap-1" aria-label="Seções do perfil">
           {TABS.map(([k, label]) => (
             <Link key={k} href={`/perfil?aba=${k}`} className={`h-10 rounded-[10px] px-4 text-[15px] leading-10 ${t === k ? "bg-white font-medium" : "text-[var(--tw-body)]"}`}>
@@ -184,6 +162,7 @@ export function PerfilView({
 
         {t === "indicacoes" && (
           <section className="space-y-3">
+            <div className={mono}>Recebidas ({data.received.length})</div>
             {data.received.length === 0 && (
               <p className="rounded-xl bg-white p-6 text-[var(--tw-body)]">Você ainda não recebeu indicações. Peça pra quem já trabalhou com você.</p>
             )}
@@ -204,6 +183,23 @@ export function PerfilView({
                 )}
                 {r.status === "declined" && <p className="mt-3 text-sm text-[var(--tw-mute)]">Recusada</p>}
                 
+              </article>
+            ))}
+            <div className={`${mono} pt-4`}>Feitas por você ({data.given.length})</div>
+            {data.given.length === 0 && (
+              <p className="rounded-xl bg-white p-6 text-[var(--tw-body)]">Você ainda não indicou ninguém. <Link className="underline" href="/indicar">Indicar alguém</Link></p>
+            )}
+            {data.given.map((r) => (
+              <article key={r.id} className="rounded-xl bg-white p-6">
+                <div className="flex justify-between gap-3">
+                  <div className="font-medium">Para {r.to}</div>
+                  <span className="flex items-center gap-2">
+                    <span className="text-sm text-[var(--tw-mute)]">{r.status === "accepted" ? "Aceita" : r.status === "declined" ? "Recusada" : r.status === "expired" ? "Expirada" : "Aguardando resposta"}</span>
+                    {r.score !== null && <span className="rounded-full bg-[#fff1ec] px-3 py-1 text-[13px] text-[#c4290a]">Score {r.score}</span>}
+                  </span>
+                </div>
+                <div className={`${mono} mt-1`}>{r.relation}</div>
+                <p className="mt-3 font-[family-name:var(--font-serif,Georgia)] text-lg leading-snug">&ldquo;{r.body}&rdquo;</p>
               </article>
             ))}
           </section>

@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import { and, eq, inArray, ne, sql } from "drizzle-orm";
 import { auth } from "@/auth";
 import { db } from "@/db";
-import { companies, follows, jobExtras, jobs, referrals, savedJobs, users } from "@/db/schema";
+import { applications, companies, follows, jobExtras, jobs, referrals, savedJobs, users } from "@/db/schema";
 import { ReferralPicker } from "@/components/referral-picker";
 import { BackLink } from "@/components/back-link";
 import { JobDescription } from "@/components/job-description";
@@ -44,6 +44,9 @@ async function Inner({ params, searchParams }: { params: Promise<{ id: string }>
   // colega atual que trabalha na empresa da vaga não vale pra essa vaga (RN-001)
   const blockedRefs = userId ? await ineligibleForCompany(db(), row.company.id, userId, accepted) : new Set<string>();
   const mine = accepted.filter((r) => !blockedRefs.has(r.id));
+  const [applied] = userId
+    ? await db().select({ id: applications.id }).from(applications).where(and(eq(applications.jobId, id), eq(applications.candidateId, userId)))
+    : [];
   const refNames = mine.length
     ? await db().select({ id: users.id, name: users.name }).from(users).where(inArray(users.id, mine.map((r) => r.referrerId)))
     : [];
@@ -122,7 +125,11 @@ async function Inner({ params, searchParams }: { params: Promise<{ id: string }>
             </div>
           </div>
           <div className="flex items-center gap-2">
-            <a href="#candidatar" className="inline-flex h-[52px] items-center rounded-[10px] bg-[var(--tw-or)] px-6 text-[15px] text-white hover:bg-[var(--tw-or2)]">Candidatar-se</a>
+            {applied ? (
+              <Link href="/perfil?aba=candidaturas" className="inline-flex h-[52px] items-center rounded-[10px] bg-[#ecfdf3] px-6 text-[15px] font-medium text-[#067647]">✓ Candidatura enviada</Link>
+            ) : (
+              <a href="#candidatar" className="inline-flex h-[52px] items-center rounded-[10px] bg-[var(--tw-or)] px-6 text-[15px] text-white hover:bg-[var(--tw-or2)]">Candidatar-se</a>
+            )}
             <Link href="/indicar" className="inline-flex h-[52px] items-center rounded-[10px] border border-[var(--tw-rule)] bg-white px-5 text-[15px]">Indicar alguém</Link>
             <form action={salvar}>
               <button aria-label={saved ? "Remover dos salvos" : "Salvar vaga"} className={`grid h-[52px] w-[52px] place-items-center rounded-[10px] border ${saved ? "border-[var(--tw-ink)] bg-[var(--tw-ink)] text-white" : "border-[var(--tw-rule)] bg-white"}`}>
@@ -130,7 +137,7 @@ async function Inner({ params, searchParams }: { params: Promise<{ id: string }>
               </button>
             </form>
           </div>
-          {userId && mine.length === 0 ? (
+          {userId && mine.length === 0 && !applied ? (
             <div className="flex flex-wrap items-center gap-4 rounded-xl border border-[#ffd9cc] bg-[#fff8f5] p-5 lg:col-span-2">
               <div className="min-w-0 flex-1">
                 <b className="block text-lg font-medium">Pra se candidatar você precisa de 1 indicação</b>
@@ -138,7 +145,7 @@ async function Inner({ params, searchParams }: { params: Promise<{ id: string }>
               </div>
               <Link href="/pedir" className="inline-flex h-[52px] items-center rounded-[10px] bg-[var(--tw-or)] px-6 text-[15px] font-medium text-white hover:bg-[var(--tw-or2)]">Pedir indicação agora</Link>
             </div>
-          ) : (
+          ) : applied ? null : (
             <p className="rounded-[10px] bg-[var(--tw-wash)] px-4 py-3 text-sm text-[#30343a] lg:col-span-2">Pra se candidatar você precisa de pelo menos 1 indicação. {gate}</p>
           )}
         </div>
@@ -164,7 +171,12 @@ async function Inner({ params, searchParams }: { params: Promise<{ id: string }>
           <JobDescription text={job.description} fallback="A empresa ainda não detalhou a vaga." />
           <div id="candidatar" className={`${card} scroll-mt-20`}>
             <h2 className="mb-3.5 text-2xl font-medium">Candidatar-se</h2>
-            {userId && mine.length === 0 ? (
+            {applied ? (
+              <div className="rounded-xl bg-[#ecfdf3] p-6 text-[#067647]">
+                <p className="font-medium">Você já se candidatou a essa vaga.</p>
+                <Link href="/perfil?aba=candidaturas" className="mt-2 inline-block underline">Ver minhas candidaturas</Link>
+              </div>
+            ) : userId && mine.length === 0 ? (
               <div className="rounded-xl bg-[var(--tw-dk)] p-6 text-white">
                 <p className="text-[#dcdde3]">
                   {blockedRefs.size > 0

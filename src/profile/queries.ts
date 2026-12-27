@@ -2,7 +2,6 @@ import { desc, eq } from "drizzle-orm";
 import type { NodePgDatabase } from "drizzle-orm/node-postgres";
 import { applications, candidateProfiles, companies, experiences, interviewOffers, jobs, referralRequests, referrals, users } from "@/db/schema";
 import { strength } from "@/referrals/score";
-import { referrerCredibility } from "@/referrals/referrer-stats";
 
 type Db = NodePgDatabase<Record<string, unknown>>;
 
@@ -16,7 +15,7 @@ export interface ProfileData {
   experiences: { id: string; edited: boolean; company: string; urn: string | null; title: string; start: string | null; end: string | null; location: string | null; description: string | null }[];
   received: { id: string; from: string; relation: string; body: string; status: string; score: number | null }[];
   strength: number | null;
-  credibility: { score: number; given: number; accepted: number; reachedInterview: number } | null;
+  given: { id: string; to: string; relation: string; body: string; status: string; score: number | null }[];
   applications: {
     id: string; job: string; company: string; stage: string;
     offer: { id: string; slots: Date[]; chosen: Date | null } | null;
@@ -49,6 +48,12 @@ export async function getProfileData(database: unknown, userId: string): Promise
     .from(referrals)
     .innerJoin(users, eq(users.id, referrals.referrerId))
     .where(eq(referrals.refereeId, userId))
+    .orderBy(desc(referrals.createdAt));
+  const given = await db
+    .select({ id: referrals.id, to: users.name, relation: referrals.relation, body: referrals.body, status: referrals.status, score: referrals.score })
+    .from(referrals)
+    .innerJoin(users, eq(users.id, referrals.refereeId))
+    .where(eq(referrals.referrerId, userId))
     .orderBy(desc(referrals.createdAt));
   const accepted = recv.filter((r) => r.status === "accepted" && r.score !== null).map((r) => r.score as number);
   const apps = await db
@@ -83,7 +88,7 @@ export async function getProfileData(database: unknown, userId: string): Promise
     experiences: [...exps].sort(byRecent).map((e) => ({ id: e.id, edited: e.edited, company: e.companyName, urn: e.companyUrn, title: e.title, start: e.startDate, end: e.endDate, location: e.location, description: e.description })),
     received: recv,
     strength: strength(accepted),
-    credibility: await referrerCredibility(database, userId),
+    given,
     applications: appsOut,
     requests: [
       ...sent.map((r) => ({ ...r, direction: "sent" as const })),
