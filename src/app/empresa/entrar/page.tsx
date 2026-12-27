@@ -25,7 +25,7 @@ const STEPS = [
   ["3", "Painel da empresa", "Publique vagas e receba candidatos que chegam com indicação de quem já trabalhou com eles."],
 ] as const;
 
-async function Inner({ searchParams }: { searchParams: Promise<{ next?: string; e?: string; erro?: string }> }) {
+async function Inner({ searchParams }: { searchParams: Promise<{ next?: string; e?: string; erro?: string; c?: string }> }) {
   const sp = await searchParams;
   const next = safeNext(sp.next);
   // Quem já está logado (ex.: pelo LinkedIn) e é membro de uma empresa entra direto, sem código.
@@ -36,6 +36,7 @@ async function Inner({ searchParams }: { searchParams: Promise<{ next?: string; 
   const mail = sp.e ? checkLoginEmail(sp.e) : null;
   const email = mail?.ok ? mail.email : null;
   const erro = sp.erro ? ERR[sp.erro] : null;
+  const testMode = process.env.EMPRESA_MODO_TESTE === "1";
 
   async function pedirCodigo(form: FormData) {
     "use server";
@@ -48,7 +49,9 @@ async function Inner({ searchParams }: { searchParams: Promise<{ next?: string; 
     if (sent === "failed") redirect(`/empresa/entrar?erro=envio${nextQs}`);
     // Sem chave do Resend ainda: o código vai pro log do servidor, pra testar.
     if (sent === "skipped") console.log(`[login-empresa] e-mail não configurado. Código de ${c.email}: ${r.code}`);
-    redirect(`/empresa/entrar?e=${encodeURIComponent(c.email)}${nextQs}`);
+    // Modo de teste (EMPRESA_MODO_TESTE=1 no Vercel): preenche o código na tela. Desligar antes de abrir pra empresas reais.
+    const testCode = process.env.EMPRESA_MODO_TESTE === "1" ? `&c=${r.code}` : "";
+    redirect(`/empresa/entrar?e=${encodeURIComponent(c.email)}${testCode}${nextQs}`);
   }
 
   async function entrar(form: FormData) {
@@ -104,7 +107,8 @@ async function Inner({ searchParams }: { searchParams: Promise<{ next?: string; 
                 {erro && <p role="alert" className="mt-4 rounded-[10px] bg-[#fef3f2] p-3 text-sm text-[#d92d20]">{erro}</p>}
                 <form action={entrar} className="mt-5 space-y-3">
                   <input type="hidden" name="email" value={email} />
-                  <input name="code" required inputMode="numeric" autoComplete="one-time-code" maxLength={6} pattern="[0-9]{6}" placeholder="000000" aria-label="Código de 6 dígitos" autoFocus className={`${field} text-center font-mono text-2xl tracking-[.4em]`} />
+                  <input name="code" required inputMode="numeric" autoComplete="one-time-code" maxLength={6} pattern="[0-9]{6}" placeholder="000000" aria-label="Código de 6 dígitos" autoFocus defaultValue={testMode && /^\d{6}$/.test(sp.c ?? "") ? sp.c : undefined} className={`${field} text-center font-mono text-2xl tracking-[.4em]`} />
+                  {testMode && sp.c && <p className="text-center text-xs text-[var(--tw-mute)]">Modo de teste: o código já veio preenchido.</p>}
                   <button className={primary}>Entrar</button>
                 </form>
                 <div className="mt-4 flex items-center justify-between text-sm text-[var(--tw-body)]">
@@ -140,7 +144,7 @@ async function Inner({ searchParams }: { searchParams: Promise<{ next?: string; 
   );
 }
 
-export default function EmpresaEntrar(props: { searchParams: Promise<{ next?: string; e?: string; erro?: string }> }) {
+export default function EmpresaEntrar(props: { searchParams: Promise<{ next?: string; e?: string; erro?: string; c?: string }> }) {
   return (
     <Suspense fallback={null}>
       <Inner {...props} />
