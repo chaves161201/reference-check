@@ -18,12 +18,16 @@ export const REQUEST_WINDOW_MIN = 15;
 
 export type LoginEmailCheck = { ok: true; email: string } | { ok: false; reason: "invalid" | "free_provider" };
 
-/** Login de empresa só com e-mail profissional. */
+function isAdminEmail(email: string): boolean {
+  return (process.env.ADMIN_EMAILS ?? "").toLowerCase().split(",").map((x) => x.trim()).filter(Boolean).includes(email);
+}
+
+/** Login de empresa só com e-mail profissional. Quem está em ADMIN_EMAILS pode usar qualquer e-mail (pra testar). */
 export function checkLoginEmail(raw: string): LoginEmailCheck {
   const email = raw.trim().toLowerCase();
   const m = email.match(/^[^@\s]+@([^@\s]+\.[^@\s]+)$/);
   if (!m) return { ok: false, reason: "invalid" };
-  if (FREE_DOMAINS.has(m[1])) return { ok: false, reason: "free_provider" };
+  if (FREE_DOMAINS.has(m[1]) && !isAdminEmail(email)) return { ok: false, reason: "free_provider" };
   return { ok: true, email };
 }
 

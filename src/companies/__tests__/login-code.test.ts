@@ -24,6 +24,15 @@ describe("e-mail de login da empresa", () => {
   });
 });
 
+describe("e-mail do time (ADMIN_EMAILS)", () => {
+  it("admin pode entrar com e-mail pessoal, os outros não", () => {
+    process.env.ADMIN_EMAILS = "dono@gmail.com, outro@x.com";
+    expect(checkLoginEmail("Dono@Gmail.com")).toEqual({ ok: true, email: "dono@gmail.com" });
+    expect(checkLoginEmail("alguem@gmail.com")).toEqual({ ok: false, reason: "free_provider" });
+    delete process.env.ADMIN_EMAILS;
+  });
+});
+
 describe("código de login", () => {
   it("código certo entra uma vez só", async () => {
     const r = await issueCode(db, "a@empresa.com.br");
