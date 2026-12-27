@@ -1,3 +1,4 @@
+import { welcomeGate } from "@/components/welcome-gate";
 import { Suspense } from "react";
 import { notFound, redirect } from "next/navigation";
 import Link from "next/link";
@@ -37,6 +38,7 @@ async function Inner({ params, searchParams }: { params: Promise<{ id: string }>
   if (!row) notFound();
   const session = await auth();
   const userId = (session?.user as { id?: string } | undefined)?.id;
+  if (userId) await welcomeGate(userId, `/vagas/${id}`);
   const extras = await db().select().from(jobExtras).where(eq(jobExtras.jobId, id));
   const accepted = userId
     ? await db().select().from(referrals).where(and(eq(referrals.refereeId, userId), eq(referrals.status, "accepted")))

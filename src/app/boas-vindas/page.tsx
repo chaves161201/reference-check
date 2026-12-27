@@ -1,5 +1,4 @@
 import { Suspense } from "react";
-import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { eq } from "drizzle-orm";
 import { auth } from "@/auth";
@@ -22,6 +21,7 @@ async function Inner({ searchParams }: { searchParams: Promise<{ next?: string; 
   if (!userId) redirect("/entrar");
   const [me] = await db().select({ name: users.name, linkedinUrl: users.linkedinUrl }).from(users).where(eq(users.id, userId));
   if (me?.linkedinUrl) redirect(next);
+  if (!me) redirect("/entrar");
   const auto = hdwEnabled();
 
   async function conectar(form: FormData) {
@@ -30,12 +30,6 @@ async function Inner({ searchParams }: { searchParams: Promise<{ next?: string; 
     if (r === "ok") redirect(next);
     redirect(`/boas-vindas?next=${encodeURIComponent(next)}&erro=${r}`);
   }
-  async function pular() {
-    "use server";
-    (await cookies()).set("tw_skip_welcome", "1", { maxAge: 60 * 60 * 24 * 7, path: "/", sameSite: "lax", httpOnly: true });
-    redirect(next);
-  }
-
   const field = "h-12 w-full rounded-[10px] border border-[var(--tw-rule)] bg-white px-4";
   return (
     <main className="mx-auto grid min-h-screen max-w-xl items-center px-6 py-12 tracking-tight">
@@ -47,7 +41,7 @@ async function Inner({ searchParams }: { searchParams: Promise<{ next?: string; 
             ? "Cole o link do seu perfil no LinkedIn e a gente importa suas experiências. É assim que descobrimos em quais vagas as suas indicações valem."
             : "Cole o link do seu perfil no LinkedIn e diga onde você trabalha hoje. É assim que descobrimos em quais vagas as suas indicações valem."}
         </p>
-        {sp.erro && <p role="alert" className="mt-5 rounded-xl bg-[#fff1ec] p-4 text-sm text-[#c4290a]">{sp.erro === "failed" ? "Não consegui importar agora. Tente de novo em instantes ou pule e faça depois nas configurações." : "Confira o link e os campos. O link deve ser do tipo linkedin.com/in/seu-nome."}</p>}
+        {sp.erro && <p role="alert" className="mt-5 rounded-xl bg-[#fff1ec] p-4 text-sm text-[#c4290a]">{sp.erro === "failed" ? "Não consegui importar agora. Tente de novo em instantes." : "Confira o link e os campos. O link deve ser do tipo linkedin.com/in/seu-nome."}</p>}
         <form action={conectar} className="mt-6 space-y-3">
           <label className="block">
             <span className="mb-1 block text-sm font-medium">Link do seu LinkedIn</span>
@@ -64,10 +58,7 @@ async function Inner({ searchParams }: { searchParams: Promise<{ next?: string; 
           )}
           <button className="h-12 w-full rounded-[10px] bg-[var(--tw-or)] font-medium text-white hover:bg-[var(--tw-or2)]">{auto ? "Importar meu perfil" : "Continuar"}</button>
         </form>
-        <form action={pular} className="mt-4 text-center">
-          <button className="text-sm text-[var(--tw-body)] underline">Fazer isso depois</button>
-        </form>
-        <p className="mt-8 text-xs text-[var(--tw-mute)]">Você pode atualizar isso quando quiser em Configurações.</p>
+        <p className="mt-8 text-xs text-[var(--tw-mute)]">Depois você pode atualizar isso quando quiser em Configurações.</p>
       </div>
     </main>
   );

@@ -1,13 +1,15 @@
-import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { eq } from "drizzle-orm";
 import { db } from "@/db";
 import { users } from "@/db/schema";
 
-/** Primeiro acesso: manda quem ainda não conectou o LinkedIn pra tela de boas-vindas (a pessoa pode pular). */
+/**
+ * Quem entrou pelo LinkedIn precisa sincronizar o perfil antes de usar a plataforma.
+ * Sem o link e as experiências não dá pra saber em quais vagas as indicações valem.
+ * Contas de empresa (login por e-mail) não passam por aqui.
+ */
 export async function welcomeGate(userId: string, next: string) {
-  const [me] = await db().select({ linkedinUrl: users.linkedinUrl, email: users.email }).from(users).where(eq(users.id, userId));
-  if (!me || me.linkedinUrl) return;
-  if ((await cookies()).get("tw_skip_welcome")) return;
+  const [me] = await db().select({ linkedinUrl: users.linkedinUrl, linkedinUrn: users.linkedinUrn }).from(users).where(eq(users.id, userId));
+  if (!me || !me.linkedinUrn || me.linkedinUrl) return;
   redirect(`/boas-vindas?next=${encodeURIComponent(next)}`);
 }

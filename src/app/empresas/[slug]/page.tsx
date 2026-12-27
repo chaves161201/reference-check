@@ -1,3 +1,4 @@
+import { welcomeGate } from "@/components/welcome-gate";
 import { Suspense } from "react";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
@@ -19,6 +20,7 @@ async function Inner({ params, searchParams }: { params: Promise<{ slug: string 
   const open = await db().select().from(jobs).where(and(eq(jobs.companyId, co.id), eq(jobs.status, "open")));
   const session = await auth();
   const userId = (session?.user as { id?: string } | undefined)?.id;
+  if (userId) await welcomeGate(userId, `/empresas/${slug}`);
   if (func === "1" && !userId) redirect(`/entrar?next=${encodeURIComponent(`/empresas/${slug}?func=1`)}`);
   const [f] = userId
     ? await db().select().from(follows).where(and(eq(follows.userId, userId), eq(follows.kind, "company"), eq(follows.ref, co.id)))
