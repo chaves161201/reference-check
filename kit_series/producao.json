@@ -9,6 +9,17 @@
  ],
  "producao": [
   {
+   "id": "13",
+   "empresa": "Swatch (General Company of Swiss Watchmaking + Societé Suisse pour l'Industrie Horlogère)",
+   "formatos": {
+    "escada": {
+     "etapa": "final",
+     "capa_pista": "Empresa de quase 7 bilhões de francos",
+     "obs": "Produção noturna 2026-12-27 (sessão 02:11), formato Escada, só Instagram. Roteiro de 37 frases (~2 s cada), 4 etapas (o fundo do poço / a fusão que ninguém apostava / a virada de moda / a corrida pelo próximo modelo), mundo contínuo com câmera (src/EscadaMundoSwatch.tsx: fábrica suíça com gráfico caindo -> fábrica rival fundida com mesa de projeto -> passarela de moda -> globo com vitrine e fila). 80,5 s. Entrega em entregas/2026-12-27_Swatch_Escada/. Primeira tentativa, serviu de primeira. Dado atual pesquisado na web: vendas líquidas do Swatch Group em 2024, CHF 6,735 bilhões (ver REVISAO.md, fonte comunicado oficial da empresa via fhs.swiss e RTTNews, 13/02/2025). Nenhum fundador nomeado (roteiro todo em 2ª pessoa). Sem CTA falado, sem resposta_direct, sem pasta em posts/, sem TikTok. Crédito ElevenLabs: 103.364 -> 102.799 caracteres restantes."
+    }
+   }
+  },
+  {
    "id": "136",
    "empresa": "Sony / Akio Morita (Walkman)",
    "formatos": {
