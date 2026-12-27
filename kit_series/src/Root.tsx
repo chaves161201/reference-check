@@ -214,7 +214,7 @@ import {CapaAnonimaAppleDellV2, CapaAnonimaAppleDellV2Grade} from "./CapasAppleD
 import {Parte2AppleDellV2} from "./VideoAppleDellP2";
 import {QUADROS_APPLEDELL_P2V2} from "./cenasAppleDellP2V2";
 import {CapaParte2AppleDellV2} from "./CapasAppleDellP2V2";
-import {AnonimaYoutube, TOTAL_YOUTUBE, FPS_YOUTUBE} from "./VideoYoutube";
+import {AnonimaYoutube, AnonimaYoutubeTT, TOTAL_YOUTUBE, FPS_YOUTUBE} from "./VideoYoutube";
 import {BASE_YOUTUBE} from "./cenasYoutube";
 import {CapaAnonimaYoutube, CapaAnonimaYoutubeGrade} from "./CapasYoutube";
 import {AnonimaMelittaV2, AnonimaMelittaV2TT, TOTAL_MELITTA, FPS_MELITTA} from "./VideoMelittaV2";
@@ -750,6 +750,7 @@ export const RemotionRoot: React.FC = () => {
 			))}
 			<Still id="CapaParte2Sony" component={CapaParte2Sony} {...dim} />
 			<Composition id="AnonimaYoutube" component={AnonimaYoutube} durationInFrames={TOTAL_YOUTUBE} fps={FPS_YOUTUBE} {...dim} />
+			<Composition id="AnonimaYoutubeTT" component={AnonimaYoutubeTT} durationInFrames={62 * 30} fps={30} {...dim} />
 			{BASE_YOUTUBE.map((q) => (
 				<Still key={q.n} id={`YoutubeQ${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
 			))}
