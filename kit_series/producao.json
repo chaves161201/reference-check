@@ -889,6 +889,36 @@
      "obs": "Produção noturna 2026-12-26 (sessão 02:11), formato Escada, só Instagram. Roteiro de 42 frases (~2 s cada), 5 etapas (o vale da morte / a pergunta do estranho / a porta giratória / o adeus ao negócio antigo / a etiqueta em todo canto), mundo contínuo com câmera (src/EscadaMundoIntel.tsx: fábrica com gráfico caindo -> sala de reunião -> corredor com porta giratória -> linha de produção -> globo). 86 s. Entrega em entregas/2026-12-26_Intel_Escada/. Primeira tentativa, serviu de primeira. Dado atual pesquisado na web: receita anual da Intel Corporation em 2025, 52,9 bilhões de dólares (ver REVISAO.md, fonte comunicado oficial intc.com/SEC, 22/01/2026). Andy Grove e Gordon Moore nunca nomeados (roteiro todo em 2ª pessoa). Sem CTA falado, sem resposta_direct, sem pasta em posts/, sem TikTok. Crédito ElevenLabs: 105.533 -> 104.921 caracteres restantes."
     }
    }
+  },
+  {
+   "id": "10",
+   "empresa": "Rolim Adolfo Amaro / TAM",
+   "formatos": {
+    "anonima": {
+     "etapa": "descartada",
+     "obs": "Produção noturna 2026-12-27 (sessão 00:23). O seletor devolveu esta história, mas ela já foi produzida e postada no Instagram como TAM_Original (entregas/2026-12-08_TAM_Original/, posts/TAM_Original/), antes da producao.json existir, por isso o seletor não a reconhece como feita. Pulando com --pular=10 para não repetir a mesma empresa."
+    }
+   }
+  },
+  {
+   "id": "137",
+   "empresa": "Coca-Cola Company",
+   "formatos": {
+    "anonima": {
+     "etapa": "descartada",
+     "obs": "Produção noturna 2026-12-27 (sessão 00:23). O seletor devolveu esta história, mas o Anônima da Coca-Cola já foi produzido e entregue por completo (Instagram + TikTok) em entregas/2026-12-12_Coca-Cola_Anonima/ e entregas/2026-12-12_Coca-Cola_TikTok/ (é inclusive o modelo AnonimaCocaColaV3 citado no manual), antes da producao.json existir. Pulando com --pular=10,137."
+    }
+   }
+  },
+  {
+   "id": "93",
+   "empresa": "Henry Ford / Ford Motor Company",
+   "formatos": {
+    "anonima": {
+     "etapa": "descartada",
+     "obs": "Produção noturna 2026-12-27 (sessão 00:23). Descartada antes do roteiro: material insuficiente para a Parte 2 (regra do passo 1 - precisa de pelo menos uns 100 palavras de fatos que a Parte 1 não vai usar). O .md não traz número, citação nem desfecho além do que a Parte 1 anônima já conta (o mecânico visitou o matadouro, viu a esteira, aplicou na fábrica, revolucionou a indústria); a única coisa nova seria o nome (Henry Ford), Detroit e 'carros', fino demais para sustentar 150+ palavras sem repetir a Parte 1, igual ao caso da Toyota/Kaizen (id 139, 2026-12-24). Pulando com --pular=10,137,93."
+    }
+   }
   }
  ]
 }
