@@ -1,0 +1,1100 @@
+{
+	"duracao": 73.413,
+	"palavras": [
+		{
+			"palavra": "Como",
+			"inicio": 0,
+			"fim": 0.255
+		},
+		{
+			"palavra": "criar",
+			"inicio": 0.279,
+			"fim": 0.441
+		},
+		{
+			"palavra": "uma",
+			"inicio": 0.464,
+			"fim": 0.546
+		},
+		{
+			"palavra": "empresa",
+			"inicio": 0.569,
+			"fim": 0.906
+		},
+		{
+			"palavra": "de",
+			"inicio": 0.952,
+			"fim": 1.01
+		},
+		{
+			"palavra": "mais",
+			"inicio": 1.057,
+			"fim": 1.265
+		},
+		{
+			"palavra": "de",
+			"inicio": 1.289,
+			"fim": 1.347
+		},
+		{
+			"palavra": "22",
+			"inicio": 1.44,
+			"fim": 1.904
+		},
+		{
+			"palavra": "bilhões",
+			"inicio": 2.032,
+			"fim": 2.357
+		},
+		{
+			"palavra": "de",
+			"inicio": 2.392,
+			"fim": 2.45
+		},
+		{
+			"palavra": "reais?",
+			"inicio": 2.496,
+			"fim": 3.03
+		},
+		{
+			"palavra": "Fica",
+			"inicio": 3.077,
+			"fim": 3.32
+		},
+		{
+			"palavra": "até",
+			"inicio": 3.344,
+			"fim": 3.471
+		},
+		{
+			"palavra": "o",
+			"inicio": 3.506,
+			"fim": 3.529
+		},
+		{
+			"palavra": "final",
+			"inicio": 3.564,
+			"fim": 3.796
+		},
+		{
+			"palavra": "do",
+			"inicio": 3.82,
+			"fim": 3.889
+		},
+		{
+			"palavra": "vídeo",
+			"inicio": 3.959,
+			"fim": 4.168
+		},
+		{
+			"palavra": "que",
+			"inicio": 4.214,
+			"fim": 4.284
+		},
+		{
+			"palavra": "eu",
+			"inicio": 4.307,
+			"fim": 4.365
+		},
+		{
+			"palavra": "te",
+			"inicio": 4.4,
+			"fim": 4.458
+		},
+		{
+			"palavra": "conto",
+			"inicio": 4.528,
+			"fim": 4.818
+		},
+		{
+			"palavra": "qual",
+			"inicio": 4.865,
+			"fim": 5.039
+		},
+		{
+			"palavra": "é.",
+			"inicio": 5.108,
+			"fim": 5.352
+		},
+		{
+			"palavra": "Primeiro,",
+			"inicio": 5.875,
+			"fim": 6.351
+		},
+		{
+			"palavra": "você",
+			"inicio": 6.375,
+			"fim": 6.572
+		},
+		{
+			"palavra": "abre",
+			"inicio": 6.642,
+			"fim": 6.827
+		},
+		{
+			"palavra": "uma",
+			"inicio": 6.851,
+			"fim": 6.944
+		},
+		{
+			"palavra": "lojinha.",
+			"inicio": 6.99,
+			"fim": 7.57
+		},
+		{
+			"palavra": "São",
+			"inicio": 7.64,
+			"fim": 7.884
+		},
+		{
+			"palavra": "Paulo,",
+			"inicio": 7.93,
+			"fim": 8.29
+		},
+		{
+			"palavra": "1969.",
+			"inicio": 8.337,
+			"fim": 9.974
+		},
+		{
+			"palavra": "Sete",
+			"inicio": 10.101,
+			"fim": 10.496
+		},
+		{
+			"palavra": "funcionários.",
+			"inicio": 10.543,
+			"fim": 11.448
+		},
+		{
+			"palavra": "As",
+			"inicio": 11.471,
+			"fim": 11.634
+		},
+		{
+			"palavra": "marcas",
+			"inicio": 11.715,
+			"fim": 12.017
+		},
+		{
+			"palavra": "grandes",
+			"inicio": 12.064,
+			"fim": 12.354
+		},
+		{
+			"palavra": "já",
+			"inicio": 12.377,
+			"fim": 12.447
+		},
+		{
+			"palavra": "dominam",
+			"inicio": 12.516,
+			"fim": 12.888
+		},
+		{
+			"palavra": "o",
+			"inicio": 12.911,
+			"fim": 12.934
+		},
+		{
+			"palavra": "mercado.",
+			"inicio": 12.969,
+			"fim": 13.584
+		},
+		{
+			"palavra": "Sem",
+			"inicio": 13.666,
+			"fim": 13.91
+		},
+		{
+			"palavra": "verba",
+			"inicio": 13.991,
+			"fim": 14.269
+		},
+		{
+			"palavra": "pra",
+			"inicio": 14.304,
+			"fim": 14.409
+		},
+		{
+			"palavra": "brigar",
+			"inicio": 14.444,
+			"fim": 14.723
+		},
+		{
+			"palavra": "com",
+			"inicio": 14.746,
+			"fim": 14.885
+		},
+		{
+			"palavra": "elas.",
+			"inicio": 14.978,
+			"fim": 15.419
+		},
+		{
+			"palavra": "Então",
+			"inicio": 15.443,
+			"fim": 15.733
+		},
+		{
+			"palavra": "você",
+			"inicio": 15.768,
+			"fim": 15.953
+		},
+		{
+			"palavra": "pendura",
+			"inicio": 16.035,
+			"fim": 16.371
+		},
+		{
+			"palavra": "uma",
+			"inicio": 16.395,
+			"fim": 16.464
+		},
+		{
+			"palavra": "placa",
+			"inicio": 16.511,
+			"fim": 16.789
+		},
+		{
+			"palavra": "na",
+			"inicio": 16.824,
+			"fim": 16.905
+		},
+		{
+			"palavra": "porta.",
+			"inicio": 16.975,
+			"fim": 17.544
+		},
+		{
+			"palavra": "\"Consultoria",
+			"inicio": 17.567,
+			"fim": 18.357
+		},
+		{
+			"palavra": "personalizada",
+			"inicio": 18.403,
+			"fim": 19.123
+		},
+		{
+			"palavra": "em",
+			"inicio": 19.146,
+			"fim": 19.193
+		},
+		{
+			"palavra": "beleza\",",
+			"inicio": 19.239,
+			"fim": 19.866
+		},
+		{
+			"palavra": "nada",
+			"inicio": 19.947,
+			"fim": 20.249
+		},
+		{
+			"palavra": "de",
+			"inicio": 20.295,
+			"fim": 20.365
+		},
+		{
+			"palavra": "\"venda\".",
+			"inicio": 20.388,
+			"fim": 20.992
+		},
+		{
+			"palavra": "As",
+			"inicio": 21.062,
+			"fim": 21.236
+		},
+		{
+			"palavra": "clientes",
+			"inicio": 21.259,
+			"fim": 21.665
+		},
+		{
+			"palavra": "entram",
+			"inicio": 21.77,
+			"fim": 22.037
+		},
+		{
+			"palavra": "só",
+			"inicio": 22.072,
+			"fim": 22.176
+		},
+		{
+			"palavra": "pra",
+			"inicio": 22.223,
+			"fim": 22.35
+		},
+		{
+			"palavra": "ouvir",
+			"inicio": 22.374,
+			"fim": 22.629
+		},
+		{
+			"palavra": "dicas.",
+			"inicio": 22.676,
+			"fim": 23.117
+		},
+		{
+			"palavra": "E",
+			"inicio": 23.14,
+			"fim": 23.21
+		},
+		{
+			"palavra": "saem",
+			"inicio": 23.302,
+			"fim": 23.546
+		},
+		{
+			"palavra": "com",
+			"inicio": 23.593,
+			"fim": 23.686
+		},
+		{
+			"palavra": "os",
+			"inicio": 23.709,
+			"fim": 23.755
+		},
+		{
+			"palavra": "produtos",
+			"inicio": 23.802,
+			"fim": 24.185
+		},
+		{
+			"palavra": "na",
+			"inicio": 24.231,
+			"fim": 24.301
+		},
+		{
+			"palavra": "sacola.",
+			"inicio": 24.347,
+			"fim": 24.998
+		},
+		{
+			"palavra": "Essa",
+			"inicio": 25.079,
+			"fim": 25.323
+		},
+		{
+			"palavra": "é",
+			"inicio": 25.346,
+			"fim": 25.369
+		},
+		{
+			"palavra": "a",
+			"inicio": 25.404,
+			"fim": 25.427
+		},
+		{
+			"palavra": "consultoria",
+			"inicio": 25.462,
+			"fim": 25.95
+		},
+		{
+			"palavra": "que",
+			"inicio": 25.996,
+			"fim": 26.077
+		},
+		{
+			"palavra": "vende.",
+			"inicio": 26.124,
+			"fim": 26.553
+		},
+		{
+			"palavra": "Mas",
+			"inicio": 27.088,
+			"fim": 27.251
+		},
+		{
+			"palavra": "uma",
+			"inicio": 27.332,
+			"fim": 27.448
+		},
+		{
+			"palavra": "loja",
+			"inicio": 27.494,
+			"fim": 27.738
+		},
+		{
+			"palavra": "só",
+			"inicio": 27.773,
+			"fim": 27.889
+		},
+		{
+			"palavra": "vai",
+			"inicio": 27.959,
+			"fim": 28.098
+		},
+		{
+			"palavra": "até",
+			"inicio": 28.121,
+			"fim": 28.342
+		},
+		{
+			"palavra": "certo",
+			"inicio": 28.388,
+			"fim": 28.678
+		},
+		{
+			"palavra": "ponto.",
+			"inicio": 28.771,
+			"fim": 29.236
+		},
+		{
+			"palavra": "Então",
+			"inicio": 29.259,
+			"fim": 29.549
+		},
+		{
+			"palavra": "você",
+			"inicio": 29.596,
+			"fim": 29.781
+		},
+		{
+			"palavra": "faz",
+			"inicio": 29.863,
+			"fim": 30.048
+		},
+		{
+			"palavra": "diferente:",
+			"inicio": 30.072,
+			"fim": 30.85
+		},
+		{
+			"palavra": "não",
+			"inicio": 30.977,
+			"fim": 31.163
+		},
+		{
+			"palavra": "abre",
+			"inicio": 31.198,
+			"fim": 31.418
+		},
+		{
+			"palavra": "mais",
+			"inicio": 31.465,
+			"fim": 31.674
+		},
+		{
+			"palavra": "lojas.",
+			"inicio": 31.744,
+			"fim": 32.266
+		},
+		{
+			"palavra": "Leva",
+			"inicio": 32.301,
+			"fim": 32.556
+		},
+		{
+			"palavra": "a",
+			"inicio": 32.579,
+			"fim": 32.603
+		},
+		{
+			"palavra": "consultoria",
+			"inicio": 32.649,
+			"fim": 33.253
+		},
+		{
+			"palavra": "pra",
+			"inicio": 33.299,
+			"fim": 33.45
+		},
+		{
+			"palavra": "dentro",
+			"inicio": 33.52,
+			"fim": 33.764
+		},
+		{
+			"palavra": "das",
+			"inicio": 33.798,
+			"fim": 33.961
+		},
+		{
+			"palavra": "casas.",
+			"inicio": 34.042,
+			"fim": 34.576
+		},
+		{
+			"palavra": "Suas",
+			"inicio": 34.623,
+			"fim": 34.89
+		},
+		{
+			"palavra": "representantes",
+			"inicio": 34.925,
+			"fim": 35.656
+		},
+		{
+			"palavra": "nunca",
+			"inicio": 35.749,
+			"fim": 35.981
+		},
+		{
+			"palavra": "são",
+			"inicio": 36.016,
+			"fim": 36.179
+		},
+		{
+			"palavra": "\"vendedoras\".",
+			"inicio": 36.202,
+			"fim": 37.072
+		},
+		{
+			"palavra": "Você",
+			"inicio": 37.107,
+			"fim": 37.398
+		},
+		{
+			"palavra": "as",
+			"inicio": 37.479,
+			"fim": 37.537
+		},
+		{
+			"palavra": "chama",
+			"inicio": 37.56,
+			"fim": 37.781
+		},
+		{
+			"palavra": "de",
+			"inicio": 37.827,
+			"fim": 37.897
+		},
+		{
+			"palavra": "consultoras.",
+			"inicio": 37.943,
+			"fim": 38.895
+		},
+		{
+			"palavra": "Elas",
+			"inicio": 38.93,
+			"fim": 39.174
+		},
+		{
+			"palavra": "visitam",
+			"inicio": 39.22,
+			"fim": 39.592
+		},
+		{
+			"palavra": "casa",
+			"inicio": 39.662,
+			"fim": 39.917
+		},
+		{
+			"palavra": "por",
+			"inicio": 39.963,
+			"fim": 40.114
+		},
+		{
+			"palavra": "casa,",
+			"inicio": 40.161,
+			"fim": 40.602
+		},
+		{
+			"palavra": "bairro",
+			"inicio": 40.683,
+			"fim": 41.066
+		},
+		{
+			"palavra": "por",
+			"inicio": 41.135,
+			"fim": 41.263
+		},
+		{
+			"palavra": "bairro.",
+			"inicio": 41.31,
+			"fim": 41.809
+		},
+		{
+			"palavra": "Essa",
+			"inicio": 41.89,
+			"fim": 42.157
+		},
+		{
+			"palavra": "é",
+			"inicio": 42.18,
+			"fim": 42.204
+		},
+		{
+			"palavra": "a",
+			"inicio": 42.273,
+			"fim": 42.296
+		},
+		{
+			"palavra": "casa",
+			"inicio": 42.343,
+			"fim": 42.587
+		},
+		{
+			"palavra": "que",
+			"inicio": 42.633,
+			"fim": 42.703
+		},
+		{
+			"palavra": "virou",
+			"inicio": 42.749,
+			"fim": 42.981
+		},
+		{
+			"palavra": "loja.",
+			"inicio": 43.028,
+			"fim": 43.516
+		},
+		{
+			"palavra": "Pronto,",
+			"inicio": 44.143,
+			"fim": 44.608
+		},
+		{
+			"palavra": "agora",
+			"inicio": 44.654,
+			"fim": 44.921
+		},
+		{
+			"palavra": "você",
+			"inicio": 44.956,
+			"fim": 45.13
+		},
+		{
+			"palavra": "tem",
+			"inicio": 45.2,
+			"fim": 45.327
+		},
+		{
+			"palavra": "tudo.",
+			"inicio": 45.42,
+			"fim": 45.885
+		},
+		{
+			"palavra": "Até",
+			"inicio": 46.012,
+			"fim": 46.268
+		},
+		{
+			"palavra": "que",
+			"inicio": 46.314,
+			"fim": 46.384
+		},
+		{
+			"palavra": "surge",
+			"inicio": 46.454,
+			"fim": 46.709
+		},
+		{
+			"palavra": "a",
+			"inicio": 46.744,
+			"fim": 46.767
+		},
+		{
+			"palavra": "dúvida:",
+			"inicio": 46.837,
+			"fim": 47.394
+		},
+		{
+			"palavra": "como",
+			"inicio": 47.464,
+			"fim": 47.719
+		},
+		{
+			"palavra": "crescer",
+			"inicio": 47.754,
+			"fim": 48.044
+		},
+		{
+			"palavra": "no",
+			"inicio": 48.079,
+			"fim": 48.137
+		},
+		{
+			"palavra": "Brasil",
+			"inicio": 48.172,
+			"fim": 48.462
+		},
+		{
+			"palavra": "inteiro",
+			"inicio": 48.509,
+			"fim": 48.834
+		},
+		{
+			"palavra": "sem",
+			"inicio": 48.869,
+			"fim": 48.996
+		},
+		{
+			"palavra": "abrir",
+			"inicio": 49.043,
+			"fim": 49.286
+		},
+		{
+			"palavra": "uma",
+			"inicio": 49.31,
+			"fim": 49.449
+		},
+		{
+			"palavra": "única",
+			"inicio": 49.519,
+			"fim": 49.797
+		},
+		{
+			"palavra": "loja",
+			"inicio": 49.844,
+			"fim": 50.064
+		},
+		{
+			"palavra": "nova?",
+			"inicio": 50.134,
+			"fim": 50.529
+		},
+		{
+			"palavra": "Você",
+			"inicio": 51.064,
+			"fim": 51.284
+		},
+		{
+			"palavra": "treina",
+			"inicio": 51.354,
+			"fim": 51.598
+		},
+		{
+			"palavra": "mais",
+			"inicio": 51.632,
+			"fim": 51.76
+		},
+		{
+			"palavra": "mulheres",
+			"inicio": 51.83,
+			"fim": 52.167
+		},
+		{
+			"palavra": "pra",
+			"inicio": 52.201,
+			"fim": 52.317
+		},
+		{
+			"palavra": "vender",
+			"inicio": 52.352,
+			"fim": 52.643
+		},
+		{
+			"palavra": "assim.",
+			"inicio": 52.666,
+			"fim": 53.142
+		},
+		{
+			"palavra": "Cada",
+			"inicio": 53.211,
+			"fim": 53.525
+		},
+		{
+			"palavra": "uma",
+			"inicio": 53.571,
+			"fim": 53.699
+		},
+		{
+			"palavra": "leva",
+			"inicio": 53.734,
+			"fim": 53.943
+		},
+		{
+			"palavra": "a",
+			"inicio": 53.966,
+			"fim": 53.989
+		},
+		{
+			"palavra": "marca",
+			"inicio": 54.036,
+			"fim": 54.326
+		},
+		{
+			"palavra": "a",
+			"inicio": 54.349,
+			"fim": 54.372
+		},
+		{
+			"palavra": "um",
+			"inicio": 54.407,
+			"fim": 54.453
+		},
+		{
+			"palavra": "bairro",
+			"inicio": 54.5,
+			"fim": 54.755
+		},
+		{
+			"palavra": "novo.",
+			"inicio": 54.836,
+			"fim": 55.266
+		},
+		{
+			"palavra": "Nos",
+			"inicio": 55.359,
+			"fim": 55.568
+		},
+		{
+			"palavra": "anos",
+			"inicio": 55.637,
+			"fim": 55.788
+		},
+		{
+			"palavra": "1980,",
+			"inicio": 55.881,
+			"fim": 56.787
+		},
+		{
+			"palavra": "já",
+			"inicio": 56.81,
+			"fim": 56.903
+		},
+		{
+			"palavra": "são",
+			"inicio": 56.973,
+			"fim": 57.135
+		},
+		{
+			"palavra": "2",
+			"inicio": 57.263,
+			"fim": 57.402
+		},
+		{
+			"palavra": "mil",
+			"inicio": 57.541,
+			"fim": 57.634
+		},
+		{
+			"palavra": "consultoras.",
+			"inicio": 57.669,
+			"fim": 58.54
+		},
+		{
+			"palavra": "Elas",
+			"inicio": 58.563,
+			"fim": 58.83
+		},
+		{
+			"palavra": "cobrem",
+			"inicio": 58.9,
+			"fim": 59.19
+		},
+		{
+			"palavra": "as",
+			"inicio": 59.213,
+			"fim": 59.295
+		},
+		{
+			"palavra": "maiores",
+			"inicio": 59.376,
+			"fim": 59.713
+		},
+		{
+			"palavra": "cidades",
+			"inicio": 59.736,
+			"fim": 60.189
+		},
+		{
+			"palavra": "do",
+			"inicio": 60.212,
+			"fim": 60.27
+		},
+		{
+			"palavra": "país.",
+			"inicio": 60.351,
+			"fim": 60.874
+		},
+		{
+			"palavra": "A",
+			"inicio": 60.92,
+			"fim": 61.001
+		},
+		{
+			"palavra": "rede",
+			"inicio": 61.106,
+			"fim": 61.315
+		},
+		{
+			"palavra": "não",
+			"inicio": 61.384,
+			"fim": 61.512
+		},
+		{
+			"palavra": "para",
+			"inicio": 61.559,
+			"fim": 61.768
+		},
+		{
+			"palavra": "de",
+			"inicio": 61.802,
+			"fim": 61.849
+		},
+		{
+			"palavra": "crescer.",
+			"inicio": 61.884,
+			"fim": 62.499
+		},
+		{
+			"palavra": "Essa",
+			"inicio": 62.592,
+			"fim": 62.859
+		},
+		{
+			"palavra": "é",
+			"inicio": 62.882,
+			"fim": 62.905
+		},
+		{
+			"palavra": "a",
+			"inicio": 62.975,
+			"fim": 62.998
+		},
+		{
+			"palavra": "rede",
+			"inicio": 63.045,
+			"fim": 63.265
+		},
+		{
+			"palavra": "que",
+			"inicio": 63.3,
+			"fim": 63.37
+		},
+		{
+			"palavra": "virou",
+			"inicio": 63.405,
+			"fim": 63.625
+		},
+		{
+			"palavra": "país.",
+			"inicio": 63.672,
+			"fim": 64.171
+		},
+		{
+			"palavra": "Em",
+			"inicio": 64.717,
+			"fim": 64.833
+		},
+		{
+			"palavra": "2025,",
+			"inicio": 64.915,
+			"fim": 65.797
+		},
+		{
+			"palavra": "a",
+			"inicio": 65.832,
+			"fim": 65.867
+		},
+		{
+			"palavra": "empresa",
+			"inicio": 65.89,
+			"fim": 66.215
+		},
+		{
+			"palavra": "faturou",
+			"inicio": 66.25,
+			"fim": 66.656
+		},
+		{
+			"palavra": "mais",
+			"inicio": 66.726,
+			"fim": 66.97
+		},
+		{
+			"palavra": "de",
+			"inicio": 66.993,
+			"fim": 67.039
+		},
+		{
+			"palavra": "22",
+			"inicio": 67.12,
+			"fim": 67.585
+		},
+		{
+			"palavra": "bilhões",
+			"inicio": 67.713,
+			"fim": 68.084
+		},
+		{
+			"palavra": "de",
+			"inicio": 68.119,
+			"fim": 68.189
+		},
+		{
+			"palavra": "reais.",
+			"inicio": 68.235,
+			"fim": 68.653
+		},
+		{
+			"palavra": "Tudo",
+			"inicio": 68.688,
+			"fim": 68.943
+		},
+		{
+			"palavra": "nasceu",
+			"inicio": 68.99,
+			"fim": 69.268
+		},
+		{
+			"palavra": "de",
+			"inicio": 69.303,
+			"fim": 69.35
+		},
+		{
+			"palavra": "uma",
+			"inicio": 69.373,
+			"fim": 69.454
+		},
+		{
+			"palavra": "palavra",
+			"inicio": 69.501,
+			"fim": 69.907
+		},
+		{
+			"palavra": "trocada",
+			"inicio": 69.942,
+			"fim": 70.371
+		},
+		{
+			"palavra": "na",
+			"inicio": 70.406,
+			"fim": 70.499
+		},
+		{
+			"palavra": "porta.",
+			"inicio": 70.569,
+			"fim": 71.033
+		},
+		{
+			"palavra": "Pronto.",
+			"inicio": 71.103,
+			"fim": 71.648
+		},
+		{
+			"palavra": "Você",
+			"inicio": 71.73,
+			"fim": 71.985
+		},
+		{
+			"palavra": "acabou",
+			"inicio": 72.031,
+			"fim": 72.322
+		},
+		{
+			"palavra": "de",
+			"inicio": 72.357,
+			"fim": 72.403
+		},
+		{
+			"palavra": "criar",
+			"inicio": 72.426,
+			"fim": 72.635
+		},
+		{
+			"palavra": "a",
+			"inicio": 72.67,
+			"fim": 72.705
+		},
+		{
+			"palavra": "Natura.",
+			"inicio": 72.751,
+			"fim": 73.413
+		}
+	]
+}
