@@ -234,6 +234,12 @@ import {CapaAnonimaSony, CapaAnonimaSonyGrade} from "./CapasSony";
 import {Parte2Sony} from "./VideoSonyP2";
 import {QUADROS_SONY_P2} from "./cenasSonyP2";
 import {CapaParte2Sony} from "./CapasSonyP2";
+import {AnonimaPradaV2, AnonimaPradaV2TT, TOTAL_PRADA, FPS_PRADA} from "./VideoPradaV2";
+import {BASE_PRADA_V2} from "./cenasPradaV2";
+import {CapaAnonimaPrada, CapaAnonimaPradaGrade} from "./CapasPrada";
+import {Parte2Prada} from "./VideoPradaP2";
+import {QUADROS_PRADA_P2V2} from "./cenasPradaP2V2";
+import {CapaParte2Prada} from "./CapasPradaP2";
 
 export const RemotionRoot: React.FC = () => {
 	const dim = {width: W, height: H};
@@ -757,6 +763,18 @@ export const RemotionRoot: React.FC = () => {
 				<Still key={q.n} id={`SonyP2Q${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
 			))}
 			<Still id="CapaParte2Sony" component={CapaParte2Sony} {...dim} />
+			<Composition id="AnonimaPradaV2" component={AnonimaPradaV2} durationInFrames={TOTAL_PRADA} fps={FPS_PRADA} {...dim} />
+			{BASE_PRADA_V2.map((q) => (
+				<Still key={q.n} id={`PradaV2Q${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
+			))}
+			<Still id="CapaAnonimaPrada" component={CapaAnonimaPrada} {...dim} />
+			<Still id="CapaAnonimaPradaGrade" component={CapaAnonimaPradaGrade} width={W} height={1350} />
+			<Composition id="AnonimaPradaV2TT" component={AnonimaPradaV2TT} durationInFrames={62 * 30} fps={30} {...dim} />
+			<Composition id="Parte2Prada" component={Parte2Prada} durationInFrames={62 * 30} fps={30} {...dim} />
+			{QUADROS_PRADA_P2V2.map((q) => (
+				<Still key={q.n} id={`PradaP2Q${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
+			))}
+			<Still id="CapaParte2Prada" component={CapaParte2Prada} {...dim} />
 			<Composition id="AnonimaYoutube" component={AnonimaYoutube} durationInFrames={TOTAL_YOUTUBE} fps={FPS_YOUTUBE} {...dim} />
 			<Composition id="AnonimaYoutubeTT" component={AnonimaYoutubeTT} durationInFrames={62 * 30} fps={30} {...dim} />
 			{BASE_YOUTUBE.map((q) => (
