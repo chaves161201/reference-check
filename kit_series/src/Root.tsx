@@ -88,6 +88,8 @@ import {EscadaIntel, TOTAL_INTEL_ESCADA, FPS_INTEL_ESCADA} from "./VideoIntelEsc
 import {CapaIntelEscada, CapaIntelEscadaGrade} from "./CapasIntelEscada";
 import {EscadaSwatch, TOTAL_SWATCH_ESCADA, FPS_SWATCH_ESCADA} from "./VideoSwatchEscada";
 import {CapaSwatchEscada, CapaSwatchEscadaGrade} from "./CapasSwatchEscada";
+import {EscadaNatura, TOTAL_NATURA_ESCADA, FPS_NATURA_ESCADA} from "./VideoNaturaEscada";
+import {CapaNaturaEscada, CapaNaturaEscadaGrade} from "./CapasNaturaEscada";
 import {AnonimaPostit, TOTAL_POSTIT, FPS_POSTIT} from "./VideoPostitV3";
 import {BASE_POSTIT_V3} from "./cenasPostitV3";
 import {CapaAnonimaPostit, CapaAnonimaPostitGrade} from "./CapasPostitV3";
@@ -400,6 +402,9 @@ export const RemotionRoot: React.FC = () => {
 			<Composition id="EscadaSwatch" component={EscadaSwatch} durationInFrames={TOTAL_SWATCH_ESCADA} fps={FPS_SWATCH_ESCADA} {...dim} />
 			<Still id="CapaSwatchEscada" component={CapaSwatchEscada} {...dim} />
 			<Still id="CapaSwatchEscadaGrade" component={CapaSwatchEscadaGrade} width={W} height={1350} />
+			<Composition id="EscadaNatura" component={EscadaNatura} durationInFrames={TOTAL_NATURA_ESCADA} fps={FPS_NATURA_ESCADA} {...dim} />
+			<Still id="CapaNaturaEscada" component={CapaNaturaEscada} {...dim} />
+			<Still id="CapaNaturaEscadaGrade" component={CapaNaturaEscadaGrade} width={W} height={1350} />
 			<Composition id="AnonimaPostit" component={AnonimaPostit} durationInFrames={TOTAL_POSTIT} fps={FPS_POSTIT} {...dim} />
 			{BASE_POSTIT_V3.map((q) => (
 				<Still key={q.n} id={`PostitQ${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
