@@ -949,6 +949,25 @@
      "obs": "Produção noturna 2026-12-27 (sessão 00:23). Entregue em entregas/2026-12-27_Youtube_Anonima/ (Parte 1 Instagram, 57,5 s) e entregas/2026-12-27_Youtube_TikTok/ (Parte 1 TikTok 62 s + Parte 2 TikTok 62 s). Antes dela, foram descartadas: 10 (TAM, já produzida como TAM_Original antes do producao.json existir), 137 (Coca-Cola, já produzida e entregue por completo) e 93 (Ford/linha de montagem, sem material para Parte 2, igual ao caso Toyota/Kaizen). Modelo novo do Instagram (12/12/2026): hook só etiqueta na tela, categoria mantida genérica (nunca YouTube/Google/Chad Hurley/Steven Chen), sem as 3 opções no Instagram (CTA 'Comenta que eu te conto a resposta no direct.'); opções A/B/C só na Parte 1 do TikTok (correta em A, alternando de Apple/Dell que estava em C). Nunca revela YouTube, Google, Chad Hurley nem Steven Chen na Parte 1; todos revelados na Parte 2 com informação nova (nomes e idades dos fundadores, o comprador Google, a frase do .md sobre ser 'o maior portal de vídeos do mundo', e o dado DADOS ATUAIS de que hoje fatura mais do que a Disney). Voz da Parte 1 precisou de 2 gerações (1ª ficou curta, 43,3 s; acrescentei 3 frases de história e a 2ª deu 53,4 s, dentro da faixa). Voz da Parte 2 também precisou de 2 gerações pelo mesmo motivo (1ª deu 45,6 s, curta; acrescentei 2 frases de reflexão e a 2ª deu 55,0 s). Dado DADOS ATUAIS pesquisado na web: YouTube ultrapassou a Disney e é hoje a maior empresa de mídia do mundo em receita (Forbes Brasil, março/2026, ver REVISAO.md; não consegui abrir o artigo original nesta sessão, rede não permitia o host, dado vem do resumo da busca). Crédito ElevenLabs: 104.921 -> 103.364 caracteres restantes (1.557 gastos nesta história: 977 na Parte 1 + 958 na Parte 2, já contando as regenerações, mais o clipe CTA reaproveitado sem custo extra)."
     }
    }
+  },
+  {
+   "id": "16",
+   "empresa": "Miuccia Prada / Prada",
+   "formatos": {
+    "anonima": {
+     "etapa": "final",
+     "capa_pista": "O material errado. / Virou luxo mundial.",
+     "opcoes": [
+      "Gucci",
+      "Prada",
+      "Versace"
+     ],
+     "correta": "B",
+     "parte2": "final",
+     "tiktok": "final",
+     "obs": "Produção noturna 2026-12-28 (sessão 00:23). Entregue em entregas/2026-12-28_Prada_Anonima/ (Parte 1 Instagram, 59,5 s) e entregas/2026-12-28_Prada_TikTok/ (Parte 1 TikTok 62 s + Parte 2 TikTok 62 s). Nenhuma história foi descartada antes desta. Modelo novo do Instagram (12/12/2026): hook só etiqueta na tela, categoria mantida genérica (nunca moda/bolsa/mochila/couro/Prada/Miuccia/Gucci/Hermès/Milão), sem as 3 opções no Instagram (CTA 'Comenta que eu te conto a resposta no direct.'); opções A/B/C só na Parte 1 do TikTok (correta em B, alternando da letra A usada na história anterior, YouTube). Nunca revela Miuccia Prada, a empresa Prada, Milão, 1913, o avô, Gucci nem Hermès na Parte 1; tudo revelado na Parte 2 com informação nova (nome da herdeira e da marca, que o nome é o sobrenome da família, origem em 1913 pelo avô, as rivais nomeadas, a citação exata sobre couro, a nacionalidade do tecido, o produto revelado e a lição final). Dados datados: o .md não traz nenhum dado financeiro nem de posição de mercado com ano; regra DADOS ATUAIS não se aplica (sem pesquisa na web). Voz da Parte 1 precisou de 2 gerações (1ª ficou curta, 49,6 s; acrescentei 1 frase de história e a 2ª deu 55,4 s). Voz da Parte 2 também precisou de 2 gerações pelo mesmo motivo (1ª deu 48,5 s; acrescentei 2 frases e a 2ª deu 53,9 s); como o card do TikTok ainda ficaria longo (7,3 s) e o limite de gerações já tinha sido usado, apliquei o AJUSTE DE DURAÇÃO (desaceleração, fator 0,9535) terminando em 56,5 s, card 4,5 s. Crédito ElevenLabs: 102.799 -> 101.125 caracteres restantes (3.803 gastos nesta história, incluindo as regenerações, mais o clipe CTA reaproveitado sem custo extra)."
+    }
+   }
   }
  ]
 }
