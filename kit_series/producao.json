@@ -9,6 +9,25 @@
  ],
  "producao": [
   {
+   "id": "02",
+   "empresa": "Charles Darrow / Parker Brothers (Monopoly)",
+   "formatos": {
+    "anonima": {
+     "etapa": "final",
+     "capa_pista": "Recusado 52x. / Virou milionário.",
+     "obs": "Producao noturna 2026-12-29 (sessao 00:23/03:23). Descartada antes desta historia: Richard e Maurice McDonald (id 14), por falta de material novo para a Parte 2 (ver entrada id 14 acima). Entregue em entregas/2026-12-29_Monopoly_Anonima/ (Parte 1 Instagram, 58,0 s) e entregas/2026-12-29_Monopoly_TikTok/ (Parte 1 TikTok 62,0 s + Parte 2 TikTok 62,0 s). Modelo novo do Instagram (12/12/2026): hook so etiqueta na tela (\"Duvido voce adivinhar a empresa\"), categoria escondida (nunca \"tabuleiro\"/\"Monopoly\"/\"Parker Brothers\"/\"Darrow\" na Parte 1), sem as 3 opcoes no Instagram (CTA \"Comenta que eu te conto a resposta no direct.\"); opcoes A/B/C so na Parte 1 do TikTok (A Jogo da Vida, B Monopoly, C War, correta B, alternando de A/Sony na entrada mais recente). Pesquisa DADOS ATUAIS: declaracao da Hasbro via Malay Mail (08/05/2025) -- mais de 275 milhoes de copias vendidas desde 1935, mais de 1 bilhao de jogadores, 47 idiomas, mais de 100 paises (ver REVISAO.md). Nao usei o nome \"Hasbro\" (dado de propriedade societaria, fora dos tipos de dado datado do manual, e fora do .md). Nao nomeei \"Atlantic City\": o .md (Pistas Progressivas) so diz \"uma cidade americana da costa leste\", sem nomear -- mantive a mesma imprecisao da fonte. Parte 2 revela Charles Darrow, Parker Brothers, Philadelphia e o fato das ruas do tabuleiro serem de uma cidade real. Credito ElevenLabs: 55.073 -> 55.816 caracteres usados (743 gastos nesta historia; CTAs com opcoes reaproveitaram os clipes prontos, sem gasto extra). Restam 99.855 de 155.671, renova em 2027-01-07.",
+     "tiktok": "final",
+     "opcoes": [
+      "Jogo da Vida",
+      "Monopoly",
+      "War"
+     ],
+     "correta": "B",
+     "parte2": "final"
+    }
+   }
+  },
+  {
    "id": "14",
    "empresa": "Richard e Maurice McDonald",
    "formatos": {

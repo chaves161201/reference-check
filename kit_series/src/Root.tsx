@@ -242,6 +242,12 @@ import {CapaAnonimaPrada, CapaAnonimaPradaGrade} from "./CapasPrada";
 import {Parte2Prada} from "./VideoPradaP2";
 import {QUADROS_PRADA_P2V2} from "./cenasPradaP2V2";
 import {CapaParte2Prada} from "./CapasPradaP2";
+import {AnonimaMonopolyV2, AnonimaMonopolyV2TT, TOTAL_MONOPOLY, FPS_MONOPOLY} from "./VideoMonopolyV2";
+import {BASE_MONOPOLY_V2} from "./cenasMonopolyV2";
+import {CapaAnonimaMonopoly, CapaAnonimaMonopolyGrade} from "./CapasMonopoly";
+import {Parte2Monopoly} from "./VideoMonopolyP2";
+import {QUADROS_MONOPOLY_P2} from "./cenasMonopolyP2";
+import {CapaParte2Monopoly} from "./CapasMonopolyP2";
 
 export const RemotionRoot: React.FC = () => {
 	const dim = {width: W, height: H};
@@ -792,6 +798,18 @@ export const RemotionRoot: React.FC = () => {
 				<Still key={q.n} id={`YoutubeP2Q${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
 			))}
 			<Still id="CapaParte2Youtube" component={CapaParte2Youtube} {...dim} />
+			<Composition id="AnonimaMonopolyV2" component={AnonimaMonopolyV2} durationInFrames={TOTAL_MONOPOLY} fps={FPS_MONOPOLY} {...dim} />
+			{BASE_MONOPOLY_V2.map((q) => (
+				<Still key={q.n} id={`MonopolyV2Q${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
+			))}
+			<Still id="CapaAnonimaMonopoly" component={CapaAnonimaMonopoly} {...dim} />
+			<Still id="CapaAnonimaMonopolyGrade" component={CapaAnonimaMonopolyGrade} width={W} height={1350} />
+			<Composition id="AnonimaMonopolyV2TT" component={AnonimaMonopolyV2TT} durationInFrames={62 * 30} fps={30} {...dim} />
+			<Composition id="Parte2Monopoly" component={Parte2Monopoly} durationInFrames={62 * 30} fps={30} {...dim} />
+			{QUADROS_MONOPOLY_P2.map((q) => (
+				<Still key={q.n} id={`MonopolyP2Q${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
+			))}
+			<Still id="CapaParte2Monopoly" component={CapaParte2Monopoly} {...dim} />
 		</>
 	);
 };
