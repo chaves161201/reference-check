@@ -9,6 +9,16 @@
  ],
  "producao": [
   {
+   "id": "14",
+   "empresa": "Richard e Maurice McDonald",
+   "formatos": {
+    "anonima": {
+     "etapa": "descartada",
+     "obs": "Producao noturna 2026-12-29 (sessao 00:23/03:23). Descartada antes do roteiro: o .md (oportunidades-disfarcadas/historias/14-mcdonalds.md) tem a Parte 1 consumindo quase todo o material (adolescentes no drive-in, familias sumindo, os 4 cortes -- estacionamento, cardapio de 25 para 9, pratos/talheres, atendentes --, preco de 15 centavos contra 30, 1948, filas, Ray Kroc transformando no maior imperio). O que sobra de exclusivo para a Parte 2 e so: nomes dos irmaos (Richard e Maurice McDonald), o fato de o sobrenome deles ter virado o nome da empresa, e que Ray Kroc era vendedor de maquinas de milk-shake -- uns 40 a 50 palavras, bem abaixo do minimo de uns 100 palavras novas exigido pelo manual (etapa 1 de PRODUCAO_NOTURNA.md). Sem citacao direta no .md. Pulando com --pular=14."
+    }
+   }
+  },
+  {
    "id": "13",
    "empresa": "Swatch (General Company of Swiss Watchmaking + Societé Suisse pour l'Industrie Horlogère)",
    "formatos": {
