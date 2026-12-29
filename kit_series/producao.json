@@ -9,6 +9,46 @@
  ],
  "producao": [
   {
+   "id": "20",
+   "empresa": "Lacta / Leônidas da Silva (Diamante Negro)",
+   "formatos": {
+    "escada": {
+     "etapa": "descartada",
+     "obs": "Producao noturna 2026-12-29 (sessao 02:11), formato Escada. Descartada antes do roteiro: o .md (20-lacta-diamante-negro.md) e um unico golpe de marketing (produto nao vendia -> compra dos direitos de imagem do craque Leonidas da Silva na Copa de 1938 -> lancamento do Diamante Negro), sem jornada de 3 a 6 etapas com pontos de virada distintos, cada uma com decisao e motivo proprio, que a Escada exige (o formato pede uma saga de fundacao/crescimento, como Boticario e Swatch, nao um unico pivo de marketing). Tambem nao ha um numero de hoje, em bilhoes, verificavel para o gancho (a marca pertence hoje a Mondelez, sem numero isolado do produto). Inventar etapas ou numero violaria a regra de nunca inventar dados fora do .md. Pulando com --pular=20. Quarta tentativa (apos 68, 08, 11): maximo do manual atingido, parando a selecao de historia."
+    }
+   }
+  },
+  {
+   "id": "11",
+   "empresa": "Amazon / Jeff Bezos",
+   "formatos": {
+    "escada": {
+     "etapa": "descartada",
+     "obs": "Producao noturna 2026-12-29 (sessao 02:11), formato Escada. Descartada antes do roteiro: o .md (11-amazon-jeff-bezos.md) e um unico momento (queda de 95% no valor de mercado em 2001, a frase de Bezos sobre selecao natural, a recuperacao), sem jornada de 3 a 6 etapas com pontos de virada distintos e desenhaveis em lugares diferentes (nao ha locais concretos variados, so a crise e a persistencia). Inventar etapas extras violaria a regra de nunca inventar dados fora do .md. Pulando com --pular=11."
+    }
+   }
+  },
+  {
+   "id": "08",
+   "empresa": "Sony / Komashio",
+   "formatos": {
+    "escada": {
+     "etapa": "descartada",
+     "obs": "Producao noturna 2026-12-29 (sessao 02:11), formato Escada. Descartada antes do roteiro: o .md (08-sony-europa.md) e um unico golpe de teatro (estudantes fingindo interesse em loja de piano para criar prova social) com so uns 115 a 120 palavras de material, sem jornada de 3 a 6 etapas com pontos de virada distintos e desenhaveis em lugares diferentes -- inventar etapas extras violaria a regra de nunca inventar dados fora do .md. Pulando com --pular=08."
+    }
+   }
+  },
+  {
+   "id": "68",
+   "empresa": "Pfizer / Viagra",
+   "formatos": {
+    "escada": {
+     "etapa": "descartada",
+     "obs": "Producao noturna 2026-12-29 (sessao 02:11), formato Escada. Descartada antes do roteiro: (1) tema de saude/medicamento (disfuncao eretil), excluido pela regra do manual (PRODUCAO_ESCADA.md, etapa 1); (2) mesmo sem essa regra, o .md (68-viagra.md) e um unico pivo de laboratorio (teste de hipertensao -> efeito colateral -> redirecionamento -> lancamento em 1998), sem jornada de 3 a 6 etapas com pontos de virada distintos e desenhaveis em lugares diferentes, como a Escada exige. Pulando com --pular=68."
+    }
+   }
+  },
+  {
    "id": "02",
    "empresa": "Charles Darrow / Parker Brothers (Monopoly)",
    "formatos": {
