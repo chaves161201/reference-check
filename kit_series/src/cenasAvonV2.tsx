@@ -223,12 +223,12 @@ const CenaFrascoReveal: React.FC = () => (
 		</Svg>
 		<Estrela x={200} y={520} s={70} />
 		<Estrela x={880} y={560} s={60} />
-		<Etq x={290} y={1230} texto="o frasco" cor={COR.amarelo} rot={-2} fonte={70} />
+		<Etq x={290} y={1080} texto="o frasco" cor={COR.amarelo} rot={-2} fonte={70} />
 	</Cena>
 );
 
 // 8. Fechou a maleta de enciclopédias, e abriu, para sempre, só a maleta de frascos.
-const CenaFechaMaleta: React.FC = () => (
+export const CenaFechaMaleta: React.FC = () => (
 	<Cena fundo="#FFE9C7">
 		<Svg>
 			<rect width={W} height={H} fill="#FFE9C7" />
@@ -253,7 +253,7 @@ const CenaMulheresSorriem: React.FC = () => (
 			<rect x={0} y={1040} width={W} height={H - 1040} fill="#C9C9D6" />
 		</Svg>
 		<Svg>
-			<PilhaLivros x={200} y={1030} s={0.4} />
+			<PilhaLivros x={180} y={1200} s={0.7} />
 			<Pessoa x={420} y={1190} s={0.95} tipo="mae" expr="feliz" {...CLIENTE("#9C7CD1")} tipoCabelo="rabo" bracoD={[70, -360]} bracoE={[-80, -240]} frente={<Frasco x={70} y={-360} s={0.8} />} />
 			<Pessoa x={760} y={1190} s={0.95} tipo="mae" expr="feliz" {...CLIENTE("#2F8F83", "#D9A441")} tipoCabelo="ondas" bracoE={[-70, -360]} bracoD={[80, -240]} frente={<Frasco x={-70} y={-360} s={0.8} />} />
 		</Svg>
