@@ -19,6 +19,17 @@
    }
   },
   {
+   "id": "29",
+   "empresa": "Airbus (Aerospatiale + Daimer-Benz Aerospace + Casa + British Aerospace)",
+   "formatos": {
+    "escada": {
+     "etapa": "final",
+     "capa_pista": "Empresa de quase / 70 bilhões",
+     "obs": "Producao noturna Escada 2026-12-30 (sessao 02:11). Duracao 85,5s. Gancho/revelacao: quase 70 bilhoes de euros (receita FY2024, fonte Airbus + Fortune Europe, pesquisado 30/12/2026). Entregue em entregas/2026-12-30_Airbus_Escada/ (REVISAO.md inclusive). Historia nunca saiu em outro formato antes desta entrada."
+    }
+   }
+  },
+  {
    "id": "09",
    "empresa": "David McConnell / Avon",
    "formatos": {
