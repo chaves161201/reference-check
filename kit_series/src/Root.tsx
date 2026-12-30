@@ -248,7 +248,7 @@ import {CapaAnonimaMonopoly, CapaAnonimaMonopolyGrade} from "./CapasMonopoly";
 import {Parte2Monopoly} from "./VideoMonopolyP2";
 import {QUADROS_MONOPOLY_P2} from "./cenasMonopolyP2";
 import {CapaParte2Monopoly} from "./CapasMonopolyP2";
-import {AnonimaAvonV2, TOTAL_AVON, FPS_AVON} from "./VideoAvonV2";
+import {AnonimaAvonV2, AnonimaAvonV2TT, TOTAL_AVON, FPS_AVON} from "./VideoAvonV2";
 import {BASE_AVON_V2} from "./cenasAvonV2";
 import {CapaAnonimaAvon, CapaAnonimaAvonGrade} from "./CapasAvon";
 
@@ -819,6 +819,7 @@ export const RemotionRoot: React.FC = () => {
 			))}
 			<Still id="CapaAnonimaAvon" component={CapaAnonimaAvon} {...dim} />
 			<Still id="CapaAnonimaAvonGrade" component={CapaAnonimaAvonGrade} width={W} height={1350} />
+			<Composition id="AnonimaAvonV2TT" component={AnonimaAvonV2TT} durationInFrames={62 * 30} fps={30} {...dim} />
 		</>
 	);
 };
