@@ -9,6 +9,16 @@
  ],
  "producao": [
   {
+   "id": "04",
+   "empresa": "Gol Linhas Aéreas",
+   "formatos": {
+    "escada": {
+     "etapa": "descartada",
+     "obs": "Producao noturna Escada 2026-12-30 (sessao 02:11). Descartada antes do roteiro: o .md (04-gol-airlines.md) tem um unico ponto de virada (comprar avioes baratos durante a crise do 11/9) sem jornada anterior do fundador nem decisoes intermediarias — nao sustenta 3 a 6 etapas com cenarios distintos (criterio (a)/(d) do PRODUCAO_ESCADA.md). Pulando com --pular=04."
+    }
+   }
+  },
+  {
    "id": "09",
    "empresa": "David McConnell / Avon",
    "formatos": {
