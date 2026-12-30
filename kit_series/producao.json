@@ -9,6 +9,25 @@
  ],
  "producao": [
   {
+   "id": "09",
+   "empresa": "David McConnell / Avon",
+   "formatos": {
+    "anonima": {
+     "etapa": "final",
+     "capa_pista": "Vendia errado. / Criou um império.",
+     "opcoes": [
+      "Avon",
+      "Natura",
+      "Mary Kay"
+     ],
+     "correta": "A",
+     "parte2": "final",
+     "tiktok": "final",
+     "obs": "Producao noturna 2026-12-30 (sessao 00:23/03:23). Antes desta, descartadas: 01 (Xerox/Anne Mulcahy) e 07 (Cadillac), ambas sem informacao nova suficiente para a Parte 2 (ver entradas acima). Entregue em entregas/2026-12-30_Avon_Anonima/ (Parte 1 Instagram, 57,5 s) e entregas/2026-12-30_Avon_TikTok/ (Parte 1 TikTok 62,0 s + Parte 2 TikTok 62,0 s). Modelo novo do Instagram (12/12/2026): hook so etiqueta na tela (\"Duvido voce adivinhar a empresa\"), categoria escondida (nunca \"perfume\"/\"cosmetico\"/\"Avon\"/\"McConnell\" na Parte 1, so \"frasco\"/\"produto\"), sem as 3 opcoes no Instagram (CTA \"Comenta que eu te conto a resposta no direct.\"); opcoes A/B/C so na Parte 1 do TikTok (A Avon, B Natura, C Mary Kay, correta A, alternando de B usada no Monopoly). Parte 2 revela David McConnell, Avon, a categoria (perfume/cosmeticos) e o dado DADOS ATUAIS pesquisado: a controladora da Avon vendeu, em 31/12/2025 (fato relevante na CVM, anunciado 02/01/2026), toda a operacao internacional (Europa, Africa, Asia), ficando so com a America Latina -- trajetoria contada sem nomear a controladora atual (Natura) nem o comprador (fundo Regent), por serem dados de propriedade societaria fora das categorias de DADOS ATUAIS do manual e fora do .md (mesmo criterio da Hasbro no Monopoly). Nao usei o valor exato da venda (fontes divergem: 1 libra vs US$ 1 + US$ 22 milhoes) nem o numero atual de representantes (fontes divergem e nao isolam o Brasil); o dado do livro (350 mil representantes no Brasil) ficou so no passado. Credito ElevenLabs: 55.816 -> 56.552 caracteres usados (736 gastos nesta historia, CTAs com opcoes reaproveitaram os clipes prontos sem custo extra). Restam 99.119 de 155.671, renova em 2027-01-07."
+    }
+   }
+  },
+  {
    "id": "07",
    "empresa": "Cadillac",
    "formatos": {
