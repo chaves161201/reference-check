@@ -9,6 +9,26 @@
  ],
  "producao": [
   {
+   "id": "07",
+   "empresa": "Cadillac",
+   "formatos": {
+    "anonima": {
+     "etapa": "descartada",
+     "obs": "Producao noturna 2026-12-30 (sessao 00:23). Descartada antes do roteiro: o .md (07-cadillac.md) nao tem informacao nova suficiente para a Parte 2. Os fatos (Grande Depressao, aumento de exclusividade em vez de corte de preco, abertura das concessionarias para a comunidade negra rica antes ignorada por segregacao, vendas +70% em 2 anos) cabem quase todos na Parte 1; sem citacao (o livro nao traz), sem nome de executivo, sem numero ou desfecho extra. Pulando com --pular=01,07."
+    }
+   }
+  },
+  {
+   "id": "01",
+   "empresa": "Xerox / Anne Mulcahy",
+   "formatos": {
+    "anonima": {
+     "etapa": "descartada",
+     "obs": "Producao noturna 2026-12-30 (sessao 00:23). Descartada antes do roteiro: o .md (01-xerox.md) nao tem informacao nova suficiente para a Parte 2 (regra do passo 1, ~100 palavras de fatos que a Parte 1 nao use). Os fatos distintos (divida de 17 bilhoes de dolares, queda de 90% nas acoes, Anne Mulcahy assumiu, cortou custos sem destruir a cultura, manteve P&D, recusou demissao em massa, voltou ao azul, 'maior reviravolta corporativa do seculo XXI') cabem quase todos na Parte 1; nao ha citacao direta (o livro nao traz), nem numero, nome ou desfecho extra que sobre para a Parte 2 sem inventar dado. Pulando com --pular=01."
+    }
+   }
+  },
+  {
    "id": "20",
    "empresa": "Lacta / Leônidas da Silva (Diamante Negro)",
    "formatos": {
