@@ -251,6 +251,9 @@ import {CapaParte2Monopoly} from "./CapasMonopolyP2";
 import {AnonimaAvonV2, AnonimaAvonV2TT, TOTAL_AVON, FPS_AVON} from "./VideoAvonV2";
 import {BASE_AVON_V2} from "./cenasAvonV2";
 import {CapaAnonimaAvon, CapaAnonimaAvonGrade} from "./CapasAvon";
+import {Parte2Avon} from "./VideoAvonP2V2";
+import {QUADROS_AVON_P2} from "./cenasAvonP2V2";
+import {CapaParte2Avon} from "./CapasAvonP2";
 
 export const RemotionRoot: React.FC = () => {
 	const dim = {width: W, height: H};
@@ -820,6 +823,11 @@ export const RemotionRoot: React.FC = () => {
 			<Still id="CapaAnonimaAvon" component={CapaAnonimaAvon} {...dim} />
 			<Still id="CapaAnonimaAvonGrade" component={CapaAnonimaAvonGrade} width={W} height={1350} />
 			<Composition id="AnonimaAvonV2TT" component={AnonimaAvonV2TT} durationInFrames={62 * 30} fps={30} {...dim} />
+			<Composition id="Parte2Avon" component={Parte2Avon} durationInFrames={62 * 30} fps={30} {...dim} />
+			{QUADROS_AVON_P2.map((q) => (
+				<Still key={q.n} id={`AvonP2Q${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
+			))}
+			<Still id="CapaParte2Avon" component={CapaParte2Avon} {...dim} />
 		</>
 	);
 };
