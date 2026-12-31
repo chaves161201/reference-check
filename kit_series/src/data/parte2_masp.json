@@ -1,0 +1,800 @@
+{
+  "duracao": 56.284,
+  "palavras": [
+    {
+      "palavra": "Parte",
+      "inicio": 0,
+      "fim": 0.418
+    },
+    {
+      "palavra": "2.",
+      "inicio": 0.511,
+      "fim": 0.836
+    },
+    {
+      "palavra": "Lembra",
+      "inicio": 0.964,
+      "fim": 1.289
+    },
+    {
+      "palavra": "do",
+      "inicio": 1.324,
+      "fim": 1.405
+    },
+    {
+      "palavra": "homem",
+      "inicio": 1.44,
+      "fim": 1.649
+    },
+    {
+      "palavra": "que",
+      "inicio": 1.683,
+      "fim": 1.753
+    },
+    {
+      "palavra": "viu",
+      "inicio": 1.823,
+      "fim": 1.916
+    },
+    {
+      "palavra": "a",
+      "inicio": 1.939,
+      "fim": 1.962
+    },
+    {
+      "palavra": "Europa",
+      "inicio": 1.985,
+      "fim": 2.345
+    },
+    {
+      "palavra": "destruída",
+      "inicio": 2.392,
+      "fim": 2.949
+    },
+    {
+      "palavra": "e",
+      "inicio": 2.972,
+      "fim": 3.042
+    },
+    {
+      "palavra": "enxergou",
+      "inicio": 3.065,
+      "fim": 3.529
+    },
+    {
+      "palavra": "ali",
+      "inicio": 3.576,
+      "fim": 3.75
+    },
+    {
+      "palavra": "uma",
+      "inicio": 3.785,
+      "fim": 3.901
+    },
+    {
+      "palavra": "oportunidade?",
+      "inicio": 3.936,
+      "fim": 4.83
+    },
+    {
+      "palavra": "Era",
+      "inicio": 4.865,
+      "fim": 5.062
+    },
+    {
+      "palavra": "Francisco",
+      "inicio": 5.108,
+      "fim": 5.642
+    },
+    {
+      "palavra": "de",
+      "inicio": 5.689,
+      "fim": 5.759
+    },
+    {
+      "palavra": "Assis",
+      "inicio": 5.851,
+      "fim": 6.165
+    },
+    {
+      "palavra": "Chateaubriand,",
+      "inicio": 6.2,
+      "fim": 7.001
+    },
+    {
+      "palavra": "o",
+      "inicio": 7.094,
+      "fim": 7.14
+    },
+    {
+      "palavra": "Chatô,",
+      "inicio": 7.187,
+      "fim": 7.732
+    },
+    {
+      "palavra": "jornalista",
+      "inicio": 7.814,
+      "fim": 8.301
+    },
+    {
+      "palavra": "paraibano.",
+      "inicio": 8.348,
+      "fim": 8.975
+    },
+    {
+      "palavra": "Ele",
+      "inicio": 9.067,
+      "fim": 9.265
+    },
+    {
+      "palavra": "usava",
+      "inicio": 9.288,
+      "fim": 9.578
+    },
+    {
+      "palavra": "a",
+      "inicio": 9.601,
+      "fim": 9.625
+    },
+    {
+      "palavra": "força",
+      "inicio": 9.694,
+      "fim": 9.985
+    },
+    {
+      "palavra": "do",
+      "inicio": 10.019,
+      "fim": 10.066
+    },
+    {
+      "palavra": "seu",
+      "inicio": 10.101,
+      "fim": 10.194
+    },
+    {
+      "palavra": "grupo",
+      "inicio": 10.228,
+      "fim": 10.495
+    },
+    {
+      "palavra": "de",
+      "inicio": 10.519,
+      "fim": 10.577
+    },
+    {
+      "palavra": "comunicação,",
+      "inicio": 10.612,
+      "fim": 11.436
+    },
+    {
+      "palavra": "os",
+      "inicio": 11.482,
+      "fim": 11.645
+    },
+    {
+      "palavra": "Diários",
+      "inicio": 11.68,
+      "fim": 12.028
+    },
+    {
+      "palavra": "Associados,",
+      "inicio": 12.074,
+      "fim": 12.922
+    },
+    {
+      "palavra": "para",
+      "inicio": 12.957,
+      "fim": 13.107
+    },
+    {
+      "palavra": "convencer",
+      "inicio": 13.154,
+      "fim": 13.537
+    },
+    {
+      "palavra": "São",
+      "inicio": 13.56,
+      "fim": 13.734
+    },
+    {
+      "palavra": "Paulo",
+      "inicio": 13.769,
+      "fim": 14.013
+    },
+    {
+      "palavra": "a",
+      "inicio": 14.036,
+      "fim": 14.059
+    },
+    {
+      "palavra": "doar.",
+      "inicio": 14.106,
+      "fim": 14.535
+    },
+    {
+      "palavra": "Com",
+      "inicio": 14.57,
+      "fim": 14.721
+    },
+    {
+      "palavra": "o",
+      "inicio": 14.744,
+      "fim": 14.767
+    },
+    {
+      "palavra": "dinheiro",
+      "inicio": 14.791,
+      "fim": 15.069
+    },
+    {
+      "palavra": "arrecadado,",
+      "inicio": 15.093,
+      "fim": 15.731
+    },
+    {
+      "palavra": "viajou",
+      "inicio": 15.754,
+      "fim": 16.079
+    },
+    {
+      "palavra": "à",
+      "inicio": 16.114,
+      "fim": 16.137
+    },
+    {
+      "palavra": "Europa",
+      "inicio": 16.161,
+      "fim": 16.602
+    },
+    {
+      "palavra": "com",
+      "inicio": 16.637,
+      "fim": 16.753
+    },
+    {
+      "palavra": "o",
+      "inicio": 16.776,
+      "fim": 16.811
+    },
+    {
+      "palavra": "italiano",
+      "inicio": 16.846,
+      "fim": 17.368
+    },
+    {
+      "palavra": "Pietro",
+      "inicio": 17.449,
+      "fim": 17.949
+    },
+    {
+      "palavra": "Maria",
+      "inicio": 17.995,
+      "fim": 18.378
+    },
+    {
+      "palavra": "Bardi.",
+      "inicio": 18.459,
+      "fim": 18.993
+    },
+    {
+      "palavra": "Juntos,",
+      "inicio": 19.063,
+      "fim": 19.562
+    },
+    {
+      "palavra": "arremataram",
+      "inicio": 19.586,
+      "fim": 20.131
+    },
+    {
+      "palavra": "obras",
+      "inicio": 20.213,
+      "fim": 20.538
+    },
+    {
+      "palavra": "de",
+      "inicio": 20.572,
+      "fim": 20.63
+    },
+    {
+      "palavra": "Renoir,",
+      "inicio": 20.665,
+      "fim": 21.315
+    },
+    {
+      "palavra": "Rembrandt,",
+      "inicio": 21.478,
+      "fim": 22.279
+    },
+    {
+      "palavra": "Rodin,",
+      "inicio": 22.384,
+      "fim": 23.15
+    },
+    {
+      "palavra": "Goya,",
+      "inicio": 23.347,
+      "fim": 24.067
+    },
+    {
+      "palavra": "Modigliani",
+      "inicio": 24.172,
+      "fim": 25.066
+    },
+    {
+      "palavra": "e",
+      "inicio": 25.193,
+      "fim": 25.321
+    },
+    {
+      "palavra": "Cézanne.",
+      "inicio": 25.367,
+      "fim": 26.076
+    },
+    {
+      "palavra": "De",
+      "inicio": 26.273,
+      "fim": 26.366
+    },
+    {
+      "palavra": "Matisse,",
+      "inicio": 26.447,
+      "fim": 26.935
+    },
+    {
+      "palavra": "pagou",
+      "inicio": 26.981,
+      "fim": 27.306
+    },
+    {
+      "palavra": "13",
+      "inicio": 27.341,
+      "fim": 27.643
+    },
+    {
+      "palavra": "mil",
+      "inicio": 27.771,
+      "fim": 27.875
+    },
+    {
+      "palavra": "dólares.",
+      "inicio": 27.922,
+      "fim": 28.421
+    },
+    {
+      "palavra": "Muita",
+      "inicio": 28.456,
+      "fim": 28.722
+    },
+    {
+      "palavra": "gente",
+      "inicio": 28.769,
+      "fim": 28.978
+    },
+    {
+      "palavra": "o",
+      "inicio": 29.001,
+      "fim": 29.024
+    },
+    {
+      "palavra": "chamou",
+      "inicio": 29.059,
+      "fim": 29.407
+    },
+    {
+      "palavra": "de",
+      "inicio": 29.454,
+      "fim": 29.547
+    },
+    {
+      "palavra": "louco",
+      "inicio": 29.628,
+      "fim": 29.965
+    },
+    {
+      "palavra": "por",
+      "inicio": 30.011,
+      "fim": 30.15
+    },
+    {
+      "palavra": "gastar",
+      "inicio": 30.174,
+      "fim": 30.522
+    },
+    {
+      "palavra": "fortunas",
+      "inicio": 30.568,
+      "fim": 31.079
+    },
+    {
+      "palavra": "em",
+      "inicio": 31.126,
+      "fim": 31.184
+    },
+    {
+      "palavra": "plena",
+      "inicio": 31.265,
+      "fim": 31.625
+    },
+    {
+      "palavra": "crise.",
+      "inicio": 31.695,
+      "fim": 32.345
+    },
+    {
+      "palavra": "A",
+      "inicio": 32.542,
+      "fim": 32.612
+    },
+    {
+      "palavra": "revista",
+      "inicio": 32.681,
+      "fim": 33.076
+    },
+    {
+      "palavra": "Time",
+      "inicio": 33.157,
+      "fim": 33.436
+    },
+    {
+      "palavra": "cunhou",
+      "inicio": 33.483,
+      "fim": 33.75
+    },
+    {
+      "palavra": "um",
+      "inicio": 33.773,
+      "fim": 33.831
+    },
+    {
+      "palavra": "apelido:",
+      "inicio": 33.9,
+      "fim": 34.562
+    },
+    {
+      "palavra": "Pirata",
+      "inicio": 34.597,
+      "fim": 35.108
+    },
+    {
+      "palavra": "da",
+      "inicio": 35.143,
+      "fim": 35.212
+    },
+    {
+      "palavra": "Paraíba.",
+      "inicio": 35.259,
+      "fim": 36.014
+    },
+    {
+      "palavra": "Disse",
+      "inicio": 36.106,
+      "fim": 36.373
+    },
+    {
+      "palavra": "que",
+      "inicio": 36.408,
+      "fim": 36.49
+    },
+    {
+      "palavra": "ele",
+      "inicio": 36.513,
+      "fim": 36.606
+    },
+    {
+      "palavra": "roubava",
+      "inicio": 36.629,
+      "fim": 37.024
+    },
+    {
+      "palavra": "Cézannes",
+      "inicio": 37.058,
+      "fim": 37.5
+    },
+    {
+      "palavra": "dos",
+      "inicio": 37.546,
+      "fim": 37.709
+    },
+    {
+      "palavra": "ricos",
+      "inicio": 37.755,
+      "fim": 38.01
+    },
+    {
+      "palavra": "para",
+      "inicio": 38.092,
+      "fim": 38.243
+    },
+    {
+      "palavra": "dar",
+      "inicio": 38.312,
+      "fim": 38.417
+    },
+    {
+      "palavra": "aos",
+      "inicio": 38.44,
+      "fim": 38.568
+    },
+    {
+      "palavra": "pobres.",
+      "inicio": 38.661,
+      "fim": 39.195
+    },
+    {
+      "palavra": "Com",
+      "inicio": 39.229,
+      "fim": 39.346
+    },
+    {
+      "palavra": "aquelas",
+      "inicio": 39.38,
+      "fim": 39.729
+    },
+    {
+      "palavra": "obras,",
+      "inicio": 39.822,
+      "fim": 40.089
+    },
+    {
+      "palavra": "fundou",
+      "inicio": 40.112,
+      "fim": 40.437
+    },
+    {
+      "palavra": "o",
+      "inicio": 40.46,
+      "fim": 40.483
+    },
+    {
+      "palavra": "MASP,",
+      "inicio": 40.588,
+      "fim": 41.041
+    },
+    {
+      "palavra": "em",
+      "inicio": 41.064,
+      "fim": 41.11
+    },
+    {
+      "palavra": "São",
+      "inicio": 41.157,
+      "fim": 41.354
+    },
+    {
+      "palavra": "Paulo.",
+      "inicio": 41.424,
+      "fim": 41.958
+    },
+    {
+      "palavra": "Hoje",
+      "inicio": 42.039,
+      "fim": 42.306
+    },
+    {
+      "palavra": "é",
+      "inicio": 42.329,
+      "fim": 42.352
+    },
+    {
+      "palavra": "considerado",
+      "inicio": 42.387,
+      "fim": 42.933
+    },
+    {
+      "palavra": "o",
+      "inicio": 42.956,
+      "fim": 42.979
+    },
+    {
+      "palavra": "museu",
+      "inicio": 43.014,
+      "fim": 43.328
+    },
+    {
+      "palavra": "de",
+      "inicio": 43.363,
+      "fim": 43.444
+    },
+    {
+      "palavra": "arte",
+      "inicio": 43.537,
+      "fim": 43.757
+    },
+    {
+      "palavra": "mais",
+      "inicio": 43.804,
+      "fim": 44.024
+    },
+    {
+      "palavra": "importante",
+      "inicio": 44.059,
+      "fim": 44.628
+    },
+    {
+      "palavra": "do",
+      "inicio": 44.674,
+      "fim": 44.732
+    },
+    {
+      "palavra": "Hemisfério",
+      "inicio": 44.767,
+      "fim": 45.22
+    },
+    {
+      "palavra": "Sul.",
+      "inicio": 45.301,
+      "fim": 45.661
+    },
+    {
+      "palavra": "Reúne",
+      "inicio": 45.708,
+      "fim": 46.01
+    },
+    {
+      "palavra": "mais",
+      "inicio": 46.056,
+      "fim": 46.253
+    },
+    {
+      "palavra": "de",
+      "inicio": 46.288,
+      "fim": 46.335
+    },
+    {
+      "palavra": "11",
+      "inicio": 46.428,
+      "fim": 46.683
+    },
+    {
+      "palavra": "mil",
+      "inicio": 46.776,
+      "fim": 46.927
+    },
+    {
+      "palavra": "obras,",
+      "inicio": 46.996,
+      "fim": 47.438
+    },
+    {
+      "palavra": "de",
+      "inicio": 47.484,
+      "fim": 47.53
+    },
+    {
+      "palavra": "nomes",
+      "inicio": 47.6,
+      "fim": 47.821
+    },
+    {
+      "palavra": "como",
+      "inicio": 47.867,
+      "fim": 48.053
+    },
+    {
+      "palavra": "Picasso",
+      "inicio": 48.099,
+      "fim": 48.808
+    },
+    {
+      "palavra": "e",
+      "inicio": 48.842,
+      "fim": 48.912
+    },
+    {
+      "palavra": "Velásquez.",
+      "inicio": 48.959,
+      "fim": 49.748
+    },
+    {
+      "palavra": "Ele",
+      "inicio": 49.771,
+      "fim": 49.957
+    },
+    {
+      "palavra": "pagou",
+      "inicio": 49.992,
+      "fim": 50.201
+    },
+    {
+      "palavra": "um",
+      "inicio": 50.224,
+      "fim": 50.27
+    },
+    {
+      "palavra": "preço",
+      "inicio": 50.305,
+      "fim": 50.642
+    },
+    {
+      "palavra": "alto",
+      "inicio": 50.723,
+      "fim": 50.909
+    },
+    {
+      "palavra": "pela",
+      "inicio": 50.944,
+      "fim": 51.141
+    },
+    {
+      "palavra": "ousadia,",
+      "inicio": 51.211,
+      "fim": 51.896
+    },
+    {
+      "palavra": "mas",
+      "inicio": 51.931,
+      "fim": 52.082
+    },
+    {
+      "palavra": "criou",
+      "inicio": 52.128,
+      "fim": 52.372
+    },
+    {
+      "palavra": "algo",
+      "inicio": 52.453,
+      "fim": 52.616
+    },
+    {
+      "palavra": "que",
+      "inicio": 52.685,
+      "fim": 52.755
+    },
+    {
+      "palavra": "ainda",
+      "inicio": 52.778,
+      "fim": 52.987
+    },
+    {
+      "palavra": "existe.",
+      "inicio": 53.01,
+      "fim": 53.544
+    },
+    {
+      "palavra": "Salva",
+      "inicio": 53.591,
+      "fim": 54.044
+    },
+    {
+      "palavra": "e",
+      "inicio": 54.079,
+      "fim": 54.102
+    },
+    {
+      "palavra": "comenta:",
+      "inicio": 54.148,
+      "fim": 54.659
+    },
+    {
+      "palavra": "qual",
+      "inicio": 54.682,
+      "fim": 54.81
+    },
+    {
+      "palavra": "empresa",
+      "inicio": 54.845,
+      "fim": 55.181
+    },
+    {
+      "palavra": "você",
+      "inicio": 55.216,
+      "fim": 55.367
+    },
+    {
+      "palavra": "quer",
+      "inicio": 55.414,
+      "fim": 55.53
+    },
+    {
+      "palavra": "ver",
+      "inicio": 55.576,
+      "fim": 55.681
+    },
+    {
+      "palavra": "aqui?",
+      "inicio": 55.704,
+      "fim": 56.284
+    }
+  ]
+}

@@ -1128,6 +1128,26 @@
      "obs": "Produção noturna 2026-12-28 (sessão 02:11). Entregue em entregas/2026-12-28_Natura_Escada/ (77,5 s). Antes desta, descartadas para o Escada: 104 (Velcro) e 43 (Frisbee/Wham-O), ambas insight único sem jornada de negócio. Jornada em 3 etapas: a consultoria que vende (placa na porta) -> a casa que virou loja (venda porta a porta, consultoras nao vendedoras) -> a rede que virou pais (mapa do Brasil, 2 mil consultoras nos anos 1980). Nunca revela Natura, nome de fundadora nem logotipo antes da ultima frase. Dados de hoje pesquisados: receita liquida 2025 R$ 22,218 bi (release 4T25/ano, 16/03/2026, ri.natura.com.br e imprensa de negocios) e lideranca de beleza na America Latina pelo 9o ano consecutivo (Euromonitor, divulgado 09/04/2026) -- usada so no cartao de tela. Numero de consultoras de hoje pesquisado e NAO usado por divergencia de fontes (1,6 mi a 2,64 mi); narracao ficou so com o dado historico do .md (2 mil consultoras nos anos 1980). Credito ElevenLabs: 101.125 -> 100.598 caracteres restantes (1 geracao, 1.198 caracteres)."
     }
    }
+  },
+  {
+   "id": "135",
+   "empresa": "TAM / Comandante Rolim (tapete vermelho)",
+   "formatos": {
+    "anonima": {
+     "etapa": "descartada",
+     "obs": "Produção noturna 2026-12-31 (sessão 00:23). Descartada antes do roteiro: material fino demais (105 palavras totais na seção, zero números no resultado, sem citação) e não sobra informação nova suficiente para a Parte 2 (só o nome do Comandante Rolim e uma citação curta) -- mesmo padrão do caso Ford/Toyota-Kaizen já descartado antes. Pulando com --pular=135."
+    }
+   }
+  },
+  {
+   "id": "12",
+   "empresa": "Açúcar União",
+   "formatos": {
+    "anonima": {
+     "etapa": "descartada",
+     "obs": "Produção noturna 2026-12-31 (sessão 00:23). Descartada antes do roteiro: material muito raso (sem nome de pessoa, sem número, sem ano específico além de \"início do século XX\", sem citação) -- não sustenta nem a Parte 1 (resultado sem número) nem a Parte 2 (sem fato novo). Pulando com --pular=135,12."
+    }
+   }
   }
  ]
 }
