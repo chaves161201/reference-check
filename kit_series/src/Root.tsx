@@ -256,6 +256,12 @@ import {CapaAnonimaAvon, CapaAnonimaAvonGrade} from "./CapasAvon";
 import {Parte2Avon} from "./VideoAvonP2V2";
 import {QUADROS_AVON_P2} from "./cenasAvonP2V2";
 import {CapaParte2Avon} from "./CapasAvonP2";
+import {AnonimaMaspV2, AnonimaMaspV2TT, TOTAL_MASP, FPS_MASP} from "./VideoMaspV2";
+import {BASE_MASP_V2} from "./cenasMaspV2";
+import {CapaAnonimaMasp, CapaAnonimaMaspGrade} from "./CapasMasp";
+import {Parte2Masp} from "./VideoMaspP2";
+import {QUADROS_MASP_P2V2} from "./cenasMaspP2V2";
+import {CapaParte2Masp} from "./CapasMaspP2";
 
 export const RemotionRoot: React.FC = () => {
 	const dim = {width: W, height: H};
@@ -833,6 +839,18 @@ export const RemotionRoot: React.FC = () => {
 				<Still key={q.n} id={`AvonP2Q${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
 			))}
 			<Still id="CapaParte2Avon" component={CapaParte2Avon} {...dim} />
+			<Composition id="AnonimaMaspV2" component={AnonimaMaspV2} durationInFrames={TOTAL_MASP} fps={FPS_MASP} {...dim} />
+			{BASE_MASP_V2.map((q) => (
+				<Still key={q.n} id={`MaspV2Q${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
+			))}
+			<Still id="CapaAnonimaMasp" component={CapaAnonimaMasp} {...dim} />
+			<Still id="CapaAnonimaMaspGrade" component={CapaAnonimaMaspGrade} width={W} height={1350} />
+			<Composition id="AnonimaMaspV2TT" component={AnonimaMaspV2TT} durationInFrames={62 * 30} fps={30} {...dim} />
+			<Composition id="Parte2Masp" component={Parte2Masp} durationInFrames={62 * 30} fps={30} {...dim} />
+			{QUADROS_MASP_P2V2.map((q) => (
+				<Still key={q.n} id={`MaspP2Q${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
+			))}
+			<Still id="CapaParte2Masp" component={CapaParte2Masp} {...dim} />
 		</>
 	);
 };
