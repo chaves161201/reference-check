@@ -87,7 +87,7 @@ const CenaBardi: React.FC = () => (
 			<Pessoa x={360} y={1180} s={1} tipo="pai" expr="feliz" {...HOMEM} bracoE={[-80, -260]} bracoD={[80, -260]} />
 			<Pessoa x={700} y={1180} s={0.95} tipo="pai" expr="neutro" cabelo="#1C1C1C" roupa="#6A6A8E" pele="#E0B088" bracoE={[-80, -260]} bracoD={[80, -260]} />
 		</Svg>
-		<Cartao x={700} y={560} w={300} topo="ALIADO" num="BARDI" base="ITALIANO" numFonte={74} baseFonte={34} />
+		<Cartao x={700} y={460} w={300} topo="ALIADO" num="BARDI" base="ITALIANO" numFonte={74} baseFonte={34} />
 	</Cena>
 );
 
