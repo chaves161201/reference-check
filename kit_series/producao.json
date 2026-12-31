@@ -1148,6 +1148,25 @@
      "obs": "Produção noturna 2026-12-31 (sessão 00:23). Descartada antes do roteiro: material muito raso (sem nome de pessoa, sem número, sem ano específico além de \"início do século XX\", sem citação) -- não sustenta nem a Parte 1 (resultado sem número) nem a Parte 2 (sem fato novo). Pulando com --pular=135,12."
     }
    }
+  },
+  {
+   "id": "127",
+   "empresa": "Francisco de Assis Chateaubriand (Chatô) / MASP",
+   "formatos": {
+    "anonima": {
+     "etapa": "final",
+     "capa_pista": "Pagou por nada. / Criou um tesouro.",
+     "opcoes": [
+      "Pinacoteca de São Paulo",
+      "Instituto Inhotim",
+      "MASP"
+     ],
+     "correta": "C",
+     "parte2": "final",
+     "tiktok": "final",
+     "obs": "Produção noturna 2026-12-31 (sessão 00:23). Entregue em entregas/2026-12-31_MASP_Anonima/ (Parte 1 Instagram, 58 s) e entregas/2026-12-31_MASP_TikTok/ (Parte 1 TikTok 62 s + Parte 2 TikTok 62 s). Antes dela, descartadas: 135 (TAM/tapete vermelho) e 12 (Açúcar União), ambas sem número no resultado e sem material para a Parte 2. Adaptação de formato: a resposta é uma instituição (museu), não uma empresa comercial, faixa C do formatos.json (\"resposta não é empresa... só entra com adaptação\"); as 3 opções do TikTok também são instituições de arte. Modelo novo do Instagram (12/12/2026): hook só etiqueta na tela, categoria escondida (nunca museu/arte/Chatô/MASP/Bardi/São Paulo), sem as 3 opções no Instagram (CTA \"Comenta que eu te conto a resposta no direct.\"); opções A/B/C só na Parte 1 do TikTok (correta em C, alternando de A/YouTube e B/Prada). Dado DADOS ATUAIS pesquisado na web (masp.org.br/sobre, acesso 2026-12-31): hoje a instituição é descrita como \"o museu de arte mais importante do Hemisfério Sul\", com mais de 11 mil obras (o .md do livro trazia \"maior museu de arte da América Latina\", sem ano, por isso não usado como retrato atual). Voz da Parte 1 precisou de 2 gerações (1ª ficou curta, 50,8 s; acrescentei a frase curta \"Pareceu loucura, mas ele seguiu.\" e a 2ª deu 53,7 s). Voz da Parte 2 precisou de 1 geração só (56,3 s, dentro da faixa). Crédito ElevenLabs: 98.544 -> 97.347 caracteres restantes."
+    }
+   }
   }
  ]
 }
