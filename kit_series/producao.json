@@ -1,1172 +1,1212 @@
 {
- "etapas": [
-  "roteiro",
-  "storyboard",
-  "legenda",
-  "previa",
-  "final",
-  "postado"
- ],
- "producao": [
-  {
-   "id": "04",
-   "empresa": "Gol Linhas Aéreas",
-   "formatos": {
-    "escada": {
-     "etapa": "descartada",
-     "obs": "Producao noturna Escada 2026-12-30 (sessao 02:11). Descartada antes do roteiro: o .md (04-gol-airlines.md) tem um unico ponto de virada (comprar avioes baratos durante a crise do 11/9) sem jornada anterior do fundador nem decisoes intermediarias — nao sustenta 3 a 6 etapas com cenarios distintos (criterio (a)/(d) do PRODUCAO_ESCADA.md). Pulando com --pular=04."
-    }
-   }
-  },
-  {
-   "id": "29",
-   "empresa": "Airbus (Aerospatiale + Daimer-Benz Aerospace + Casa + British Aerospace)",
-   "formatos": {
-    "escada": {
-     "etapa": "final",
-     "capa_pista": "Empresa de quase / 70 bilhões",
-     "obs": "Producao noturna Escada 2026-12-30 (sessao 02:11). Duracao 85,5s. Gancho/revelacao: quase 70 bilhoes de euros (receita FY2024, fonte Airbus + Fortune Europe, pesquisado 30/12/2026). Entregue em entregas/2026-12-30_Airbus_Escada/ (REVISAO.md inclusive). Historia nunca saiu em outro formato antes desta entrada."
-    }
-   }
-  },
-  {
-   "id": "09",
-   "empresa": "David McConnell / Avon",
-   "formatos": {
-    "anonima": {
-     "etapa": "final",
-     "capa_pista": "Vendia errado. / Criou um império.",
-     "opcoes": [
-      "Avon",
-      "Natura",
-      "Mary Kay"
-     ],
-     "correta": "A",
-     "parte2": "final",
-     "tiktok": "final",
-     "obs": "Producao noturna 2026-12-30 (sessao 00:23/03:23). Antes desta, descartadas: 01 (Xerox/Anne Mulcahy) e 07 (Cadillac), ambas sem informacao nova suficiente para a Parte 2 (ver entradas acima). Entregue em entregas/2026-12-30_Avon_Anonima/ (Parte 1 Instagram, 57,5 s) e entregas/2026-12-30_Avon_TikTok/ (Parte 1 TikTok 62,0 s + Parte 2 TikTok 62,0 s). Modelo novo do Instagram (12/12/2026): hook so etiqueta na tela (\"Duvido voce adivinhar a empresa\"), categoria escondida (nunca \"perfume\"/\"cosmetico\"/\"Avon\"/\"McConnell\" na Parte 1, so \"frasco\"/\"produto\"), sem as 3 opcoes no Instagram (CTA \"Comenta que eu te conto a resposta no direct.\"); opcoes A/B/C so na Parte 1 do TikTok (A Avon, B Natura, C Mary Kay, correta A, alternando de B usada no Monopoly). Parte 2 revela David McConnell, Avon, a categoria (perfume/cosmeticos) e o dado DADOS ATUAIS pesquisado: a controladora da Avon vendeu, em 31/12/2025 (fato relevante na CVM, anunciado 02/01/2026), toda a operacao internacional (Europa, Africa, Asia), ficando so com a America Latina -- trajetoria contada sem nomear a controladora atual (Natura) nem o comprador (fundo Regent), por serem dados de propriedade societaria fora das categorias de DADOS ATUAIS do manual e fora do .md (mesmo criterio da Hasbro no Monopoly). Nao usei o valor exato da venda (fontes divergem: 1 libra vs US$ 1 + US$ 22 milhoes) nem o numero atual de representantes (fontes divergem e nao isolam o Brasil); o dado do livro (350 mil representantes no Brasil) ficou so no passado. Credito ElevenLabs: 55.816 -> 56.552 caracteres usados (736 gastos nesta historia, CTAs com opcoes reaproveitaram os clipes prontos sem custo extra). Restam 99.119 de 155.671, renova em 2027-01-07."
-    }
-   }
-  },
-  {
-   "id": "07",
-   "empresa": "Cadillac",
-   "formatos": {
-    "anonima": {
-     "etapa": "descartada",
-     "obs": "Producao noturna 2026-12-30 (sessao 00:23). Descartada antes do roteiro: o .md (07-cadillac.md) nao tem informacao nova suficiente para a Parte 2. Os fatos (Grande Depressao, aumento de exclusividade em vez de corte de preco, abertura das concessionarias para a comunidade negra rica antes ignorada por segregacao, vendas +70% em 2 anos) cabem quase todos na Parte 1; sem citacao (o livro nao traz), sem nome de executivo, sem numero ou desfecho extra. Pulando com --pular=01,07."
-    }
-   }
-  },
-  {
-   "id": "01",
-   "empresa": "Xerox / Anne Mulcahy",
-   "formatos": {
-    "anonima": {
-     "etapa": "descartada",
-     "obs": "Producao noturna 2026-12-30 (sessao 00:23). Descartada antes do roteiro: o .md (01-xerox.md) nao tem informacao nova suficiente para a Parte 2 (regra do passo 1, ~100 palavras de fatos que a Parte 1 nao use). Os fatos distintos (divida de 17 bilhoes de dolares, queda de 90% nas acoes, Anne Mulcahy assumiu, cortou custos sem destruir a cultura, manteve P&D, recusou demissao em massa, voltou ao azul, 'maior reviravolta corporativa do seculo XXI') cabem quase todos na Parte 1; nao ha citacao direta (o livro nao traz), nem numero, nome ou desfecho extra que sobre para a Parte 2 sem inventar dado. Pulando com --pular=01."
-    }
-   }
-  },
-  {
-   "id": "20",
-   "empresa": "Lacta / Leônidas da Silva (Diamante Negro)",
-   "formatos": {
-    "escada": {
-     "etapa": "descartada",
-     "obs": "Producao noturna 2026-12-29 (sessao 02:11), formato Escada. Descartada antes do roteiro: o .md (20-lacta-diamante-negro.md) e um unico golpe de marketing (produto nao vendia -> compra dos direitos de imagem do craque Leonidas da Silva na Copa de 1938 -> lancamento do Diamante Negro), sem jornada de 3 a 6 etapas com pontos de virada distintos, cada uma com decisao e motivo proprio, que a Escada exige (o formato pede uma saga de fundacao/crescimento, como Boticario e Swatch, nao um unico pivo de marketing). Tambem nao ha um numero de hoje, em bilhoes, verificavel para o gancho (a marca pertence hoje a Mondelez, sem numero isolado do produto). Inventar etapas ou numero violaria a regra de nunca inventar dados fora do .md. Pulando com --pular=20. Quarta tentativa (apos 68, 08, 11): maximo do manual atingido, parando a selecao de historia."
-    }
-   }
-  },
-  {
-   "id": "11",
-   "empresa": "Amazon / Jeff Bezos",
-   "formatos": {
-    "escada": {
-     "etapa": "descartada",
-     "obs": "Producao noturna 2026-12-29 (sessao 02:11), formato Escada. Descartada antes do roteiro: o .md (11-amazon-jeff-bezos.md) e um unico momento (queda de 95% no valor de mercado em 2001, a frase de Bezos sobre selecao natural, a recuperacao), sem jornada de 3 a 6 etapas com pontos de virada distintos e desenhaveis em lugares diferentes (nao ha locais concretos variados, so a crise e a persistencia). Inventar etapas extras violaria a regra de nunca inventar dados fora do .md. Pulando com --pular=11."
-    }
-   }
-  },
-  {
-   "id": "08",
-   "empresa": "Sony / Komashio",
-   "formatos": {
-    "escada": {
-     "etapa": "descartada",
-     "obs": "Producao noturna 2026-12-29 (sessao 02:11), formato Escada. Descartada antes do roteiro: o .md (08-sony-europa.md) e um unico golpe de teatro (estudantes fingindo interesse em loja de piano para criar prova social) com so uns 115 a 120 palavras de material, sem jornada de 3 a 6 etapas com pontos de virada distintos e desenhaveis em lugares diferentes -- inventar etapas extras violaria a regra de nunca inventar dados fora do .md. Pulando com --pular=08."
-    }
-   }
-  },
-  {
-   "id": "68",
-   "empresa": "Pfizer / Viagra",
-   "formatos": {
-    "escada": {
-     "etapa": "descartada",
-     "obs": "Producao noturna 2026-12-29 (sessao 02:11), formato Escada. Descartada antes do roteiro: (1) tema de saude/medicamento (disfuncao eretil), excluido pela regra do manual (PRODUCAO_ESCADA.md, etapa 1); (2) mesmo sem essa regra, o .md (68-viagra.md) e um unico pivo de laboratorio (teste de hipertensao -> efeito colateral -> redirecionamento -> lancamento em 1998), sem jornada de 3 a 6 etapas com pontos de virada distintos e desenhaveis em lugares diferentes, como a Escada exige. Pulando com --pular=68."
-    }
-   }
-  },
-  {
-   "id": "02",
-   "empresa": "Charles Darrow / Parker Brothers (Monopoly)",
-   "formatos": {
-    "anonima": {
-     "etapa": "final",
-     "capa_pista": "Recusado 52x. / Virou milionário.",
-     "obs": "Producao noturna 2026-12-29 (sessao 00:23/03:23). Descartada antes desta historia: Richard e Maurice McDonald (id 14), por falta de material novo para a Parte 2 (ver entrada id 14 acima). Entregue em entregas/2026-12-29_Monopoly_Anonima/ (Parte 1 Instagram, 58,0 s) e entregas/2026-12-29_Monopoly_TikTok/ (Parte 1 TikTok 62,0 s + Parte 2 TikTok 62,0 s). Modelo novo do Instagram (12/12/2026): hook so etiqueta na tela (\"Duvido voce adivinhar a empresa\"), categoria escondida (nunca \"tabuleiro\"/\"Monopoly\"/\"Parker Brothers\"/\"Darrow\" na Parte 1), sem as 3 opcoes no Instagram (CTA \"Comenta que eu te conto a resposta no direct.\"); opcoes A/B/C so na Parte 1 do TikTok (A Jogo da Vida, B Monopoly, C War, correta B, alternando de A/Sony na entrada mais recente). Pesquisa DADOS ATUAIS: declaracao da Hasbro via Malay Mail (08/05/2025) -- mais de 275 milhoes de copias vendidas desde 1935, mais de 1 bilhao de jogadores, 47 idiomas, mais de 100 paises (ver REVISAO.md). Nao usei o nome \"Hasbro\" (dado de propriedade societaria, fora dos tipos de dado datado do manual, e fora do .md). Nao nomeei \"Atlantic City\": o .md (Pistas Progressivas) so diz \"uma cidade americana da costa leste\", sem nomear -- mantive a mesma imprecisao da fonte. Parte 2 revela Charles Darrow, Parker Brothers, Philadelphia e o fato das ruas do tabuleiro serem de uma cidade real. Credito ElevenLabs: 55.073 -> 55.816 caracteres usados (743 gastos nesta historia; CTAs com opcoes reaproveitaram os clipes prontos, sem gasto extra). Restam 99.855 de 155.671, renova em 2027-01-07.",
-     "tiktok": "final",
-     "opcoes": [
-      "Jogo da Vida",
-      "Monopoly",
-      "War"
-     ],
-     "correta": "B",
-     "parte2": "final"
-    }
-   }
-  },
-  {
-   "id": "14",
-   "empresa": "Richard e Maurice McDonald",
-   "formatos": {
-    "anonima": {
-     "etapa": "descartada",
-     "obs": "Producao noturna 2026-12-29 (sessao 00:23/03:23). Descartada antes do roteiro: o .md (oportunidades-disfarcadas/historias/14-mcdonalds.md) tem a Parte 1 consumindo quase todo o material (adolescentes no drive-in, familias sumindo, os 4 cortes -- estacionamento, cardapio de 25 para 9, pratos/talheres, atendentes --, preco de 15 centavos contra 30, 1948, filas, Ray Kroc transformando no maior imperio). O que sobra de exclusivo para a Parte 2 e so: nomes dos irmaos (Richard e Maurice McDonald), o fato de o sobrenome deles ter virado o nome da empresa, e que Ray Kroc era vendedor de maquinas de milk-shake -- uns 40 a 50 palavras, bem abaixo do minimo de uns 100 palavras novas exigido pelo manual (etapa 1 de PRODUCAO_NOTURNA.md). Sem citacao direta no .md. Pulando com --pular=14."
-    }
-   }
-  },
-  {
-   "id": "13",
-   "empresa": "Swatch (General Company of Swiss Watchmaking + Societé Suisse pour l'Industrie Horlogère)",
-   "formatos": {
-    "escada": {
-     "etapa": "final",
-     "capa_pista": "Empresa de quase 7 bilhões de francos",
-     "obs": "Produção noturna 2026-12-27 (sessão 02:11), formato Escada, só Instagram. Roteiro de 37 frases (~2 s cada), 4 etapas (o fundo do poço / a fusão que ninguém apostava / a virada de moda / a corrida pelo próximo modelo), mundo contínuo com câmera (src/EscadaMundoSwatch.tsx: fábrica suíça com gráfico caindo -> fábrica rival fundida com mesa de projeto -> passarela de moda -> globo com vitrine e fila). 80,5 s. Entrega em entregas/2026-12-27_Swatch_Escada/. Primeira tentativa, serviu de primeira. Dado atual pesquisado na web: vendas líquidas do Swatch Group em 2024, CHF 6,735 bilhões (ver REVISAO.md, fonte comunicado oficial da empresa via fhs.swiss e RTTNews, 13/02/2025). Nenhum fundador nomeado (roteiro todo em 2ª pessoa). Sem CTA falado, sem resposta_direct, sem pasta em posts/, sem TikTok. Crédito ElevenLabs: 103.364 -> 102.799 caracteres restantes."
-    }
-   }
-  },
-  {
-   "id": "136",
-   "empresa": "Sony / Akio Morita (Walkman)",
-   "formatos": {
-    "anonima": {
-     "etapa": "final",
-     "capa_pista": "Apostou o cargo. / Venceu o mundo.",
-     "obs": "Producao noturna 2026-12-26 (sessao 00:23/03:23). Descartada antes desta historia: Asa Griggs Candler / Coca-Cola Company (id 117), por falta de material novo para a Parte 2 (.md muito curto, ja esgotado na Parte 1). Entregue em entregas/2026-12-26_Sony_Anonima/ (Parte 1 Instagram, 58,0 s) e entregas/2026-12-26_Sony_TikTok/ (Parte 1 TikTok 62,0 s + Parte 2 TikTok 62,0 s). Modelo novo do Instagram (12/12/2026): hook so etiqueta na tela (\"Duvido voce adivinhar a empresa\"), categoria escondida (nunca \"walkman\", \"toca-fitas\", \"cassete\" nem \"Sony\" na Parte 1), sem as 3 opcoes no Instagram (CTA \"Comenta que eu te conto a resposta no direct.\"); opcoes A/B/C so na Parte 1 do TikTok (A Sony, B Panasonic, C Philips, correta A, alternando de C que estava na entrada anterior/Melitta). CORRECAO ANTES DO RENDER: a 1a versao da frase 11 da Parte 1 tinha um fato nao sourceado no .md (\"dois fones de saida, para duas pessoas ouvirem juntas\", detalhe real do Walkman mas ausente desta historia); troquei pela frase real do .md (\"a visao de um lider que ja tinha acertado antes\") e regerei a voz (2a e ultima geracao permitida), antes de gastar qualquer render de video. Pesquisa DADOS ATUAIS: total historico de unidades do Walkman vendidas tem fontes divergentes (365-420 milhoes, sem consenso) -- mantive o dado do livro no passado (mais de 300 milhoes), sem reivindicar validade atual, conforme a regra de dados datados (ver REVISAO.md em entregas/2026-12-26_Sony_Anonima/). Parte 2 revela Akio Morita, Sony, Walkman, o contexto dos radiogravadores concorrentes, 2 citacoes diretas ainda nao usadas na Parte 1, o ano do iPod (2001) e a licao final sobre \"o proprio caminho\". Credito ElevenLabs: 48.939 -> 50.138 caracteres usados (1.199 gastos nesta historia, dentro do esperado ~850+900 por historia; restam 105.533 de 155.671, renova em 2027-01-07).",
-     "tiktok": "final",
-     "opcoes": [
-      "Sony",
-      "Panasonic",
-      "Philips"
-     ],
-     "correta": "A",
-     "parte2": "final"
-    }
-   }
-  },
-  {
-   "id": "117",
-   "empresa": "Asa Griggs Candler / Coca-Cola Company",
-   "formatos": {
-    "anonima": {
-     "etapa": "descartada",
-     "obs": "Sessao Anonima 2026-12-26 (producao noturna 00:23/03:23). Descartada antes do roteiro: o .md (fato surpresa + problema + virada + resultado) e muito curto e a Parte 1 (Anonima) ja precisa usar praticamente todo o material disponivel (dor de cabeca, elixir do concorrente, compra da formula por US$ 2.300, virou a marca mais valiosa do mundo) para fechar a historia; nao sobra material novo (nomes, numeros, citacoes, desfecho) para a Parte 2 alem do nome de Candler, que e so a revelacao da identidade. Nao atende ao minimo de uns 100 palavras de fatos novos que o manual exige. Pulando com --pular=117."
-    }
-   }
-  },
-  {
-   "id": "76",
-   "empresa": "Melitta Bentz / Melitta",
-   "formatos": {
-    "anonima": {
-     "etapa": "final",
-     "obs": "Produção noturna 2026-12-25 (sessão 00:23). Entregue em entregas/2026-12-25_Melitta_Anonima/ (Parte 1 Instagram, 56,5 s) e entregas/2026-12-25_Melitta_TikTok/ (Parte 1 TikTok 62 s + Parte 2 TikTok 62 s). Descartadas antes desta história: Victorinox (id 111) e Fanta/Coca-Cola filial alema (id 54), por falta de material novo para a Parte 2 (ver entradas acima). Modelo novo do Instagram (12/12/2026): hook direto na aposta, categoria escondida (nunca 'cafe'/'filtro'/'coador' como substantivo), sem as 3 opcoes no Instagram; TikTok Parte 1 mantem as 3 opcoes (A Mallory, B Walita, C Melitta, correta C). Dado atual pesquisado na web (ver REVISAO.md): comunicado oficial Melitta Group 'preliminary figures 2025' (faturamento 2023: 2.149 milhoes de euros; 2025: 2,53 bilhoes, +18%; ~5.500 funcionarios, ~75 paises), WebFetch direto bloqueado nesta sessao para melitta-group.com e yumda.com, dado obtido via WebSearch. Credito ElevenLabs: 108.074 -> 107.317 caracteres restantes (757 gastos).",
-     "tiktok": "final",
-     "opcoes": [
-      "Mallory",
-      "Walita",
-      "Melitta"
-     ],
-     "correta": "C",
-     "parte2": "final",
-     "capa_pista": "Furou uma panela. / Mudou o mundo."
-    }
-   }
-  },
-  {
-   "id": "111",
-   "empresa": "Karl Elsener / Victorinox",
-   "formatos": {
-    "anonima": {
-     "etapa": "descartada",
-     "obs": "Producao noturna 2026-12-25 (sessao 00:23). Descartada: o .md (oportunidades-disfarcadas/historias/111-victorinox.md) nao traz ano/data nenhuma e quase todo fato (a notinha de jornal, Karl Elsener comprando e desmontando canivetes alemaes, montando a fabrica, o brasao suico como marca, o nome Victorinox dos pais Victor e Victoria, 800+ modelos, 25,7 milhoes de unidades/ano, 150 paises) e necessario para fechar a Parte 1. Sobra so a lista de ferramentas adicionadas depois (abridor de latas, chave de fenda etc.), uns 35 palavras, nao da para os ~100 palavras novas exigidas para a Parte 2, sem citacao nem outros nomes no .md. Seguiu para a proxima historia."
-    }
-   }
-  },
-  {
-   "id": "54",
-   "empresa": "Coca-Cola / filial alema (Fanta)",
-   "formatos": {
-    "anonima": {
-     "etapa": "descartada",
-     "obs": "Producao noturna 2026-12-25 (sessao 00:23). Descartada: o .md (oportunidades-disfarcadas/historias/54-fanta.md) tem so uns 160 palavras de fatos unicos no total (Problema+Virada+Resultado), quase tudo necessario para fechar a Parte 1 (guerra, corte do concentrado, malte e soro de leite, resultado ruim, populacao consumindo mesmo assim, sabor laranja criado pela filial italiana, 3o refrigerante mais vendido). Sobra so a entrada nos EUA em 1960 e a etimologia do nome (Fantastic), uns 25 palavras, bem abaixo dos ~100 palavras novas exigidas para a Parte 2. Sem nomes de pessoas nem citacao no .md. Seguiu para a proxima historia."
-    }
-   }
-  },
-  {
-   "id": "82",
-   "empresa": "Bette Graham / Liquid Paper (Mistake Out Company)",
-   "formatos": {
-    "anonima": {
-     "etapa": "final",
-     "capa_pista": "Tinha vergonha. / Virou milhões.",
-     "parte2": "final",
-     "tiktok": "final",
-     "obs": "Produção noturna 2026-12-18 (sessão 00:23). Entregue em entregas/2026-12-18_LiquidPaper_Anonima/ (Parte 1 Instagram, 58 s) e entregas/2026-12-18_LiquidPaper_TikTok/ (Parte 1 TikTok 62 s + Parte 2 TikTok 62 s). Nenhuma história descartada nesta sessão (a 82 foi a primeira sugestão do seletor e tinha material suficiente). Modelo novo do Instagram (12/12/2026): hook direto na aposta, categoria escondida (nunca corretivo/papelaria/Liquid Paper/Mistake Out Company), sem as 3 opções no Instagram; TikTok Parte 1 mantém as 3 opções. Cidade (Dallas) reservada para a Parte 2 e a resposta do direct por decisão conservadora, mesmo constando nas Pistas Progressivas do .md. Nenhum dado financeiro/posição datado exigiu pesquisa DADOS ATUAIS (só a venda histórica de 1979, já datada); pesquisei o dono atual da marca (Newell Brands) só para registro no REVISAO.md, sem usar no vídeo. Crédito ElevenLabs: 33.686 -> 34.464 caracteres usados (778 gastos).",
-     "opcoes": [
-      "BIC",
-      "Liquid Paper",
-      "Mercur"
-     ],
-     "correta": "B"
-    }
-   }
-  },
-  {
-   "id": "88",
-   "empresa": "Kimberly-Clark / Kleenex",
-   "formatos": {
-    "anonima": {
-     "etapa": "final",
-     "capa_pista": "Usavam errado. / Virou sucesso",
-     "parte2": "final",
-     "tiktok": "final",
-     "obs": "Produção noturna 2026-12-17 (sessão 00:23). Entregue em entregas/2026-12-17_Kleenex_Anonima/ (Parte 1 Instagram, 55,5 s) e entregas/2026-12-17_Kleenex_TikTok/ (Parte 1 TikTok 62 s + Parte 2 TikTok 62 s). Antes de chegar aqui, a história 110 (Louis Vuitton) foi descartada por falta de material para a Parte 2 (ver producao.json). Modelo novo do Instagram (12/12/2026): hook direto na aposta, categoria escondida (nunca lenço/papel/tecido/Cellucoton/Kleenex/Kimberly-Clark), sem as 3 opções no Instagram; TikTok Parte 1 mantém as 3 opções. Risco registrado no REVISAO.md: Kleenex é marca genericizada no Brasil, então o fato central (usavam para assoar o nariz) pode entregar a resposta antes do fim — mantido mesmo assim por ser o próprio fato surpresa da história. Nenhum dado financeiro/posição datado confiável encontrado na pesquisa (DADOS ATUAIS) para o Kleenex especificamente; mantido só o dado qualitativo do livro. Crédito ElevenLabs: 32.320 -> 33.122 caracteres usados (802 gastos).",
-     "opcoes": [
-      "Kleenex",
-      "Scott",
-      "Snob"
-     ],
-     "correta": "A"
-    }
-   }
-  },
-  {
-   "id": "110",
-   "empresa": "Louis Vuitton",
-   "formatos": {
-    "anonima": {
-     "etapa": "descartada",
-     "obs": "Produção noturna 2026-12-17 (sessão 00:23). Descartada: o .md (oportunidades-disfarçadas/historias/110-louis-vuitton.md) não traz fatos suficientes para a Parte 2 (sem ano de fundação, sem números, sem citação, sem desfecho além do que a Parte 1 já usaria; Problema/Virada/Resultado repetem as mesmas poucas informações). Não há como completar com pesquisa porque a regra DADOS ATUAIS só vale para dado financeiro ou de posição, e aqui faltam fatos biográficos/históricos básicos que não podem ser inventados. Seguiu para a próxima história (88, Kleenex)."
-    }
-   }
-  },
-  {
-   "id": "51",
-   "empresa": "Willard Scott / Ronald McDonald / McDonald's",
-   "formatos": {
-    "anonima": {
-     "etapa": "final",
-     "capa_pista": "O show acabou. / Virou o mais famoso",
-     "parte2": "final",
-     "tiktok": "final",
-     "obs": "Produção noturna 2026-12-16 (sessão 00:23). Entregue em entregas/2026-12-16_McDonalds_Anonima/ (Parte 1 Instagram, 57,5 s) e entregas/2026-12-16_McDonalds_TikTok/ (Parte 1 TikTok 62 s + Parte 2 TikTok 62 s). Modelo novo do Instagram (12/12/2026): hook direto na aposta, categoria escondida, sem as 3 opções no Instagram (CTA 'Comenta que eu te conto a resposta no direct.'); TikTok Parte 1 mantém as 3 opções. Nenhum dado financeiro/posição no .md desta história, então a regra DADOS ATUAIS não se aplicou. Ver REVISAO.md para detalhes, inclusive o falso positivo do checar_fatos.mjs com o apóstrofo de McDonald's. Crédito ElevenLabs: 125.055 -> 123.844 caracteres restantes.",
-     "opcoes": [
-      "Burger King",
-      "McDonald's",
-      "Bob's"
-     ],
-     "correta": "B"
-    }
-   }
-  },
-  {
-   "id": "100",
-   "empresa": "Howard Schultz / Starbucks / Hammarplast",
-   "formatos": {
-    "anonima": {
-     "etapa": "final",
-     "capa_pista": "Pediu demissão. / Virou 40 mil lojas",
-     "parte2": "final",
-     "tiktok": "final",
-     "obs": "Produção noturna 2026-12-12 (2ª sessão, após a Coca-Cola da 1ª). Entregue em entregas/2026-12-12_Starbucks_Anonima/ (Parte 1 Instagram, 58 s) e entregas/2026-12-12_Starbucks_TikTok/ (Parte 1 TikTok 62 s + Parte 2 TikTok 62 s). Dado atual pesquisado na web (40.990 lojas no fim do FY2025, fonte investor.starbucks.com) usado na Parte 1 e retomado na Parte 2 (16.864 lojas nos EUA + 8.011 na China, mesma fonte). Ver REVISAO.md para detalhes e fontes. Crédito ElevenLabs: 137.891 -> 137.092 caracteres. INSTAGRAM REFEITO (12/12/2026, V3): hook direto na aposta, categoria escondida (sem café/cafeteira/Seattle), SEM opções A/B/C (CTA 'Comenta que eu te conto a resposta no direct.'), 57,5 s. TikTok Parte 1 e 2 ainda na versão com opções (pendente).",
-     "opcoes": [
-      "Starbucks",
-      "McCafé",
-      "Dunkin'"
-     ],
-     "correta": "A",
-     "opcoes_instagram": null
-    }
-   }
-  },
-  {
-   "id": "80",
-   "empresa": "Leslie Wexner / Victoria's Secret",
-   "formatos": {
-    "anonima": {
-     "etapa": "final",
-     "capa_pista": "Falida em 1982. / 1,8 bi em 10 anos",
-     "parte2": "final",
-     "tiktok": "final",
-     "obs": "Produção noturna 2026-12-11 (2ª sessão). Entregue em entregas/2026-12-11_VictoriasSecret_Anonima/ (Parte 1 Instagram, 30 s) e entregas/2026-12-11_VictoriasSecret_TikTok/ (Parte 1 TikTok 62 s + Parte 2 62 s). Dado atual pesquisado na web (receita FY2025, US$ 6,55 bi, fonte SEC) usado na Parte 1 de 62s/TikTok e na resposta do direct, ver REVISAO.md. Crédito ElevenLabs: 141.884 -> 140.588 caracteres. | 11/12/2026: Instagram refeito (v2, 57,5 s, história com tensão, cenas específicas, 3 opções). TikTok Parte 1 e Parte 2 refeitos no mesmo padrão (Parte 1 = mesmo vídeo com final trocado; Parte 2 nova, 62 s) e capas no estilo novo. Aprovado pelo usuário em 11/12/2026 (Instagram movido para Aprovados).",
-     "opcoes": [
-      "Victoria's Secret",
-      "Hope",
-      "Duloren"
-     ],
-     "correta": "A"
-    }
-   }
-  },
-  {
-   "id": "94",
-   "empresa": "Ruth Handler / Barbie / Mattel",
-   "formatos": {
-    "anonima": {
-     "etapa": "final",
-     "capa_pista": "Marido vetou. / Vendeu 1 bilhão",
-     "parte2": "final",
-     "tiktok": "final",
-     "obs": "Produção noturna 2026-12-11. Entregue em entregas/2026-12-11_Barbie_Anonima/ (Parte 1 Instagram, 30 s) e entregas/2026-12-11_Barbie_TikTok/ (Parte 1 TikTok 62 s + Parte 2 62 s). Card final da Parte 2 usa o nome 'BARBIE' (ver REVISAO.md). Crédito ElevenLabs: 143.798 -> 141.884 caracteres. | 11/12/2026: Instagram refeito (v2, 56 s, história com tensão, cenas específicas, 3 opções). TikTok Parte 1 e Parte 2 refeitos no mesmo padrão (Parte 1 = mesmo vídeo com final trocado; Parte 2 nova, 62 s) e capas no estilo novo. Aprovado pelo usuário em 11/12/2026 (Instagram movido para Aprovados).",
-     "opcoes": [
-      "Bratz",
-      "Barbie",
-      "Susi"
-     ],
-     "correta": "B"
-    }
-   }
-  },
-  {
-   "id": "143",
-   "empresa": "Steve Jobs / Apple / iTunes",
-   "formatos": {
-    "anonima": {
-     "etapa": "final",
-     "capa_pista": "Ela revolucionou a música",
-     "parte2": "final",
-     "tiktok": "final",
-     "obs": "Produção noturna 2026-12-10 (2ª sessão). Entregue em entregas/2026-12-10_Itunes_Anonima/ (Parte 1 Instagram) e entregas/2026-12-10_Itunes_TikTok/ (Parte 1 TikTok + Parte 2, 62 s cada). Prefixo 'Itunes' usado nas pastas/arquivos para não colidir com a entrega anterior de Apple (história 142, Pixar/NeXT, 2026-12-09); a resposta do direct revela 'Apple' normalmente. Crédito ElevenLabs: 145.727 -> 144.547 caracteres."
-    }
-   }
-  },
-  {
-   "id": "102",
-   "empresa": "Salim Mattar / Localiza Rent a Car",
-   "formatos": {
-    "anonima": {
-     "etapa": "final",
-     "capa_pista": "Office-boy criou a maior locadora",
-     "parte2": "final",
-     "tiktok": "final",
-     "obs": "Produção noturna 2026-12-10. Entregue em entregas/2026-12-10_Localiza_Anonima/ (Parte 1 Instagram) e entregas/2026-12-10_Localiza_TikTok/ (Parte 1 TikTok + Parte 2, 62 s cada). Crédito ElevenLabs: 146.459 -> 145.727 caracteres."
-    }
-   }
-  },
-  {
-   "id": "18",
-   "empresa": "Häagen-Dazs",
-   "formatos": {
-    "anonima": {
-     "etapa": "final",
-     "obs": "Versão final entregue em out/anonima/: anonima_ep18.mp4, capa no modelo V1 (cena da sorveteria, pista 'O sorvete dinamarquês'), capa na grade 4:5 e anonima_ep18_roteiro.md (com legenda do post e resposta do direct). Em Aprovados no Drive para o teste do Muse.",
-     "capa_pista": "O sorvete dinamarquês"
-    }
-   }
-  },
-  {
-   "id": "05",
-   "empresa": "Nintendo",
-   "formatos": {
-    "pistas": {
-     "etapa": "final",
-     "feito": "Todo mundo abandonou esse mercado. Ela entrou e ficou com 80% dele.",
-     "obs": "Versão final entregue na pasta Chuta a Empresa/Nintendo_Pistas do Drive: 5 slides 1080x1350 (o slide 1 é a capa), legenda do post (opção B) e resposta do direct em 2 mensagens com a história completa. Falta o usuário publicar. Postar o Pistas antes do Original da Nintendo."
-    }
-   }
-  },
-  {
-   "id": "95",
-   "empresa": "Nike",
-   "formatos": {
-    "original": {
-     "etapa": "final",
-     "capa_pista": "Nike e o waffle",
-     "obs": "Versão final: vídeo 1:02 (out/original/original_nike.mp4, voz Lucas, 157 palavras), capa (original_nike_capa.png e _capa_grade.png) e legenda opção A. Capa e legenda no Drive em Chuta a Empresa/Nike_Original; o vídeo o usuário sobe na mão. Falta o usuário publicar. Postar o Pistas da Nintendo e a Anônima antes não se aplica aqui: a Nike só tem o Original por enquanto."
-    }
-   }
-  },
-  {
-   "id": "96",
-   "empresa": "Alpargatas / Havaianas",
-   "formatos": {
-    "pistas": {
-     "etapa": "final",
-     "feito": "Os clientes viraram o produto de cabeça para baixo. A empresa levou 10 anos para entender. As vendas mais que dobraram.",
-     "obs": "Entregue em entregas/2026-12-08_Havaianas_Pistas: 5 slides 1080x1350, legenda e resposta do direct (901 caracteres). Aprovado em 2026-12-08, na pasta Aprovados do Drive. Falta publicar. Postar antes do Original."
-    }
-   }
-  },
-  {
-   "id": "86",
-   "empresa": "Toyota",
-   "formatos": {
-    "anonima": {
-     "etapa": "final",
-     "capa_pista": "Carro que virou chacota",
-     "obs": "Entregue em entregas/2026-12-08_Toyota_Anonima: vídeo 62 s (voz Lucas, 149 palavras, termina em 56,0 s), capa, legenda e resposta do direct (931 caracteres). Aprovado em 2026-12-08, na pasta Aprovados do Drive. Falta publicar."
-    }
-   }
-  },
-  {
-   "id": "122",
-   "empresa": "Pilates",
-   "formatos": {
-    "original": {
-     "etapa": "final",
-     "capa_pista": "Pilates nasceu na guerra",
-     "obs": "Entregue em entregas/2026-12-08_Pilates_Original: vídeo 62 s, capa e legenda (Original não tem direct). Voz desacelerada 5,5% para fechar o tempo. Alegação de influenza omitida. Aprovado em 2026-12-08, na pasta Aprovados do Drive. Falta publicar."
-    }
-   }
-  },
-  {
-   "id": "120",
-   "empresa": "Gatorade",
-   "formatos": {
-    "original": {
-     "etapa": "descartada",
-     "obs": "Descartada na produção de 2026-12-08 pelas regras de descarte da produção noturna."
+  "etapas": [
+    "roteiro",
+    "storyboard",
+    "legenda",
+    "previa",
+    "final",
+    "postado"
+  ],
+  "producao": [
+    {
+      "id": "04",
+      "empresa": "Gol Linhas Aéreas",
+      "formatos": {
+        "escada": {
+          "etapa": "descartada",
+          "obs": "Producao noturna Escada 2026-12-30 (sessao 02:11). Descartada antes do roteiro: o .md (04-gol-airlines.md) tem um unico ponto de virada (comprar avioes baratos durante a crise do 11/9) sem jornada anterior do fundador nem decisoes intermediarias — nao sustenta 3 a 6 etapas com cenarios distintos (criterio (a)/(d) do PRODUCAO_ESCADA.md). Pulando com --pular=04."
+        }
+      }
     },
-    "anonima": {
-     "etapa": "final",
-     "capa_pista": "Nasceu num balde de suor",
-     "obs": "Entregue em entregas/2026-12-08_Gatorade_Anonima: vídeo 62 s, capa, legenda e resposta do direct (982 caracteres). Voz acelerada 4,4% (sem nova geração). Falta revisar e publicar."
-    }
-   }
-  },
-  {
-   "id": "125",
-   "empresa": "Ford / Willis / Jeep",
-   "formatos": {
-    "pistas": {
-     "etapa": "final",
-     "feito": "Criado para o Exército, ficou sem uso quando a guerra acabou. Vendido como ex-combatente, virou sucesso mundial.",
-     "obs": "Entregue em entregas/2026-12-08_Jeep_Pistas: 5 slides 1080x1350, legenda e resposta do direct (828 caracteres). Pistas reescritas (as do livro vazavam o nome). Falta revisar e publicar. Postar antes do Original."
-    }
-   }
-  },
-  {
-   "id": "121",
-   "empresa": "Luiz Eduardo Falco / TAM",
-   "formatos": {
-    "original": {
-     "etapa": "final",
-     "obs": "Produção noturna 2026-12-08: entregas/2026-12-08_TAM_Original/",
-     "capa_pista": "TAM e a crise"
-    }
-   }
-  },
-  {
-   "id": "119",
-   "empresa": "Habib's",
-   "formatos": {
-    "anonima": {
-     "etapa": "final",
-     "capa_pista": "Medicina ou padaria?",
-     "parte2": "final",
-     "tiktok": "final",
-     "obs": "Entregue em entregas/2026-12-09_Habibs_*; Parte 1 IG, Parte 1 TikTok e Parte 2 TikTok de 62 s."
-    }
-   }
-  },
-  {
-   "id": "91",
-   "empresa": "Steve Jobs / Apple / Pixar / NeXT",
-   "formatos": {
-    "anonima": {
-     "etapa": "final",
-     "capa_pista": "Demitido da própria empresa",
-     "parte2": "final",
-     "tiktok": "final",
-     "obs": "Entregue em entregas/2026-12-09_Apple_*; Parte 1 IG, Parte 1 TikTok e Parte 2 TikTok de 62 s."
-    }
-   }
-  },
-  {
-   "id": "65",
-   "empresa": "Root Glass Company / Coca-Cola",
-   "formatos": {
-    "anonima": {
-     "etapa": "final",
-     "capa_pista": "Erro de biblioteca / criou um ícone",
-     "parte2": "final",
-     "tiktok": "final",
-     "obs": "Produção noturna 2026-12-12. Entregue em entregas/2026-12-12_Coca-Cola_Anonima/ (Parte 1 Instagram, 57 s) e entregas/2026-12-12_Coca-Cola_TikTok/ (Parte 1 TikTok 62 s + Parte 2 TikTok 62 s). Andy Warhol e o MoMA omitidos de propósito na Parte 1 (dica forte demais) e revelados na Parte 2 (ver REVISAO.md). Nome do presidente mantido como \"Asa Cadler\", grafia do .md (provável erro do livro para o nome real Asa Candler). Crédito ElevenLabs: 139.048 -> ver REVISAO.md para o saldo final. REFEITA em 12/12/2026 (V3, piloto do hook novo): narração abre direto na aposta (\"Um assistente voltou da biblioteca com o desenho errado...\"), \"Duvido você adivinhar\" só como etiqueta na tela, categoria (garrafa) só aparece perto do fim, sem Warhol/MoMA/vidro na Parte 1, opções Pepsi, Coca-Cola, Dr Pepper (certa em B), capa com a cena real (assistente na biblioteca), Parte 2 nova com revelação nos primeiros 1,2 s. Arquivos V3 (cenasCocaColaV3, VideoCocaColaV3, cenasCocaColaP2V3, VideoCocaColaP2V3). Aguardando OK do usuário para virar regra do manual. INSTAGRAM SEM OPÇÕES (pedido 12/12/2026): volta ao CTA \"Comenta que eu te conto a resposta no direct.\", sem cacau nem garrafa desenhados em nenhuma cena (o cacau só é falado; o final usa uma estrela no pedestal), vídeo 55,5 s. Opções Pepsi/Coca-Cola/Dr Pepper (correta B) ficam só para o TikTok, ainda NÃO atualizado com as cenas novas.",
-     "opcoes": [
-      "Pepsi",
-      "Coca-Cola",
-      "Dr Pepper"
-     ],
-     "correta": "B"
-    }
-   }
-  },
-  {
-   "id": "147",
-   "empresa": "Toyota / Lexus",
-   "formatos": {
-    "anonima": {
-     "etapa": "final",
-     "capa_pista": "Bateu os carros que copiou",
-     "opcoes": [
-      "Honda",
-      "Nissan",
-      "Toyota"
-     ],
-     "correta": "C",
-     "parte2": "final",
-     "tiktok": "final",
-     "obs": "Produção noturna 2026-12-13. Entregue em entregas/2026-12-13_ToyotaLexus_Anonima/ (Parte 1 Instagram, 59,5 s) e entregas/2026-12-13_ToyotaLexus_TikTok/ (Parte 1 TikTok 62 s + Parte 2 TikTok 62 s). Padrao de qualidade 11/12/2026: narracao com tensao (isca/obstaculo/virada/resultado), ilustracao especifica por cena com pessoasV2 (sem boneco generico), 3 opcoes no final da Parte 1 (correta em C, alternando da entrada anterior que estava em B). Nunca revela Toyota/Lexus/BMW/Mercedes na Parte 1 (generalizados como marcas alemas consagradas); revelados na Parte 2 com informacao nova (plano de 4 etapas, carros-alvo nomeados, revista Car and Driver, modelos exatos do teste, slogan real). Credito ElevenLabs: 135.132 -> 134.371 (gasto 761 caracteres). Ver REVISAO.md. INSTAGRAM REFEITO (13/12/2026, V3): hook direto na aposta, categoria escondida, SEM opções A/B/C (CTA 'Comenta que eu te conto a resposta no direct.'). TikTok Parte 1 e 2 ainda na versão com opções (pendente).",
-     "opcoes_instagram": null
-    }
-   }
-  },
-  {
-   "id": "78",
-   "empresa": "Hugh Hefner / Playboy",
-   "formatos": {
-    "anonima": {
-     "etapa": "final",
-     "capa_pista": "Quase nao teve nome",
-     "opcoes": [
-      "Playboy",
-      "VIP",
-      "Status"
-     ],
-     "correta": "A",
-     "parte2": "final",
-     "tiktok": "final",
-     "obs": "Produção noturna 2 de 2026-12-13 (sessao das ~05h, apos Toyota/Lexus da primeira sessao). Entregue em entregas/2026-12-13_Playboy_Anonima/ (Parte 1 Instagram, 60 s) e entregas/2026-12-13_Playboy_TikTok/ (Parte 1 TikTok 62 s + Parte 2 TikTok 62 s). Padrao de qualidade 11/12/2026: narracao com tensao, ilustracao especifica por cena com pessoasV2 (editor e amigo, sem boneco generico), 3 opcoes no final da Parte 1 (correta em A, alternando da entrada anterior que estava em C). Tema sensivel tratado como historia de negocio, sem nudez em nenhuma cena; nome da modelo (Marilyn Monroe) omitido de proposito na Parte 1 para nao entregar a resposta por trivia, revelado na Parte 2 junto com Hugh Hefner, Children's Activities, Stag Party e os nomes descartados (Top Hat, Bachelor, Gentlemen). Credito ElevenLabs: 133.949 -> 133.557 (gasto ~1.108 caracteres). Ver REVISAO.md. INSTAGRAM REFEITO (13/12/2026, V3): hook direto na aposta, categoria escondida, SEM opções A/B/C (CTA 'Comenta que eu te conto a resposta no direct.'). TikTok Parte 1 e 2 ainda na versão com opções (pendente).",
-     "opcoes_instagram": null
-    }
-   }
-  },
-  {
-   "id": "84",
-   "empresa": "László Biró / Marcel Bich / Bic",
-   "formatos": {
-    "anonima": {
-     "etapa": "final",
-     "capa_pista": "A ideia foi dele. A fama foi de outro.",
-     "opcoes": [
-      "Pilot",
-      "Bic",
-      "Faber-Castell"
-     ],
-     "correta": "B",
-     "parte2": "final",
-     "tiktok": "final",
-     "obs": "Produção noturna 2026-12-14 (sessão automática, fork). Entregue em entregas/2026-12-14_Bic_Anonima/ (Parte 1 Instagram, 58,01 s) e entregas/2026-12-14_Bic_TikTok/ (Parte 1 TikTok 62,01 s + Parte 2 TikTok 62,01 s). Modelo novo do Instagram (12/12/2026) seguido conforme prioridade do manual, mesmo o disparo da rotina pedindo 3 opções no Instagram (ver REVISAO.md): CTA direto sem A/B/C no Instagram, opções A/B/C (correta em B, alternando de Playboy que estava em A) só no TikTok. Categoria (caneta) nunca nomeada nem desenhada de forma reconhecível na Parte 1. Dados atuais pesquisados hoje (100 bilhões de unidades vendidas da Bic Cristal e ano de lançamento 1950), fonte comunicado da Bic via ThisDay Live, 25/06/2025 - ver REVISAO.md. Crédito ElevenLabs: 24.137 -> 24.888 (gasto 751 caracteres; restam 130.783, renova em 2027-01-07).",
-     "opcoes_instagram": null
-    }
-   }
-  },
-  {
-   "id": "77",
-   "empresa": "Jerry Baldwin, Gordon Bowker, Zev Siegl / Starbucks",
-   "formatos": {
-    "anonima": {
-     "etapa": "final",
-     "capa_pista": "Três amigos leigos. Criaram um gigante.",
-     "opcoes": [
-      "Fran's Café",
-      "Octavio Café",
-      "Starbucks"
-     ],
-     "correta": "C",
-     "parte2": "final",
-     "tiktok": "final",
-     "obs": "Produção noturna 2026-12-14 (2ª sessão da noite, após a Bic da 1ª). Entregue em entregas/2026-12-14_Starbucks-Origem_Anonima/ (Parte 1 Instagram, 58,01 s) e entregas/2026-12-14_Starbucks-Origem_TikTok/ (Parte 1 TikTok 62,01 s + Parte 2 TikTok 62,01 s). INSTAGRAM DESCARTADO pelo usuário em 14/12/2026 (achou ruim e já existe Starbucks postado; pasta do Drive para revisar apagada, posts/ removido). TikTok Origem não mexido. ATENÇÃO: segunda história de Starbucks na série (história 100, Howard Schultz, já está 'final') - histórias/ângulos diferentes do livro (fundação em 1971 x chegada de Schultz em 1987), seletor não tem regra de empresa repetida; decisão registrada no REVISAO.md para o usuário avaliar espaçamento de publicação. Modelo novo do Instagram seguido: hook só etiqueta na tela, categoria escondida (nunca 'café'/'chá'/'Seattle'/'Starbucks' na Parte 1), sem opções no Instagram (CTA direto), opções A/B/C só no TikTok (correta em C, alternando de Bic que estava em B). Dado atual pesquisado hoje (41.118 lojas no mundo, fim do trimestre de 28/12/2025), fonte Starbucks Investor Relations - Q1 Fiscal Year 2026 Results (investor.starbucks.com), pesquisado em 14/12/2026 - ver REVISAO.md. Parte 2 acelerada em 1,0275x (57,03 s -> 55,50 s) dentro do limite de 1,08x. Crédito ElevenLabs: 24.888 -> 25.714 (gasto 826 caracteres cobrados; restam 129.957, renova em 2027-01-07).",
-     "opcoes_instagram": null
-    }
-   }
-  },
-  {
-   "id": "59",
-   "empresa": "Spencer Silver / Art Fry / 3M (Post-it)",
-   "formatos": {
-    "anonima": {
-     "etapa": "final",
-     "capa_pista": "Fracasso esquecido mudou os escritórios",
-     "opcoes": null,
-     "correta": null,
-     "opcoes_instagram": null,
-     "parte2": null,
-     "tiktok": null,
-     "obs": "Sessão interativa 14/12/2026, só Instagram (pedido do usuário, no lugar do Starbucks-Origem descartado). Modelo novo: hook 'Um fracasso ficou esquecido por 11 anos.', sem opções, CTA direto. Sem dado financeiro/posição (nada a pesquisar). TikTok (Parte 1 e Parte 2) NÃO feito, aguardando o usuário. Voz anonima_postit (918 caracteres, sem ajuste de velocidade, narração até 55,1 s)."
-    }
-   }
-  },
-  {
-   "id": "61",
-   "empresa": "Earl Silas Tupper / Du Pont / Tupperware",
-   "formatos": {
-    "anonima": {
-     "etapa": "descartada",
-     "obs": "Descartada na seleção de 2026-12-15 (produção noturna): o .md não deixa sobrar informação nova para a Parte 2. Quase todo fato do arquivo (pedido das sobras de polietano, diálogo com o chefe, meses de experiência em casa, a máquina de moldar, fundação em 1948) precisa entrar na Parte 1 para a história fazer sentido; não há nomes extras, números extras nem citação além do que a Parte 1 já usaria."
-    }
-   }
-  },
-  {
-   "id": "123",
-   "empresa": "Robert Woodruff / Coca-Cola / Eisenhower",
-   "formatos": {
-    "anonima": {
-     "etapa": "descartada",
-     "obs": "Descartada na seleção de 2026-12-15 (produção noturna): mesmo motivo de material insuficiente para a Parte 2. Woodruff, Eisenhower, os 5 centavos, as 64 engarrafadoras móveis e o financiamento do governo são todos fatos que a Parte 1 precisa usar para fechar a história; não sobra material novo. Também evita repetir marca (Coca-Cola já produzida em 2026-12-12, id 65)."
-    }
-   }
-  },
-  {
-   "id": "67",
-   "empresa": "Jean Carruthers / Alastair Carruthers / Botox",
-   "formatos": {
-    "anonima": {
-     "etapa": "descartada",
-     "obs": "Descartada na seleção de 2026-12-15 (produção noturna): tema de SAÚDE (remédio para espasmos nas pálpebras, toxina botulínica, aplicações médicas como enxaqueca e redução de estômago) — critério de descarte explícito do passo 1 do manual (política partidária, saúde ou promessa financeira)."
-    }
-   }
-  },
-  {
-   "id": "47",
-   "empresa": "Miguel Krigsner / O Boticário",
-   "formatos": {
-    "anonima": {
-     "etapa": "final",
-     "capa_pista": "Ninguém queria subir. / Virou 4 mil lojas",
-     "parte2": "final",
-     "tiktok": "final",
-     "obs": "Produção noturna 2026-12-15. Entregue em entregas/2026-12-15_OBoticario_Anonima/ (Parte 1 Instagram, 58,01 s, modelo novo de 12/12: sem opções, categoria escondida) e entregas/2026-12-15_OBoticario_TikTok/ (Parte 1 TikTok 62,01 s com as 3 opções + Parte 2 TikTok 62,01 s). Descartadas antes desta história: Tupperware (id 61) e Coca-Cola/Eisenhower (id 123), por falta de material novo para a Parte 2; Botox (id 67), por ser tema de saúde. DECISÃO: a rotina pedia 3 opções também no Instagram, mas o manual (MODELO NOVO DO INSTAGRAM, 12/12/2026) tem prioridade explícita e remove as opções do Instagram; apliquei as opções só na Parte 1 do TikTok, como o manual manda. Dado atual pesquisado na web (ver REVISAO.md): Relato Integrado Executivo 2025 do Grupo Boticário (+4 mil lojas, +40 países) e estudo da Euromonitor via Forbes Brasil (maior varejista de beleza do mundo em número de lojas). Crédito ElevenLabs: 26.483 -> 27.693 caracteres usados (restam 127.978 de 155.671; renova em 2027-01-07).",
-     "opcoes": [
-      "Natura",
-      "O Boticário",
-      "Avon"
-     ],
-     "correta": "B"
+    {
+      "id": "29",
+      "empresa": "Airbus (Aerospatiale + Daimer-Benz Aerospace + Casa + British Aerospace)",
+      "formatos": {
+        "escada": {
+          "etapa": "final",
+          "capa_pista": "Empresa de quase / 70 bilhões",
+          "obs": "Producao noturna Escada 2026-12-30 (sessao 02:11). Duracao 85,5s. Gancho/revelacao: quase 70 bilhoes de euros (receita FY2024, fonte Airbus + Fortune Europe, pesquisado 30/12/2026). Entregue em entregas/2026-12-30_Airbus_Escada/ (REVISAO.md inclusive). Historia nunca saiu em outro formato antes desta entrada."
+        }
+      }
     },
-    "escada": {
-     "etapa": "final",
-     "capa_pista": "Empresa de quase 40 bilhões",
-     "obs": "V2 (15/12/2026): roteiro novo de passo a passo (41 frases, ~2 s cada), mundo contínuo com câmera (src/EscadaMundo.tsx), 78,5 s, só Instagram. Entrega em entregas/2026-12-15_Boticario_Escada/. A V1 foi retirada de Aprovados a pedido do usuário. Dado: vendas ao consumidor do Grupo Boticário em 2025 (R$ 38,1 bi), pesquisado em 15/12 (ver REVISAO.md). Sem CTA falado, sem resposta_direct, sem pasta em posts/. Aguardando aprovação. Atenção: já existe a Anônima noturna do Boticário (mesma história). Ajuste de ritmo (15/12): pausas de 0,5 s nos pontos de virada, vídeo de 82 s."
+    {
+      "id": "09",
+      "empresa": "David McConnell / Avon",
+      "formatos": {
+        "anonima": {
+          "etapa": "final",
+          "capa_pista": "Vendia errado. / Criou um império.",
+          "opcoes": [
+            "Avon",
+            "Natura",
+            "Mary Kay"
+          ],
+          "correta": "A",
+          "parte2": "final",
+          "tiktok": "final",
+          "obs": "Producao noturna 2026-12-30 (sessao 00:23/03:23). Antes desta, descartadas: 01 (Xerox/Anne Mulcahy) e 07 (Cadillac), ambas sem informacao nova suficiente para a Parte 2 (ver entradas acima). Entregue em entregas/2026-12-30_Avon_Anonima/ (Parte 1 Instagram, 57,5 s) e entregas/2026-12-30_Avon_TikTok/ (Parte 1 TikTok 62,0 s + Parte 2 TikTok 62,0 s). Modelo novo do Instagram (12/12/2026): hook so etiqueta na tela (\"Duvido voce adivinhar a empresa\"), categoria escondida (nunca \"perfume\"/\"cosmetico\"/\"Avon\"/\"McConnell\" na Parte 1, so \"frasco\"/\"produto\"), sem as 3 opcoes no Instagram (CTA \"Comenta que eu te conto a resposta no direct.\"); opcoes A/B/C so na Parte 1 do TikTok (A Avon, B Natura, C Mary Kay, correta A, alternando de B usada no Monopoly). Parte 2 revela David McConnell, Avon, a categoria (perfume/cosmeticos) e o dado DADOS ATUAIS pesquisado: a controladora da Avon vendeu, em 31/12/2025 (fato relevante na CVM, anunciado 02/01/2026), toda a operacao internacional (Europa, Africa, Asia), ficando so com a America Latina -- trajetoria contada sem nomear a controladora atual (Natura) nem o comprador (fundo Regent), por serem dados de propriedade societaria fora das categorias de DADOS ATUAIS do manual e fora do .md (mesmo criterio da Hasbro no Monopoly). Nao usei o valor exato da venda (fontes divergem: 1 libra vs US$ 1 + US$ 22 milhoes) nem o numero atual de representantes (fontes divergem e nao isolam o Brasil); o dado do livro (350 mil representantes no Brasil) ficou so no passado. Credito ElevenLabs: 55.816 -> 56.552 caracteres usados (736 gastos nesta historia, CTAs com opcoes reaproveitaram os clipes prontos sem custo extra). Restam 99.119 de 155.671, renova em 2027-01-07."
+        }
+      }
+    },
+    {
+      "id": "07",
+      "empresa": "Cadillac",
+      "formatos": {
+        "anonima": {
+          "etapa": "descartada",
+          "obs": "Producao noturna 2026-12-30 (sessao 00:23). Descartada antes do roteiro: o .md (07-cadillac.md) nao tem informacao nova suficiente para a Parte 2. Os fatos (Grande Depressao, aumento de exclusividade em vez de corte de preco, abertura das concessionarias para a comunidade negra rica antes ignorada por segregacao, vendas +70% em 2 anos) cabem quase todos na Parte 1; sem citacao (o livro nao traz), sem nome de executivo, sem numero ou desfecho extra. Pulando com --pular=01,07."
+        }
+      }
+    },
+    {
+      "id": "01",
+      "empresa": "Xerox / Anne Mulcahy",
+      "formatos": {
+        "anonima": {
+          "etapa": "descartada",
+          "obs": "Producao noturna 2026-12-30 (sessao 00:23). Descartada antes do roteiro: o .md (01-xerox.md) nao tem informacao nova suficiente para a Parte 2 (regra do passo 1, ~100 palavras de fatos que a Parte 1 nao use). Os fatos distintos (divida de 17 bilhoes de dolares, queda de 90% nas acoes, Anne Mulcahy assumiu, cortou custos sem destruir a cultura, manteve P&D, recusou demissao em massa, voltou ao azul, 'maior reviravolta corporativa do seculo XXI') cabem quase todos na Parte 1; nao ha citacao direta (o livro nao traz), nem numero, nome ou desfecho extra que sobre para a Parte 2 sem inventar dado. Pulando com --pular=01."
+        }
+      }
+    },
+    {
+      "id": "20",
+      "empresa": "Lacta / Leônidas da Silva (Diamante Negro)",
+      "formatos": {
+        "escada": {
+          "etapa": "descartada",
+          "obs": "Producao noturna 2026-12-29 (sessao 02:11), formato Escada. Descartada antes do roteiro: o .md (20-lacta-diamante-negro.md) e um unico golpe de marketing (produto nao vendia -> compra dos direitos de imagem do craque Leonidas da Silva na Copa de 1938 -> lancamento do Diamante Negro), sem jornada de 3 a 6 etapas com pontos de virada distintos, cada uma com decisao e motivo proprio, que a Escada exige (o formato pede uma saga de fundacao/crescimento, como Boticario e Swatch, nao um unico pivo de marketing). Tambem nao ha um numero de hoje, em bilhoes, verificavel para o gancho (a marca pertence hoje a Mondelez, sem numero isolado do produto). Inventar etapas ou numero violaria a regra de nunca inventar dados fora do .md. Pulando com --pular=20. Quarta tentativa (apos 68, 08, 11): maximo do manual atingido, parando a selecao de historia."
+        }
+      }
+    },
+    {
+      "id": "11",
+      "empresa": "Amazon / Jeff Bezos",
+      "formatos": {
+        "escada": {
+          "etapa": "descartada",
+          "obs": "Producao noturna 2026-12-29 (sessao 02:11), formato Escada. Descartada antes do roteiro: o .md (11-amazon-jeff-bezos.md) e um unico momento (queda de 95% no valor de mercado em 2001, a frase de Bezos sobre selecao natural, a recuperacao), sem jornada de 3 a 6 etapas com pontos de virada distintos e desenhaveis em lugares diferentes (nao ha locais concretos variados, so a crise e a persistencia). Inventar etapas extras violaria a regra de nunca inventar dados fora do .md. Pulando com --pular=11."
+        }
+      }
+    },
+    {
+      "id": "08",
+      "empresa": "Sony / Komashio",
+      "formatos": {
+        "escada": {
+          "etapa": "descartada",
+          "obs": "Producao noturna 2026-12-29 (sessao 02:11), formato Escada. Descartada antes do roteiro: o .md (08-sony-europa.md) e um unico golpe de teatro (estudantes fingindo interesse em loja de piano para criar prova social) com so uns 115 a 120 palavras de material, sem jornada de 3 a 6 etapas com pontos de virada distintos e desenhaveis em lugares diferentes -- inventar etapas extras violaria a regra de nunca inventar dados fora do .md. Pulando com --pular=08."
+        }
+      }
+    },
+    {
+      "id": "68",
+      "empresa": "Pfizer / Viagra",
+      "formatos": {
+        "escada": {
+          "etapa": "descartada",
+          "obs": "Producao noturna 2026-12-29 (sessao 02:11), formato Escada. Descartada antes do roteiro: (1) tema de saude/medicamento (disfuncao eretil), excluido pela regra do manual (PRODUCAO_ESCADA.md, etapa 1); (2) mesmo sem essa regra, o .md (68-viagra.md) e um unico pivo de laboratorio (teste de hipertensao -> efeito colateral -> redirecionamento -> lancamento em 1998), sem jornada de 3 a 6 etapas com pontos de virada distintos e desenhaveis em lugares diferentes, como a Escada exige. Pulando com --pular=68."
+        }
+      }
+    },
+    {
+      "id": "02",
+      "empresa": "Charles Darrow / Parker Brothers (Monopoly)",
+      "formatos": {
+        "anonima": {
+          "etapa": "final",
+          "capa_pista": "Recusado 52x. / Virou milionário.",
+          "obs": "Producao noturna 2026-12-29 (sessao 00:23/03:23). Descartada antes desta historia: Richard e Maurice McDonald (id 14), por falta de material novo para a Parte 2 (ver entrada id 14 acima). Entregue em entregas/2026-12-29_Monopoly_Anonima/ (Parte 1 Instagram, 58,0 s) e entregas/2026-12-29_Monopoly_TikTok/ (Parte 1 TikTok 62,0 s + Parte 2 TikTok 62,0 s). Modelo novo do Instagram (12/12/2026): hook so etiqueta na tela (\"Duvido voce adivinhar a empresa\"), categoria escondida (nunca \"tabuleiro\"/\"Monopoly\"/\"Parker Brothers\"/\"Darrow\" na Parte 1), sem as 3 opcoes no Instagram (CTA \"Comenta que eu te conto a resposta no direct.\"); opcoes A/B/C so na Parte 1 do TikTok (A Jogo da Vida, B Monopoly, C War, correta B, alternando de A/Sony na entrada mais recente). Pesquisa DADOS ATUAIS: declaracao da Hasbro via Malay Mail (08/05/2025) -- mais de 275 milhoes de copias vendidas desde 1935, mais de 1 bilhao de jogadores, 47 idiomas, mais de 100 paises (ver REVISAO.md). Nao usei o nome \"Hasbro\" (dado de propriedade societaria, fora dos tipos de dado datado do manual, e fora do .md). Nao nomeei \"Atlantic City\": o .md (Pistas Progressivas) so diz \"uma cidade americana da costa leste\", sem nomear -- mantive a mesma imprecisao da fonte. Parte 2 revela Charles Darrow, Parker Brothers, Philadelphia e o fato das ruas do tabuleiro serem de uma cidade real. Credito ElevenLabs: 55.073 -> 55.816 caracteres usados (743 gastos nesta historia; CTAs com opcoes reaproveitaram os clipes prontos, sem gasto extra). Restam 99.855 de 155.671, renova em 2027-01-07.",
+          "tiktok": "final",
+          "opcoes": [
+            "Jogo da Vida",
+            "Monopoly",
+            "War"
+          ],
+          "correta": "B",
+          "parte2": "final"
+        }
+      }
+    },
+    {
+      "id": "14",
+      "empresa": "Richard e Maurice McDonald",
+      "formatos": {
+        "anonima": {
+          "etapa": "descartada",
+          "obs": "Producao noturna 2026-12-29 (sessao 00:23/03:23). Descartada antes do roteiro: o .md (oportunidades-disfarcadas/historias/14-mcdonalds.md) tem a Parte 1 consumindo quase todo o material (adolescentes no drive-in, familias sumindo, os 4 cortes -- estacionamento, cardapio de 25 para 9, pratos/talheres, atendentes --, preco de 15 centavos contra 30, 1948, filas, Ray Kroc transformando no maior imperio). O que sobra de exclusivo para a Parte 2 e so: nomes dos irmaos (Richard e Maurice McDonald), o fato de o sobrenome deles ter virado o nome da empresa, e que Ray Kroc era vendedor de maquinas de milk-shake -- uns 40 a 50 palavras, bem abaixo do minimo de uns 100 palavras novas exigido pelo manual (etapa 1 de PRODUCAO_NOTURNA.md). Sem citacao direta no .md. Pulando com --pular=14."
+        }
+      }
+    },
+    {
+      "id": "13",
+      "empresa": "Swatch (General Company of Swiss Watchmaking + Societé Suisse pour l'Industrie Horlogère)",
+      "formatos": {
+        "escada": {
+          "etapa": "final",
+          "capa_pista": "Empresa de quase 7 bilhões de francos",
+          "obs": "Produção noturna 2026-12-27 (sessão 02:11), formato Escada, só Instagram. Roteiro de 37 frases (~2 s cada), 4 etapas (o fundo do poço / a fusão que ninguém apostava / a virada de moda / a corrida pelo próximo modelo), mundo contínuo com câmera (src/EscadaMundoSwatch.tsx: fábrica suíça com gráfico caindo -> fábrica rival fundida com mesa de projeto -> passarela de moda -> globo com vitrine e fila). 80,5 s. Entrega em entregas/2026-12-27_Swatch_Escada/. Primeira tentativa, serviu de primeira. Dado atual pesquisado na web: vendas líquidas do Swatch Group em 2024, CHF 6,735 bilhões (ver REVISAO.md, fonte comunicado oficial da empresa via fhs.swiss e RTTNews, 13/02/2025). Nenhum fundador nomeado (roteiro todo em 2ª pessoa). Sem CTA falado, sem resposta_direct, sem pasta em posts/, sem TikTok. Crédito ElevenLabs: 103.364 -> 102.799 caracteres restantes."
+        }
+      }
+    },
+    {
+      "id": "136",
+      "empresa": "Sony / Akio Morita (Walkman)",
+      "formatos": {
+        "anonima": {
+          "etapa": "final",
+          "capa_pista": "Apostou o cargo. / Venceu o mundo.",
+          "obs": "Producao noturna 2026-12-26 (sessao 00:23/03:23). Descartada antes desta historia: Asa Griggs Candler / Coca-Cola Company (id 117), por falta de material novo para a Parte 2 (.md muito curto, ja esgotado na Parte 1). Entregue em entregas/2026-12-26_Sony_Anonima/ (Parte 1 Instagram, 58,0 s) e entregas/2026-12-26_Sony_TikTok/ (Parte 1 TikTok 62,0 s + Parte 2 TikTok 62,0 s). Modelo novo do Instagram (12/12/2026): hook so etiqueta na tela (\"Duvido voce adivinhar a empresa\"), categoria escondida (nunca \"walkman\", \"toca-fitas\", \"cassete\" nem \"Sony\" na Parte 1), sem as 3 opcoes no Instagram (CTA \"Comenta que eu te conto a resposta no direct.\"); opcoes A/B/C so na Parte 1 do TikTok (A Sony, B Panasonic, C Philips, correta A, alternando de C que estava na entrada anterior/Melitta). CORRECAO ANTES DO RENDER: a 1a versao da frase 11 da Parte 1 tinha um fato nao sourceado no .md (\"dois fones de saida, para duas pessoas ouvirem juntas\", detalhe real do Walkman mas ausente desta historia); troquei pela frase real do .md (\"a visao de um lider que ja tinha acertado antes\") e regerei a voz (2a e ultima geracao permitida), antes de gastar qualquer render de video. Pesquisa DADOS ATUAIS: total historico de unidades do Walkman vendidas tem fontes divergentes (365-420 milhoes, sem consenso) -- mantive o dado do livro no passado (mais de 300 milhoes), sem reivindicar validade atual, conforme a regra de dados datados (ver REVISAO.md em entregas/2026-12-26_Sony_Anonima/). Parte 2 revela Akio Morita, Sony, Walkman, o contexto dos radiogravadores concorrentes, 2 citacoes diretas ainda nao usadas na Parte 1, o ano do iPod (2001) e a licao final sobre \"o proprio caminho\". Credito ElevenLabs: 48.939 -> 50.138 caracteres usados (1.199 gastos nesta historia, dentro do esperado ~850+900 por historia; restam 105.533 de 155.671, renova em 2027-01-07).",
+          "tiktok": "final",
+          "opcoes": [
+            "Sony",
+            "Panasonic",
+            "Philips"
+          ],
+          "correta": "A",
+          "parte2": "final"
+        }
+      }
+    },
+    {
+      "id": "117",
+      "empresa": "Asa Griggs Candler / Coca-Cola Company",
+      "formatos": {
+        "anonima": {
+          "etapa": "descartada",
+          "obs": "Sessao Anonima 2026-12-26 (producao noturna 00:23/03:23). Descartada antes do roteiro: o .md (fato surpresa + problema + virada + resultado) e muito curto e a Parte 1 (Anonima) ja precisa usar praticamente todo o material disponivel (dor de cabeca, elixir do concorrente, compra da formula por US$ 2.300, virou a marca mais valiosa do mundo) para fechar a historia; nao sobra material novo (nomes, numeros, citacoes, desfecho) para a Parte 2 alem do nome de Candler, que e so a revelacao da identidade. Nao atende ao minimo de uns 100 palavras de fatos novos que o manual exige. Pulando com --pular=117."
+        }
+      }
+    },
+    {
+      "id": "76",
+      "empresa": "Melitta Bentz / Melitta",
+      "formatos": {
+        "anonima": {
+          "etapa": "final",
+          "obs": "Produção noturna 2026-12-25 (sessão 00:23). Entregue em entregas/2026-12-25_Melitta_Anonima/ (Parte 1 Instagram, 56,5 s) e entregas/2026-12-25_Melitta_TikTok/ (Parte 1 TikTok 62 s + Parte 2 TikTok 62 s). Descartadas antes desta história: Victorinox (id 111) e Fanta/Coca-Cola filial alema (id 54), por falta de material novo para a Parte 2 (ver entradas acima). Modelo novo do Instagram (12/12/2026): hook direto na aposta, categoria escondida (nunca 'cafe'/'filtro'/'coador' como substantivo), sem as 3 opcoes no Instagram; TikTok Parte 1 mantem as 3 opcoes (A Mallory, B Walita, C Melitta, correta C). Dado atual pesquisado na web (ver REVISAO.md): comunicado oficial Melitta Group 'preliminary figures 2025' (faturamento 2023: 2.149 milhoes de euros; 2025: 2,53 bilhoes, +18%; ~5.500 funcionarios, ~75 paises), WebFetch direto bloqueado nesta sessao para melitta-group.com e yumda.com, dado obtido via WebSearch. Credito ElevenLabs: 108.074 -> 107.317 caracteres restantes (757 gastos).",
+          "tiktok": "final",
+          "opcoes": [
+            "Mallory",
+            "Walita",
+            "Melitta"
+          ],
+          "correta": "C",
+          "parte2": "final",
+          "capa_pista": "Furou uma panela. / Mudou o mundo."
+        }
+      }
+    },
+    {
+      "id": "111",
+      "empresa": "Karl Elsener / Victorinox",
+      "formatos": {
+        "anonima": {
+          "etapa": "descartada",
+          "obs": "Producao noturna 2026-12-25 (sessao 00:23). Descartada: o .md (oportunidades-disfarcadas/historias/111-victorinox.md) nao traz ano/data nenhuma e quase todo fato (a notinha de jornal, Karl Elsener comprando e desmontando canivetes alemaes, montando a fabrica, o brasao suico como marca, o nome Victorinox dos pais Victor e Victoria, 800+ modelos, 25,7 milhoes de unidades/ano, 150 paises) e necessario para fechar a Parte 1. Sobra so a lista de ferramentas adicionadas depois (abridor de latas, chave de fenda etc.), uns 35 palavras, nao da para os ~100 palavras novas exigidas para a Parte 2, sem citacao nem outros nomes no .md. Seguiu para a proxima historia."
+        }
+      }
+    },
+    {
+      "id": "54",
+      "empresa": "Coca-Cola / filial alema (Fanta)",
+      "formatos": {
+        "anonima": {
+          "etapa": "descartada",
+          "obs": "Producao noturna 2026-12-25 (sessao 00:23). Descartada: o .md (oportunidades-disfarcadas/historias/54-fanta.md) tem so uns 160 palavras de fatos unicos no total (Problema+Virada+Resultado), quase tudo necessario para fechar a Parte 1 (guerra, corte do concentrado, malte e soro de leite, resultado ruim, populacao consumindo mesmo assim, sabor laranja criado pela filial italiana, 3o refrigerante mais vendido). Sobra so a entrada nos EUA em 1960 e a etimologia do nome (Fantastic), uns 25 palavras, bem abaixo dos ~100 palavras novas exigidas para a Parte 2. Sem nomes de pessoas nem citacao no .md. Seguiu para a proxima historia."
+        }
+      }
+    },
+    {
+      "id": "82",
+      "empresa": "Bette Graham / Liquid Paper (Mistake Out Company)",
+      "formatos": {
+        "anonima": {
+          "etapa": "final",
+          "capa_pista": "Tinha vergonha. / Virou milhões.",
+          "parte2": "final",
+          "tiktok": "final",
+          "obs": "Produção noturna 2026-12-18 (sessão 00:23). Entregue em entregas/2026-12-18_LiquidPaper_Anonima/ (Parte 1 Instagram, 58 s) e entregas/2026-12-18_LiquidPaper_TikTok/ (Parte 1 TikTok 62 s + Parte 2 TikTok 62 s). Nenhuma história descartada nesta sessão (a 82 foi a primeira sugestão do seletor e tinha material suficiente). Modelo novo do Instagram (12/12/2026): hook direto na aposta, categoria escondida (nunca corretivo/papelaria/Liquid Paper/Mistake Out Company), sem as 3 opções no Instagram; TikTok Parte 1 mantém as 3 opções. Cidade (Dallas) reservada para a Parte 2 e a resposta do direct por decisão conservadora, mesmo constando nas Pistas Progressivas do .md. Nenhum dado financeiro/posição datado exigiu pesquisa DADOS ATUAIS (só a venda histórica de 1979, já datada); pesquisei o dono atual da marca (Newell Brands) só para registro no REVISAO.md, sem usar no vídeo. Crédito ElevenLabs: 33.686 -> 34.464 caracteres usados (778 gastos).",
+          "opcoes": [
+            "BIC",
+            "Liquid Paper",
+            "Mercur"
+          ],
+          "correta": "B"
+        }
+      }
+    },
+    {
+      "id": "88",
+      "empresa": "Kimberly-Clark / Kleenex",
+      "formatos": {
+        "anonima": {
+          "etapa": "final",
+          "capa_pista": "Usavam errado. / Virou sucesso",
+          "parte2": "final",
+          "tiktok": "final",
+          "obs": "Produção noturna 2026-12-17 (sessão 00:23). Entregue em entregas/2026-12-17_Kleenex_Anonima/ (Parte 1 Instagram, 55,5 s) e entregas/2026-12-17_Kleenex_TikTok/ (Parte 1 TikTok 62 s + Parte 2 TikTok 62 s). Antes de chegar aqui, a história 110 (Louis Vuitton) foi descartada por falta de material para a Parte 2 (ver producao.json). Modelo novo do Instagram (12/12/2026): hook direto na aposta, categoria escondida (nunca lenço/papel/tecido/Cellucoton/Kleenex/Kimberly-Clark), sem as 3 opções no Instagram; TikTok Parte 1 mantém as 3 opções. Risco registrado no REVISAO.md: Kleenex é marca genericizada no Brasil, então o fato central (usavam para assoar o nariz) pode entregar a resposta antes do fim — mantido mesmo assim por ser o próprio fato surpresa da história. Nenhum dado financeiro/posição datado confiável encontrado na pesquisa (DADOS ATUAIS) para o Kleenex especificamente; mantido só o dado qualitativo do livro. Crédito ElevenLabs: 32.320 -> 33.122 caracteres usados (802 gastos).",
+          "opcoes": [
+            "Kleenex",
+            "Scott",
+            "Snob"
+          ],
+          "correta": "A"
+        }
+      }
+    },
+    {
+      "id": "110",
+      "empresa": "Louis Vuitton",
+      "formatos": {
+        "anonima": {
+          "etapa": "descartada",
+          "obs": "Produção noturna 2026-12-17 (sessão 00:23). Descartada: o .md (oportunidades-disfarçadas/historias/110-louis-vuitton.md) não traz fatos suficientes para a Parte 2 (sem ano de fundação, sem números, sem citação, sem desfecho além do que a Parte 1 já usaria; Problema/Virada/Resultado repetem as mesmas poucas informações). Não há como completar com pesquisa porque a regra DADOS ATUAIS só vale para dado financeiro ou de posição, e aqui faltam fatos biográficos/históricos básicos que não podem ser inventados. Seguiu para a próxima história (88, Kleenex)."
+        }
+      }
+    },
+    {
+      "id": "51",
+      "empresa": "Willard Scott / Ronald McDonald / McDonald's",
+      "formatos": {
+        "anonima": {
+          "etapa": "final",
+          "capa_pista": "O show acabou. / Virou o mais famoso",
+          "parte2": "final",
+          "tiktok": "final",
+          "obs": "Produção noturna 2026-12-16 (sessão 00:23). Entregue em entregas/2026-12-16_McDonalds_Anonima/ (Parte 1 Instagram, 57,5 s) e entregas/2026-12-16_McDonalds_TikTok/ (Parte 1 TikTok 62 s + Parte 2 TikTok 62 s). Modelo novo do Instagram (12/12/2026): hook direto na aposta, categoria escondida, sem as 3 opções no Instagram (CTA 'Comenta que eu te conto a resposta no direct.'); TikTok Parte 1 mantém as 3 opções. Nenhum dado financeiro/posição no .md desta história, então a regra DADOS ATUAIS não se aplicou. Ver REVISAO.md para detalhes, inclusive o falso positivo do checar_fatos.mjs com o apóstrofo de McDonald's. Crédito ElevenLabs: 125.055 -> 123.844 caracteres restantes.",
+          "opcoes": [
+            "Burger King",
+            "McDonald's",
+            "Bob's"
+          ],
+          "correta": "B"
+        }
+      }
+    },
+    {
+      "id": "100",
+      "empresa": "Howard Schultz / Starbucks / Hammarplast",
+      "formatos": {
+        "anonima": {
+          "etapa": "final",
+          "capa_pista": "Pediu demissão. / Virou 40 mil lojas",
+          "parte2": "final",
+          "tiktok": "final",
+          "obs": "Produção noturna 2026-12-12 (2ª sessão, após a Coca-Cola da 1ª). Entregue em entregas/2026-12-12_Starbucks_Anonima/ (Parte 1 Instagram, 58 s) e entregas/2026-12-12_Starbucks_TikTok/ (Parte 1 TikTok 62 s + Parte 2 TikTok 62 s). Dado atual pesquisado na web (40.990 lojas no fim do FY2025, fonte investor.starbucks.com) usado na Parte 1 e retomado na Parte 2 (16.864 lojas nos EUA + 8.011 na China, mesma fonte). Ver REVISAO.md para detalhes e fontes. Crédito ElevenLabs: 137.891 -> 137.092 caracteres. INSTAGRAM REFEITO (12/12/2026, V3): hook direto na aposta, categoria escondida (sem café/cafeteira/Seattle), SEM opções A/B/C (CTA 'Comenta que eu te conto a resposta no direct.'), 57,5 s. TikTok Parte 1 e 2 ainda na versão com opções (pendente).",
+          "opcoes": [
+            "Starbucks",
+            "McCafé",
+            "Dunkin'"
+          ],
+          "correta": "A",
+          "opcoes_instagram": null
+        }
+      }
+    },
+    {
+      "id": "80",
+      "empresa": "Leslie Wexner / Victoria's Secret",
+      "formatos": {
+        "anonima": {
+          "etapa": "final",
+          "capa_pista": "Falida em 1982. / 1,8 bi em 10 anos",
+          "parte2": "final",
+          "tiktok": "final",
+          "obs": "Produção noturna 2026-12-11 (2ª sessão). Entregue em entregas/2026-12-11_VictoriasSecret_Anonima/ (Parte 1 Instagram, 30 s) e entregas/2026-12-11_VictoriasSecret_TikTok/ (Parte 1 TikTok 62 s + Parte 2 62 s). Dado atual pesquisado na web (receita FY2025, US$ 6,55 bi, fonte SEC) usado na Parte 1 de 62s/TikTok e na resposta do direct, ver REVISAO.md. Crédito ElevenLabs: 141.884 -> 140.588 caracteres. | 11/12/2026: Instagram refeito (v2, 57,5 s, história com tensão, cenas específicas, 3 opções). TikTok Parte 1 e Parte 2 refeitos no mesmo padrão (Parte 1 = mesmo vídeo com final trocado; Parte 2 nova, 62 s) e capas no estilo novo. Aprovado pelo usuário em 11/12/2026 (Instagram movido para Aprovados).",
+          "opcoes": [
+            "Victoria's Secret",
+            "Hope",
+            "Duloren"
+          ],
+          "correta": "A"
+        }
+      }
+    },
+    {
+      "id": "94",
+      "empresa": "Ruth Handler / Barbie / Mattel",
+      "formatos": {
+        "anonima": {
+          "etapa": "final",
+          "capa_pista": "Marido vetou. / Vendeu 1 bilhão",
+          "parte2": "final",
+          "tiktok": "final",
+          "obs": "Produção noturna 2026-12-11. Entregue em entregas/2026-12-11_Barbie_Anonima/ (Parte 1 Instagram, 30 s) e entregas/2026-12-11_Barbie_TikTok/ (Parte 1 TikTok 62 s + Parte 2 62 s). Card final da Parte 2 usa o nome 'BARBIE' (ver REVISAO.md). Crédito ElevenLabs: 143.798 -> 141.884 caracteres. | 11/12/2026: Instagram refeito (v2, 56 s, história com tensão, cenas específicas, 3 opções). TikTok Parte 1 e Parte 2 refeitos no mesmo padrão (Parte 1 = mesmo vídeo com final trocado; Parte 2 nova, 62 s) e capas no estilo novo. Aprovado pelo usuário em 11/12/2026 (Instagram movido para Aprovados).",
+          "opcoes": [
+            "Bratz",
+            "Barbie",
+            "Susi"
+          ],
+          "correta": "B"
+        }
+      }
+    },
+    {
+      "id": "143",
+      "empresa": "Steve Jobs / Apple / iTunes",
+      "formatos": {
+        "anonima": {
+          "etapa": "final",
+          "capa_pista": "Ela revolucionou a música",
+          "parte2": "final",
+          "tiktok": "final",
+          "obs": "Produção noturna 2026-12-10 (2ª sessão). Entregue em entregas/2026-12-10_Itunes_Anonima/ (Parte 1 Instagram) e entregas/2026-12-10_Itunes_TikTok/ (Parte 1 TikTok + Parte 2, 62 s cada). Prefixo 'Itunes' usado nas pastas/arquivos para não colidir com a entrega anterior de Apple (história 142, Pixar/NeXT, 2026-12-09); a resposta do direct revela 'Apple' normalmente. Crédito ElevenLabs: 145.727 -> 144.547 caracteres."
+        }
+      }
+    },
+    {
+      "id": "102",
+      "empresa": "Salim Mattar / Localiza Rent a Car",
+      "formatos": {
+        "anonima": {
+          "etapa": "final",
+          "capa_pista": "Office-boy criou a maior locadora",
+          "parte2": "final",
+          "tiktok": "final",
+          "obs": "Produção noturna 2026-12-10. Entregue em entregas/2026-12-10_Localiza_Anonima/ (Parte 1 Instagram) e entregas/2026-12-10_Localiza_TikTok/ (Parte 1 TikTok + Parte 2, 62 s cada). Crédito ElevenLabs: 146.459 -> 145.727 caracteres."
+        }
+      }
+    },
+    {
+      "id": "18",
+      "empresa": "Häagen-Dazs",
+      "formatos": {
+        "anonima": {
+          "etapa": "final",
+          "obs": "Versão final entregue em out/anonima/: anonima_ep18.mp4, capa no modelo V1 (cena da sorveteria, pista 'O sorvete dinamarquês'), capa na grade 4:5 e anonima_ep18_roteiro.md (com legenda do post e resposta do direct). Em Aprovados no Drive para o teste do Muse.",
+          "capa_pista": "O sorvete dinamarquês"
+        }
+      }
+    },
+    {
+      "id": "05",
+      "empresa": "Nintendo",
+      "formatos": {
+        "pistas": {
+          "etapa": "final",
+          "feito": "Todo mundo abandonou esse mercado. Ela entrou e ficou com 80% dele.",
+          "obs": "Versão final entregue na pasta Chuta a Empresa/Nintendo_Pistas do Drive: 5 slides 1080x1350 (o slide 1 é a capa), legenda do post (opção B) e resposta do direct em 2 mensagens com a história completa. Falta o usuário publicar. Postar o Pistas antes do Original da Nintendo."
+        }
+      }
+    },
+    {
+      "id": "95",
+      "empresa": "Nike",
+      "formatos": {
+        "original": {
+          "etapa": "final",
+          "capa_pista": "Nike e o waffle",
+          "obs": "Versão final: vídeo 1:02 (out/original/original_nike.mp4, voz Lucas, 157 palavras), capa (original_nike_capa.png e _capa_grade.png) e legenda opção A. Capa e legenda no Drive em Chuta a Empresa/Nike_Original; o vídeo o usuário sobe na mão. Falta o usuário publicar. Postar o Pistas da Nintendo e a Anônima antes não se aplica aqui: a Nike só tem o Original por enquanto."
+        }
+      }
+    },
+    {
+      "id": "96",
+      "empresa": "Alpargatas / Havaianas",
+      "formatos": {
+        "pistas": {
+          "etapa": "final",
+          "feito": "Os clientes viraram o produto de cabeça para baixo. A empresa levou 10 anos para entender. As vendas mais que dobraram.",
+          "obs": "Entregue em entregas/2026-12-08_Havaianas_Pistas: 5 slides 1080x1350, legenda e resposta do direct (901 caracteres). Aprovado em 2026-12-08, na pasta Aprovados do Drive. Falta publicar. Postar antes do Original."
+        }
+      }
+    },
+    {
+      "id": "86",
+      "empresa": "Toyota",
+      "formatos": {
+        "anonima": {
+          "etapa": "final",
+          "capa_pista": "Carro que virou chacota",
+          "obs": "Entregue em entregas/2026-12-08_Toyota_Anonima: vídeo 62 s (voz Lucas, 149 palavras, termina em 56,0 s), capa, legenda e resposta do direct (931 caracteres). Aprovado em 2026-12-08, na pasta Aprovados do Drive. Falta publicar."
+        }
+      }
+    },
+    {
+      "id": "122",
+      "empresa": "Pilates",
+      "formatos": {
+        "original": {
+          "etapa": "final",
+          "capa_pista": "Pilates nasceu na guerra",
+          "obs": "Entregue em entregas/2026-12-08_Pilates_Original: vídeo 62 s, capa e legenda (Original não tem direct). Voz desacelerada 5,5% para fechar o tempo. Alegação de influenza omitida. Aprovado em 2026-12-08, na pasta Aprovados do Drive. Falta publicar."
+        }
+      }
+    },
+    {
+      "id": "120",
+      "empresa": "Gatorade",
+      "formatos": {
+        "original": {
+          "etapa": "descartada",
+          "obs": "Descartada na produção de 2026-12-08 pelas regras de descarte da produção noturna."
+        },
+        "anonima": {
+          "etapa": "final",
+          "capa_pista": "Nasceu num balde de suor",
+          "obs": "Entregue em entregas/2026-12-08_Gatorade_Anonima: vídeo 62 s, capa, legenda e resposta do direct (982 caracteres). Voz acelerada 4,4% (sem nova geração). Falta revisar e publicar."
+        }
+      }
+    },
+    {
+      "id": "125",
+      "empresa": "Ford / Willis / Jeep",
+      "formatos": {
+        "pistas": {
+          "etapa": "final",
+          "feito": "Criado para o Exército, ficou sem uso quando a guerra acabou. Vendido como ex-combatente, virou sucesso mundial.",
+          "obs": "Entregue em entregas/2026-12-08_Jeep_Pistas: 5 slides 1080x1350, legenda e resposta do direct (828 caracteres). Pistas reescritas (as do livro vazavam o nome). Falta revisar e publicar. Postar antes do Original."
+        }
+      }
+    },
+    {
+      "id": "121",
+      "empresa": "Luiz Eduardo Falco / TAM",
+      "formatos": {
+        "original": {
+          "etapa": "final",
+          "obs": "Produção noturna 2026-12-08: entregas/2026-12-08_TAM_Original/",
+          "capa_pista": "TAM e a crise"
+        }
+      }
+    },
+    {
+      "id": "119",
+      "empresa": "Habib's",
+      "formatos": {
+        "anonima": {
+          "etapa": "final",
+          "capa_pista": "Medicina ou padaria?",
+          "parte2": "final",
+          "tiktok": "final",
+          "obs": "Entregue em entregas/2026-12-09_Habibs_*; Parte 1 IG, Parte 1 TikTok e Parte 2 TikTok de 62 s."
+        }
+      }
+    },
+    {
+      "id": "91",
+      "empresa": "Steve Jobs / Apple / Pixar / NeXT",
+      "formatos": {
+        "anonima": {
+          "etapa": "final",
+          "capa_pista": "Demitido da própria empresa",
+          "parte2": "final",
+          "tiktok": "final",
+          "obs": "Entregue em entregas/2026-12-09_Apple_*; Parte 1 IG, Parte 1 TikTok e Parte 2 TikTok de 62 s."
+        }
+      }
+    },
+    {
+      "id": "65",
+      "empresa": "Root Glass Company / Coca-Cola",
+      "formatos": {
+        "anonima": {
+          "etapa": "final",
+          "capa_pista": "Erro de biblioteca / criou um ícone",
+          "parte2": "final",
+          "tiktok": "final",
+          "obs": "Produção noturna 2026-12-12. Entregue em entregas/2026-12-12_Coca-Cola_Anonima/ (Parte 1 Instagram, 57 s) e entregas/2026-12-12_Coca-Cola_TikTok/ (Parte 1 TikTok 62 s + Parte 2 TikTok 62 s). Andy Warhol e o MoMA omitidos de propósito na Parte 1 (dica forte demais) e revelados na Parte 2 (ver REVISAO.md). Nome do presidente mantido como \"Asa Cadler\", grafia do .md (provável erro do livro para o nome real Asa Candler). Crédito ElevenLabs: 139.048 -> ver REVISAO.md para o saldo final. REFEITA em 12/12/2026 (V3, piloto do hook novo): narração abre direto na aposta (\"Um assistente voltou da biblioteca com o desenho errado...\"), \"Duvido você adivinhar\" só como etiqueta na tela, categoria (garrafa) só aparece perto do fim, sem Warhol/MoMA/vidro na Parte 1, opções Pepsi, Coca-Cola, Dr Pepper (certa em B), capa com a cena real (assistente na biblioteca), Parte 2 nova com revelação nos primeiros 1,2 s. Arquivos V3 (cenasCocaColaV3, VideoCocaColaV3, cenasCocaColaP2V3, VideoCocaColaP2V3). Aguardando OK do usuário para virar regra do manual. INSTAGRAM SEM OPÇÕES (pedido 12/12/2026): volta ao CTA \"Comenta que eu te conto a resposta no direct.\", sem cacau nem garrafa desenhados em nenhuma cena (o cacau só é falado; o final usa uma estrela no pedestal), vídeo 55,5 s. Opções Pepsi/Coca-Cola/Dr Pepper (correta B) ficam só para o TikTok, ainda NÃO atualizado com as cenas novas.",
+          "opcoes": [
+            "Pepsi",
+            "Coca-Cola",
+            "Dr Pepper"
+          ],
+          "correta": "B"
+        }
+      }
+    },
+    {
+      "id": "147",
+      "empresa": "Toyota / Lexus",
+      "formatos": {
+        "anonima": {
+          "etapa": "final",
+          "capa_pista": "Bateu os carros que copiou",
+          "opcoes": [
+            "Honda",
+            "Nissan",
+            "Toyota"
+          ],
+          "correta": "C",
+          "parte2": "final",
+          "tiktok": "final",
+          "obs": "Produção noturna 2026-12-13. Entregue em entregas/2026-12-13_ToyotaLexus_Anonima/ (Parte 1 Instagram, 59,5 s) e entregas/2026-12-13_ToyotaLexus_TikTok/ (Parte 1 TikTok 62 s + Parte 2 TikTok 62 s). Padrao de qualidade 11/12/2026: narracao com tensao (isca/obstaculo/virada/resultado), ilustracao especifica por cena com pessoasV2 (sem boneco generico), 3 opcoes no final da Parte 1 (correta em C, alternando da entrada anterior que estava em B). Nunca revela Toyota/Lexus/BMW/Mercedes na Parte 1 (generalizados como marcas alemas consagradas); revelados na Parte 2 com informacao nova (plano de 4 etapas, carros-alvo nomeados, revista Car and Driver, modelos exatos do teste, slogan real). Credito ElevenLabs: 135.132 -> 134.371 (gasto 761 caracteres). Ver REVISAO.md. INSTAGRAM REFEITO (13/12/2026, V3): hook direto na aposta, categoria escondida, SEM opções A/B/C (CTA 'Comenta que eu te conto a resposta no direct.'). TikTok Parte 1 e 2 ainda na versão com opções (pendente).",
+          "opcoes_instagram": null
+        }
+      }
+    },
+    {
+      "id": "78",
+      "empresa": "Hugh Hefner / Playboy",
+      "formatos": {
+        "anonima": {
+          "etapa": "final",
+          "capa_pista": "Quase nao teve nome",
+          "opcoes": [
+            "Playboy",
+            "VIP",
+            "Status"
+          ],
+          "correta": "A",
+          "parte2": "final",
+          "tiktok": "final",
+          "obs": "Produção noturna 2 de 2026-12-13 (sessao das ~05h, apos Toyota/Lexus da primeira sessao). Entregue em entregas/2026-12-13_Playboy_Anonima/ (Parte 1 Instagram, 60 s) e entregas/2026-12-13_Playboy_TikTok/ (Parte 1 TikTok 62 s + Parte 2 TikTok 62 s). Padrao de qualidade 11/12/2026: narracao com tensao, ilustracao especifica por cena com pessoasV2 (editor e amigo, sem boneco generico), 3 opcoes no final da Parte 1 (correta em A, alternando da entrada anterior que estava em C). Tema sensivel tratado como historia de negocio, sem nudez em nenhuma cena; nome da modelo (Marilyn Monroe) omitido de proposito na Parte 1 para nao entregar a resposta por trivia, revelado na Parte 2 junto com Hugh Hefner, Children's Activities, Stag Party e os nomes descartados (Top Hat, Bachelor, Gentlemen). Credito ElevenLabs: 133.949 -> 133.557 (gasto ~1.108 caracteres). Ver REVISAO.md. INSTAGRAM REFEITO (13/12/2026, V3): hook direto na aposta, categoria escondida, SEM opções A/B/C (CTA 'Comenta que eu te conto a resposta no direct.'). TikTok Parte 1 e 2 ainda na versão com opções (pendente).",
+          "opcoes_instagram": null
+        }
+      }
+    },
+    {
+      "id": "84",
+      "empresa": "László Biró / Marcel Bich / Bic",
+      "formatos": {
+        "anonima": {
+          "etapa": "final",
+          "capa_pista": "A ideia foi dele. A fama foi de outro.",
+          "opcoes": [
+            "Pilot",
+            "Bic",
+            "Faber-Castell"
+          ],
+          "correta": "B",
+          "parte2": "final",
+          "tiktok": "final",
+          "obs": "Produção noturna 2026-12-14 (sessão automática, fork). Entregue em entregas/2026-12-14_Bic_Anonima/ (Parte 1 Instagram, 58,01 s) e entregas/2026-12-14_Bic_TikTok/ (Parte 1 TikTok 62,01 s + Parte 2 TikTok 62,01 s). Modelo novo do Instagram (12/12/2026) seguido conforme prioridade do manual, mesmo o disparo da rotina pedindo 3 opções no Instagram (ver REVISAO.md): CTA direto sem A/B/C no Instagram, opções A/B/C (correta em B, alternando de Playboy que estava em A) só no TikTok. Categoria (caneta) nunca nomeada nem desenhada de forma reconhecível na Parte 1. Dados atuais pesquisados hoje (100 bilhões de unidades vendidas da Bic Cristal e ano de lançamento 1950), fonte comunicado da Bic via ThisDay Live, 25/06/2025 - ver REVISAO.md. Crédito ElevenLabs: 24.137 -> 24.888 (gasto 751 caracteres; restam 130.783, renova em 2027-01-07).",
+          "opcoes_instagram": null
+        }
+      }
+    },
+    {
+      "id": "77",
+      "empresa": "Jerry Baldwin, Gordon Bowker, Zev Siegl / Starbucks",
+      "formatos": {
+        "anonima": {
+          "etapa": "final",
+          "capa_pista": "Três amigos leigos. Criaram um gigante.",
+          "opcoes": [
+            "Fran's Café",
+            "Octavio Café",
+            "Starbucks"
+          ],
+          "correta": "C",
+          "parte2": "final",
+          "tiktok": "final",
+          "obs": "Produção noturna 2026-12-14 (2ª sessão da noite, após a Bic da 1ª). Entregue em entregas/2026-12-14_Starbucks-Origem_Anonima/ (Parte 1 Instagram, 58,01 s) e entregas/2026-12-14_Starbucks-Origem_TikTok/ (Parte 1 TikTok 62,01 s + Parte 2 TikTok 62,01 s). INSTAGRAM DESCARTADO pelo usuário em 14/12/2026 (achou ruim e já existe Starbucks postado; pasta do Drive para revisar apagada, posts/ removido). TikTok Origem não mexido. ATENÇÃO: segunda história de Starbucks na série (história 100, Howard Schultz, já está 'final') - histórias/ângulos diferentes do livro (fundação em 1971 x chegada de Schultz em 1987), seletor não tem regra de empresa repetida; decisão registrada no REVISAO.md para o usuário avaliar espaçamento de publicação. Modelo novo do Instagram seguido: hook só etiqueta na tela, categoria escondida (nunca 'café'/'chá'/'Seattle'/'Starbucks' na Parte 1), sem opções no Instagram (CTA direto), opções A/B/C só no TikTok (correta em C, alternando de Bic que estava em B). Dado atual pesquisado hoje (41.118 lojas no mundo, fim do trimestre de 28/12/2025), fonte Starbucks Investor Relations - Q1 Fiscal Year 2026 Results (investor.starbucks.com), pesquisado em 14/12/2026 - ver REVISAO.md. Parte 2 acelerada em 1,0275x (57,03 s -> 55,50 s) dentro do limite de 1,08x. Crédito ElevenLabs: 24.888 -> 25.714 (gasto 826 caracteres cobrados; restam 129.957, renova em 2027-01-07).",
+          "opcoes_instagram": null
+        }
+      }
+    },
+    {
+      "id": "59",
+      "empresa": "Spencer Silver / Art Fry / 3M (Post-it)",
+      "formatos": {
+        "anonima": {
+          "etapa": "final",
+          "capa_pista": "Fracasso esquecido mudou os escritórios",
+          "opcoes": null,
+          "correta": null,
+          "opcoes_instagram": null,
+          "parte2": null,
+          "tiktok": null,
+          "obs": "Sessão interativa 14/12/2026, só Instagram (pedido do usuário, no lugar do Starbucks-Origem descartado). Modelo novo: hook 'Um fracasso ficou esquecido por 11 anos.', sem opções, CTA direto. Sem dado financeiro/posição (nada a pesquisar). TikTok (Parte 1 e Parte 2) NÃO feito, aguardando o usuário. Voz anonima_postit (918 caracteres, sem ajuste de velocidade, narração até 55,1 s)."
+        }
+      }
+    },
+    {
+      "id": "61",
+      "empresa": "Earl Silas Tupper / Du Pont / Tupperware",
+      "formatos": {
+        "anonima": {
+          "etapa": "descartada",
+          "obs": "Descartada na seleção de 2026-12-15 (produção noturna): o .md não deixa sobrar informação nova para a Parte 2. Quase todo fato do arquivo (pedido das sobras de polietano, diálogo com o chefe, meses de experiência em casa, a máquina de moldar, fundação em 1948) precisa entrar na Parte 1 para a história fazer sentido; não há nomes extras, números extras nem citação além do que a Parte 1 já usaria."
+        }
+      }
+    },
+    {
+      "id": "123",
+      "empresa": "Robert Woodruff / Coca-Cola / Eisenhower",
+      "formatos": {
+        "anonima": {
+          "etapa": "descartada",
+          "obs": "Descartada na seleção de 2026-12-15 (produção noturna): mesmo motivo de material insuficiente para a Parte 2. Woodruff, Eisenhower, os 5 centavos, as 64 engarrafadoras móveis e o financiamento do governo são todos fatos que a Parte 1 precisa usar para fechar a história; não sobra material novo. Também evita repetir marca (Coca-Cola já produzida em 2026-12-12, id 65)."
+        }
+      }
+    },
+    {
+      "id": "67",
+      "empresa": "Jean Carruthers / Alastair Carruthers / Botox",
+      "formatos": {
+        "anonima": {
+          "etapa": "descartada",
+          "obs": "Descartada na seleção de 2026-12-15 (produção noturna): tema de SAÚDE (remédio para espasmos nas pálpebras, toxina botulínica, aplicações médicas como enxaqueca e redução de estômago) — critério de descarte explícito do passo 1 do manual (política partidária, saúde ou promessa financeira)."
+        }
+      }
+    },
+    {
+      "id": "47",
+      "empresa": "Miguel Krigsner / O Boticário",
+      "formatos": {
+        "anonima": {
+          "etapa": "final",
+          "capa_pista": "Ninguém queria subir. / Virou 4 mil lojas",
+          "parte2": "final",
+          "tiktok": "final",
+          "obs": "Produção noturna 2026-12-15. Entregue em entregas/2026-12-15_OBoticario_Anonima/ (Parte 1 Instagram, 58,01 s, modelo novo de 12/12: sem opções, categoria escondida) e entregas/2026-12-15_OBoticario_TikTok/ (Parte 1 TikTok 62,01 s com as 3 opções + Parte 2 TikTok 62,01 s). Descartadas antes desta história: Tupperware (id 61) e Coca-Cola/Eisenhower (id 123), por falta de material novo para a Parte 2; Botox (id 67), por ser tema de saúde. DECISÃO: a rotina pedia 3 opções também no Instagram, mas o manual (MODELO NOVO DO INSTAGRAM, 12/12/2026) tem prioridade explícita e remove as opções do Instagram; apliquei as opções só na Parte 1 do TikTok, como o manual manda. Dado atual pesquisado na web (ver REVISAO.md): Relato Integrado Executivo 2025 do Grupo Boticário (+4 mil lojas, +40 países) e estudo da Euromonitor via Forbes Brasil (maior varejista de beleza do mundo em número de lojas). Crédito ElevenLabs: 26.483 -> 27.693 caracteres usados (restam 127.978 de 155.671; renova em 2027-01-07).",
+          "opcoes": [
+            "Natura",
+            "O Boticário",
+            "Avon"
+          ],
+          "correta": "B"
+        },
+        "escada": {
+          "etapa": "final",
+          "capa_pista": "Empresa de quase 40 bilhões",
+          "obs": "V2 (15/12/2026): roteiro novo de passo a passo (41 frases, ~2 s cada), mundo contínuo com câmera (src/EscadaMundo.tsx), 78,5 s, só Instagram. Entrega em entregas/2026-12-15_Boticario_Escada/. A V1 foi retirada de Aprovados a pedido do usuário. Dado: vendas ao consumidor do Grupo Boticário em 2025 (R$ 38,1 bi), pesquisado em 15/12 (ver REVISAO.md). Sem CTA falado, sem resposta_direct, sem pasta em posts/. Aguardando aprovação. Atenção: já existe a Anônima noturna do Boticário (mesma história). Ajuste de ritmo (15/12): pausas de 0,5 s nos pontos de virada, vídeo de 82 s."
+        }
+      }
+    },
+    {
+      "id": "73",
+      "empresa": "King Camp Gillette / Gillette",
+      "formatos": {
+        "anonima": {
+          "etapa": "final",
+          "obs": "Produção noturna 2026-12-15 (2ª sessão). Entregue em entregas/2026-12-15_Gillette_Anonima/ (Parte 1 Instagram, 58,51 s, modelo novo de 12/12: sem opções, categoria escondida) e entregas/2026-12-15_Gillette_TikTok/ (Parte 1 TikTok 62,01 s com as 3 opções + Parte 2 TikTok 62,01 s). Dado atual pesquisado na web (ver REVISAO.md): aquisição da Gillette pela Procter & Gamble em 2005, por 57 bilhões de dólares (fonte: SEC 8-K/10-K da P&G). Bug corrigido: desalinhamento de quadros/falas na Parte 2 causava tela preta no final; corrigido e reconferido (ver REVISAO.md). Voz desacelerada em 0,95x (Parte 1) e 0,945x (Parte 2), dentro da faixa permitida, para os cards do TikTok caberem entre 4,5 e 7 s. Crédito ElevenLabs: 27.693 -> 28.863 caracteres usados (restam 126.808 de 155.671; renova em 2027-01-07).",
+          "capa_pista": "Um corte por acaso / criou o produto",
+          "parte2": "final",
+          "tiktok": "final",
+          "opcoes": [
+            "Gillette",
+            "Bic",
+            "Prestobarba"
+          ],
+          "correta": "A"
+        }
+      }
+    },
+    {
+      "id": "124",
+      "empresa": "Enrico Piaggio / Vespa",
+      "formatos": {
+        "escada": {
+          "etapa": "final",
+          "capa_pista": "Veículo de / 19 milhões",
+          "obs": "Primeira Escada pelo manual (15/12/2026), só Instagram, 83 s. Entrega em entregas/2026-12-15_Vespa_Escada/. Número do gancho (mais de 19 milhões de unidades, 2021) veio de trechos de busca; página oficial da Piaggio não abriu, confirmar (ver REVISAO.md). História 51 (Ronald McDonald) pulada: sem número nem etapas. Sem CTA falado, sem resposta_direct, sem pasta em posts/. Áudio não ouvido. Aguardando aprovação."
+        }
+      }
+    },
+    {
+      "id": "85",
+      "empresa": "Ford (Edsel/Mustang)",
+      "formatos": {
+        "escada": {
+          "etapa": "final",
+          "capa_pista": "Empresa de quase 185 bilhões",
+          "obs": "Produção noturna 2026-12-16 (sessão 02:11), formato Escada, só Instagram. Roteiro de 39 frases (~2 s cada), mundo contínuo com câmera (src/EscadaMundoFord.tsx: estúdio de projeto -> salão de lançamento -> sala de reunião -> fábrica nova), vídeo de 71,5 s. Entrega em entregas/2026-12-16_Ford_Escada/. Dado atual pesquisado na web: receita recorde da Ford em 2024, US$ 184,992 bi (ver REVISAO.md, fonte Ford Q4 2024 Earnings Press Release). Sem CTA falado, sem resposta_direct, sem pasta em posts/, sem TikTok. Esta história não saiu em nenhum outro formato até agora. Crédito ElevenLabs: 32.320 usados (restam 123.351 de 155.671; renova em 2027-01-07)."
+        }
+      }
+    },
+    {
+      "id": "42",
+      "empresa": "Harley-Davidson / Vaughn Beals",
+      "formatos": {
+        "escada": {
+          "etapa": "final",
+          "capa_pista": "Empresa de quase 4,5 bilhões",
+          "obs": "Produção noturna 2026-12-17 (sessão 02:11), formato Escada, só Instagram. Roteiro de 39 frases (~2 s cada), mundo contínuo com câmera (src/EscadaMundoHarley.tsx: fábrica em crise -> encontro de motoqueiros na estrada -> oficina -> sede do clube), vídeo de 80,5 s. Entrega em entregas/2026-12-17_Harley-Davidson_Escada/. Dado atual pesquisado na web: receita de 2025 da Harley-Davidson, Inc., US$ 4,473 bi (ver REVISAO.md, fonte: comunicado de resultados do 4º tri/ano fiscal 2025 da empresa, fev/2026). Sem CTA falado, sem resposta_direct, sem pasta em posts/, sem TikTok. Esta história não saiu em nenhum outro formato até agora. Crédito ElevenLabs: ~1.282 caracteres usados nesta história (restam ~121.267 de 155.671; renova em 2027-01-07)."
+        }
+      }
+    },
+    {
+      "id": "45",
+      "empresa": "Ray Kroc / Harry Sonneborn / McDonald's",
+      "formatos": {
+        "escada": {
+          "etapa": "final",
+          "capa_pista": "Empresa de quase 140 bilhões",
+          "obs": "Produção noturna 2026-12-18 (sessão 02:11). Roteiro de passo a passo, 35 frases, mundo contínuo com câmera (src/EscadaMundoMcdonalds.tsx), 85,5 s, só Instagram. Entrega em entregas/2026-12-18_McDonalds_Escada/. Dado atual pesquisado em 18/12/2026 (ver REVISAO.md): vendas do sistema global do McDonald's em 2025, mais de US$ 139 bi (release oficial Q4/ano fiscal 2025). Sem CTA falado, sem resposta_direct, sem pasta em posts/. Aguardando aprovação."
+        }
+      }
+    },
+    {
+      "id": "144",
+      "empresa": "Bill Gates / Microsoft / IBM",
+      "formatos": {
+        "anonima": {
+          "etapa": "final",
+          "capa_pista": "Blefou duas vezes. / Virou bilionário.",
+          "opcoes": [
+            "Apple",
+            "Google",
+            "Microsoft"
+          ],
+          "correta": "C",
+          "parte2": "final",
+          "tiktok": "final",
+          "obs": "Produção noturna 2026-12-19 (sessão automática). Entregue em entregas/2026-12-19_Microsoft_Anonima/ (Parte 1 Instagram, 58,5 s) e entregas/2026-12-19_Microsoft_TikTok/ (Parte 1 TikTok 62,01 s + Parte 2 TikTok 62,01 s). Modelo novo do Instagram seguido (hook so etiqueta na tela, categoria escondida -- nunca \"sistema operacional\", \"software\", \"computador\" nem \"programa\" --, sem as 3 opcoes no Instagram, CTA direto); opcoes A/B/C so na Parte 1 do TikTok (certa em C, alternando de Gillette que estava em A). Nunca revela Bill Gates, Microsoft, IBM, MS-DOS nem Apple na Parte 1 (Apple e uma das 3 opcoes); todos revelados na Parte 2 com informacao nova (rivalidade com a Apple, citacao exata do executivo da IBM, a frase \"um dos maiores erros estrategicos do mundo corporativo\" guardada de proposito para la, dado atual de capitalizacao de mercado). Roteiro Parte 1 com 2 geracoes de voz (1a ficou curta, 46,3s; acrescentei 2 frases em vez de desacelerar alem do permitido). Parte 2 desacelerada em 0,9315x (dentro da faixa). Dados atuais pesquisados hoje (ver REVISAO.md): patrimonio de Bill Gates (~105 bi, Forbes, fonte sem data exata de dezembro/2026 -- avisar o usuario para conferir) e capitalizacao de mercado da Microsoft (~4 tri, out/2026). Credito ElevenLabs: 35.042 -> 36.245 caracteres usados (restam 119.426 de 155.671; renova em 2027-01-07)."
+        }
+      }
+    },
+    {
+      "id": "83",
+      "empresa": "Chester Carlson / Xerox (Haloid Company)",
+      "formatos": {
+        "escada": {
+          "etapa": "final",
+          "capa_pista": "Empresa de mais de 7 bilhões",
+          "obs": "Produção noturna 2026-12-19 (sessão 02:11). Roteiro de passo a passo, 36 frases, mundo contínuo com câmera (src/EscadaMundoXerox.tsx), 88,5 s, só Instagram. Entrega em entregas/2026-12-19_Xerox_Escada/. Dado atual pesquisado em 19/12/2026 (ver REVISAO.md): receita anual de 2025 da Xerox Holdings, mais de US$ 7 bi (busca web citando o release oficial de resultados do 4º trimestre/ano fiscal 2025; não consegui abrir investors.xerox.com diretamente nesta sessão). Sem CTA falado, sem resposta_direct, sem pasta em posts/. Aguardando aprovação."
+        }
+      }
+    },
+    {
+      "id": "32",
+      "empresa": "Apple / Steve Jobs / iPod",
+      "formatos": {
+        "anonima": {
+          "etapa": "final",
+          "capa_pista": "Reclamação virou / o maior sucesso.",
+          "opcoes": [
+            "Samsung",
+            "Apple",
+            "Sony"
+          ],
+          "correta": "B",
+          "parte2": "final",
+          "tiktok": "final",
+          "obs": "Produção noturna 2026-12-20 (sessão automática). Entregue em entregas/2026-12-20_Apple-iPod_Anonima/ (Parte 1 Instagram, 58,01 s) e entregas/2026-12-20_Apple-iPod_TikTok/ (Parte 1 TikTok 62,01 s + Parte 2 TikTok 62,01 s). Nome de entrega \"Apple-iPod\" (nao \"Apple\" puro) de proposito, para nao colidir com entregas/2026-12-09_Apple_Anonima (outra historia, Jobs demitido e volta via NeXT/Pixar) nem com posts/Apple_Anonima/ (automacao da Gaio ja ativa para aquele post); slug de codigo \"ipod\" em roteiros/ e src/. Modelo novo do Instagram seguido (hook so etiqueta na tela, categoria escondida -- nunca \"computador\", \"iMac\", \"iPod\", \"MP3\", \"CD\" nem \"disquete\" --, sem as 3 opcoes no Instagram, CTA direto); opcoes A/B/C so na Parte 1 do TikTok (certa em B, alternando de Microsoft que estava em C). Nunca revela Apple, Steve Jobs, iMac nem iPod na Parte 1; todos revelados na Parte 2 com informacao nova (defeito exato do iMac, citacao do walkman atribuida a Jobs, retirada da palavra \"computer\" do nome da empresa, total historico de 450+ milhoes de iPods vendidos ate a descontinuacao em 2022, morte de Steve Jobs em 2011, design da rodinha giratoria). Roteiro Parte 2 com 2 geracoes de voz (1a ficou curta, 47,0s; acrescentei a frase da morte de Jobs em vez de desacelerar alem do permitido). Card final da Parte 2 do TikTok ficou em 7,5s (um pouco acima do teto usual de 7s; ver REVISAO.md). Dado atual pesquisado hoje (ver REVISAO.md): total historico de iPods vendidos (~450 milhoes, Wikipedia/Statista, ate a descontinuacao em 10/05/2022); pesquisei tambem a capitalizacao de mercado da Apple (5+ tri, out/2026) mas preferi o dado mais especifico da propria historia. Credito ElevenLabs: 37.509 -> 38.599 caracteres usados (restam 117.072 de 155.671; renova em 2027-01-07)."
+        }
+      }
+    },
+    {
+      "id": "34",
+      "empresa": "Samuel Klein / Casas Bahia",
+      "formatos": {
+        "escada": {
+          "etapa": "final",
+          "capa_pista": "Empresa de quase 30 bilhões",
+          "obs": "Produção noturna 2026-12-20 (sessão 02:11). Roteiro de passo a passo, 40 frases, mundo contínuo com câmera (src/EscadaMundoCasasBahia.tsx), 88,5 s, só Instagram. Entrega em entregas/2026-12-20_CasasBahia_Escada/. Dado atual pesquisado em 20/12/2026 (ver REVISAO.md): receita líquida de 2025 do Grupo Casas Bahia, quase 30 bilhões de reais (R$ 29,197 bi, +7,3%; release 4T25/ano, divulgado 12/03/2026). Sem CTA falado, sem resposta_direct, sem pasta em posts/. Aguardando aprovação."
+        }
+      }
+    },
+    {
+      "id": "37",
+      "empresa": "Levi Strauss / Levi's",
+      "formatos": {
+        "anonima": {
+          "etapa": "final",
+          "obs": "Produção noturna 2026-12-21 (sessão 00:23). Entregue em entregas/2026-12-21_LeviStrauss_Anonima/ (Parte 1 Instagram, 56,43 s, modelo novo de 12/12: sem opções, categoria escondida) e entregas/2026-12-21_LeviStrauss_TikTok/ (Parte 1 TikTok 61,93 s com as 3 opções + Parte 2 TikTok 61,93 s). Dado atual pesquisado na web (ver REVISAO.md): receita líquida de 6,355 bilhões de dólares no ano fiscal de 2024 (fonte: Levi Strauss & Co., release oficial via Business Wire, 29/01/2025). Voz da Parte 2 ajustada por velocidade (fator 1,069, dentro da faixa permitida) para caber em 55,0 s sem gastar 3ª geração. Crédito ElevenLabs: 39.222 -> 40.365 caracteres usados (restam 115.306 de 155.671; renova em 2027-01-07).",
+          "capa_pista": "Ele duvidou. / Virou um ícone.",
+          "parte2": "final",
+          "tiktok": "final",
+          "opcoes": [
+            "Levi's",
+            "Lee",
+            "Wrangler"
+          ],
+          "correta": "A"
+        }
+      }
+    },
+    {
+      "id": "46",
+      "empresa": "Roberto Sampaio Ferreira / Bombril",
+      "formatos": {
+        "escada": {
+          "etapa": "descartada",
+          "obs": "Sessão Escada 2026-12-21 02:11. Descartada: a empresa atualmente está em recuperação judicial (pedido em fev/2025, contingências de ~R$ 2,3 bi, prejuízo líquido de R$ 1,55 bi em 2024 segundo release 4T25/stockanalysis.com) e a receita líquida de hoje (R$ 1,73 bi em 2025) não sustenta um gancho de número gigante no estilo \"quase N bilhões\" do formato Escada; a conquista real da história (recall de marca vs. Coca-Cola) não é numérica e não achei pesquisa confiável de 2024/2025 que confirme esse recorde hoje. Decisão conservadora: não forçar o molde de número com uma empresa em situação financeira delicada. Rodando o seletor de novo com --pular=46."
+        }
+      }
+    },
+    {
+      "id": "112",
+      "empresa": "Bill Gates / Paul Allen / Microsoft",
+      "formatos": {
+        "escada": {
+          "etapa": "descartada",
+          "obs": "Sessão Escada 2026-12-21 02:11. Descartada (regra conservadora, não automática): a mesma empresa (Microsoft) já foi revelada há 2 dias na história 144 (Bill Gates / Microsoft / IBM), formato Anônima, entregue em 2026-12-19. O seletor não bloqueia porque são ids diferentes, mas revelar a mesma empresa de novo tão perto no Instagram ia parecer repetitivo. Pulando para outra história com --pular=46,112."
+        }
+      }
+    },
+    {
+      "id": "105",
+      "empresa": "Jean René Lacoste / Lacoste",
+      "formatos": {
+        "escada": {
+          "etapa": "final",
+          "capa_pista": "Marca de quase / 3 bilhões de euros",
+          "obs": "Produção noturna 2026-12-21 (sessão 02:11). Entregue em entregas/2026-12-21_Lacoste_Escada/ (Instagram, 84,5 s). Antes de chegar aqui, a história 46 (Bombril) foi descartada por estar em recuperação judicial e não ter número grande o suficiente, e a 112 (Bill Gates/Paul Allen/Microsoft) foi descartada por decisão conservadora (mesma empresa final, Microsoft, já revelada 2 dias antes na história 144, Anônima). Dado de hoje pesquisado: vendas globais da Lacoste perto de 3 bilhões de euros em 2024 (fonte: Jing Daily/FashionUnited, fev/2025); não achei o consolidado de 2025 porque corporate.lacoste.com nao carregou nesta sessao. Jacaré/crocodilo escondido ate a ultima cena (nem a palavra nem o desenho aparecem antes). Credito ElevenLabs: 115.306 -> 114.034 caracteres restantes (1.272 gastos)."
+        }
+      }
+    },
+    {
+      "id": "72",
+      "empresa": "Charles Wilson / Holiday Inn",
+      "formatos": {
+        "anonima": {
+          "etapa": "descartada",
+          "obs": "Produção noturna 2026-12-22 (sessão 00:23). Descartada: o .md (oportunidades-disfarçadas/historias/72-holiday-inn.md) tem só uns 200 palavras de fatos (férias perto de Memphis, hotéis caros com cobrança extra por criança e café da manhã, dinheiro acabou, Charles Wilson investidor imobiliário concluiu que havia brecha, construiu hotel com o oposto do que faltou, 1952, hoje mais de 3 mil hotéis) e a Parte 1 (isca, contexto, obstáculo, virada, o que ele fez, resultado) já esgota TODOS esses fatos. Não sobra nome de outra pessoa, número adicional, citação nem desfecho novo para a Parte 2. A origem do nome 'Holiday Inn' (referência ao filme de 1942) não está no .md e não pode ser inventada. Seguiu para a próxima história."
+        }
+      }
+    },
+    {
+      "id": "129",
+      "empresa": "Walt Disney / Mickey Mouse",
+      "formatos": {
+        "anonima": {
+          "etapa": "final",
+          "capa_pista": "Perdeu tudo. / Criou um império.",
+          "parte2": "final",
+          "tiktok": "final",
+          "obs": "Produção noturna 2026-12-22 (sessão 00:23). Entregue em entregas/2026-12-22_Disney_Anonima/ (Parte 1 Instagram, 58,5 s) e entregas/2026-12-22_Disney_TikTok/ (Parte 1 TikTok 62 s + Parte 2 TikTok 62 s). Antes de chegar aqui, a história 72 (Holiday Inn) foi descartada por falta de material para a Parte 2 (ver producao.json). Modelo novo do Instagram (12/12/2026): hook direto na aposta, categoria escondida (nunca animação/desenho animado/estúdio/animador/cinema), sem as 3 opções no Instagram; TikTok Parte 1 mantém as 3 opções. Nome do criador, nome do coelho (Oswald) e as cidades (Nova York, Kansas City) reservados para a Parte 2. Dado DADOS ATUAIS pesquisado: receita da Disney no ano fiscal 2025, 94,425 bilhões de dólares (fontes Macrotrends e Fortune, consultadas em 22/12/2026), usado na Parte 1 sem revelar a empresa. Voz desacelerada (fator 0,949) para resolver o card da Parte 1 do TikTok sem gastar geração extra; Parte 2 ganhou 2 frases a mais (estúdio de animação, animadores contratados para substituí-lo) por estar curta na 1ª geração. Crédito ElevenLabs: 40.925 -> 42.503 caracteres usados (1.578 gastos).",
+          "opcoes": [
+            "Warner Bros.",
+            "Universal Pictures",
+            "Disney"
+          ],
+          "correta": "C"
+        }
+      }
+    },
+    {
+      "id": "48",
+      "empresa": "Luiza Helena Rodrigues / Magazine Luiza",
+      "formatos": {
+        "escada": {
+          "etapa": "final",
+          "capa_pista": "Empresa de quase / 40 bilhões",
+          "obs": "Produção noturna 2026-12-22 (sessão 02:11). Entregue em entregas/2026-12-22_MagazineLuiza_Escada/ (Instagram, 81,5 s). Nenhuma história foi descartada antes desta. Dado de hoje pesquisado: receita líquida da Magazine Luiza (Magalu) de R$ 38,7 bilhões em 2025 (WebSearch agregando mercadoeconsumo.com.br, infomoney.com.br, moneytimes.com.br; WebFetch direto bloqueado nesta sessão para esses hosts, ver REVISAO.md). Nome \"Magazine Luiza\"/\"Magalu\"/\"Luiza Helena Rodrigues\" escondido até a última cena. Crédito ElevenLabs: 112.028 -> 112.598 caracteres restantes (1.295 gastos)."
+        }
+      }
+    },
+    {
+      "id": "142",
+      "empresa": "Sadia / Transbrasil / Família Fontana",
+      "formatos": {
+        "anonima": {
+          "etapa": "final",
+          "capa_pista": "Resolveu um problema. / Virou dono do céu.",
+          "parte2": "final",
+          "tiktok": "final",
+          "opcoes": [
+            "Perdigão",
+            "Sadia",
+            "Seara"
+          ],
+          "correta": "B",
+          "obs": "Produção noturna 2026-12-23 (sessão 00:23). Entregue em entregas/2026-12-23_Sadia_Anonima/ (Parte 1 Instagram, 56,9 s) e entregas/2026-12-23_Sadia_TikTok/ (Parte 1 TikTok 62 s + Parte 2 TikTok 62 s). Modelo novo do Instagram (12/12/2026): hook direto na aposta (Uma fábrica criou a própria companhia aérea), categoria do produto (carne/frios) nunca citada na Parte 1, sem as 3 opções no Instagram; TikTok Parte 1 mantém as 3 opções. Nomes Sadia, Transbrasil, Omar Fontana e Panair reservados para a Parte 2, que também revela a categoria (carne). Sem dado atual pesquisado: a Transbrasil não existe mais, então todo número ficou no passado, com o ano (sem aplicação da regra DADOS ATUAIS). Voz da Parte 1 precisou de 2ª geração (1ª ficou em 46,1 s, abaixo do mínimo); Parte 2 saiu certa na 1ª geração (55,7 s). Crédito ElevenLabs: 43.073 -> 44.212 caracteres usados (1.139 gastos nesta história; restam 111.459 de 155.671)."
+        }
+      }
+    },
+    {
+      "id": "109",
+      "empresa": "Hub Beardsley / Alka-Seltzer",
+      "formatos": {
+        "escada": {
+          "etapa": "descartada",
+          "obs": "Sessão Escada 2026-12-23 02:11. Descartada antes do roteiro: regra de descarte do manual (política partidária, saúde ou promessa financeira) - a história é sobre a descoberta de um remédio (gripe, problemas estomacais, ressaca), conteúdo de saúde."
+        }
+      }
+    },
+    {
+      "id": "115",
+      "empresa": "Família Jacuzzi",
+      "formatos": {
+        "escada": {
+          "etapa": "final",
+          "capa_pista": "Empresa em mais / de 100 países",
+          "obs": "Produção noturna 2026-12-23 (sessão 02:11), formato Escada, só Instagram. Roteiro de 36 frases (~2 s cada), 3 etapas (a cura que já estava na oficina / a banheira que virou tratamento / a banheira que vira negócio), mundo contínuo com câmera (oficina -> casa/banheira -> fábrica -> globo). 74,5 s. Gancho sem dado monetário (empresa privada, estimativas de terceiros divergentes): usei \"mais de 100 países\", do site oficial da marca (ver REVISAO.md). Entregue em entregas/2026-12-23_Jacuzzi_Escada/. Antes dela, a história 109 (Alka-Seltzer) foi descartada por ser conteúdo de saúde."
+        }
+      }
+    },
+    {
+      "id": "145",
+      "empresa": "Edson Bueno / Amil / Casa de Saúde São José",
+      "formatos": {
+        "anonima": {
+          "etapa": "descartada",
+          "obs": "Produção noturna 2026-12-24 (sessão 00:23). Descartada antes do roteiro: regra de descarte do manual (política partidária, saúde ou promessa financeira) - a história é sobre a fundação da Amil, maior empresa de PLANOS DE SAÚDE do Brasil (negócio é literalmente saúde/assistência médica), mesmo critério já aplicado ao Botox (id 67) e ao Alka-Seltzer (id 109)."
+        }
+      }
+    },
+    {
+      "id": "139",
+      "empresa": "Toyota Motor (Sistema Toyota de Produção)",
+      "formatos": {
+        "anonima": {
+          "etapa": "descartada",
+          "obs": "Produção noturna 2026-12-24 (sessão 00:23). Descartada antes do roteiro: material insuficiente para a Parte 2 (regra do passo 1 do manual - precisa de pelo menos uns 100 palavras de fatos que a Parte 1 não vai usar). O `.md` não tem nenhum nome de pessoa, citação nem número além dos já usados na Parte 1 (1946, 2008, GM/Ford/Chrysler, 'Kaizen'); história abstrata de gestão, sem cena/personagem concreto para sustentar uma Parte 2 de 150+ palavras sem inventar dado. Além disso, a Toyota já tem 2 Anônimas publicadas (id 86 e id 147/Toyota-Lexus)."
+        }
+      }
+    },
+    {
+      "id": "133",
+      "empresa": "Jacob Davis e Levi Strauss (Levi's)",
+      "formatos": {
+        "anonima": {
+          "etapa": "descartada",
+          "obs": "Produção noturna 2026-12-24 (sessão 00:23). Descartada DEPOIS de escrever o roteiro da Parte 1 (chegou a ser validado com `checar_fatos.mjs`, sem gasto de voz): ao escrever a Parte 2 ficou claro que não sobra informação nova suficiente no `.md` (regra do passo 1) - fora os nomes Jacob Davis, Levi Strauss, Reno/Nevada e a atribuição da citação, não há mais nenhum número, citação adicional ou desfecho que a Parte 1 já não tivesse usado; uma Parte 2 fiel ao `.md` (sem inventar dado) ficou em ~90-120 palavras, abaixo do mínimo de 150-160 e insuficiente para os 51-56,5 s de narração exigidos, o que estouraria o card final além dos 7 s permitidos. Arquivos de rascunho não commitados (removidos)."
+        }
+      }
+    },
+    {
+      "id": "141",
+      "empresa": "Steve Jobs / Apple / Michael Dell",
+      "formatos": {
+        "anonima": {
+          "etapa": "final",
+          "capa_pista": "Decretou a morte. / Ela se vingou.",
+          "opcoes": [
+            "Microsoft",
+            "IBM",
+            "Apple"
+          ],
+          "correta": "C",
+          "parte2": "final",
+          "tiktok": "final",
+          "obs": "Produção noturna 2026-12-24 (sessão 00:23). Entregue em entregas/2026-12-24_AppleDell_Anonima/ (Parte 1 Instagram, 57,43 s) e entregas/2026-12-24_AppleDell_TikTok/ (Parte 1 TikTok 61,93 s + Parte 2 TikTok 61,93 s). Antes dela, foram descartadas: 145 (Amil, saúde - critério de exclusão do manual), 139 (Toyota/Kaizen, sem material para Parte 2) e 133 (Levi's, roteiro da Parte 1 chegou a ser escrito e validado, mas descartada ao escrever a Parte 2 por falta de informação nova no `.md`, sem gasto de voz). Modelo novo do Instagram (12/12/2026): hook só etiqueta na tela, categoria escondida (nunca computador/tecnologia/iMac/iPod/iTunes/iPhone), sem as 3 opções no Instagram (CTA 'Comenta que eu te conto a resposta no direct.'); opções A/B/C só na Parte 1 do TikTok (correta em C, alternando de Sadia que estava em B). Nunca revela Apple, Dell, Steve Jobs nem Michael Dell na Parte 1; todos revelados na Parte 2 com informação nova (produtos nomeados iMac/iPod/iTunes/iPhone, atribuição completa das duas citações, 'uma das empresas mais valiosas do mundo'). Voz da Parte 1 precisou de 3 gerações (1ª e 2ª ficaram curtas para o Instagram, ajustadas com fator 0,92; a 3ª foi necessária só depois que a etapa 5 revelou o card do TikTok acima de 7 s, remédio do manual 'acrescente história' em vez de esticar o card). Voz da Parte 2 também precisou de 3 gerações pelo mesmo motivo (curta demais nas 2 primeiras). Nenhum dado financeiro/de posição datado exigiu pesquisa DADOS ATUAIS (só comparação qualitativa 'valia mais', sem número de ranking/faturamento no `.md`). Capa da Parte 2 teve um artefato de fonte na palavra 'Levou' (glifo quebrado com WebkitTextStroke pesado), resolvido trocando a frase-pista. Crédito ElevenLabs: 44.755 -> 47.033 caracteres usados (2.278 gastos nesta história; restam 108.638 de 155.671)."
+        }
+      }
+    },
+    {
+      "id": "35",
+      "empresa": "Honda",
+      "formatos": {
+        "escada": {
+          "etapa": "final",
+          "capa_pista": "Mais de 500 milhões / de motos fabricadas",
+          "obs": "Produção noturna 2026-12-24 (sessão 02:11), formato Escada, só Instagram. Roteiro de 36 frases (~2 s cada), 4 etapas (o produto que ninguém queria / a moto que não podia vender / a aposta que ninguém esperava / a moto mais vendida do mundo), mundo contínuo com câmera (loja de motos grandes -> garagem com as cinquentinhas -> painel da campanha -> painel do resultado com bandeira americana -> globo). 81,5 s. Gancho sem dado monetário (faturamento disponível é da Honda inteira, não só da linha de motos): usei \"mais de 500 milhões de motos fabricadas\", marco oficial da própria Honda (maio/2025, ver REVISAO.md). Entregue em entregas/2026-12-24_Honda_Escada/. Nenhuma história descartada nesta sessão (a 35 foi a primeira sugestão do seletor e tinha material suficiente). Crédito ElevenLabs: 47.033 -> 47.597 caracteres usados (564 gastos nesta história)."
+        }
+      }
+    },
+    {
+      "id": "31",
+      "empresa": "Disney",
+      "formatos": {
+        "escada": {
+          "etapa": "descartada",
+          "obs": "Sessão Escada 2026-12-25 02:11. Descartada antes do roteiro: material é um único incidente (renomear faxineiros para \"atores\"), sem jornada de 3 a 6 etapas de construção de empresa com pontos de virada nomeáveis que o formato Escada exige; não sustenta a estrutura \"Primeiro você... Depois...\" até um resultado. Pulando com --pular=31."
+        }
+      }
+    },
+    {
+      "id": "90",
+      "empresa": "Starbucks / Howard Schultz (Frappuccino)",
+      "formatos": {
+        "escada": {
+          "etapa": "descartada",
+          "obs": "Sessão Escada 2026-12-25 02:11. Descartada: história de um produto (Mazagran -> Frappuccino) dentro de uma empresa já revelada duas vezes na Anônima (histórias 100 e 77), não uma jornada de criação da empresa; a revelação final do Escada é \"você criou <Empresa>\", que não combina com um caso de pivô de produto. Decisão conservadora para não repetir marca pela 3ª vez. Pulando com --pular=31,90."
+        }
+      }
+    },
+    {
+      "id": "69",
+      "empresa": "Samsung",
+      "formatos": {
+        "escada": {
+          "etapa": "descartada",
+          "obs": "Sessão Escada 2026-12-25 02:11. Descartada: material é um único incidente dramático (queima de celulares defeituosos), sem jornada de 3 a 6 etapas de construção de empresa com pontos de virada nomeáveis. Pulando com --pular=31,90,69."
+        }
+      }
+    },
+    {
+      "id": "132",
+      "empresa": "Ferrucio Lamborghini / Ferrari (Enzo Ferrari)",
+      "formatos": {
+        "escada": {
+          "etapa": "final",
+          "capa_pista": "Marca de mais de 3 bilhões de euros",
+          "obs": "Produção noturna 2026-12-25 (sessão 02:11), formato Escada, só Instagram. Roteiro de 37 frases (~2 s cada), 4 etapas (o cliente que ninguém ouviu / a garagem da vingança / o carro que não devia existir / a linha que não para de crescer), mundo contínuo com câmera (src/EscadaMundoLamborghini.tsx: fazenda -> escritório da rival -> oficina -> salão de lançamento -> linha de montagem -> globo). 85 s. Entrega em entregas/2026-12-25_Lamborghini_Escada/. Antes dela, 3 histórias descartadas nesta sessão (31 Disney, 90 Starbucks-Frappuccino, 69 Samsung, ver obs de cada), no limite de 4 tentativas do manual. Dado atual pesquisado na web: receita recorde da Automobili Lamborghini em 2025, 3,20 bilhões de euros (ver REVISAO.md, fonte comunicado oficial Audi/Grupo Volkswagen, 19/03/2026). A rival da história (Ferrari) nunca é nomeada, nem depois da revelação. Sem CTA falado, sem resposta_direct, sem pasta em posts/, sem TikTok. Crédito ElevenLabs: 107.317 -> 106.732 caracteres restantes (585 gastos nesta história)."
+        }
+      }
+    },
+    {
+      "id": "15",
+      "empresa": "Intel / Andy Grove e Gordon Moore",
+      "formatos": {
+        "escada": {
+          "etapa": "final",
+          "capa_pista": "Empresa de mais de 50 bilhões de dólares",
+          "obs": "Produção noturna 2026-12-26 (sessão 02:11), formato Escada, só Instagram. Roteiro de 42 frases (~2 s cada), 5 etapas (o vale da morte / a pergunta do estranho / a porta giratória / o adeus ao negócio antigo / a etiqueta em todo canto), mundo contínuo com câmera (src/EscadaMundoIntel.tsx: fábrica com gráfico caindo -> sala de reunião -> corredor com porta giratória -> linha de produção -> globo). 86 s. Entrega em entregas/2026-12-26_Intel_Escada/. Primeira tentativa, serviu de primeira. Dado atual pesquisado na web: receita anual da Intel Corporation em 2025, 52,9 bilhões de dólares (ver REVISAO.md, fonte comunicado oficial intc.com/SEC, 22/01/2026). Andy Grove e Gordon Moore nunca nomeados (roteiro todo em 2ª pessoa). Sem CTA falado, sem resposta_direct, sem pasta em posts/, sem TikTok. Crédito ElevenLabs: 105.533 -> 104.921 caracteres restantes."
+        }
+      }
+    },
+    {
+      "id": "10",
+      "empresa": "Rolim Adolfo Amaro / TAM",
+      "formatos": {
+        "anonima": {
+          "etapa": "descartada",
+          "obs": "Produção noturna 2026-12-27 (sessão 00:23). O seletor devolveu esta história, mas ela já foi produzida e postada no Instagram como TAM_Original (entregas/2026-12-08_TAM_Original/, posts/TAM_Original/), antes da producao.json existir, por isso o seletor não a reconhece como feita. Pulando com --pular=10 para não repetir a mesma empresa."
+        }
+      }
+    },
+    {
+      "id": "137",
+      "empresa": "Coca-Cola Company",
+      "formatos": {
+        "anonima": {
+          "etapa": "descartada",
+          "obs": "Produção noturna 2026-12-27 (sessão 00:23). O seletor devolveu esta história, mas o Anônima da Coca-Cola já foi produzido e entregue por completo (Instagram + TikTok) em entregas/2026-12-12_Coca-Cola_Anonima/ e entregas/2026-12-12_Coca-Cola_TikTok/ (é inclusive o modelo AnonimaCocaColaV3 citado no manual), antes da producao.json existir. Pulando com --pular=10,137."
+        }
+      }
+    },
+    {
+      "id": "93",
+      "empresa": "Henry Ford / Ford Motor Company",
+      "formatos": {
+        "anonima": {
+          "etapa": "descartada",
+          "obs": "Produção noturna 2026-12-27 (sessão 00:23). Descartada antes do roteiro: material insuficiente para a Parte 2 (regra do passo 1 - precisa de pelo menos uns 100 palavras de fatos que a Parte 1 não vai usar). O .md não traz número, citação nem desfecho além do que a Parte 1 anônima já conta (o mecânico visitou o matadouro, viu a esteira, aplicou na fábrica, revolucionou a indústria); a única coisa nova seria o nome (Henry Ford), Detroit e 'carros', fino demais para sustentar 150+ palavras sem repetir a Parte 1, igual ao caso da Toyota/Kaizen (id 139, 2026-12-24). Pulando com --pular=10,137,93."
+        }
+      }
+    },
+    {
+      "id": "89",
+      "empresa": "Chad Hurley e Steven Chen / YouTube",
+      "formatos": {
+        "anonima": {
+          "etapa": "final",
+          "capa_pista": "Queria paquera. / Virou gigante.",
+          "opcoes": [
+            "YouTube",
+            "Vimeo",
+            "Dailymotion"
+          ],
+          "correta": "A",
+          "parte2": "final",
+          "tiktok": "final",
+          "obs": "Produção noturna 2026-12-27 (sessão 00:23). Entregue em entregas/2026-12-27_Youtube_Anonima/ (Parte 1 Instagram, 57,5 s) e entregas/2026-12-27_Youtube_TikTok/ (Parte 1 TikTok 62 s + Parte 2 TikTok 62 s). Antes dela, foram descartadas: 10 (TAM, já produzida como TAM_Original antes do producao.json existir), 137 (Coca-Cola, já produzida e entregue por completo) e 93 (Ford/linha de montagem, sem material para Parte 2, igual ao caso Toyota/Kaizen). Modelo novo do Instagram (12/12/2026): hook só etiqueta na tela, categoria mantida genérica (nunca YouTube/Google/Chad Hurley/Steven Chen), sem as 3 opções no Instagram (CTA 'Comenta que eu te conto a resposta no direct.'); opções A/B/C só na Parte 1 do TikTok (correta em A, alternando de Apple/Dell que estava em C). Nunca revela YouTube, Google, Chad Hurley nem Steven Chen na Parte 1; todos revelados na Parte 2 com informação nova (nomes e idades dos fundadores, o comprador Google, a frase do .md sobre ser 'o maior portal de vídeos do mundo', e o dado DADOS ATUAIS de que hoje fatura mais do que a Disney). Voz da Parte 1 precisou de 2 gerações (1ª ficou curta, 43,3 s; acrescentei 3 frases de história e a 2ª deu 53,4 s, dentro da faixa). Voz da Parte 2 também precisou de 2 gerações pelo mesmo motivo (1ª deu 45,6 s, curta; acrescentei 2 frases de reflexão e a 2ª deu 55,0 s). Dado DADOS ATUAIS pesquisado na web: YouTube ultrapassou a Disney e é hoje a maior empresa de mídia do mundo em receita (Forbes Brasil, março/2026, ver REVISAO.md; não consegui abrir o artigo original nesta sessão, rede não permitia o host, dado vem do resumo da busca). Crédito ElevenLabs: 104.921 -> 103.364 caracteres restantes (1.557 gastos nesta história: 977 na Parte 1 + 958 na Parte 2, já contando as regenerações, mais o clipe CTA reaproveitado sem custo extra)."
+        }
+      }
+    },
+    {
+      "id": "16",
+      "empresa": "Miuccia Prada / Prada",
+      "formatos": {
+        "anonima": {
+          "etapa": "final",
+          "capa_pista": "O material errado. / Virou luxo mundial.",
+          "opcoes": [
+            "Gucci",
+            "Prada",
+            "Versace"
+          ],
+          "correta": "B",
+          "parte2": "final",
+          "tiktok": "final",
+          "obs": "Produção noturna 2026-12-28 (sessão 00:23). Entregue em entregas/2026-12-28_Prada_Anonima/ (Parte 1 Instagram, 59,5 s) e entregas/2026-12-28_Prada_TikTok/ (Parte 1 TikTok 62 s + Parte 2 TikTok 62 s). Nenhuma história foi descartada antes desta. Modelo novo do Instagram (12/12/2026): hook só etiqueta na tela, categoria mantida genérica (nunca moda/bolsa/mochila/couro/Prada/Miuccia/Gucci/Hermès/Milão), sem as 3 opções no Instagram (CTA 'Comenta que eu te conto a resposta no direct.'); opções A/B/C só na Parte 1 do TikTok (correta em B, alternando da letra A usada na história anterior, YouTube). Nunca revela Miuccia Prada, a empresa Prada, Milão, 1913, o avô, Gucci nem Hermès na Parte 1; tudo revelado na Parte 2 com informação nova (nome da herdeira e da marca, que o nome é o sobrenome da família, origem em 1913 pelo avô, as rivais nomeadas, a citação exata sobre couro, a nacionalidade do tecido, o produto revelado e a lição final). Dados datados: o .md não traz nenhum dado financeiro nem de posição de mercado com ano; regra DADOS ATUAIS não se aplica (sem pesquisa na web). Voz da Parte 1 precisou de 2 gerações (1ª ficou curta, 49,6 s; acrescentei 1 frase de história e a 2ª deu 55,4 s). Voz da Parte 2 também precisou de 2 gerações pelo mesmo motivo (1ª deu 48,5 s; acrescentei 2 frases e a 2ª deu 53,9 s); como o card do TikTok ainda ficaria longo (7,3 s) e o limite de gerações já tinha sido usado, apliquei o AJUSTE DE DURAÇÃO (desaceleração, fator 0,9535) terminando em 56,5 s, card 4,5 s. Crédito ElevenLabs: 102.799 -> 101.125 caracteres restantes (3.803 gastos nesta história, incluindo as regenerações, mais o clipe CTA reaproveitado sem custo extra)."
+        }
+      }
+    },
+    {
+      "id": "104",
+      "empresa": "George de Mestral / Velcro",
+      "formatos": {
+        "escada": {
+          "etapa": "descartada",
+          "obs": "Material não sustenta uma jornada Escada de 3 a 6 etapas com ponto de virada nomeavel em cada uma: a historia e um unico insight (caminhada -> carrapichos -> microscopio -> velcro), sem construcao progressiva de negocio/franquia/expansao para desenhar em lugares distintos. Serve ao formato Anonima (crise virou produto), nao ao Escada."
+        }
+      }
+    },
+    {
+      "id": "43",
+      "empresa": "William Russell / Wham-o Company (Frisbee)",
+      "formatos": {
+        "escada": {
+          "etapa": "descartada",
+          "obs": "Mesmo problema da 104: e um unico insight/virada (pratos furtados -> ligacao com fabricante -> lancamento), sem jornada de 3 a 6 etapas de construcao de negocio para desenhar em lugares distintos, e sem numero de hoje grande e verificavel para o gancho (Wham-O e privada). Serve ao formato Anonima, nao ao Escada."
+        }
+      }
+    },
+    {
+      "id": "17",
+      "empresa": "Natura",
+      "formatos": {
+        "escada": {
+          "etapa": "final",
+          "capa_pista": "Empresa de / 22 bilhões",
+          "obs": "Produção noturna 2026-12-28 (sessão 02:11). Entregue em entregas/2026-12-28_Natura_Escada/ (77,5 s). Antes desta, descartadas para o Escada: 104 (Velcro) e 43 (Frisbee/Wham-O), ambas insight único sem jornada de negócio. Jornada em 3 etapas: a consultoria que vende (placa na porta) -> a casa que virou loja (venda porta a porta, consultoras nao vendedoras) -> a rede que virou pais (mapa do Brasil, 2 mil consultoras nos anos 1980). Nunca revela Natura, nome de fundadora nem logotipo antes da ultima frase. Dados de hoje pesquisados: receita liquida 2025 R$ 22,218 bi (release 4T25/ano, 16/03/2026, ri.natura.com.br e imprensa de negocios) e lideranca de beleza na America Latina pelo 9o ano consecutivo (Euromonitor, divulgado 09/04/2026) -- usada so no cartao de tela. Numero de consultoras de hoje pesquisado e NAO usado por divergencia de fontes (1,6 mi a 2,64 mi); narracao ficou so com o dado historico do .md (2 mil consultoras nos anos 1980). Credito ElevenLabs: 101.125 -> 100.598 caracteres restantes (1 geracao, 1.198 caracteres)."
+        }
+      }
+    },
+    {
+      "id": "135",
+      "empresa": "TAM / Comandante Rolim (tapete vermelho)",
+      "formatos": {
+        "anonima": {
+          "etapa": "descartada",
+          "obs": "Produção noturna 2026-12-31 (sessão 00:23). Descartada antes do roteiro: material fino demais (105 palavras totais na seção, zero números no resultado, sem citação) e não sobra informação nova suficiente para a Parte 2 (só o nome do Comandante Rolim e uma citação curta) -- mesmo padrão do caso Ford/Toyota-Kaizen já descartado antes. Pulando com --pular=135."
+        }
+      }
+    },
+    {
+      "id": "12",
+      "empresa": "Açúcar União",
+      "formatos": {
+        "anonima": {
+          "etapa": "descartada",
+          "obs": "Produção noturna 2026-12-31 (sessão 00:23). Descartada antes do roteiro: material muito raso (sem nome de pessoa, sem número, sem ano específico além de \"início do século XX\", sem citação) -- não sustenta nem a Parte 1 (resultado sem número) nem a Parte 2 (sem fato novo). Pulando com --pular=135,12."
+        }
+      }
+    },
+    {
+      "id": "127",
+      "empresa": "Francisco de Assis Chateaubriand (Chatô) / MASP",
+      "formatos": {
+        "anonima": {
+          "etapa": "final",
+          "capa_pista": "Pagou por nada. / Criou um tesouro.",
+          "opcoes": [
+            "Pinacoteca de São Paulo",
+            "Instituto Inhotim",
+            "MASP"
+          ],
+          "correta": "C",
+          "parte2": "final",
+          "tiktok": "final",
+          "obs": "Produção noturna 2026-12-31 (sessão 00:23). Entregue em entregas/2026-12-31_MASP_Anonima/ (Parte 1 Instagram, 58 s) e entregas/2026-12-31_MASP_TikTok/ (Parte 1 TikTok 62 s + Parte 2 TikTok 62 s). Antes dela, descartadas: 135 (TAM/tapete vermelho) e 12 (Açúcar União), ambas sem número no resultado e sem material para a Parte 2. Adaptação de formato: a resposta é uma instituição (museu), não uma empresa comercial, faixa C do formatos.json (\"resposta não é empresa... só entra com adaptação\"); as 3 opções do TikTok também são instituições de arte. Modelo novo do Instagram (12/12/2026): hook só etiqueta na tela, categoria escondida (nunca museu/arte/Chatô/MASP/Bardi/São Paulo), sem as 3 opções no Instagram (CTA \"Comenta que eu te conto a resposta no direct.\"); opções A/B/C só na Parte 1 do TikTok (correta em C, alternando de A/YouTube e B/Prada). Dado DADOS ATUAIS pesquisado na web (masp.org.br/sobre, acesso 2026-12-31): hoje a instituição é descrita como \"o museu de arte mais importante do Hemisfério Sul\", com mais de 11 mil obras (o .md do livro trazia \"maior museu de arte da América Latina\", sem ano, por isso não usado como retrato atual). Voz da Parte 1 precisou de 2 gerações (1ª ficou curta, 50,8 s; acrescentei a frase curta \"Pareceu loucura, mas ele seguiu.\" e a 2ª deu 53,7 s). Voz da Parte 2 precisou de 1 geração só (56,3 s, dentro da faixa). Crédito ElevenLabs: 98.544 -> 97.347 caracteres restantes."
+        }
+      }
+    },
+    {
+      "id": "118",
+      "empresa": "Dona Jolinda / APAE",
+      "formatos": {
+        "escada": {
+          "etapa": "descartada",
+          "obs": "Producao noturna Escada 2026-12-31 (sessao 02:11). Descartada antes do roteiro: o .md (118-apae.md) trata de deficiencia intelectual (sindrome de Down) e diagnostico medico de 1948 (\"retardado mental\", \"nao vai passar dos 17 anos\") -- enquadra-se no criterio de exclusao \"saude\" do PRODUCAO_ESCADA.md (etapa 1), sem excecao para esse formato. Pulando com --pular=118."
+        }
+      }
+    },
+    {
+      "id": "70",
+      "empresa": "Coca-Cola / Douglas Ivester / Revista Veja",
+      "formatos": {
+        "escada": {
+          "etapa": "descartada",
+          "obs": "Producao noturna Escada 2026-12-31 (sessao 02:11). Descartada antes do roteiro: o .md (70-coca-cola-ivester.md) e uma historia de crise de reputacao/renuncia de presidente (panfleto encontrado, entrevista, demissao em 2 meses), sem jornada de construcao da empresa em 3 a 6 etapas (criterio (a)/(d) do PRODUCAO_ESCADA.md) -- nao cabe na estrutura \"como criar uma empresa de quase N bilhoes\" da Escada, que exige etapas de decisao fundadora, nao uma crise pontual de um executivo. Pulando com --pular=118,70."
+        }
+      }
+    },
+    {
+      "id": "62",
+      "empresa": "Alfred Nobel / Premio Nobel",
+      "formatos": {
+        "escada": {
+          "etapa": "descartada",
+          "obs": "Producao noturna Escada 2026-12-31 (sessao 02:11). Descartada antes do roteiro: o .md (62-alfred-nobel.md) tem so 2 a 3 momentos reais (invencao da dinamite, obituario falso, testamento) sem jornada de construcao de empresa em 3 a 6 etapas com decisoes de negocio (criterio (a)/(d) do PRODUCAO_ESCADA.md); a revelacao e um premio/fundacao, nao uma empresa com faturamento/valor de mercado para o gancho \"como criar uma empresa de quase N bilhoes\" (criterio (b)). Pulando com --pular=118,70,62."
+        }
+      }
+    },
+    {
+      "id": "92",
+      "empresa": "J.K. Rowling / Harry Potter",
+      "formatos": {
+        "escada": {
+          "etapa": "descartada",
+          "obs": "Producao noturna Escada 2026-12-31 (sessao 02:11). Descartada antes do roteiro: o .md (92-jk-rowling.md) trata de depressao cronica e ideacao suicida (\"cogitou o suicidio\") -- enquadra-se no criterio de exclusao \"saude\" do PRODUCAO_ESCADA.md (etapa 1); alem disso a revelacao e uma pessoa/autora e um livro, nao uma empresa com numero de faturamento/valor de mercado para o gancho \"como criar uma empresa de quase N bilhoes\" (criterio (b)). Pulando com --pular=118,70,62,92. Esta foi a 4a tentativa (limite do manual); nenhuma historia serviu nesta sessao."
+        }
+      }
     }
-   }
-  },
-  {
-   "id": "73",
-   "empresa": "King Camp Gillette / Gillette",
-   "formatos": {
-    "anonima": {
-     "etapa": "final",
-     "obs": "Produção noturna 2026-12-15 (2ª sessão). Entregue em entregas/2026-12-15_Gillette_Anonima/ (Parte 1 Instagram, 58,51 s, modelo novo de 12/12: sem opções, categoria escondida) e entregas/2026-12-15_Gillette_TikTok/ (Parte 1 TikTok 62,01 s com as 3 opções + Parte 2 TikTok 62,01 s). Dado atual pesquisado na web (ver REVISAO.md): aquisição da Gillette pela Procter & Gamble em 2005, por 57 bilhões de dólares (fonte: SEC 8-K/10-K da P&G). Bug corrigido: desalinhamento de quadros/falas na Parte 2 causava tela preta no final; corrigido e reconferido (ver REVISAO.md). Voz desacelerada em 0,95x (Parte 1) e 0,945x (Parte 2), dentro da faixa permitida, para os cards do TikTok caberem entre 4,5 e 7 s. Crédito ElevenLabs: 27.693 -> 28.863 caracteres usados (restam 126.808 de 155.671; renova em 2027-01-07).",
-     "capa_pista": "Um corte por acaso / criou o produto",
-     "parte2": "final",
-     "tiktok": "final",
-     "opcoes": [
-      "Gillette",
-      "Bic",
-      "Prestobarba"
-     ],
-     "correta": "A"
-    }
-   }
-  },
-  {
-   "id": "124",
-   "empresa": "Enrico Piaggio / Vespa",
-   "formatos": {
-    "escada": {
-     "etapa": "final",
-     "capa_pista": "Veículo de / 19 milhões",
-     "obs": "Primeira Escada pelo manual (15/12/2026), só Instagram, 83 s. Entrega em entregas/2026-12-15_Vespa_Escada/. Número do gancho (mais de 19 milhões de unidades, 2021) veio de trechos de busca; página oficial da Piaggio não abriu, confirmar (ver REVISAO.md). História 51 (Ronald McDonald) pulada: sem número nem etapas. Sem CTA falado, sem resposta_direct, sem pasta em posts/. Áudio não ouvido. Aguardando aprovação."
-    }
-   }
-  },
-  {
-   "id": "85",
-   "empresa": "Ford (Edsel/Mustang)",
-   "formatos": {
-    "escada": {
-     "etapa": "final",
-     "capa_pista": "Empresa de quase 185 bilhões",
-     "obs": "Produção noturna 2026-12-16 (sessão 02:11), formato Escada, só Instagram. Roteiro de 39 frases (~2 s cada), mundo contínuo com câmera (src/EscadaMundoFord.tsx: estúdio de projeto -> salão de lançamento -> sala de reunião -> fábrica nova), vídeo de 71,5 s. Entrega em entregas/2026-12-16_Ford_Escada/. Dado atual pesquisado na web: receita recorde da Ford em 2024, US$ 184,992 bi (ver REVISAO.md, fonte Ford Q4 2024 Earnings Press Release). Sem CTA falado, sem resposta_direct, sem pasta em posts/, sem TikTok. Esta história não saiu em nenhum outro formato até agora. Crédito ElevenLabs: 32.320 usados (restam 123.351 de 155.671; renova em 2027-01-07)."
-    }
-   }
-  },
-  {
-   "id": "42",
-   "empresa": "Harley-Davidson / Vaughn Beals",
-   "formatos": {
-    "escada": {
-     "etapa": "final",
-     "capa_pista": "Empresa de quase 4,5 bilhões",
-     "obs": "Produção noturna 2026-12-17 (sessão 02:11), formato Escada, só Instagram. Roteiro de 39 frases (~2 s cada), mundo contínuo com câmera (src/EscadaMundoHarley.tsx: fábrica em crise -> encontro de motoqueiros na estrada -> oficina -> sede do clube), vídeo de 80,5 s. Entrega em entregas/2026-12-17_Harley-Davidson_Escada/. Dado atual pesquisado na web: receita de 2025 da Harley-Davidson, Inc., US$ 4,473 bi (ver REVISAO.md, fonte: comunicado de resultados do 4º tri/ano fiscal 2025 da empresa, fev/2026). Sem CTA falado, sem resposta_direct, sem pasta em posts/, sem TikTok. Esta história não saiu em nenhum outro formato até agora. Crédito ElevenLabs: ~1.282 caracteres usados nesta história (restam ~121.267 de 155.671; renova em 2027-01-07)."
-    }
-   }
-  },
-  {
-   "id": "45",
-   "empresa": "Ray Kroc / Harry Sonneborn / McDonald's",
-   "formatos": {
-    "escada": {
-     "etapa": "final",
-     "capa_pista": "Empresa de quase 140 bilhões",
-     "obs": "Produção noturna 2026-12-18 (sessão 02:11). Roteiro de passo a passo, 35 frases, mundo contínuo com câmera (src/EscadaMundoMcdonalds.tsx), 85,5 s, só Instagram. Entrega em entregas/2026-12-18_McDonalds_Escada/. Dado atual pesquisado em 18/12/2026 (ver REVISAO.md): vendas do sistema global do McDonald's em 2025, mais de US$ 139 bi (release oficial Q4/ano fiscal 2025). Sem CTA falado, sem resposta_direct, sem pasta em posts/. Aguardando aprovação."
-    }
-   }
-  },
-  {
-   "id": "144",
-   "empresa": "Bill Gates / Microsoft / IBM",
-   "formatos": {
-    "anonima": {
-     "etapa": "final",
-     "capa_pista": "Blefou duas vezes. / Virou bilionário.",
-     "opcoes": [
-      "Apple",
-      "Google",
-      "Microsoft"
-     ],
-     "correta": "C",
-     "parte2": "final",
-     "tiktok": "final",
-     "obs": "Produção noturna 2026-12-19 (sessão automática). Entregue em entregas/2026-12-19_Microsoft_Anonima/ (Parte 1 Instagram, 58,5 s) e entregas/2026-12-19_Microsoft_TikTok/ (Parte 1 TikTok 62,01 s + Parte 2 TikTok 62,01 s). Modelo novo do Instagram seguido (hook so etiqueta na tela, categoria escondida -- nunca \"sistema operacional\", \"software\", \"computador\" nem \"programa\" --, sem as 3 opcoes no Instagram, CTA direto); opcoes A/B/C so na Parte 1 do TikTok (certa em C, alternando de Gillette que estava em A). Nunca revela Bill Gates, Microsoft, IBM, MS-DOS nem Apple na Parte 1 (Apple e uma das 3 opcoes); todos revelados na Parte 2 com informacao nova (rivalidade com a Apple, citacao exata do executivo da IBM, a frase \"um dos maiores erros estrategicos do mundo corporativo\" guardada de proposito para la, dado atual de capitalizacao de mercado). Roteiro Parte 1 com 2 geracoes de voz (1a ficou curta, 46,3s; acrescentei 2 frases em vez de desacelerar alem do permitido). Parte 2 desacelerada em 0,9315x (dentro da faixa). Dados atuais pesquisados hoje (ver REVISAO.md): patrimonio de Bill Gates (~105 bi, Forbes, fonte sem data exata de dezembro/2026 -- avisar o usuario para conferir) e capitalizacao de mercado da Microsoft (~4 tri, out/2026). Credito ElevenLabs: 35.042 -> 36.245 caracteres usados (restam 119.426 de 155.671; renova em 2027-01-07)."
-    }
-   }
-  },
-  {
-   "id": "83",
-   "empresa": "Chester Carlson / Xerox (Haloid Company)",
-   "formatos": {
-    "escada": {
-     "etapa": "final",
-     "capa_pista": "Empresa de mais de 7 bilhões",
-     "obs": "Produção noturna 2026-12-19 (sessão 02:11). Roteiro de passo a passo, 36 frases, mundo contínuo com câmera (src/EscadaMundoXerox.tsx), 88,5 s, só Instagram. Entrega em entregas/2026-12-19_Xerox_Escada/. Dado atual pesquisado em 19/12/2026 (ver REVISAO.md): receita anual de 2025 da Xerox Holdings, mais de US$ 7 bi (busca web citando o release oficial de resultados do 4º trimestre/ano fiscal 2025; não consegui abrir investors.xerox.com diretamente nesta sessão). Sem CTA falado, sem resposta_direct, sem pasta em posts/. Aguardando aprovação."
-    }
-   }
-  },
-  {
-   "id": "32",
-   "empresa": "Apple / Steve Jobs / iPod",
-   "formatos": {
-    "anonima": {
-     "etapa": "final",
-     "capa_pista": "Reclamação virou / o maior sucesso.",
-     "opcoes": [
-      "Samsung",
-      "Apple",
-      "Sony"
-     ],
-     "correta": "B",
-     "parte2": "final",
-     "tiktok": "final",
-     "obs": "Produção noturna 2026-12-20 (sessão automática). Entregue em entregas/2026-12-20_Apple-iPod_Anonima/ (Parte 1 Instagram, 58,01 s) e entregas/2026-12-20_Apple-iPod_TikTok/ (Parte 1 TikTok 62,01 s + Parte 2 TikTok 62,01 s). Nome de entrega \"Apple-iPod\" (nao \"Apple\" puro) de proposito, para nao colidir com entregas/2026-12-09_Apple_Anonima (outra historia, Jobs demitido e volta via NeXT/Pixar) nem com posts/Apple_Anonima/ (automacao da Gaio ja ativa para aquele post); slug de codigo \"ipod\" em roteiros/ e src/. Modelo novo do Instagram seguido (hook so etiqueta na tela, categoria escondida -- nunca \"computador\", \"iMac\", \"iPod\", \"MP3\", \"CD\" nem \"disquete\" --, sem as 3 opcoes no Instagram, CTA direto); opcoes A/B/C so na Parte 1 do TikTok (certa em B, alternando de Microsoft que estava em C). Nunca revela Apple, Steve Jobs, iMac nem iPod na Parte 1; todos revelados na Parte 2 com informacao nova (defeito exato do iMac, citacao do walkman atribuida a Jobs, retirada da palavra \"computer\" do nome da empresa, total historico de 450+ milhoes de iPods vendidos ate a descontinuacao em 2022, morte de Steve Jobs em 2011, design da rodinha giratoria). Roteiro Parte 2 com 2 geracoes de voz (1a ficou curta, 47,0s; acrescentei a frase da morte de Jobs em vez de desacelerar alem do permitido). Card final da Parte 2 do TikTok ficou em 7,5s (um pouco acima do teto usual de 7s; ver REVISAO.md). Dado atual pesquisado hoje (ver REVISAO.md): total historico de iPods vendidos (~450 milhoes, Wikipedia/Statista, ate a descontinuacao em 10/05/2022); pesquisei tambem a capitalizacao de mercado da Apple (5+ tri, out/2026) mas preferi o dado mais especifico da propria historia. Credito ElevenLabs: 37.509 -> 38.599 caracteres usados (restam 117.072 de 155.671; renova em 2027-01-07)."
-    }
-   }
-  },
-  {
-   "id": "34",
-   "empresa": "Samuel Klein / Casas Bahia",
-   "formatos": {
-    "escada": {
-     "etapa": "final",
-     "capa_pista": "Empresa de quase 30 bilhões",
-     "obs": "Produção noturna 2026-12-20 (sessão 02:11). Roteiro de passo a passo, 40 frases, mundo contínuo com câmera (src/EscadaMundoCasasBahia.tsx), 88,5 s, só Instagram. Entrega em entregas/2026-12-20_CasasBahia_Escada/. Dado atual pesquisado em 20/12/2026 (ver REVISAO.md): receita líquida de 2025 do Grupo Casas Bahia, quase 30 bilhões de reais (R$ 29,197 bi, +7,3%; release 4T25/ano, divulgado 12/03/2026). Sem CTA falado, sem resposta_direct, sem pasta em posts/. Aguardando aprovação."
-    }
-   }
-  },
-  {
-   "id": "37",
-   "empresa": "Levi Strauss / Levi's",
-   "formatos": {
-    "anonima": {
-     "etapa": "final",
-     "obs": "Produção noturna 2026-12-21 (sessão 00:23). Entregue em entregas/2026-12-21_LeviStrauss_Anonima/ (Parte 1 Instagram, 56,43 s, modelo novo de 12/12: sem opções, categoria escondida) e entregas/2026-12-21_LeviStrauss_TikTok/ (Parte 1 TikTok 61,93 s com as 3 opções + Parte 2 TikTok 61,93 s). Dado atual pesquisado na web (ver REVISAO.md): receita líquida de 6,355 bilhões de dólares no ano fiscal de 2024 (fonte: Levi Strauss & Co., release oficial via Business Wire, 29/01/2025). Voz da Parte 2 ajustada por velocidade (fator 1,069, dentro da faixa permitida) para caber em 55,0 s sem gastar 3ª geração. Crédito ElevenLabs: 39.222 -> 40.365 caracteres usados (restam 115.306 de 155.671; renova em 2027-01-07).",
-     "capa_pista": "Ele duvidou. / Virou um ícone.",
-     "parte2": "final",
-     "tiktok": "final",
-     "opcoes": [
-      "Levi's",
-      "Lee",
-      "Wrangler"
-     ],
-     "correta": "A"
-    }
-   }
-  },
-  {
-   "id": "46",
-   "empresa": "Roberto Sampaio Ferreira / Bombril",
-   "formatos": {
-    "escada": {
-     "etapa": "descartada",
-     "obs": "Sessão Escada 2026-12-21 02:11. Descartada: a empresa atualmente está em recuperação judicial (pedido em fev/2025, contingências de ~R$ 2,3 bi, prejuízo líquido de R$ 1,55 bi em 2024 segundo release 4T25/stockanalysis.com) e a receita líquida de hoje (R$ 1,73 bi em 2025) não sustenta um gancho de número gigante no estilo \"quase N bilhões\" do formato Escada; a conquista real da história (recall de marca vs. Coca-Cola) não é numérica e não achei pesquisa confiável de 2024/2025 que confirme esse recorde hoje. Decisão conservadora: não forçar o molde de número com uma empresa em situação financeira delicada. Rodando o seletor de novo com --pular=46."
-    }
-   }
-  },
-  {
-   "id": "112",
-   "empresa": "Bill Gates / Paul Allen / Microsoft",
-   "formatos": {
-    "escada": {
-     "etapa": "descartada",
-     "obs": "Sessão Escada 2026-12-21 02:11. Descartada (regra conservadora, não automática): a mesma empresa (Microsoft) já foi revelada há 2 dias na história 144 (Bill Gates / Microsoft / IBM), formato Anônima, entregue em 2026-12-19. O seletor não bloqueia porque são ids diferentes, mas revelar a mesma empresa de novo tão perto no Instagram ia parecer repetitivo. Pulando para outra história com --pular=46,112."
-    }
-   }
-  },
-  {
-   "id": "105",
-   "empresa": "Jean René Lacoste / Lacoste",
-   "formatos": {
-    "escada": {
-     "etapa": "final",
-     "capa_pista": "Marca de quase / 3 bilhões de euros",
-     "obs": "Produção noturna 2026-12-21 (sessão 02:11). Entregue em entregas/2026-12-21_Lacoste_Escada/ (Instagram, 84,5 s). Antes de chegar aqui, a história 46 (Bombril) foi descartada por estar em recuperação judicial e não ter número grande o suficiente, e a 112 (Bill Gates/Paul Allen/Microsoft) foi descartada por decisão conservadora (mesma empresa final, Microsoft, já revelada 2 dias antes na história 144, Anônima). Dado de hoje pesquisado: vendas globais da Lacoste perto de 3 bilhões de euros em 2024 (fonte: Jing Daily/FashionUnited, fev/2025); não achei o consolidado de 2025 porque corporate.lacoste.com nao carregou nesta sessao. Jacaré/crocodilo escondido ate a ultima cena (nem a palavra nem o desenho aparecem antes). Credito ElevenLabs: 115.306 -> 114.034 caracteres restantes (1.272 gastos)."
-    }
-   }
-  },
-  {
-   "id": "72",
-   "empresa": "Charles Wilson / Holiday Inn",
-   "formatos": {
-    "anonima": {
-     "etapa": "descartada",
-     "obs": "Produção noturna 2026-12-22 (sessão 00:23). Descartada: o .md (oportunidades-disfarçadas/historias/72-holiday-inn.md) tem só uns 200 palavras de fatos (férias perto de Memphis, hotéis caros com cobrança extra por criança e café da manhã, dinheiro acabou, Charles Wilson investidor imobiliário concluiu que havia brecha, construiu hotel com o oposto do que faltou, 1952, hoje mais de 3 mil hotéis) e a Parte 1 (isca, contexto, obstáculo, virada, o que ele fez, resultado) já esgota TODOS esses fatos. Não sobra nome de outra pessoa, número adicional, citação nem desfecho novo para a Parte 2. A origem do nome 'Holiday Inn' (referência ao filme de 1942) não está no .md e não pode ser inventada. Seguiu para a próxima história."
-    }
-   }
-  },
-  {
-   "id": "129",
-   "empresa": "Walt Disney / Mickey Mouse",
-   "formatos": {
-    "anonima": {
-     "etapa": "final",
-     "capa_pista": "Perdeu tudo. / Criou um império.",
-     "parte2": "final",
-     "tiktok": "final",
-     "obs": "Produção noturna 2026-12-22 (sessão 00:23). Entregue em entregas/2026-12-22_Disney_Anonima/ (Parte 1 Instagram, 58,5 s) e entregas/2026-12-22_Disney_TikTok/ (Parte 1 TikTok 62 s + Parte 2 TikTok 62 s). Antes de chegar aqui, a história 72 (Holiday Inn) foi descartada por falta de material para a Parte 2 (ver producao.json). Modelo novo do Instagram (12/12/2026): hook direto na aposta, categoria escondida (nunca animação/desenho animado/estúdio/animador/cinema), sem as 3 opções no Instagram; TikTok Parte 1 mantém as 3 opções. Nome do criador, nome do coelho (Oswald) e as cidades (Nova York, Kansas City) reservados para a Parte 2. Dado DADOS ATUAIS pesquisado: receita da Disney no ano fiscal 2025, 94,425 bilhões de dólares (fontes Macrotrends e Fortune, consultadas em 22/12/2026), usado na Parte 1 sem revelar a empresa. Voz desacelerada (fator 0,949) para resolver o card da Parte 1 do TikTok sem gastar geração extra; Parte 2 ganhou 2 frases a mais (estúdio de animação, animadores contratados para substituí-lo) por estar curta na 1ª geração. Crédito ElevenLabs: 40.925 -> 42.503 caracteres usados (1.578 gastos).",
-     "opcoes": [
-      "Warner Bros.",
-      "Universal Pictures",
-      "Disney"
-     ],
-     "correta": "C"
-    }
-   }
-  },
-  {
-   "id": "48",
-   "empresa": "Luiza Helena Rodrigues / Magazine Luiza",
-   "formatos": {
-    "escada": {
-     "etapa": "final",
-     "capa_pista": "Empresa de quase / 40 bilhões",
-     "obs": "Produção noturna 2026-12-22 (sessão 02:11). Entregue em entregas/2026-12-22_MagazineLuiza_Escada/ (Instagram, 81,5 s). Nenhuma história foi descartada antes desta. Dado de hoje pesquisado: receita líquida da Magazine Luiza (Magalu) de R$ 38,7 bilhões em 2025 (WebSearch agregando mercadoeconsumo.com.br, infomoney.com.br, moneytimes.com.br; WebFetch direto bloqueado nesta sessão para esses hosts, ver REVISAO.md). Nome \"Magazine Luiza\"/\"Magalu\"/\"Luiza Helena Rodrigues\" escondido até a última cena. Crédito ElevenLabs: 112.028 -> 112.598 caracteres restantes (1.295 gastos)."
-    }
-   }
-  },
-  {
-   "id": "142",
-   "empresa": "Sadia / Transbrasil / Família Fontana",
-   "formatos": {
-    "anonima": {
-     "etapa": "final",
-     "capa_pista": "Resolveu um problema. / Virou dono do céu.",
-     "parte2": "final",
-     "tiktok": "final",
-     "opcoes": [
-      "Perdigão",
-      "Sadia",
-      "Seara"
-     ],
-     "correta": "B",
-     "obs": "Produção noturna 2026-12-23 (sessão 00:23). Entregue em entregas/2026-12-23_Sadia_Anonima/ (Parte 1 Instagram, 56,9 s) e entregas/2026-12-23_Sadia_TikTok/ (Parte 1 TikTok 62 s + Parte 2 TikTok 62 s). Modelo novo do Instagram (12/12/2026): hook direto na aposta (Uma fábrica criou a própria companhia aérea), categoria do produto (carne/frios) nunca citada na Parte 1, sem as 3 opções no Instagram; TikTok Parte 1 mantém as 3 opções. Nomes Sadia, Transbrasil, Omar Fontana e Panair reservados para a Parte 2, que também revela a categoria (carne). Sem dado atual pesquisado: a Transbrasil não existe mais, então todo número ficou no passado, com o ano (sem aplicação da regra DADOS ATUAIS). Voz da Parte 1 precisou de 2ª geração (1ª ficou em 46,1 s, abaixo do mínimo); Parte 2 saiu certa na 1ª geração (55,7 s). Crédito ElevenLabs: 43.073 -> 44.212 caracteres usados (1.139 gastos nesta história; restam 111.459 de 155.671)."
-    }
-   }
-  },
-  {
-   "id": "109",
-   "empresa": "Hub Beardsley / Alka-Seltzer",
-   "formatos": {
-    "escada": {
-     "etapa": "descartada",
-     "obs": "Sessão Escada 2026-12-23 02:11. Descartada antes do roteiro: regra de descarte do manual (política partidária, saúde ou promessa financeira) - a história é sobre a descoberta de um remédio (gripe, problemas estomacais, ressaca), conteúdo de saúde."
-    }
-   }
-  },
-  {
-   "id": "115",
-   "empresa": "Família Jacuzzi",
-   "formatos": {
-    "escada": {
-     "etapa": "final",
-     "capa_pista": "Empresa em mais / de 100 países",
-     "obs": "Produção noturna 2026-12-23 (sessão 02:11), formato Escada, só Instagram. Roteiro de 36 frases (~2 s cada), 3 etapas (a cura que já estava na oficina / a banheira que virou tratamento / a banheira que vira negócio), mundo contínuo com câmera (oficina -> casa/banheira -> fábrica -> globo). 74,5 s. Gancho sem dado monetário (empresa privada, estimativas de terceiros divergentes): usei \"mais de 100 países\", do site oficial da marca (ver REVISAO.md). Entregue em entregas/2026-12-23_Jacuzzi_Escada/. Antes dela, a história 109 (Alka-Seltzer) foi descartada por ser conteúdo de saúde."
-    }
-   }
-  },
-  {
-   "id": "145",
-   "empresa": "Edson Bueno / Amil / Casa de Saúde São José",
-   "formatos": {
-    "anonima": {
-     "etapa": "descartada",
-     "obs": "Produção noturna 2026-12-24 (sessão 00:23). Descartada antes do roteiro: regra de descarte do manual (política partidária, saúde ou promessa financeira) - a história é sobre a fundação da Amil, maior empresa de PLANOS DE SAÚDE do Brasil (negócio é literalmente saúde/assistência médica), mesmo critério já aplicado ao Botox (id 67) e ao Alka-Seltzer (id 109)."
-    }
-   }
-  },
-  {
-   "id": "139",
-   "empresa": "Toyota Motor (Sistema Toyota de Produção)",
-   "formatos": {
-    "anonima": {
-     "etapa": "descartada",
-     "obs": "Produção noturna 2026-12-24 (sessão 00:23). Descartada antes do roteiro: material insuficiente para a Parte 2 (regra do passo 1 do manual - precisa de pelo menos uns 100 palavras de fatos que a Parte 1 não vai usar). O `.md` não tem nenhum nome de pessoa, citação nem número além dos já usados na Parte 1 (1946, 2008, GM/Ford/Chrysler, 'Kaizen'); história abstrata de gestão, sem cena/personagem concreto para sustentar uma Parte 2 de 150+ palavras sem inventar dado. Além disso, a Toyota já tem 2 Anônimas publicadas (id 86 e id 147/Toyota-Lexus)."
-    }
-   }
-  },
-  {
-   "id": "133",
-   "empresa": "Jacob Davis e Levi Strauss (Levi's)",
-   "formatos": {
-    "anonima": {
-     "etapa": "descartada",
-     "obs": "Produção noturna 2026-12-24 (sessão 00:23). Descartada DEPOIS de escrever o roteiro da Parte 1 (chegou a ser validado com `checar_fatos.mjs`, sem gasto de voz): ao escrever a Parte 2 ficou claro que não sobra informação nova suficiente no `.md` (regra do passo 1) - fora os nomes Jacob Davis, Levi Strauss, Reno/Nevada e a atribuição da citação, não há mais nenhum número, citação adicional ou desfecho que a Parte 1 já não tivesse usado; uma Parte 2 fiel ao `.md` (sem inventar dado) ficou em ~90-120 palavras, abaixo do mínimo de 150-160 e insuficiente para os 51-56,5 s de narração exigidos, o que estouraria o card final além dos 7 s permitidos. Arquivos de rascunho não commitados (removidos)."
-    }
-   }
-  },
-  {
-   "id": "141",
-   "empresa": "Steve Jobs / Apple / Michael Dell",
-   "formatos": {
-    "anonima": {
-     "etapa": "final",
-     "capa_pista": "Decretou a morte. / Ela se vingou.",
-     "opcoes": [
-      "Microsoft",
-      "IBM",
-      "Apple"
-     ],
-     "correta": "C",
-     "parte2": "final",
-     "tiktok": "final",
-     "obs": "Produção noturna 2026-12-24 (sessão 00:23). Entregue em entregas/2026-12-24_AppleDell_Anonima/ (Parte 1 Instagram, 57,43 s) e entregas/2026-12-24_AppleDell_TikTok/ (Parte 1 TikTok 61,93 s + Parte 2 TikTok 61,93 s). Antes dela, foram descartadas: 145 (Amil, saúde - critério de exclusão do manual), 139 (Toyota/Kaizen, sem material para Parte 2) e 133 (Levi's, roteiro da Parte 1 chegou a ser escrito e validado, mas descartada ao escrever a Parte 2 por falta de informação nova no `.md`, sem gasto de voz). Modelo novo do Instagram (12/12/2026): hook só etiqueta na tela, categoria escondida (nunca computador/tecnologia/iMac/iPod/iTunes/iPhone), sem as 3 opções no Instagram (CTA 'Comenta que eu te conto a resposta no direct.'); opções A/B/C só na Parte 1 do TikTok (correta em C, alternando de Sadia que estava em B). Nunca revela Apple, Dell, Steve Jobs nem Michael Dell na Parte 1; todos revelados na Parte 2 com informação nova (produtos nomeados iMac/iPod/iTunes/iPhone, atribuição completa das duas citações, 'uma das empresas mais valiosas do mundo'). Voz da Parte 1 precisou de 3 gerações (1ª e 2ª ficaram curtas para o Instagram, ajustadas com fator 0,92; a 3ª foi necessária só depois que a etapa 5 revelou o card do TikTok acima de 7 s, remédio do manual 'acrescente história' em vez de esticar o card). Voz da Parte 2 também precisou de 3 gerações pelo mesmo motivo (curta demais nas 2 primeiras). Nenhum dado financeiro/de posição datado exigiu pesquisa DADOS ATUAIS (só comparação qualitativa 'valia mais', sem número de ranking/faturamento no `.md`). Capa da Parte 2 teve um artefato de fonte na palavra 'Levou' (glifo quebrado com WebkitTextStroke pesado), resolvido trocando a frase-pista. Crédito ElevenLabs: 44.755 -> 47.033 caracteres usados (2.278 gastos nesta história; restam 108.638 de 155.671)."
-    }
-   }
-  },
-  {
-   "id": "35",
-   "empresa": "Honda",
-   "formatos": {
-    "escada": {
-     "etapa": "final",
-     "capa_pista": "Mais de 500 milhões / de motos fabricadas",
-     "obs": "Produção noturna 2026-12-24 (sessão 02:11), formato Escada, só Instagram. Roteiro de 36 frases (~2 s cada), 4 etapas (o produto que ninguém queria / a moto que não podia vender / a aposta que ninguém esperava / a moto mais vendida do mundo), mundo contínuo com câmera (loja de motos grandes -> garagem com as cinquentinhas -> painel da campanha -> painel do resultado com bandeira americana -> globo). 81,5 s. Gancho sem dado monetário (faturamento disponível é da Honda inteira, não só da linha de motos): usei \"mais de 500 milhões de motos fabricadas\", marco oficial da própria Honda (maio/2025, ver REVISAO.md). Entregue em entregas/2026-12-24_Honda_Escada/. Nenhuma história descartada nesta sessão (a 35 foi a primeira sugestão do seletor e tinha material suficiente). Crédito ElevenLabs: 47.033 -> 47.597 caracteres usados (564 gastos nesta história)."
-    }
-   }
-  },
-  {
-   "id": "31",
-   "empresa": "Disney",
-   "formatos": {
-    "escada": {
-     "etapa": "descartada",
-     "obs": "Sessão Escada 2026-12-25 02:11. Descartada antes do roteiro: material é um único incidente (renomear faxineiros para \"atores\"), sem jornada de 3 a 6 etapas de construção de empresa com pontos de virada nomeáveis que o formato Escada exige; não sustenta a estrutura \"Primeiro você... Depois...\" até um resultado. Pulando com --pular=31."
-    }
-   }
-  },
-  {
-   "id": "90",
-   "empresa": "Starbucks / Howard Schultz (Frappuccino)",
-   "formatos": {
-    "escada": {
-     "etapa": "descartada",
-     "obs": "Sessão Escada 2026-12-25 02:11. Descartada: história de um produto (Mazagran -> Frappuccino) dentro de uma empresa já revelada duas vezes na Anônima (histórias 100 e 77), não uma jornada de criação da empresa; a revelação final do Escada é \"você criou <Empresa>\", que não combina com um caso de pivô de produto. Decisão conservadora para não repetir marca pela 3ª vez. Pulando com --pular=31,90."
-    }
-   }
-  },
-  {
-   "id": "69",
-   "empresa": "Samsung",
-   "formatos": {
-    "escada": {
-     "etapa": "descartada",
-     "obs": "Sessão Escada 2026-12-25 02:11. Descartada: material é um único incidente dramático (queima de celulares defeituosos), sem jornada de 3 a 6 etapas de construção de empresa com pontos de virada nomeáveis. Pulando com --pular=31,90,69."
-    }
-   }
-  },
-  {
-   "id": "132",
-   "empresa": "Ferrucio Lamborghini / Ferrari (Enzo Ferrari)",
-   "formatos": {
-    "escada": {
-     "etapa": "final",
-     "capa_pista": "Marca de mais de 3 bilhões de euros",
-     "obs": "Produção noturna 2026-12-25 (sessão 02:11), formato Escada, só Instagram. Roteiro de 37 frases (~2 s cada), 4 etapas (o cliente que ninguém ouviu / a garagem da vingança / o carro que não devia existir / a linha que não para de crescer), mundo contínuo com câmera (src/EscadaMundoLamborghini.tsx: fazenda -> escritório da rival -> oficina -> salão de lançamento -> linha de montagem -> globo). 85 s. Entrega em entregas/2026-12-25_Lamborghini_Escada/. Antes dela, 3 histórias descartadas nesta sessão (31 Disney, 90 Starbucks-Frappuccino, 69 Samsung, ver obs de cada), no limite de 4 tentativas do manual. Dado atual pesquisado na web: receita recorde da Automobili Lamborghini em 2025, 3,20 bilhões de euros (ver REVISAO.md, fonte comunicado oficial Audi/Grupo Volkswagen, 19/03/2026). A rival da história (Ferrari) nunca é nomeada, nem depois da revelação. Sem CTA falado, sem resposta_direct, sem pasta em posts/, sem TikTok. Crédito ElevenLabs: 107.317 -> 106.732 caracteres restantes (585 gastos nesta história)."
-    }
-   }
-  },
-  {
-   "id": "15",
-   "empresa": "Intel / Andy Grove e Gordon Moore",
-   "formatos": {
-    "escada": {
-     "etapa": "final",
-     "capa_pista": "Empresa de mais de 50 bilhões de dólares",
-     "obs": "Produção noturna 2026-12-26 (sessão 02:11), formato Escada, só Instagram. Roteiro de 42 frases (~2 s cada), 5 etapas (o vale da morte / a pergunta do estranho / a porta giratória / o adeus ao negócio antigo / a etiqueta em todo canto), mundo contínuo com câmera (src/EscadaMundoIntel.tsx: fábrica com gráfico caindo -> sala de reunião -> corredor com porta giratória -> linha de produção -> globo). 86 s. Entrega em entregas/2026-12-26_Intel_Escada/. Primeira tentativa, serviu de primeira. Dado atual pesquisado na web: receita anual da Intel Corporation em 2025, 52,9 bilhões de dólares (ver REVISAO.md, fonte comunicado oficial intc.com/SEC, 22/01/2026). Andy Grove e Gordon Moore nunca nomeados (roteiro todo em 2ª pessoa). Sem CTA falado, sem resposta_direct, sem pasta em posts/, sem TikTok. Crédito ElevenLabs: 105.533 -> 104.921 caracteres restantes."
-    }
-   }
-  },
-  {
-   "id": "10",
-   "empresa": "Rolim Adolfo Amaro / TAM",
-   "formatos": {
-    "anonima": {
-     "etapa": "descartada",
-     "obs": "Produção noturna 2026-12-27 (sessão 00:23). O seletor devolveu esta história, mas ela já foi produzida e postada no Instagram como TAM_Original (entregas/2026-12-08_TAM_Original/, posts/TAM_Original/), antes da producao.json existir, por isso o seletor não a reconhece como feita. Pulando com --pular=10 para não repetir a mesma empresa."
-    }
-   }
-  },
-  {
-   "id": "137",
-   "empresa": "Coca-Cola Company",
-   "formatos": {
-    "anonima": {
-     "etapa": "descartada",
-     "obs": "Produção noturna 2026-12-27 (sessão 00:23). O seletor devolveu esta história, mas o Anônima da Coca-Cola já foi produzido e entregue por completo (Instagram + TikTok) em entregas/2026-12-12_Coca-Cola_Anonima/ e entregas/2026-12-12_Coca-Cola_TikTok/ (é inclusive o modelo AnonimaCocaColaV3 citado no manual), antes da producao.json existir. Pulando com --pular=10,137."
-    }
-   }
-  },
-  {
-   "id": "93",
-   "empresa": "Henry Ford / Ford Motor Company",
-   "formatos": {
-    "anonima": {
-     "etapa": "descartada",
-     "obs": "Produção noturna 2026-12-27 (sessão 00:23). Descartada antes do roteiro: material insuficiente para a Parte 2 (regra do passo 1 - precisa de pelo menos uns 100 palavras de fatos que a Parte 1 não vai usar). O .md não traz número, citação nem desfecho além do que a Parte 1 anônima já conta (o mecânico visitou o matadouro, viu a esteira, aplicou na fábrica, revolucionou a indústria); a única coisa nova seria o nome (Henry Ford), Detroit e 'carros', fino demais para sustentar 150+ palavras sem repetir a Parte 1, igual ao caso da Toyota/Kaizen (id 139, 2026-12-24). Pulando com --pular=10,137,93."
-    }
-   }
-  },
-  {
-   "id": "89",
-   "empresa": "Chad Hurley e Steven Chen / YouTube",
-   "formatos": {
-    "anonima": {
-     "etapa": "final",
-     "capa_pista": "Queria paquera. / Virou gigante.",
-     "opcoes": [
-      "YouTube",
-      "Vimeo",
-      "Dailymotion"
-     ],
-     "correta": "A",
-     "parte2": "final",
-     "tiktok": "final",
-     "obs": "Produção noturna 2026-12-27 (sessão 00:23). Entregue em entregas/2026-12-27_Youtube_Anonima/ (Parte 1 Instagram, 57,5 s) e entregas/2026-12-27_Youtube_TikTok/ (Parte 1 TikTok 62 s + Parte 2 TikTok 62 s). Antes dela, foram descartadas: 10 (TAM, já produzida como TAM_Original antes do producao.json existir), 137 (Coca-Cola, já produzida e entregue por completo) e 93 (Ford/linha de montagem, sem material para Parte 2, igual ao caso Toyota/Kaizen). Modelo novo do Instagram (12/12/2026): hook só etiqueta na tela, categoria mantida genérica (nunca YouTube/Google/Chad Hurley/Steven Chen), sem as 3 opções no Instagram (CTA 'Comenta que eu te conto a resposta no direct.'); opções A/B/C só na Parte 1 do TikTok (correta em A, alternando de Apple/Dell que estava em C). Nunca revela YouTube, Google, Chad Hurley nem Steven Chen na Parte 1; todos revelados na Parte 2 com informação nova (nomes e idades dos fundadores, o comprador Google, a frase do .md sobre ser 'o maior portal de vídeos do mundo', e o dado DADOS ATUAIS de que hoje fatura mais do que a Disney). Voz da Parte 1 precisou de 2 gerações (1ª ficou curta, 43,3 s; acrescentei 3 frases de história e a 2ª deu 53,4 s, dentro da faixa). Voz da Parte 2 também precisou de 2 gerações pelo mesmo motivo (1ª deu 45,6 s, curta; acrescentei 2 frases de reflexão e a 2ª deu 55,0 s). Dado DADOS ATUAIS pesquisado na web: YouTube ultrapassou a Disney e é hoje a maior empresa de mídia do mundo em receita (Forbes Brasil, março/2026, ver REVISAO.md; não consegui abrir o artigo original nesta sessão, rede não permitia o host, dado vem do resumo da busca). Crédito ElevenLabs: 104.921 -> 103.364 caracteres restantes (1.557 gastos nesta história: 977 na Parte 1 + 958 na Parte 2, já contando as regenerações, mais o clipe CTA reaproveitado sem custo extra)."
-    }
-   }
-  },
-  {
-   "id": "16",
-   "empresa": "Miuccia Prada / Prada",
-   "formatos": {
-    "anonima": {
-     "etapa": "final",
-     "capa_pista": "O material errado. / Virou luxo mundial.",
-     "opcoes": [
-      "Gucci",
-      "Prada",
-      "Versace"
-     ],
-     "correta": "B",
-     "parte2": "final",
-     "tiktok": "final",
-     "obs": "Produção noturna 2026-12-28 (sessão 00:23). Entregue em entregas/2026-12-28_Prada_Anonima/ (Parte 1 Instagram, 59,5 s) e entregas/2026-12-28_Prada_TikTok/ (Parte 1 TikTok 62 s + Parte 2 TikTok 62 s). Nenhuma história foi descartada antes desta. Modelo novo do Instagram (12/12/2026): hook só etiqueta na tela, categoria mantida genérica (nunca moda/bolsa/mochila/couro/Prada/Miuccia/Gucci/Hermès/Milão), sem as 3 opções no Instagram (CTA 'Comenta que eu te conto a resposta no direct.'); opções A/B/C só na Parte 1 do TikTok (correta em B, alternando da letra A usada na história anterior, YouTube). Nunca revela Miuccia Prada, a empresa Prada, Milão, 1913, o avô, Gucci nem Hermès na Parte 1; tudo revelado na Parte 2 com informação nova (nome da herdeira e da marca, que o nome é o sobrenome da família, origem em 1913 pelo avô, as rivais nomeadas, a citação exata sobre couro, a nacionalidade do tecido, o produto revelado e a lição final). Dados datados: o .md não traz nenhum dado financeiro nem de posição de mercado com ano; regra DADOS ATUAIS não se aplica (sem pesquisa na web). Voz da Parte 1 precisou de 2 gerações (1ª ficou curta, 49,6 s; acrescentei 1 frase de história e a 2ª deu 55,4 s). Voz da Parte 2 também precisou de 2 gerações pelo mesmo motivo (1ª deu 48,5 s; acrescentei 2 frases e a 2ª deu 53,9 s); como o card do TikTok ainda ficaria longo (7,3 s) e o limite de gerações já tinha sido usado, apliquei o AJUSTE DE DURAÇÃO (desaceleração, fator 0,9535) terminando em 56,5 s, card 4,5 s. Crédito ElevenLabs: 102.799 -> 101.125 caracteres restantes (3.803 gastos nesta história, incluindo as regenerações, mais o clipe CTA reaproveitado sem custo extra)."
-    }
-   }
-  },
-  {
-   "id": "104",
-   "empresa": "George de Mestral / Velcro",
-   "formatos": {
-    "escada": {
-     "etapa": "descartada",
-     "obs": "Material não sustenta uma jornada Escada de 3 a 6 etapas com ponto de virada nomeavel em cada uma: a historia e um unico insight (caminhada -> carrapichos -> microscopio -> velcro), sem construcao progressiva de negocio/franquia/expansao para desenhar em lugares distintos. Serve ao formato Anonima (crise virou produto), nao ao Escada."
-    }
-   }
-  },
-  {
-   "id": "43",
-   "empresa": "William Russell / Wham-o Company (Frisbee)",
-   "formatos": {
-    "escada": {
-     "etapa": "descartada",
-     "obs": "Mesmo problema da 104: e um unico insight/virada (pratos furtados -> ligacao com fabricante -> lancamento), sem jornada de 3 a 6 etapas de construcao de negocio para desenhar em lugares distintos, e sem numero de hoje grande e verificavel para o gancho (Wham-O e privada). Serve ao formato Anonima, nao ao Escada."
-    }
-   }
-  },
-  {
-   "id": "17",
-   "empresa": "Natura",
-   "formatos": {
-    "escada": {
-     "etapa": "final",
-     "capa_pista": "Empresa de / 22 bilhões",
-     "obs": "Produção noturna 2026-12-28 (sessão 02:11). Entregue em entregas/2026-12-28_Natura_Escada/ (77,5 s). Antes desta, descartadas para o Escada: 104 (Velcro) e 43 (Frisbee/Wham-O), ambas insight único sem jornada de negócio. Jornada em 3 etapas: a consultoria que vende (placa na porta) -> a casa que virou loja (venda porta a porta, consultoras nao vendedoras) -> a rede que virou pais (mapa do Brasil, 2 mil consultoras nos anos 1980). Nunca revela Natura, nome de fundadora nem logotipo antes da ultima frase. Dados de hoje pesquisados: receita liquida 2025 R$ 22,218 bi (release 4T25/ano, 16/03/2026, ri.natura.com.br e imprensa de negocios) e lideranca de beleza na America Latina pelo 9o ano consecutivo (Euromonitor, divulgado 09/04/2026) -- usada so no cartao de tela. Numero de consultoras de hoje pesquisado e NAO usado por divergencia de fontes (1,6 mi a 2,64 mi); narracao ficou so com o dado historico do .md (2 mil consultoras nos anos 1980). Credito ElevenLabs: 101.125 -> 100.598 caracteres restantes (1 geracao, 1.198 caracteres)."
-    }
-   }
-  },
-  {
-   "id": "135",
-   "empresa": "TAM / Comandante Rolim (tapete vermelho)",
-   "formatos": {
-    "anonima": {
-     "etapa": "descartada",
-     "obs": "Produção noturna 2026-12-31 (sessão 00:23). Descartada antes do roteiro: material fino demais (105 palavras totais na seção, zero números no resultado, sem citação) e não sobra informação nova suficiente para a Parte 2 (só o nome do Comandante Rolim e uma citação curta) -- mesmo padrão do caso Ford/Toyota-Kaizen já descartado antes. Pulando com --pular=135."
-    }
-   }
-  },
-  {
-   "id": "12",
-   "empresa": "Açúcar União",
-   "formatos": {
-    "anonima": {
-     "etapa": "descartada",
-     "obs": "Produção noturna 2026-12-31 (sessão 00:23). Descartada antes do roteiro: material muito raso (sem nome de pessoa, sem número, sem ano específico além de \"início do século XX\", sem citação) -- não sustenta nem a Parte 1 (resultado sem número) nem a Parte 2 (sem fato novo). Pulando com --pular=135,12."
-    }
-   }
-  },
-  {
-   "id": "127",
-   "empresa": "Francisco de Assis Chateaubriand (Chatô) / MASP",
-   "formatos": {
-    "anonima": {
-     "etapa": "final",
-     "capa_pista": "Pagou por nada. / Criou um tesouro.",
-     "opcoes": [
-      "Pinacoteca de São Paulo",
-      "Instituto Inhotim",
-      "MASP"
-     ],
-     "correta": "C",
-     "parte2": "final",
-     "tiktok": "final",
-     "obs": "Produção noturna 2026-12-31 (sessão 00:23). Entregue em entregas/2026-12-31_MASP_Anonima/ (Parte 1 Instagram, 58 s) e entregas/2026-12-31_MASP_TikTok/ (Parte 1 TikTok 62 s + Parte 2 TikTok 62 s). Antes dela, descartadas: 135 (TAM/tapete vermelho) e 12 (Açúcar União), ambas sem número no resultado e sem material para a Parte 2. Adaptação de formato: a resposta é uma instituição (museu), não uma empresa comercial, faixa C do formatos.json (\"resposta não é empresa... só entra com adaptação\"); as 3 opções do TikTok também são instituições de arte. Modelo novo do Instagram (12/12/2026): hook só etiqueta na tela, categoria escondida (nunca museu/arte/Chatô/MASP/Bardi/São Paulo), sem as 3 opções no Instagram (CTA \"Comenta que eu te conto a resposta no direct.\"); opções A/B/C só na Parte 1 do TikTok (correta em C, alternando de A/YouTube e B/Prada). Dado DADOS ATUAIS pesquisado na web (masp.org.br/sobre, acesso 2026-12-31): hoje a instituição é descrita como \"o museu de arte mais importante do Hemisfério Sul\", com mais de 11 mil obras (o .md do livro trazia \"maior museu de arte da América Latina\", sem ano, por isso não usado como retrato atual). Voz da Parte 1 precisou de 2 gerações (1ª ficou curta, 50,8 s; acrescentei a frase curta \"Pareceu loucura, mas ele seguiu.\" e a 2ª deu 53,7 s). Voz da Parte 2 precisou de 1 geração só (56,3 s, dentro da faixa). Crédito ElevenLabs: 98.544 -> 97.347 caracteres restantes."
-    }
-   }
-  }
- ]
+  ]
 }
