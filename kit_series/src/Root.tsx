@@ -262,6 +262,12 @@ import {CapaAnonimaMasp, CapaAnonimaMaspGrade} from "./CapasMasp";
 import {Parte2Masp} from "./VideoMaspP2";
 import {QUADROS_MASP_P2V2} from "./cenasMaspP2V2";
 import {CapaParte2Masp} from "./CapasMaspP2";
+import {AnonimaRodizio, AnonimaRodizioTT, TOTAL_RODIZIO, FPS_RODIZIO} from "./VideoRodizio";
+import {BASE_RODIZIO} from "./cenasRodizio";
+import {CapaAnonimaRodizio, CapaAnonimaRodizioGrade} from "./CapasRodizio";
+import {Parte2Rodizio} from "./VideoRodizioP2";
+import {QUADROS_RODIZIO_P2} from "./cenasRodizioP2";
+import {CapaParte2Rodizio} from "./CapasRodizioP2";
 
 export const RemotionRoot: React.FC = () => {
 	const dim = {width: W, height: H};
@@ -851,6 +857,18 @@ export const RemotionRoot: React.FC = () => {
 				<Still key={q.n} id={`MaspP2Q${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
 			))}
 			<Still id="CapaParte2Masp" component={CapaParte2Masp} {...dim} />
+			<Composition id="AnonimaRodizio" component={AnonimaRodizio} durationInFrames={TOTAL_RODIZIO} fps={FPS_RODIZIO} {...dim} />
+			{BASE_RODIZIO.map((q) => (
+				<Still key={q.n} id={`RodizioQ${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
+			))}
+			<Still id="CapaAnonimaRodizio" component={CapaAnonimaRodizio} {...dim} />
+			<Still id="CapaAnonimaRodizioGrade" component={CapaAnonimaRodizioGrade} width={W} height={1350} />
+			<Composition id="AnonimaRodizioTT" component={AnonimaRodizioTT} durationInFrames={62 * 30} fps={30} {...dim} />
+			<Composition id="Parte2Rodizio" component={Parte2Rodizio} durationInFrames={62 * 30} fps={30} {...dim} />
+			{QUADROS_RODIZIO_P2.map((q) => (
+				<Still key={q.n} id={`RodizioP2Q${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
+			))}
+			<Still id="CapaParte2Rodizio" component={CapaParte2Rodizio} {...dim} />
 		</>
 	);
 };
