@@ -242,17 +242,19 @@ export function IndicarFields() {
             </ul>
           )}
           {reviewMsg && <p className="mt-3 text-sm text-[#30343a]">{reviewMsg}</p>}
-          {review && (
-            <div className="mt-3 space-y-2 text-sm">
-              {([["projeto", "Projeto citado"], ["resultado", "Resultado mostrado"], ["jeito", "Jeito de trabalhar"]] as const).map(([k, label]) => (
-                <div key={k} className={`flex items-center gap-2 rounded-lg px-3 py-2 ${review[k] ? "bg-[#ecfdf3] text-[#067647]" : "bg-white text-[#b54708]"}`}>
-                  <span aria-hidden>{review[k] ? "✓" : "!"}</span>{review[k] ? label : `Falta: ${label.toLowerCase()}`}
-                </div>
-              ))}
-              {review.dica && <p className="rounded-lg bg-white p-3 text-[#30343a]">{review.dica}</p>}
-              {!review.dica && review.projeto && review.resultado && review.jeito && <p className="text-[#067647]">Está ótimo. Pode enviar.</p>}
-            </div>
-          )}
+          {review && (() => {
+            const falta = ([["projeto", "um projeto"], ["resultado", "um resultado"], ["jeito", "como a pessoa trabalha"]] as const).filter(([k]) => !review[k]).map(([, l]) => l);
+            return (
+              <div className="mt-3 text-sm">
+                {falta.length === 0 ? (
+                  <p className="font-medium text-[#067647]">Está bom. Pode enviar.</p>
+                ) : (
+                  <p className="font-medium text-[#b54708]">Falta citar {falta.join(" e ")}.</p>
+                )}
+                {review.dica && falta.length > 0 && <p className="mt-2 text-[#30343a]">{review.dica}</p>}
+              </div>
+            );
+          })()}
         </aside>
       </section>
 
