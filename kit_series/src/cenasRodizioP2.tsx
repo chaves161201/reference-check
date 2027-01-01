@@ -223,7 +223,7 @@ const CenaLicaoRodizio: React.FC = () => (
 );
 
 const CenaCtaRodizioP2: React.FC = () => <CtaOriginal tipo="cliente" camisaCor={DONO.roupa} peleCor={DONO.pele} cabeloCor={DONO.cabelo} />;
-const CenaCardRodizioP2: React.FC = () => <CardOriginal nome="FOGO DE CHÃO" fonte={150} />;
+const CenaCardRodizioP2: React.FC = () => <CardOriginal nome="FOGO DE CHÃO" fonte={95} />;
 
 export {ATENDENTE1, ATENDENTE2, CLIENTE2};
 
