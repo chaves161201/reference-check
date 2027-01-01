@@ -1,8 +1,8 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { inArray } from "drizzle-orm";
+import { and, eq, inArray } from "drizzle-orm";
 import { auth } from "@/auth";
 import { db } from "@/db";
-import { experiences } from "@/db/schema";
+import { experiences, referrals } from "@/db/schema";
 import { hdwErrorMessage } from "@/lib/hdw-error";
 import { validateLinkedInUrl } from "@/lib/validation";
 import { chooseFetcher, hdwEnabled } from "@/profile/manual";
@@ -20,6 +20,8 @@ export async function GET(req: NextRequest) {
   try {
     const person = await findOrCreateReferee(db(), url, chooseFetcher({}));
     if (person.id === me) return NextResponse.json({ status: "self" });
+    const [dup] = await db().select({ id: referrals.id }).from(referrals).where(and(eq(referrals.referrerId, me), eq(referrals.refereeId, person.id)));
+    if (dup) return NextResponse.json({ status: "duplicate", name: person.name });
     const rows = await db().select().from(experiences).where(inArray(experiences.userId, [me, person.id]));
     const mine = [...new Set(rows.filter((r) => r.userId === me).map((r) => r.companyName))];
     const theirs = rows.filter((r) => r.userId === person.id).map((r) => r.companyName);

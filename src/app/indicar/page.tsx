@@ -21,11 +21,12 @@ const field = "w-full rounded-[10px] border border-[var(--tw-rule)] bg-white px-
 
 class CompanyMismatch extends Error {}
 
-async function Inner({ searchParams }: { searchParams: Promise<{ erro?: string; ok?: string }> }) {
+async function Inner({ searchParams }: { searchParams: Promise<{ erro?: string; ok?: string; r?: string; url?: string; vaga?: string }> }) {
   const session = await auth();
   const userId = (session?.user as { id?: string } | undefined)?.id;
   if (!userId) redirect("/entrar?next=/indicar");
-  const { erro, ok } = await searchParams;
+  const { erro, ok, r: refId, url: urlPre, vaga } = await searchParams;
+  const inviteLink = refId && /^[0-9a-f-]{36}$/i.test(refId) ? `${process.env.APP_URL ?? "https://trustworkoficial.vercel.app"}/convite/${refId}` : undefined;
   const [me] = await db().select().from(users).where(eq(users.id, userId));
   const meName = me?.name ?? "Alguém";
 
@@ -53,10 +54,10 @@ async function Inner({ searchParams }: { searchParams: Promise<{ erro?: string; 
       if (r.ok && isEmail(mail)) {
         const [me] = await db().select().from(users).where(eq(users.id, userId!));
         const base = process.env.APP_URL ?? "https://trustworkoficial.vercel.app";
-        const m = referralInviteEmail(me?.name ?? "Alguém", referee.name, `${base}/entrar?next=/perfil?aba=indicacoes`);
+        const m = referralInviteEmail(me?.name ?? "Alguém", referee.name, `${base}/convite/${r.ok ? r.referralId : ""}`);
         await sendEmail(mail, m.subject, m.html);
       }
-      target = r.ok ? `/indicar?ok=${encodeURIComponent(referee.name)}` : `/indicar?erro=${encodeURIComponent(REFERRAL_ERRORS[r.reason])}`;
+      target = r.ok ? `/indicar?ok=${encodeURIComponent(referee.name)}&r=${r.referralId}` : `/indicar?erro=${encodeURIComponent(REFERRAL_ERRORS[r.reason])}`;
     } catch (e) {
       target = `/indicar?erro=${encodeURIComponent(e instanceof CompanyMismatch ? e.message : hdwErrorMessage(e))}`;
     }
@@ -64,7 +65,7 @@ async function Inner({ searchParams }: { searchParams: Promise<{ erro?: string; 
   }
 
   return (
-    <main className="mx-auto max-w-xl px-6 py-10 text-[var(--tw-ink)] tracking-tight">
+    <main className="mx-auto max-w-3xl px-6 py-10 text-[var(--tw-ink)] tracking-tight">
       <BackLink href="/vagas">Voltar</BackLink>
       {!ok && (
         <>
@@ -78,16 +79,17 @@ async function Inner({ searchParams }: { searchParams: Promise<{ erro?: string; 
           <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#ecfdf3] text-lg text-[#067647]" aria-hidden>✓</span>
           <h1 className="mt-4 text-2xl font-medium">Indicação enviada</h1>
           <p className="mt-1 text-[var(--tw-body)]">{ok} decide se aceita. Pra ela ver hoje, avise por onde vocês já conversam.</p>
-          <div className="mt-5 flex flex-wrap gap-3">
-            <a
-              className="inline-block h-11 rounded-[10px] bg-[#16a34a] px-5 leading-[44px] text-white"
-              href={`https://wa.me/?text=${encodeURIComponent(referralWhatsappText(meName, ok))}`}
-              target="_blank"
-              rel="noreferrer"
-            >
-              Avisar no WhatsApp
-            </a>
-            <a href="/indicar" className="inline-block h-11 rounded-[10px] border border-[var(--tw-rule)] bg-white px-5 leading-[42px]">Indicar outra pessoa</a>
+          <a
+            className="mt-5 flex h-14 w-full items-center justify-center rounded-[10px] bg-[#16a34a] text-base font-medium text-white hover:bg-[#15803d]"
+            href={`https://wa.me/?text=${encodeURIComponent(referralWhatsappText(meName, ok, inviteLink))}`}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Avisar {ok.split(" ")[0]} no WhatsApp
+          </a>
+          <div className="mt-3 grid gap-3 sm:grid-cols-2">
+            <a href="/indicar" className="flex h-11 items-center justify-center rounded-[10px] border border-[var(--tw-rule)] bg-white hover:bg-[var(--tw-wash)]">Indicar outra pessoa</a>
+            <a href="/vagas" className="flex h-11 items-center justify-center rounded-[10px] bg-[var(--tw-dk)] text-white">Finalizar indicação</a>
           </div>
         </div>
       )}
@@ -96,9 +98,10 @@ async function Inner({ searchParams }: { searchParams: Promise<{ erro?: string; 
       )}
       {!ok && (
       <form action={enviar} className="mt-8 space-y-5">
+        {vaga && <input type="hidden" name="vaga" value={vaga} />}
         <label className="block">
           <span className="mb-1 block text-sm">Link do LinkedIn da pessoa</span>
-          <input name="url" required placeholder="linkedin.com/in/nome" className={field} />
+          <input name="url" required defaultValue={urlPre ?? ""} placeholder="linkedin.com/in/nome" className={field} />
         </label>
         {!hdwEnabled() && (
           <div className="space-y-3 rounded-xl bg-white p-4">
@@ -119,7 +122,7 @@ async function Inner({ searchParams }: { searchParams: Promise<{ erro?: string; 
   );
 }
 
-export default function Indicar(props: { searchParams: Promise<{ erro?: string; ok?: string }> }) {
+export default function Indicar(props: { searchParams: Promise<{ erro?: string; ok?: string; r?: string; url?: string; vaga?: string }> }) {
   return (
     <Suspense fallback={null}>
       <Inner {...props} />

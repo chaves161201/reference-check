@@ -119,7 +119,7 @@ async function Inner({ params, searchParams }: { params: Promise<{ id: string }>
             <h1 className="text-[44px] font-medium leading-[1.02] tracking-[-.03em]">{job.title}</h1>
             <p className="mt-3 text-[17px] text-[var(--tw-body)]">{[job.city ?? job.country, MODEL[job.workModel] ?? job.workModel, salary].filter(Boolean).join(" · ")}</p>
             <div className="mt-4 flex flex-wrap gap-1.5 text-[13px]">
-              {job.exclusive && <span className="inline-flex items-center gap-1 rounded-full bg-[var(--tw-ink)] px-3 py-1 font-medium text-white"><span className="text-[var(--tw-or)]">★</span> Vaga exclusiva</span>}
+              {job.exclusive && <span className="inline-flex items-center gap-1 rounded-full bg-[var(--tw-ink)] px-3 py-1 font-medium text-white"><span className="text-[var(--tw-or)]">★</span> Vaga exclusiva Trust Work</span>}
               {job.role && <span className="rounded-lg bg-[var(--tw-wash)] px-2.5 py-1">{job.role}</span>}
               {job.seniority && <span className="rounded-lg bg-[var(--tw-wash)] px-2.5 py-1">{job.seniority}</span>}
               <span className="rounded-lg bg-[var(--tw-wash)] px-2.5 py-1">Publicada {days === 0 ? "hoje" : `há ${days} ${days === 1 ? "dia" : "dias"}`}</span>
@@ -131,7 +131,7 @@ async function Inner({ params, searchParams }: { params: Promise<{ id: string }>
             ) : (
               <a href="#candidatar" className="inline-flex h-[52px] items-center rounded-[10px] bg-[var(--tw-or)] px-6 text-[15px] text-white hover:bg-[var(--tw-or2)]">Candidatar-se</a>
             )}
-            <Link href="/indicar" className="inline-flex h-[52px] items-center rounded-[10px] border border-[var(--tw-rule)] bg-white px-5 text-[15px]">Indicar alguém</Link>
+            <Link href={`/indicar?vaga=${job.id}`} className="inline-flex h-[52px] items-center rounded-[10px] border border-[var(--tw-rule)] bg-white px-5 text-[15px]">Indicar alguém</Link>
             <form action={salvar}>
               <button aria-label={saved ? "Remover dos salvos" : "Salvar vaga"} className={`grid h-[52px] w-[52px] place-items-center rounded-[10px] border ${saved ? "border-[var(--tw-ink)] bg-[var(--tw-ink)] text-white" : "border-[var(--tw-rule)] bg-white"}`}>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill={saved ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.8"><path d="M6 4h12v17l-6-4-6 4z" /></svg>
@@ -170,6 +170,14 @@ async function Inner({ params, searchParams }: { params: Promise<{ id: string }>
             </div>
           </div>
           <JobDescription text={job.description} fallback="A empresa ainda não detalhou a vaga." />
+          <div className="flex flex-wrap items-center gap-6 rounded-xl bg-[var(--tw-dk)] p-8 text-[#fcfcfd]">
+            <div className="min-w-0 flex-1">
+              <span className="font-mono text-xs uppercase tracking-[.04em] text-[#b9bbc6]">Indicação</span>
+              <div className="my-2 text-[28px] font-medium leading-tight">Conhece alguém pra essa área?</div>
+              <p className="text-[15px] text-[#b9bbc6]">A indicação vai pro perfil da pessoa e vale pra qualquer vaga. Você só indica quem trabalhou com você.</p>
+            </div>
+            <Link href={`/indicar?vaga=${job.id}`} className="flex h-14 items-center justify-center rounded-[10px] bg-[var(--tw-or)] px-8 text-base font-medium text-white hover:bg-[var(--tw-or2)]">Indicar alguém</Link>
+          </div>
           <div id="candidatar" className={`${card} scroll-mt-20`}>
             <h2 className="mb-3.5 text-2xl font-medium">Candidatar-se</h2>
             {applied ? (
@@ -212,16 +220,6 @@ async function Inner({ params, searchParams }: { params: Promise<{ id: string }>
         </main>
 
         <aside className="space-y-4">
-          <div className="rounded-xl bg-[var(--tw-dk)] p-6 text-[#fcfcfd]">
-            <span className="font-mono text-xs uppercase tracking-[.04em] text-[#b9bbc6]">Indicação</span>
-            <div className="my-2 text-[22px] font-medium">Conhece alguém pra essa área?</div>
-            <p className="mb-4 text-sm text-[#b9bbc6]">A indicação vai pro perfil da pessoa e vale pra qualquer vaga.</p>
-            <ul className="mb-5 space-y-1.5 text-sm text-[#dcdde3]">
-              <li>✓ Você trabalhou com a pessoa</li>
-              <li>✓ Vocês dois estiveram na mesma empresa</li>
-            </ul>
-            <Link href="/indicar" className="flex h-[52px] w-full items-center justify-center rounded-[10px] bg-[var(--tw-or)] text-[15px] text-white hover:bg-[var(--tw-or2)]">Indicar alguém</Link>
-          </div>
           <div className="rounded-xl bg-white p-6">
             <div className="flex items-center gap-3">
               <CompanyLogo name={company.name} url={company.logoUrl} size={44} />

@@ -9,9 +9,11 @@ import { GearIcon } from "@/components/gear-icon";
 import type { ProfileData } from "@/profile/queries";
 import { RELATION_OPTIONS, relationKey } from "@/referrals/relations";
 import { RelationFilter } from "@/components/relation-filter";
+import { ResumoVisual } from "./resumo-visual";
 
 const TABS = [
-  ["resumo", "Experiência"],
+  ["resumo", "Perfil"],
+  ["experiencia", "Experiência"],
   ["recebidas", "Recebidas"],
   ["feitas", "Feitas"],
   ["pedidos", "Pedidos"],
@@ -26,6 +28,16 @@ function Avatar({ url, initials, size }: { url: string | null; initials: string;
   // eslint-disable-next-line @next/next/no-img-element
   if (url) return <img src={url} alt="" referrerPolicy="no-referrer" width={size} height={size} style={{ width: size, height: size }} className="shrink-0 rounded-full object-cover" />;
   return <span style={{ width: size, height: size }} className="grid shrink-0 place-items-center rounded-full bg-[var(--tw-wash)] text-xl">{initials}</span>;
+}
+
+const REQ_STATUS: Record<string, [string, string]> = {
+  sent: ["Aguardando resposta", "bg-[#fffaeb] text-[#b54708]"],
+  done: ["Respondido", "bg-[#ecfdf3] text-[#067647]"],
+  declined: ["Recusado", "bg-[#fef3f2] text-[#d92d20]"],
+};
+const STEPS = ["new", "review", "interview", "offer", "hired"];
+function Initials({ name }: { name: string }) {
+  return <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[var(--tw-wash)] text-sm font-medium">{name.split(" ").filter(Boolean).slice(0, 2).map((x) => x[0]).join("").toUpperCase()}</span>;
 }
 
 const mono = "font-mono text-[12px] uppercase tracking-[.04em] text-[var(--tw-mute)]";
@@ -116,7 +128,9 @@ export function PerfilView({
           </section>
         )}
 
-        {t === "resumo" && (
+        {t === "resumo" && <ResumoVisual data={data} />}
+
+        {t === "experiencia" && (
           <section className="rounded-xl bg-white p-6">
             <div className={mono}>Experiência</div>
             {data.experiences.length === 0 ? (
@@ -166,7 +180,8 @@ export function PerfilView({
             {data.received.length > 0 && receivedShown.length === 0 && <p className="rounded-xl bg-white p-6 text-[var(--tw-body)]">Nenhuma indicação com essa relação.</p>}
             {receivedShown.map((r) => (
               <article key={r.id} className="rounded-xl bg-white p-6">
-                <div className="flex justify-between">
+                <div className="flex items-center gap-3">
+                  <Initials name={r.from} />
                   <div className="font-medium">{r.from}</div>
                 </div>
                 <div className={`${mono} mt-1`}>{r.relation}</div>
@@ -200,8 +215,8 @@ export function PerfilView({
             {data.given.length > 0 && givenShown.length === 0 && <p className="rounded-xl bg-white p-6 text-[var(--tw-body)]">Nenhuma indicação com essa relação.</p>}
             {givenShown.map((r) => (
               <article key={r.id} className="rounded-xl bg-white p-6">
-                <div className="flex justify-between gap-3">
-                  <div className="font-medium">Para {r.to}</div>
+                <div className="flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-3"><Initials name={r.to} /><div className="font-medium">Para {r.to}</div></div>
                   <span className="flex items-center gap-2">
                     <span className="text-sm text-[var(--tw-mute)]">{r.status === "accepted" ? "Aceita" : r.status === "declined" ? "Recusada" : r.status === "expired" ? "Expirada" : "Aguardando resposta"}</span>
                   </span>
@@ -215,16 +230,30 @@ export function PerfilView({
 
         {t === "pedidos" && (
           <section className="space-y-3">
-            <Link href="/pedir" className="inline-block h-11 rounded-[10px] bg-[var(--tw-or)] px-5 leading-[44px] text-white">Pedir indicação</Link>
-            {data.requests.length === 0 && <p className="rounded-xl bg-white p-6 text-[var(--tw-body)]">Nenhum pedido ainda.</p>}
-            {data.requests.map((r) => (
-              <article key={r.id} className="rounded-xl bg-white p-5">
-                <div className="font-medium">{r.direction === "sent" ? `Você pediu pra ${r.other}` : `${r.other} pediu uma indicação sua`}</div>
-                {r.message && <p className="mt-1 text-sm text-[var(--tw-body)]">{r.message}</p>}
-                <div className={`${mono} mt-2`}>{r.status === "sent" ? "Aguardando resposta" : r.status}</div>
-                {r.direction === "received" && r.status === "sent" && <Link href="/indicar" className="mt-3 inline-block text-[var(--tw-or)]">Indicar agora</Link>}
-              </article>
-            ))}
+            <div className="flex flex-wrap items-end justify-between gap-3 rounded-xl bg-white p-5">
+              <div className="flex gap-8">
+                <div><div className="text-4xl font-medium">{data.requests.filter((r) => r.direction === "sent").length}</div><div className="text-sm text-[var(--tw-body)]">pedidos feitos</div></div>
+                <div><div className="text-4xl font-medium">{data.requests.filter((r) => r.direction === "received" && r.status === "sent").length}</div><div className="text-sm text-[var(--tw-body)]">esperando você</div></div>
+              </div>
+              <Link href="/pedir" className="inline-block h-11 rounded-[10px] bg-[var(--tw-or)] px-5 leading-[44px] text-white hover:bg-[var(--tw-or2)]">Pedir indicação</Link>
+            </div>
+            {data.requests.length === 0 && <p className="rounded-xl bg-white p-6 text-[var(--tw-body)]">Nenhum pedido ainda. Peça pra quem já trabalhou com você.</p>}
+            {data.requests.map((r) => {
+              const [lab, cls] = REQ_STATUS[r.status] ?? [r.status, "bg-[var(--tw-wash)] text-[var(--tw-body)]"];
+              return (
+                <article key={r.id} className="flex items-start gap-4 rounded-xl bg-white p-5">
+                  <Initials name={r.other} />
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="font-medium">{r.direction === "sent" ? `Você pediu pra ${r.other}` : `${r.other} pediu uma indicação sua`}</div>
+                      <span className={`rounded-full px-2.5 py-0.5 text-xs ${cls}`}>{lab}</span>
+                    </div>
+                    {r.message && <p className="mt-1 text-sm text-[var(--tw-body)]">{r.message}</p>}
+                    {r.direction === "received" && r.status === "sent" && <Link href="/indicar" className="mt-3 inline-block h-10 rounded-[10px] bg-[var(--tw-dk)] px-4 text-sm leading-10 text-white">Indicar agora</Link>}
+                  </div>
+                </article>
+              );
+            })}
           </section>
         )}
 
@@ -238,8 +267,13 @@ export function PerfilView({
                     <div className="font-medium">{a.job}</div>
                     <div className="text-sm text-[var(--tw-body)]">{a.company}</div>
                   </div>
-                  <span className={mono}>{STAGE_LABEL[a.stage] ?? a.stage}</span>
+                  <span className="h-fit rounded-full bg-[var(--tw-wash)] px-2.5 py-0.5 text-xs">{STAGE_LABEL[a.stage] ?? a.stage}</span>
                 </div>
+                {STEPS.includes(a.stage) && (
+                  <div className="mt-4 flex gap-1" aria-hidden>
+                    {STEPS.map((st, i) => <i key={st} className={`h-1.5 flex-1 rounded-full ${i <= STEPS.indexOf(a.stage) ? "bg-[var(--tw-or)]" : "bg-[var(--tw-wash)]"}`} />)}
+                  </div>
+                )}
                 {a.offer && !a.offer.chosen && chooseAction && (
                   <form action={chooseAction} className="mt-4">
                     <input type="hidden" name="offer" value={a.offer.id} />

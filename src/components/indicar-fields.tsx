@@ -4,21 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import { RELATIONS } from "@/referrals/relations";
 
 
-const TIPS: [RegExp, string][] = [
-  [/projeto|migra|lançou|lançamento|constru|redesenh|liderou|criou/i, "Cite um projeto"],
-  [/\d+([.,]\d+)?\s?(%|x\b|vezes|mil\b|milh|k\b|reais|clientes|usu[aá]rios|pessoas|vendas|oportunidades|deploys|horas|dias)|r\$\s?\d|reduz|aument|subiu|caiu|economiz|cresc|dobr|triplic|bat[eiu]\w* (a )?meta/i, "Mostre um resultado"],
-  [/comunica|ajud|mentor|dono|autonom|confi[aá]vel|entreg|proativ|responsab|colabor|refer[eê]ncia|resolv|procura quando|inspir|organizad|detalhist/i, "Diga como a pessoa trabalha"],
-];
-
 type Hit = { name: string; slug: string; logo: string | null; industry: string | null };
 const MIN = 140;
 
-/** Faixas do medidor: até 39 pode melhorar (vermelho), 40 a 69 bom (âmbar), 70 ou mais muito bom (verde). */
-export function qualityBand(score: number) {
-  if (score >= 70) return { label: "Muito bom", bar: "#16a34a", text: "#067647" };
-  if (score >= 40) return { label: "Bom", bar: "#f79009", text: "#b54708" };
-  return { label: "Pode melhorar", bar: "#d92d20", text: "#d92d20" };
-}
 const field = "w-full rounded-[10px] border border-[var(--tw-rule)] bg-white px-4 py-3";
 
 /** Perguntas da indicação: onde, quanto tempo, relação e o texto com medidor de qualidade. */
@@ -29,11 +17,8 @@ export function IndicarFields() {
   const [num, setNum] = useState("");
   const [unit, setUnit] = useState<"meses" | "anos">("anos");
   const [rel, setRel] = useState("");
-  const [text, setText] = useState("");
   const picked = useRef("");
-  const [ai, setAi] = useState<{ text: string; score: number; projeto: boolean; resultado: boolean; jeito: boolean; dica: string } | null>(null);
   const [busy, setBusy] = useState(false);
-  const [aiWhy, setAiWhy] = useState("");
   const [relOpen, setRelOpen] = useState(false);
   const relBox = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -107,30 +92,30 @@ export function IndicarFields() {
     return () => { clearTimeout(t); ctrl.abort(); };
   }, [company]);
 
-  // análise por IA depois que a pessoa para de digitar; sem chave ou em falha, fica o sensor simples
-  useEffect(() => {
-    const t = text.trim();
-    if (t.length < 40 || ai?.text === t) return;
+  const [answers, setAnswers] = useState({ projeto: "", resultado: "", jeito: "", melhoria: "" });
+  const [review, setReview] = useState<{ projeto: boolean; resultado: boolean; jeito: boolean; dica: string } | null>(null);
+  const [reviewMsg, setReviewMsg] = useState("");
+  const set = (k: keyof typeof answers) => (v: string) => { setAnswers((o) => ({ ...o, [k]: v })); setReview(null); setReviewMsg(""); };
+  const text = [answers.projeto, answers.resultado, answers.jeito, answers.melhoria.trim() ? `Ponto de melhoria: ${answers.melhoria.trim()}` : ""].map((x) => x.trim()).filter(Boolean).join("\n\n");
+  async function analisar() {
     setBusy(true);
-    const id = setTimeout(async () => {
-      try {
-        const r = await fetch("/api/indicacao/analisar", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text: t }) });
-        const j = (await r.json()) as { analysis?: { score: number; projeto: boolean; resultado: boolean; jeito: boolean; dica: string } | null; reason?: string };
-        if (j.analysis) { setAi({ text: t, ...j.analysis }); setAiWhy(""); }
-        else setAiWhy(j.reason ?? "");
-      } catch {}
-      setBusy(false);
-    }, 1600);
-    return () => { clearTimeout(id); setBusy(false); };
-  }, [text, ai]);
+    setReview(null);
+    setReviewMsg("");
+    try {
+      const r = await fetch("/api/indicacao/analisar", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text }) });
+      const j = (await r.json()) as { analysis?: { projeto: boolean; resultado: boolean; jeito: boolean; dica: string } | null };
+      if (j.analysis) setReview(j.analysis);
+      else setReviewMsg("Não consegui analisar agora. Confira se cada pergunta tem um exemplo concreto e tente de novo.");
+    } catch {
+      setReviewMsg("Não consegui analisar agora. Tente de novo em instantes.");
+    }
+    setBusy(false);
+  }
 
   const months = Math.round((Number(num.replace(",", ".")) || 0) * (unit === "anos" ? 12 : 1));
   const n = text.trim().length;
-  const done = TIPS.filter(([re]) => re.test(text)).length;
-  const fresh = ai && ai.text === text.trim() ? ai : null;
-  const quality = fresh ? fresh.score : Math.min(100, Math.round((Math.min(n, 400) / 400) * 55 + (done / TIPS.length) * 45));
-  const band = qualityBand(quality);
-  const ready = common?.status !== "none" && common?.status !== "self" && company.trim() && months > 0 && rel && n >= MIN;
+  const filled = answers.projeto.trim().length >= 15 && answers.resultado.trim().length >= 15 && answers.jeito.trim().length >= 15 && answers.melhoria.trim().length >= 10;
+  const ready = common?.status !== "none" && common?.status !== "self" && common?.status !== "duplicate" && company.trim() && months > 0 && rel && n >= MIN && filled;
 
   return (
     <>
@@ -141,17 +126,20 @@ export function IndicarFields() {
           Não achamos nenhuma empresa em comum entre o seu perfil e o de {common.name}. A indicação precisa de um lugar onde vocês trabalharam juntos. Confira se o link é da pessoa certa e se os dois perfis têm as experiências.
         </p>
       )}
+      {common?.status === "duplicate" && (
+        <p role="alert" className="rounded-lg bg-[#fef3f2] p-3 text-sm text-[#d92d20]">Você já indicou {common.name}. Dá pra editar a indicação no seu perfil, na aba Feitas.</p>
+      )}
       {common?.status === "self" && <p role="alert" className="rounded-lg bg-[#fef3f2] p-3 text-sm text-[#d92d20]">Esse link é o seu próprio perfil.</p>}
       {common?.status === "common" && (
         <fieldset>
-          <legend className="mb-2 block text-sm">Onde trabalharam juntos?</legend>
+          <legend className="mb-2 block text-sm">Onde trabalharam juntos? <b className="font-medium">Toque na empresa pra confirmar.</b></legend>
           <div className="flex flex-wrap gap-2">
             {common.companies!.map((c) => (
               <button key={c} type="button" onClick={() => { setCompany(c); picked.current = c; }} aria-pressed={company === c}
-                className={`h-11 rounded-[10px] border px-4 text-sm ${company === c ? "border-[var(--tw-dk)] bg-[var(--tw-dk)] text-white" : "border-[var(--tw-rule)] bg-white"}`}>{c}</button>
+                className={`flex h-11 items-center gap-2 rounded-[10px] border px-4 text-sm transition-colors ${company === c ? "border-[var(--tw-dk)] bg-[var(--tw-dk)] text-white" : "border-[var(--tw-rule)] bg-white hover:border-[var(--tw-dk)]"}`}><span className={`grid h-4 w-4 place-items-center rounded-full border text-[10px] ${company === c ? "border-white" : "border-[var(--tw-mute)]"}`}>{company === c ? "✓" : ""}</span>{c}</button>
             ))}
           </div>
-          <p className="mt-2 text-xs text-[var(--tw-mute)]">Só aparecem empresas que estão nos dois perfis do LinkedIn.</p>
+          <p className="mt-2 text-xs text-[var(--tw-mute)]">{company ? `✓ Confirmado: ${company}. ` : ""}Só aparecem empresas que estão nos dois perfis do LinkedIn.</p>
           <input type="hidden" name="together" value={company} />
         </fieldset>
       )}
@@ -219,25 +207,54 @@ export function IndicarFields() {
         )}
       </div>
 
-      <div>
-        <label className="mb-1 block text-sm" htmlFor="body">Por que você indica?</label>
-        <textarea id="body" name="body" required rows={6} value={text} onChange={(e) => setText(e.target.value)} className={field}
-          placeholder="Ex.: Trabalhamos 3 anos juntos. Ela redesenhou o checkout e a conversão subiu 12%. É a pessoa que o time procura quando algo trava." />
-        <div className="mt-3">
-          <div className="flex items-center justify-between text-sm"><span className="text-[var(--tw-body)]">Qualidade do texto (30% do score){busy ? " · analisando…" : fresh ? " · indicação analisada" : ""}</span><b className="font-medium" style={{ color: n > 0 ? band.text : undefined }}>{n > 0 ? `${band.label} · ${quality}` : quality}</b></div>
-          <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-[var(--tw-wash)]"><i className="block h-full" style={{ width: `${quality}%`, background: band.bar }} /></div>
+      <section className="grid gap-4 md:grid-cols-[1fr_280px] md:items-start">
+        <div className="space-y-4">
+          <div>
+            <h2 className="text-lg font-medium">Por que você indica?</h2>
+            <p className="mt-1 rounded-lg border-l-4 border-[#e11d8a] bg-[#fdf2f8] px-3 py-2 text-sm text-[var(--tw-body)]">Responda cada pergunta com um exemplo real. Quanto mais concreto, mais a empresa confia na sua indicação.</p>
+          </div>
+          {([
+            ["projeto", "Cite um projeto", "Ex.: Redesenhou o checkout do app de pagamentos."],
+            ["resultado", "Mostre um resultado", "Ex.: A conversão subiu 12% em dois meses."],
+            ["jeito", "Como a pessoa trabalha?", "Ex.: É quem o time procura quando algo trava. Comunica bem e entrega no prazo."],
+            ["melhoria", "Qual o principal ponto de melhoria?", "Ex.: Às vezes assume coisa demais e demora a pedir ajuda."],
+          ] as const).map(([k, label, ph]) => (
+            <label key={k} className="block">
+              <span className="mb-1 block text-sm font-medium">{label}</span>
+              <textarea rows={2} value={answers[k]} onChange={(e) => set(k)(e.target.value)} placeholder={ph} className={field} />
+            </label>
+          ))}
+          <input type="hidden" name="body" value={text} />
+          <div className="flex flex-wrap items-center gap-3">
+            <button type="button" onClick={analisar} disabled={busy || n < 40} className="h-11 rounded-[10px] border border-[var(--tw-dk)] bg-white px-5 text-sm font-medium hover:bg-[var(--tw-wash)] disabled:cursor-not-allowed disabled:opacity-40">{busy ? "Analisando..." : "Analisar indicação"}</button>
+            <span className="text-sm text-[var(--tw-mute)]">{n} caracteres{n < MIN && n > 0 ? `, faltam ${MIN - n}` : ""}</span>
+          </div>
         </div>
-        <div className="mt-3 flex flex-wrap gap-2">
-          {TIPS.map(([re, label], i) => {
-            const ok = fresh ? [fresh.projeto, fresh.resultado, fresh.jeito][i] : re.test(text);
-            return <span key={label} className={`rounded-full px-3 py-1 text-[13px] ${ok ? "bg-[#ecfdf3] text-[#067647]" : "bg-[var(--tw-wash)] text-[var(--tw-body)]"}`}>{ok ? "✓ " : ""}{label}</span>;
-          })}
-        </div>
-        {!fresh && !busy && aiWhy && <p className="mt-3 rounded-lg bg-[#fff8f5] p-3 text-xs text-[#b54708]">IA indisponível (aviso de admin): {aiWhy}</p>}
-        {fresh?.dica && <p className="mt-3 rounded-lg bg-[var(--tw-wash)] p-3 text-sm text-[var(--tw-body)]">Dica: {fresh.dica}</p>}
-        {n < MIN && n > 0 && <p className="mt-2 text-sm text-[#b54708]">Seu texto está curto. Conte um pouco mais do que você viu a pessoa fazendo (faltam {MIN - n} caracteres).</p>}
-        {n >= MIN && <p className="mt-2 text-sm text-[var(--tw-mute)]">{n} caracteres.</p>}
-      </div>
+        <aside aria-live="polite" className="rounded-xl bg-[#fff1ec] p-5 md:sticky md:top-6">
+          <div className="font-mono text-xs uppercase tracking-[.04em] text-[#c4290a]">Dicas</div>
+          {!review && !reviewMsg && (
+            <ul className="mt-3 space-y-2 text-sm text-[#30343a]">
+              <li>Fale de um projeto ou fato, não só de qualidades.</li>
+              <li>Traga um número ou impacto, se tiver.</li>
+              <li>Conte como a pessoa trabalha no dia a dia.</li>
+              <li>Cite um ponto de melhoria. Indicação honesta pesa mais.</li>
+              <li className="pt-1 text-[#60646c]">Quando terminar, clique em &ldquo;Analisar indicação&rdquo; pra ver o que falta.</li>
+            </ul>
+          )}
+          {reviewMsg && <p className="mt-3 text-sm text-[#30343a]">{reviewMsg}</p>}
+          {review && (
+            <div className="mt-3 space-y-2 text-sm">
+              {([["projeto", "Projeto citado"], ["resultado", "Resultado mostrado"], ["jeito", "Jeito de trabalhar"]] as const).map(([k, label]) => (
+                <div key={k} className={`flex items-center gap-2 rounded-lg px-3 py-2 ${review[k] ? "bg-[#ecfdf3] text-[#067647]" : "bg-white text-[#b54708]"}`}>
+                  <span aria-hidden>{review[k] ? "✓" : "!"}</span>{review[k] ? label : `Falta: ${label.toLowerCase()}`}
+                </div>
+              ))}
+              {review.dica && <p className="rounded-lg bg-white p-3 text-[#30343a]">{review.dica}</p>}
+              {!review.dica && review.projeto && review.resultado && review.jeito && <p className="text-[#067647]">Está ótimo. Pode enviar.</p>}
+            </div>
+          )}
+        </aside>
+      </section>
 
       <button type="submit" disabled={!ready} className="h-12 rounded-[10px] bg-[var(--tw-or)] px-6 text-white hover:bg-[var(--tw-or2)] disabled:cursor-not-allowed disabled:opacity-40">Enviar indicação</button>
     </>
