@@ -89,7 +89,7 @@ async function Inner({ searchParams }: { searchParams: Promise<{ erro?: string; 
           <h1 className="mt-4 text-2xl font-medium">Indicação enviada</h1>
           <p className="mt-1 text-[var(--tw-body)]">{ok} decide se aceita. Pra ela ver hoje, avise por onde vocês já conversam.</p>
           <a
-            className="mt-5 flex h-14 w-full items-center justify-center rounded-[10px] bg-[#16a34a] text-base font-medium text-white hover:bg-[#15803d]"
+            className="mt-5 flex h-14 w-full items-center justify-center rounded-[10px] bg-[var(--tw-or)] text-base font-medium text-white hover:bg-[var(--tw-or2)]"
             href={`https://wa.me/?text=${encodeURIComponent(referralWhatsappText(meName, ok, inviteLink, pickedJobs))}`}
             target="_blank"
             rel="noreferrer"
