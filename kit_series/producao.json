@@ -1236,6 +1236,46 @@
           "obs": "Producao noturna 2027-01-01 (sessao 00:23/03:23). Antes desta, descartada: 24 (Lojas Clipper/Joao Doria, ver entrada acima). Faixa C (resposta nao e empresa no livro, e um sistema: o rodizio): adaptado perguntando qual empresa levou o sistema para o mundo, com a Fogo de Chao como resposta certa (fato do .md). Entregue em entregas/2027-01-01_FogoDeChao_Anonima/ (Parte 1 Instagram, 58 s) e entregas/2027-01-01_FogoDeChao_TikTok/ (Parte 1 TikTok 62 s + Parte 2 TikTok 62 s). Modelo novo do Instagram (12/12/2026): hook so etiqueta na tela (\"Duvido voce adivinhar a empresa\"), categoria escondida (nunca \"churrascaria\"/\"rodizio\"/\"carne\"/\"garcom\"/\"restaurante\" na Parte 1), sem as 3 opcoes no Instagram (CTA \"Comenta que eu te conto a resposta no direct.\"); opcoes A/B/C so na Parte 1 do TikTok (A Galpao Crioulo, B Fogo de Chao [correta], C Texas de Brazil). DISCREPANCIA registrada no REVISAO.md: a instrucao desta sessao pedia as 3 opcoes tambem no Instagram, mas o manual (bloco MODELO NOVO, 12/12/2026) tem prioridade explicita e remove as opcoes so do Instagram -- segui o manual mais recente. Parte 2 revela Albino Ongaratto, 1965, Jacupiranga/Vale do Ribeira (SP), as trocas especificas (picanha/file, linguica/peixe, cupim/costela) e a Fogo de Chao, com DADOS ATUAIS pesquisados: mais de 90 lojas nos EUA em 2026 (CEO Raphael Antunes, Times Brasil/BMC News) e venda por US$ 1,1 bilhao a Bain Capital em 2023 (comunicado Bain Capital/Reuters/NRN/InfoMoney). O dado do livro (14 unidades, sem ano) ficou so no passado (\"chegou a ter\"). Nao usada uma possivel coincidencia de sobrenome (Ongaratto) com supostos cofundadores da Fogo de Chao citados em uma fonte, por falta de confirmacao -- registrada so como curiosidade no REVISAO.md. Correcao tecnica: o card final (CardOriginal) quebrava \"FOGO DE CHAO\" em 2 linhas com a til do A colidindo com o O anterior (parecia \"FOGQ\"); corrigido so nesta cena reduzindo a fonte, sem mexer no componente compartilhado. Credito ElevenLabs: 97.347 -> 96.151 caracteres restantes (Parte 1 precisou de 2 geracoes, 146->184 palavras, acelerada 1,08x; Parte 2 com 1 geracao so). Restam 96.151 de 155.671, renova em 2027-01-07."
         }
       }
+    },
+    {
+      "id": "36",
+      "empresa": "Richard Blychenden (Ice Tea)",
+      "formatos": {
+        "escada": {
+          "etapa": "descartada",
+          "obs": "Producao noturna Escada (sessao 02:11, 2027-01-01): descartada na etapa 1. A resposta e uma bebida/invencao (Ice Tea), nao uma empresa: nao da para fechar com Voce acabou de criar <Empresa>. Pulando com --pular."
+        }
+      }
+    },
+    {
+      "id": "134",
+      "empresa": "George Crum / Cornelius Vanderbilt (batata chips)",
+      "formatos": {
+        "escada": {
+          "etapa": "descartada",
+          "obs": "Producao noturna Escada (sessao 02:11, 2027-01-01): descartada na etapa 1. A resposta e um alimento inventado (batata chips) por um chef, nao uma empresa com jornada de construcao. Pulando com --pular."
+        }
+      }
+    },
+    {
+      "id": "99",
+      "empresa": "Percy Spencer / Raytheon (microondas)",
+      "formatos": {
+        "escada": {
+          "etapa": "descartada",
+          "obs": "Producao noturna Escada (sessao 02:11, 2027-01-01): descartada na etapa 1. A resposta e uma invencao de produto (microondas); a empresa (Raytheon) so aparece de passagem na pista 3, sem jornada de 3 a 6 etapas de construcao de empresa. Pulando com --pular."
+        }
+      }
+    },
+    {
+      "id": "66",
+      "empresa": "Alexander Fleming (penicilina)",
+      "formatos": {
+        "escada": {
+          "etapa": "descartada",
+          "obs": "Producao noturna Escada (sessao 02:11, 2027-01-01): descartada na etapa 1. A resposta e uma descoberta cientifica (penicilina) e um cientista, nao uma empresa. Pulando com --pular."
+        }
+      }
     }
   ]
 }
