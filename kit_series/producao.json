@@ -1207,6 +1207,16 @@
           "obs": "Producao noturna Escada 2026-12-31 (sessao 02:11). Descartada antes do roteiro: o .md (92-jk-rowling.md) trata de depressao cronica e ideacao suicida (\"cogitou o suicidio\") -- enquadra-se no criterio de exclusao \"saude\" do PRODUCAO_ESCADA.md (etapa 1); alem disso a revelacao e uma pessoa/autora e um livro, nao uma empresa com numero de faturamento/valor de mercado para o gancho \"como criar uma empresa de quase N bilhoes\" (criterio (b)). Pulando com --pular=118,70,62,92. Esta foi a 4a tentativa (limite do manual); nenhuma historia serviu nesta sessao."
         }
       }
+    },
+    {
+      "id": "24",
+      "empresa": "Lojas Clipper / João Dória (publicitário)",
+      "formatos": {
+        "anonima": {
+          "etapa": "descartada",
+          "obs": "Producao noturna 2027-01-01 (sessao 00:23). Descartada antes do roteiro, pela regra mais conservadora: (1) a resposta da historia e uma DATA (12 de junho, Dia dos Namorados), nao uma empresa nem uma instituicao -- nao sustenta as 3 opcoes A/B/C de empresas/instituicoes que o formato exige (diferente do caso MASP, onde a resposta era uma instituicao real comparavel a outras); (2) o protagonista da virada e Joao Doria, publicitario que décadas depois se tornou figura politica partidaria real e atualmente controversa (ex-governador de SP, ex-pre-candidato a presidente, alvo de investigacoes e CPI) -- citar o nome dele na Parte 2 (onde nomes podem aparecer) arrisca misturar o perfil com politica partidaria, que e criterio eliminatorio da etapa 1. Pulando com --pular=24."
+        }
+      }
     }
   ]
 }
