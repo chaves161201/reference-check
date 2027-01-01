@@ -52,7 +52,7 @@ Segue o link: ${APP()}/entrar?next=/indicar`;
 }
 
 /** Texto curto do WhatsApp pra quem acabou de ser indicado. */
-export function referralWhatsappText(referrerName: string, refereeName: string, link?: string) {
+export function referralWhatsappText(referrerName: string, refereeName: string, link?: string, jobs: string[] = []) {
   const first = refereeName.split(" ")[0];
   return [
     `Oi, ${first}! Escrevi uma indicação sua no Trust Work.`,
@@ -63,6 +63,7 @@ export function referralWhatsappText(referrerName: string, refereeName: string, 
     "",
     "• A minha só aparece no seu perfil se você aceitar",
     "",
+    ...(jobs.length ? [`• Pensei em você pra: ${jobs.join(", ")}`, ""] : []),
     `Leva 1 minuto: ${link ?? `${APP()}/entrar?next=/perfil`}`,
   ].join("\n");
 }

@@ -52,6 +52,7 @@ export function PerfilView({
   photoAction,
   roleAction,
   linksAction,
+  contactAction,
 }: {
   data: ProfileData;
   tab: string;
@@ -62,6 +63,7 @@ export function PerfilView({
   photoAction?: (formData: FormData) => Promise<void>;
   roleAction?: (formData: FormData) => Promise<void>;
   linksAction?: (formData: FormData) => Promise<void>;
+  contactAction?: (formData: FormData) => Promise<void>;
 }) {
   const tabKey = tab === "indicacoes" ? "recebidas" : tab;
   const t = TABS.some(([k]) => k === tabKey) ? tabKey : "resumo";
@@ -237,7 +239,22 @@ export function PerfilView({
               </div>
               <Link href="/pedir" className="inline-block h-11 rounded-[10px] bg-[var(--tw-or)] px-5 leading-[44px] text-white hover:bg-[var(--tw-or2)]">Pedir indicação</Link>
             </div>
-            {data.requests.length === 0 && <p className="rounded-xl bg-white p-6 text-[var(--tw-body)]">Nenhum pedido ainda. Peça pra quem já trabalhou com você.</p>}
+            {(data.contacts ?? []).map((c) => (
+              <article key={c.id} className="rounded-xl border border-[#ffd9cc] bg-[#fff8f5] p-5">
+                <div className="font-medium">{c.company} quer falar com você</div>
+                <p className="mt-1 text-sm text-[var(--tw-body)]">Sobre a indicação que você fez de {c.candidate}. Se aceitar, a empresa vê o seu e-mail.</p>
+                {c.status === "sent" && contactAction ? (
+                  <form action={contactAction} className="mt-3 flex gap-2">
+                    <input type="hidden" name="id" value={c.id} />
+                    <button name="accept" value="1" className="h-10 rounded-[10px] bg-[var(--tw-dk)] px-4 text-sm text-white">Aceitar</button>
+                    <button name="accept" value="0" className="h-10 rounded-[10px] border border-[var(--tw-rule)] bg-white px-4 text-sm">Recusar</button>
+                  </form>
+                ) : (
+                  <p className="mt-2 text-sm text-[var(--tw-mute)]">{c.status === "accepted" ? "Você aceitou." : c.status === "declined" ? "Você recusou." : ""}</p>
+                )}
+              </article>
+            ))}
+            {data.requests.length === 0 && (data.contacts ?? []).length === 0 && <p className="rounded-xl bg-white p-6 text-[var(--tw-body)]">Nenhum pedido ainda. Peça pra quem já trabalhou com você.</p>}
             {data.requests.map((r) => {
               const [lab, cls] = REQ_STATUS[r.status] ?? [r.status, "bg-[var(--tw-wash)] text-[var(--tw-body)]"];
               return (

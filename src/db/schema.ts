@@ -363,3 +363,38 @@ export const loginCodes = pgTable(
   },
   (t) => [index("login_codes_email_idx").on(t.email, t.createdAt)],
 );
+
+/** Vagas em que quem indica pensou na pessoa, escolhidas logo depois de enviar a indicação. */
+export const referralJobs = pgTable(
+  "referral_jobs",
+  {
+    referralId: uuid("referral_id")
+      .notNull()
+      .references(() => referrals.id, { onDelete: "cascade" }),
+    jobId: uuid("job_id")
+      .notNull()
+      .references(() => jobs.id, { onDelete: "cascade" }),
+    createdAt: createdAt(),
+  },
+  (t) => [uniqueIndex("referral_jobs_uq").on(t.referralId, t.jobId)],
+);
+
+/** A empresa pede pra falar com quem indicou o candidato. O indicador aceita ou recusa. */
+export const contactRequests = pgTable(
+  "contact_requests",
+  {
+    id: id(),
+    applicationId: uuid("application_id")
+      .notNull()
+      .references(() => applications.id, { onDelete: "cascade" }),
+    companyId: uuid("company_id")
+      .notNull()
+      .references(() => companies.id, { onDelete: "cascade" }),
+    referrerId: uuid("referrer_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    status: text("status").notNull().default("sent"),
+    createdAt: createdAt(),
+  },
+  (t) => [uniqueIndex("contact_requests_uq").on(t.applicationId, t.referrerId)],
+);

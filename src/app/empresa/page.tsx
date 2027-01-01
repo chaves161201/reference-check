@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { desc, eq, inArray } from "drizzle-orm";
 
 import { db } from "@/db";
+import { contactsForApplication, requestContact } from "@/companies/contact";
 import { applicationReferrals, applications, candidateProfiles, experiences, jobs, referrals, users } from "@/db/schema";
 import { kindLabel } from "@/profile/links";
 import { moveApplication } from "@/jobs/funnel";
@@ -60,6 +61,11 @@ async function Inner({ searchParams }: { searchParams: Promise<{ erro?: string; 
     revalidatePath("/empresa");
     if (!r.ok) redirect(`/empresa?erro=${encodeURIComponent({ no_slots: "Informe pelo menos um horário.", too_many_slots: "No máximo 5 horários.", past_slot: "Os horários precisam ser no futuro.", not_found: "Candidatura não encontrada." }[r.reason])}`);
   }
+  async function falar(form: FormData) {
+    "use server";
+    await requestContact(db(), company.id, String(form.get("app")), String(form.get("ref")));
+    revalidatePath("/empresa");
+  }
   async function proposta(form: FormData) {
     "use server";
     const r = await sendProposal(db(), String(form.get("id")), String(form.get("msg") ?? ""));
@@ -72,7 +78,7 @@ async function Inner({ searchParams }: { searchParams: Promise<{ erro?: string; 
     ? await (async () => {
         const [app] = await db().select({ cover: applications.coverText, answers: applications.extraAnswers, createdAt: applications.createdAt }).from(applications).where(eq(applications.id, sel.id));
         const refs = await db()
-          .select({ id: referrals.id, from: users.name, relation: referrals.relation, body: referrals.body })
+          .select({ id: referrals.id, referrerId: referrals.referrerId, from: users.name, relation: referrals.relation, body: referrals.body })
           .from(applicationReferrals)
           .innerJoin(referrals, eq(referrals.id, applicationReferrals.referralId))
           .innerJoin(users, eq(users.id, referrals.referrerId))
@@ -81,7 +87,8 @@ async function Inner({ searchParams }: { searchParams: Promise<{ erro?: string; 
         const exps = await db().select().from(experiences).where(eq(experiences.userId, sel.candidateId));
         const cur = exps.find((e) => e.endDate === null);
         const labels = await db().select({ id: jobExtras.id, label: jobExtras.label }).from(jobExtras).where(eq(jobExtras.jobId, sel.jobId));
-        return { app, refs, linkedinUrl: u?.linkedinUrl ?? null, current: cur ? `${cur.title && cur.title !== "Declarado manualmente" ? cur.title + " · " : ""}${cur.companyName}` : null, labels };
+        const contacts = await contactsForApplication(db(), company.id, sel.id);
+        return { app, refs, contacts, linkedinUrl: u?.linkedinUrl ?? null, current: cur ? `${cur.title && cur.title !== "Declarado manualmente" ? cur.title + " · " : ""}${cur.companyName}` : null, labels };
       })()
     : null;
   const countByJob = new Map<string, number>();
@@ -178,6 +185,20 @@ async function Inner({ searchParams }: { searchParams: Promise<{ erro?: string; 
                         <div className="text-sm font-medium">{r.from}</div>
                         <div className={`${mono} mt-0.5`}>{r.relation}</div>
                         <p className="mt-2 font-[family-name:var(--font-serif,Georgia)] leading-snug">&ldquo;{r.body}&rdquo;</p>
+                        {(() => {
+                          const c = selData.contacts.get(r.referrerId);
+                          const first = r.from.split(" ")[0];
+                          if (!c) return (
+                            <form action={falar} className="mt-3">
+                              <input type="hidden" name="app" value={sel.id} /><input type="hidden" name="ref" value={r.id} />
+                              <button className="h-9 rounded-[10px] border border-[var(--tw-dk)] bg-white px-4 text-sm font-medium hover:bg-white/60">Falar com {first}</button>
+                              <p className="mt-1 text-xs text-[var(--tw-mute)]">{first} precisa aceitar antes de você ver o contato.</p>
+                            </form>
+                          );
+                          if (c.status === "accepted") return <p className="mt-3 rounded-lg bg-[#ecfdf3] p-3 text-sm text-[#067647]">{first} aceitou falar com você{c.email ? `: ${c.email}` : "."}</p>;
+                          if (c.status === "declined") return <p className="mt-3 text-sm text-[var(--tw-mute)]">{first} preferiu não conversar.</p>;
+                          return <p className="mt-3 text-sm text-[var(--tw-body)]">Pedido enviado. Aguardando {first}.</p>;
+                        })()}
                       </article>
                     ))}
                   </div>

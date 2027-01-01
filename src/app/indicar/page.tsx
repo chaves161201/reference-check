@@ -7,12 +7,13 @@ import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 import { db } from "@/db";
 import { validateLinkedInUrl } from "@/lib/validation";
+import { toggleReferralJob } from "@/referrals/jobs";
 import { createReferral } from "@/referrals/create";
 import { checkCommonCompany } from "@/referrals/common-company";
 import { findOrCreateReferee } from "@/referrals/referee";
 import { REFERRAL_ERRORS } from "@/referrals/messages";
 import { isEmail, referralInviteEmail, referralWhatsappText, sendEmail } from "@/email/send";
-import { users } from "@/db/schema";
+import { companies, jobs, referralJobs, users } from "@/db/schema";
 import { eq } from "drizzle-orm";
 
 export const metadata = { title: "Indicar alguém | Trust Work" };
@@ -29,6 +30,10 @@ async function Inner({ searchParams }: { searchParams: Promise<{ erro?: string; 
   const inviteLink = refId && /^[0-9a-f-]{36}$/i.test(refId) ? `${process.env.APP_URL ?? "https://trustworkoficial.vercel.app"}/convite/${refId}` : undefined;
   const [me] = await db().select().from(users).where(eq(users.id, userId));
   const meName = me?.name ?? "Alguém";
+
+  const pickedJobs = inviteLink && refId
+    ? (await db().select({ t: jobs.title, c: companies.name }).from(referralJobs).innerJoin(jobs, eq(jobs.id, referralJobs.jobId)).innerJoin(companies, eq(companies.id, jobs.companyId)).where(eq(referralJobs.referralId, refId))).map((j) => `${j.t} (${j.c})`)
+    : [];
 
   async function enviar(form: FormData) {
     "use server";
@@ -57,7 +62,11 @@ async function Inner({ searchParams }: { searchParams: Promise<{ erro?: string; 
         const m = referralInviteEmail(me?.name ?? "Alguém", referee.name, `${base}/convite/${r.ok ? r.referralId : ""}`);
         await sendEmail(mail, m.subject, m.html);
       }
-      target = r.ok ? `/indicar?ok=${encodeURIComponent(referee.name)}&r=${r.referralId}` : `/indicar?erro=${encodeURIComponent(REFERRAL_ERRORS[r.reason])}`;
+      if (r.ok) {
+        const pre = String(form.get("vaga") ?? "");
+        if (/^[0-9a-f-]{36}$/i.test(pre)) await toggleReferralJob(db(), r.referralId, userId!, pre, true);
+      }
+      target = r.ok ? `/indicar/vagas?r=${r.referralId}` : `/indicar?erro=${encodeURIComponent(REFERRAL_ERRORS[r.reason])}`;
     } catch (e) {
       target = `/indicar?erro=${encodeURIComponent(e instanceof CompanyMismatch ? e.message : hdwErrorMessage(e))}`;
     }
@@ -81,7 +90,7 @@ async function Inner({ searchParams }: { searchParams: Promise<{ erro?: string; 
           <p className="mt-1 text-[var(--tw-body)]">{ok} decide se aceita. Pra ela ver hoje, avise por onde vocês já conversam.</p>
           <a
             className="mt-5 flex h-14 w-full items-center justify-center rounded-[10px] bg-[#16a34a] text-base font-medium text-white hover:bg-[#15803d]"
-            href={`https://wa.me/?text=${encodeURIComponent(referralWhatsappText(meName, ok, inviteLink))}`}
+            href={`https://wa.me/?text=${encodeURIComponent(referralWhatsappText(meName, ok, inviteLink, pickedJobs))}`}
             target="_blank"
             rel="noreferrer"
           >

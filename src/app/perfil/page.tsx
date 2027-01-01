@@ -1,3 +1,4 @@
+import { respondContact } from "@/companies/contact";
 import { cleanLinks } from "@/profile/links";
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
@@ -65,13 +66,19 @@ async function Inner({ searchParams }: { searchParams: Promise<{ aba?: string; r
     revalidatePath("/perfil");
   }
 
+  async function contato(form: FormData) {
+    "use server";
+    await respondContact(db(), String(form.get("id")), userId!, form.get("accept") === "1");
+    revalidatePath("/perfil");
+  }
+
   async function choose(form: FormData) {
     "use server";
     await chooseSlot(db(), userId!, String(form.get("offer")), new Date(String(form.get("slot"))));
     revalidatePath("/perfil");
   }
 
-  return <PerfilView data={data} tab={aba ?? "resumo"} rel={rel} respondAction={respond} chooseAction={choose} photoAction={photo} roleAction={editRole} linksAction={saveLinks} />;
+  return <PerfilView data={data} tab={aba ?? "resumo"} rel={rel} respondAction={respond} chooseAction={choose} photoAction={photo} roleAction={editRole} linksAction={saveLinks} contactAction={contato} />;
 }
 
 export default function Perfil(props: { searchParams: Promise<{ aba?: string; rel?: string }> }) {

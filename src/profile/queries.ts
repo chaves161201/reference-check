@@ -1,6 +1,6 @@
 import { desc, eq } from "drizzle-orm";
 import type { NodePgDatabase } from "drizzle-orm/node-postgres";
-import { applications, candidateProfiles, companies, experiences, interviewOffers, jobs, referralRequests, referrals, users } from "@/db/schema";
+import { applications, candidateProfiles, companies, contactRequests, experiences, interviewOffers, jobs, referralRequests, referrals, users } from "@/db/schema";
 
 type Db = NodePgDatabase<Record<string, unknown>>;
 
@@ -18,6 +18,7 @@ export interface ProfileData {
     id: string; job: string; company: string; stage: string;
     offer: { id: string; slots: Date[]; chosen: Date | null } | null;
   }[];
+  contacts?: { id: string; company: string; candidate: string; status: string }[];
   requests: { id: string; direction: "sent" | "received"; other: string; status: string; message: string | null }[];
 }
 
@@ -74,6 +75,20 @@ export async function getProfileData(database: unknown, userId: string): Promise
     .from(referralRequests)
     .innerJoin(users, eq(users.id, referralRequests.requesterId))
     .where(eq(referralRequests.targetId, userId));
+  const contacts = await db
+    .select({ id: contactRequests.id, status: contactRequests.status, company: companies.name, candidateId: applications.candidateId })
+    .from(contactRequests)
+    .innerJoin(companies, eq(companies.id, contactRequests.companyId))
+    .innerJoin(applications, eq(applications.id, contactRequests.applicationId))
+    .where(eq(contactRequests.referrerId, userId))
+    .orderBy(desc(contactRequests.createdAt));
+  const candNames = new Map<string, string>();
+  for (const c of contacts) {
+    if (!candNames.has(c.candidateId)) {
+      const [cu] = await db.select({ name: users.name }).from(users).where(eq(users.id, c.candidateId));
+      candNames.set(c.candidateId, cu?.name ?? "");
+    }
+  }
   return {
     name: u.name,
     photoUrl: u.photoUrl,
@@ -85,6 +100,7 @@ export async function getProfileData(database: unknown, userId: string): Promise
     received: recv,
     given,
     applications: appsOut,
+    contacts: contacts.map((c) => ({ id: c.id, company: c.company, candidate: candNames.get(c.candidateId) ?? "", status: c.status })),
     requests: [
       ...sent.map((r) => ({ ...r, direction: "sent" as const })),
       ...got.map((r) => ({ ...r, direction: "received" as const })),
