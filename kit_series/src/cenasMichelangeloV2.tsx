@@ -21,7 +21,7 @@ export const CONSELHEIRO1 = {pele: "#C78A5E", cabelo: "#6A6A8E", roupa: "#3B3B50
 export const CONSELHEIRO2 = {pele: "#E0B088", cabelo: "#8A8A8A", roupa: "#2F3E55", detalhe: "#fff"};
 
 // Pincel genérico (ferramenta que ele odiava), sem rótulo nem marca.
-const Pincel: React.FC<{x: number; y: number; s?: number; rot?: number; riscado?: boolean}> = ({x, y, s = 1, rot = 0, riscado}) => (
+export const Pincel: React.FC<{x: number; y: number; s?: number; rot?: number; riscado?: boolean}> = ({x, y, s = 1, rot = 0, riscado}) => (
 	<g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
 		<rect x={-10} y={-10} width={20} height={140} rx={8} fill="#B9824F" stroke={N} strokeWidth={5} />
 		<rect x={-16} y={-38} width={32} height={34} rx={6} fill="#8A8A8A" stroke={N} strokeWidth={5} />
@@ -36,7 +36,7 @@ const Pincel: React.FC<{x: number; y: number; s?: number; rot?: number; riscado?
 );
 
 // Bloco de mármore com talhadeira (o outro tipo de trabalho, bem diferente).
-const BlocoMarmore: React.FC<{x: number; y: number; s?: number}> = ({x, y, s = 1}) => (
+export const BlocoMarmore: React.FC<{x: number; y: number; s?: number}> = ({x, y, s = 1}) => (
 	<g transform={`translate(${x} ${y}) scale(${s})`}>
 		{/* bloco bruto, topo irregular (pedra não lapidada) */}
 		<path

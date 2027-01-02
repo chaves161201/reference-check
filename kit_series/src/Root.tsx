@@ -261,6 +261,9 @@ import {BASE_MASP_V2} from "./cenasMaspV2";
 import {AnonimaMichelangeloV2, AnonimaMichelangeloV2TT, TOTAL_MICHELANGELO, FPS_MICHELANGELO} from "./VideoMichelangeloV2";
 import {BASE_MICHELANGELO_V2} from "./cenasMichelangeloV2";
 import {CapaAnonimaMichelangelo, CapaAnonimaMichelangeloGrade} from "./CapasMichelangelo";
+import {Parte2Michelangelo} from "./VideoMichelangeloP2";
+import {QUADROS_MICHELANGELO_P2V2} from "./cenasMichelangeloP2V2";
+import {CapaParte2Michelangelo} from "./CapasMichelangeloP2";
 import {CapaAnonimaMasp, CapaAnonimaMaspGrade} from "./CapasMasp";
 import {Parte2Masp} from "./VideoMaspP2";
 import {QUADROS_MASP_P2V2} from "./cenasMaspP2V2";
@@ -879,6 +882,11 @@ export const RemotionRoot: React.FC = () => {
 			<Still id="CapaAnonimaMichelangelo" component={CapaAnonimaMichelangelo} {...dim} />
 			<Still id="CapaAnonimaMichelangeloGrade" component={CapaAnonimaMichelangeloGrade} width={W} height={1350} />
 			<Composition id="AnonimaMichelangeloV2TT" component={AnonimaMichelangeloV2TT} durationInFrames={62 * 30} fps={30} {...dim} />
+			<Composition id="Parte2Michelangelo" component={Parte2Michelangelo} durationInFrames={62 * 30} fps={30} {...dim} />
+			{QUADROS_MICHELANGELO_P2V2.map((q) => (
+				<Still key={q.n} id={`MichelangeloP2Q${String(q.n).padStart(2, "0")}`} component={q.Cena} {...dim} />
+			))}
+			<Still id="CapaParte2Michelangelo" component={CapaParte2Michelangelo} {...dim} />
 		</>
 	);
 };
