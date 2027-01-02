@@ -1276,6 +1276,25 @@
           "obs": "Producao noturna Escada (sessao 02:11, 2027-01-01): descartada na etapa 1. A resposta e uma descoberta cientifica (penicilina) e um cientista, nao uma empresa. Pulando com --pular."
         }
       }
+    },
+    {
+      "id": "128",
+      "empresa": "Michelangelo Buonarroti / Capela Sistina",
+      "formatos": {
+        "anonima": {
+          "etapa": "final",
+          "capa_pista": "Odiava aquilo. / Virou eterno.",
+          "opcoes": [
+            "Capela Sistina",
+            "Mona Lisa",
+            "O Nascimento de Vênus"
+          ],
+          "correta": "A",
+          "parte2": "final",
+          "tiktok": "final",
+          "obs": "Producao noturna 2027-01-02 (sessao 03:23). Primeira tentativa da sessao serviu (nenhuma historia descartada antes). Faixa C (resposta nao e empresa: e uma obra e um artista, mesma adaptacao do MASP, historia 127). Material do .md enxuto (uns 140 palavras ao todo, no limite do criterio minimo); ressalva registrada no REVISAO.md. Modelo novo do Instagram (12/12/2026): hook so etiqueta na tela (\"Duvido voce adivinhar a empresa\"), categoria escondida (nunca \"pintura\"/\"pinceis\"/\"afresco\"/\"capela\"/\"Vaticano\"/\"Papa\"/\"Michelangelo\" na Parte 1, so \"trabalho\"/\"projeto\"), sem as 3 opcoes no Instagram (CTA \"Comenta que eu te conto a resposta no direct.\"); opcoes A/B/C so na Parte 1 do TikTok (correta em A, alternando de B usada no Fogo de Chao). Parte 2 revela Michelangelo Buonarroti, Papa Julio II, o mausoleu original, a Capela Sistina, o Vaticano, e o fato novo (do .md, nao usado na Parte 1) de que ele temia manchar sua imagem ao exigir compensacao. Pesquisa DADOS ATUAIS: mais de 6.933.822 visitantes nos Museus do Vaticano em 2025 (fonte: ranking The Art Newspaper, citado por artlyst.com/roadgenius.com, pesquisado 02/01/2027) -- usado como \"mais de 6 milhoes\", sem dado antigo equivalente no .md para trajetoria completa. Voz Parte 1: 1 geracao, 55,4s (sem ajuste). Voz Parte 2: 2 geracoes (1a ficou curta, 48,6s; acrescentei frase nova do .md em vez de desacelerar alem do permitido; 2a deu 56,8s, acelerada 1,0519x para 54,0s). Credito ElevenLabs: 59.520 -> 60.783 caracteres usados (restam 94.888 de 155.671; renova em 2027-01-07)."
+        }
+      }
     }
   ]
 }
