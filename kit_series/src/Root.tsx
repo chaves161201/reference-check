@@ -258,7 +258,7 @@ import {QUADROS_AVON_P2} from "./cenasAvonP2V2";
 import {CapaParte2Avon} from "./CapasAvonP2";
 import {AnonimaMaspV2, AnonimaMaspV2TT, TOTAL_MASP, FPS_MASP} from "./VideoMaspV2";
 import {BASE_MASP_V2} from "./cenasMaspV2";
-import {AnonimaMichelangeloV2, TOTAL_MICHELANGELO, FPS_MICHELANGELO} from "./VideoMichelangeloV2";
+import {AnonimaMichelangeloV2, AnonimaMichelangeloV2TT, TOTAL_MICHELANGELO, FPS_MICHELANGELO} from "./VideoMichelangeloV2";
 import {BASE_MICHELANGELO_V2} from "./cenasMichelangeloV2";
 import {CapaAnonimaMichelangelo, CapaAnonimaMichelangeloGrade} from "./CapasMichelangelo";
 import {CapaAnonimaMasp, CapaAnonimaMaspGrade} from "./CapasMasp";
@@ -878,6 +878,7 @@ export const RemotionRoot: React.FC = () => {
 			))}
 			<Still id="CapaAnonimaMichelangelo" component={CapaAnonimaMichelangelo} {...dim} />
 			<Still id="CapaAnonimaMichelangeloGrade" component={CapaAnonimaMichelangeloGrade} width={W} height={1350} />
+			<Composition id="AnonimaMichelangeloV2TT" component={AnonimaMichelangeloV2TT} durationInFrames={62 * 30} fps={30} {...dim} />
 		</>
 	);
 };

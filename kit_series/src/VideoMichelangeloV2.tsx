@@ -1,6 +1,8 @@
 import {criarVideo} from "./VideoGen";
-import {BASE_MICHELANGELO_V2} from "./cenasMichelangeloV2";
+import {comCtaOpcoes} from "./cenasKit";
+import {BASE_MICHELANGELO_V2, OPCOES_MICHELANGELO, ARTISTA} from "./cenasMichelangeloV2";
 import voz from "./data/anonima_michelangelo.json";
+import vozTT from "./data/anonima_michelangelo_tt.json";
 
 // Michelangelo / Capela Sistina (história 128), Instagram, modelo novo (12/12/2026): hook direto
 // na aposta, categoria escondida, sem as 3 opções. Narração termina em 55,403 s; total = 55,403 +
@@ -37,4 +39,14 @@ export const AnonimaMichelangeloV2 = criarVideo({
 	card: 3,
 });
 
-export {PALAVRAS, DESTAQUE};
+// TikTok (Parte 1): mesmo vídeo, CTA trocado pelas 3 opções + "Parte 2!".
+// Narração (_tt) termina em 56,5 s; card = 62 - (56,5 + 0,5 + 0,3) = 4,7 -> 4,5 s.
+export const AnonimaMichelangeloV2TT = criarVideo({
+	voz: vozTT,
+	mp3: "voz/anonima_michelangelo_tt.mp3",
+	quadros: comCtaOpcoes(BASE_MICHELANGELO_V2, OPCOES_MICHELANGELO, "parte2", {camisaCor: ARTISTA.roupa, peleCor: ARTISTA.pele, cabeloCor: ARTISTA.cabelo}),
+	palavrasPorFrase: [...PALAVRAS, 5, 6],
+	destaque: [...DESTAQUE, ["comenta"], ["parte", "2"]],
+	total: 62,
+	card: 4.5,
+});
